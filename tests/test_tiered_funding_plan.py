@@ -427,7 +427,7 @@ class TieredFundingPlanTests(unittest.TestCase):
                                  rounded(wage["median_hourly_cents"] * employer[ratio]["total_compensation_cents"],
                                          employer[ratio]["wages_cents"]))
         allowed = {"id", "title", "need_ids", "formula", "price_basis", "quantity_basis", "routes",
-                   "source_refs", "note", "tiers"}
+                   "charter_role", "source_refs", "note", "tiers"}
         for line in self.plan["lines"]:
             if line["formula"] == "role":
                 self.assertLessEqual(set(line), allowed, line["id"])
@@ -456,6 +456,70 @@ class TieredFundingPlanTests(unittest.TestCase):
         plan = copy.deepcopy(self.plan)
         plan["funding_candidates"][0]["opportunity_id"] = "NOT-A-RECORD"
         self.assertRejected(plan, "not in data/opportunities.json")
+
+    def test_community_route_flags_tax_on_money_received(self):
+        line = self.line("n09_personal_income_tax")
+        self.assertEqual((line["routes"], line["formula"]), (["community"], "unknown"))
+        for _, _, route_id, route in self.routes():
+            self.assertEqual("n09_personal_income_tax" in route["unknown_line_ids"], route_id == "community")
+        labels = {route["id"]: route.get("gross_label", route["short_label"]) for route in self.plan["routes"]}
+        self.assertIn("before income tax", labels["community"])
+        self.assertIn("Community (before income tax) $", PLAN.summary_block(self.plan, self.result))
+
+    def test_headline_routes_follow_the_posted_tier_definitions(self):
+        headline = {tier["id"]: tier["headline_route"] for tier in self.plan["tiers"]}
+        self.assertEqual(headline["bootstrap"], "community")
+        self.assertIn(headline["light"], {"osc", "spi"})
+        for tier in ("moderate", "substantial", "full"):
+            self.assertIn(headline[tier], {"sfc", "spi", "independent_oh", "independent_nv"})
+        plan = copy.deepcopy(self.plan)
+        next(tier for tier in plan["tiers"] if tier["id"] == "moderate")["headline_route"] = "osc"
+        self.assertRejected(plan, "able to take charitable gifts")
+
+    def test_document_shows_every_route_gate(self):
+        routes = PLAN.routes_block(self.plan, self.result)
+        for route in self.plan["routes"]:
+            self.assertIn(route["gate"], routes)
+        self.assertIn("aren't charitable deductions", routes)
+        self.assertIn(routes, DOC_PATH.read_text(encoding="utf-8"))
+
+    def test_risks_follow_the_method_and_stay_unknown_without_records(self):
+        method = (ROOT / "docs/risk-indicators.md").read_text(encoding="utf-8")
+        definitions = method[method.index("| Indicator | Definition |"):].split("\n\n", 1)[0].splitlines()[2:]
+        self.assertEqual(tuple(row.split("|")[1].strip() for row in definitions), PLAN.RISK_INDICATORS)
+        self.assertEqual({item["result"] for item in self.plan["risk_indicators"]}, {"unknown"})
+        results = PLAN.risks_block(self.plan)
+        for name in PLAN.RISK_INDICATORS:
+            self.assertIn(f"| {name} | Unknown |", results)
+        plan = copy.deepcopy(self.plan)
+        plan["risk_indicators"][0]["result"] = "calculated"
+        self.assertRejected(plan, "no measured value without actual records")
+        plan = copy.deepcopy(self.plan)
+        plan["risk_indicators"].reverse()
+        self.assertRejected(plan, "eight indicators of docs/risk-indicators.md")
+
+    def test_risk_subtotals_come_from_the_plan(self):
+        subtotals = PLAN.risk_subtotals_block(self.plan, self.result)
+        rows = {row.split(" | ")[0].lstrip("| "): row.split(" | ")[1:] for row in subtotals.splitlines()[2:]}
+        self.assertTrue(all(len(cells) == 5 for cells in rows.values()))
+        providers, ending, stress, positions, charter = rows.values()
+        self.assertEqual(providers[0], "GoDaddy (2)")
+        expected = PLAN.find(self.result, "light", "expected", "osc")["net"]["b"]["ongoing"]
+        uplift = PLAN.find(self.result, "light", "stress", "osc")["net"]["b"]["ongoing"] - expected
+        self.assertTrue(stress[1].startswith(f"{PLAN.percent_text(uplift, expected)} ({PLAN.usd(uplift)} a year)"))
+        self.assertEqual(stress[0], "None")
+        self.assertEqual([cell.endswith("ends 2027-09-30") for cell in ending], [True, True, False, False, False])
+        people = sum(line["tiers"]["full"]["people"] for line in self.plan["lines"]
+                     if line["formula"] == "role" and "full" in line["tiers"])
+        self.assertEqual(positions[4].rstrip(" |"), f"{people} funded, 0 filled")
+        self.assertEqual(charter[4].rstrip(" |"), "5 of 5")
+        self.assertIn(subtotals, DOC_PATH.read_text(encoding="utf-8"))
+        plan = copy.deepcopy(self.plan)
+        self.line("n01_leaderboard_hosting", plan)["providers"] = ["DigitalOcean", "DigitalOcean"]
+        self.assertRejected(plan, "list each priced provider once")
+        plan = copy.deepcopy(self.plan)
+        del self.line("n15_operating_owner", plan)["charter_role"]
+        self.assertRejected(plan, "five required roles")
 
     def test_provenance_dates_must_be_real_calendar_dates(self):
         for value in ("2026-00-00", "2026-19-39", "2026-02-30", "2026-12-01\n", "20261201", "2026-12-1", None):

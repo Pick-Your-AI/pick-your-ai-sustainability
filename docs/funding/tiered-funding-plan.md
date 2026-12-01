@@ -9,20 +9,35 @@ This plan prices Pick Your AI over three years at five levels, from keeping the 
 <!-- generated:summary:start -->
 | Tier | What it covers | Year 1 cash (net) | Ongoing yearly cost | Gross funding needed in Year 1, by route | Biggest unknowns |
 | --- | --- | ---: | ---: | --- | --- |
-| **Bootstrap** | Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused. | $428 (community) | $403 | Community $443 · OSC $495 · SFC $495 · SPI $468 · Own (OH) $960 · Own (NV) $1,169 | What we actually pay today for the domain and hosting; purchase taxes. |
-| **Light** | Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year. | $8,552 (any fiscal host) | $8,527 | Community $9,334 · OSC $9,886 · SFC $9,886 · SPI $9,346 · Own (OH) $9,852 · Own (NV) $10,060 | Leaderboard usage and monitoring extras; catalog release signing; purchase taxes. |
-| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $87,089 (any fiscal host) | $97,279 | Community $90,554 · OSC $98,685 · SFC $98,685 · SPI $93,393 · Own (OH) $94,000 · Own (NV) $94,205 | Insurance cover under a host; evidence licensing; communications kit scope. |
-| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,634 (any fiscal host) | $357,453 | Community $308,479 · OSC $339,105 · SFC $339,105 · SPI $321,058 · Own (OH) $311,915 · Own (NV) $312,118 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
-| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, monthly research runs, a 14-person meetup, plus reserve and contingency options. | $841,077 (any fiscal host) | $953,709 | Community $848,223 · OSC $941,855 · SFC $941,855 · SPI $891,916 · Own (OH) $851,647 · Own (NV) $851,849 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
+| **Bootstrap** | Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused. | $428 (community) | $403 | Community (before income tax) $443 · OSC $495 · SFC $495 · SPI $468 · Own (OH) $960 · Own (NV) $1,169 | What we actually pay today for the domain and hosting; purchase taxes. |
+| **Light** | Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year. | $8,552 (any fiscal host) | $8,527 | Community (before income tax) $9,334 · OSC $9,886 · SFC $9,886 · SPI $9,346 · Own (OH) $9,852 · Own (NV) $10,060 | Leaderboard usage and monitoring extras; catalog release signing; purchase taxes. |
+| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $87,089 (a 501(c)(3) sponsor) | $97,279 | Community (before income tax) $90,554 · OSC $98,685 · SFC $98,685 · SPI $93,393 · Own (OH) $94,000 · Own (NV) $94,205 | Insurance cover under a host; evidence licensing; communications kit scope. |
+| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,634 (a 501(c)(3) sponsor) | $357,453 | Community (before income tax) $308,479 · OSC $339,105 · SFC $339,105 · SPI $321,058 · Own (OH) $311,915 · Own (NV) $312,118 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
+| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, monthly research runs, a 14-person meetup, plus reserve and contingency options. | $841,077 (a 501(c)(3) sponsor) | $953,709 | Community (before income tax) $848,223 · OSC $941,855 · SFC $941,855 · SPI $891,916 · Own (OH) $851,647 · Own (NV) $851,849 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
 <!-- generated:summary:end -->
 
 How to read it:
 
-- **Year 1 cash** is net cash need (b) in the expected scenario under the tier's assumed route. OSC, SFC and SPI all include ordinary accounting in their fee, so their net is the same; their differences show up in gross funding.
+- **Year 1 cash** is net cash need (b) in the expected scenario under the tier's assumed route: the community route for Bootstrap, any fiscal host for Light, and a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible) from Moderate up, as the posted tier definitions said. OSC, SFC and SPI all include ordinary accounting in their fee, so their net is the same; their differences show up in gross funding. OSC is a 501(c)(6), so gifts through it aren't charitable deductions.
 - **Ongoing yearly cost** is the tier's recurring cost for a full year once everything in it is running, without one-time costs.
-- **Gross funding** is what we would need to raise so that, after the host fee and card processing, the net cash need is covered. Own-nonprofit routes include formation, insurance and filing costs that the hosts would otherwise carry.
+- **Gross funding** is what we would need to raise so that, after the host fee and card processing, the net cash need is covered. Own-nonprofit routes include formation, insurance and filing costs that the hosts would otherwise carry. Community figures are before any income or self-employment tax on money received personally, which is Unknown.
 - **(a)** counts lines with a real price or existing estimate and a fixed quantity. **(b)** adds lines that rest on a planning assumption, such as hours, minutes or headcount. **(c)** lists Unknown lines. Unknown is never counted as zero, so every gross figure is a floor.
 - Year 1 is shown by relative month. No calendar start date is chosen; "month 1" is whenever a tier starts.
+
+### Legal routes
+
+Each route's gates come from the host's published terms and #20. No route or state is chosen.
+
+<!-- generated:routes:start -->
+| Route | Host fee | Gates and limits |
+| --- | --- | --- |
+| Present community, no host | 0% (read from #20) | No entity. Gifts aren't charitable deductions, Apple's organization membership isn't available, and whoever receives the money carries the tax and liability exposure. |
+| Open Source Collective (fiscal host) | 10% (read from #20) | 501(c)(6) host, so gifts through it aren't charitable deductions, and funders that need a charitable recipient can't use it. Admission unverified. Fee base differs between OSC's fees page (external funds) and its agreement Exhibit A (all deposits). |
+| Software Freedom Conservancy (fiscal sponsor) | 10% (read from #20) | Usually wants projects about a year old; our repositories date from October 2026. Negotiated agreement often takes months. Fee base differs between the FAQ (revenue SFC processes) and the template (project gross revenue). |
+| Software in the Public Interest (fiscal sponsor) | 5% (read from #20) | Board acceptance required. 5% of donated amounts, with attributable transaction costs charged separately. |
+| Own 501(c)(3), formed in Ohio | None; Form 1023 or 1023-EZ fee instead | Own board, state and federal filings. Form 1023-EZ only if receipts stay at or under USD 50,000 in each of the first three years and assets at or under USD 250,000. State not chosen. |
+| Own 501(c)(3), formed in Nevada | None; Form 1023 or 1023-EZ fee instead | Same federal gates as Ohio. Nevada adds an initial and annual list and a first-year state business license before 501(c) recognition. State not chosen. |
+<!-- generated:routes:end -->
 
 ## Why the tiers are split this way
 
@@ -30,7 +45,7 @@ I started from the five draft definitions in the issue and changed them where th
 
 1. **Bootstrap includes free CI and free device checks.** Standard GitHub runners are free for public repositories, and volunteers can test on their own devices and emulators. Firebase Test Lab's no-cost quota helps until it shuts down on 2027-09-30; its replacement requires billing.
 2. **Bookkeeping cash depends on the route.** OSC, SFC and SPI include ordinary accounting in their fee, and #20 forbids paying for it twice. Bookkeeping software and hours appear only on the community and own-nonprofit routes.
-3. **Light's natural host is OSC or SPI, not SFC.** SFC usually wants projects about a year old, and our repositories date from October 2026.
+3. **Light's natural host is OSC or SPI, not SFC.** SFC usually wants projects about a year old, and our repositories date from October 2026. From Moderate up, the headline route is a 501(c)(3) sponsor (SPI, or SFC once eligible) or our own nonprofit, because those tiers need a home that can take charitable gifts.
 4. **Formation is two exclusive variants, not a sum.** An own nonprofit pays state, federal, legal, insurance and filing costs; a fiscal sponsor carries those for its fee. They appear as separate routes and are never added together.
 5. **Form 1023-EZ fits only Bootstrap and Light.** The 1023-EZ needs projected receipts at or under USD 50,000 in each of the first three years. From Moderate up, every own-nonprofit route needs the full Form 1023.
 6. **People cost the same on every route.** Each role uses one loaded rate: the BLS median wage times the BLS employer-cost ratio. A contractor under a host is priced at that equivalent cost, so a route choice never makes people look cheaper. A payroll service appears only where we would pay people ourselves.
@@ -50,13 +65,13 @@ I started from the five draft definitions in the issue and changed them where th
 
 ## Bootstrap
 
-**Pays for:** the `pickyour.ai` domain, the existing GoDaddy static hosting and, only if we release apps, Apple's yearly membership and Google Play's one-time fee. Volunteers do all the work, CI runs free and device checks happen on volunteers' devices.
+**Pays for:** the `pickyour.ai` domain, the existing GoDaddy static hosting and, only if we release apps, Apple's yearly membership and Google Play's one-time fee. Volunteers do all the work, CI runs free and device checks happen on volunteers' devices. On the own-nonprofit routes it also pays the state filing, a registered agent and the IRS application fee, with volunteers preparing the filings.
 
 **Leaves out:** the leaderboard, the planner API, the catalog runtime, paid device testing, research compute, reviews, insurance, meetups and every paid role. These stay paused, not cancelled.
 
-**What it means:** the project stays visible and its code keeps moving, but nothing public that needs a server runs, and no published result depends on paid compute. Someone has to pay a few hundred dollars a year, almost certainly out of pocket, so on the community route all of the cash comes from one person.
+**What it means:** the project stays visible and its code keeps moving, but nothing public that needs a server runs, and no published result depends on paid compute. Someone has to pay a few hundred dollars a year, almost certainly out of pocket, so on the community route all of the cash comes from one person. The domain line is shown yearly, but .ai renews two years at a time: a renewal that falls in Year 1 adds about USD 160 to that year (about USD 588 instead of USD 428 on the community route) and nothing the next.
 
-**Risks** (measured with [`risk-indicators.md`](../risk-indicators.md)): *cash concentration* is total if one person pays; *ownership continuity* rests entirely on volunteers; *expiring support* applies to Test Lab's quota, which ends 2027-09-30; *essential-resource dependence* is one registrar and one host for the public site.
+**Risks** (qualitative; the method's results are under [Risk indicators](#risk-indicators)): *cash concentration* would be total if one person pays; *ownership continuity* rests entirely on volunteers; *expiring support* applies to Test Lab's quota, which ends 2027-09-30; *essential-resource dependence* is one registrar and one host for the public site.
 
 <!-- generated:tier:bootstrap:start -->
 #### Cost lines
@@ -77,13 +92,14 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 | Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $275 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
 | Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
 | Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published fee; bracket follows receipts | Own (OH) |
 
 #### Year 1 by month
 
-Expected scenario under Present community, no host.
+Expected scenario under the community route, with no host.
 
 | Net cash, Community | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +110,7 @@ Expected scenario under Present community, no host.
 
 #### Totals (a), (b) and (c)
 
-Net cash under Present community, no host. (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
+Net cash under the community route, with no host. (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -102,7 +118,7 @@ Net cash under Present community, no host. (a) is lines with a real price or exi
 | Expected | $428 | $428 | $25 | $403 | $403 | $403 |
 | Stress | $428 | $428 | $25 | $403 | $403 | $403 |
 
-**(c) Unknown, never counted as zero:** Sales and use taxes on purchases.
+**(c) Unknown, never counted as zero:** Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only).
 
 #### Gross funding needed by route
 
@@ -110,7 +126,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community | $428 | $0 | $16 | **$443** | $417 | $417 | $417 | 1 |
+| Community (before income tax) | $428 | $0 | $16 | **$443** | $417 | $417 | $417 | 2 |
 | OSC | $428 | $49 | $17 | **$495** | $466 | $466 | $466 | 1 |
 | SFC | $428 | $49 | $17 | **$495** | $466 | $466 | $466 | 1 |
 | SPI | $428 | $23 | $16 | **$468** | $440 | $440 | $440 | 1 |
@@ -134,7 +150,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community | $21 ($22 gross) | $43 ($44 gross) | $101 ($104 gross) | $201 ($209 gross) |
+| Community (before income tax) | $21 ($22 gross) | $43 ($44 gross) | $101 ($104 gross) | $201 ($209 gross) |
 | OSC | $21 ($25 gross) | $43 ($49 gross) | $101 ($116 gross) | $201 ($233 gross) |
 | SFC | $21 ($25 gross) | $43 ($49 gross) | $101 ($116 gross) | $201 ($233 gross) |
 | SPI | $21 ($23 gross) | $43 ($47 gross) | $101 ($110 gross) | $201 ($220 gross) |
@@ -165,11 +181,11 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 **Pays for:** Bootstrap plus the leaderboard's planned staging and production hosting, the shared planner API, a placeholder catalog worker and storage, cloud device minutes, two #49 study runs a year, one 40-hour independent review a year, host fees and, where no host does the books, bookkeeping software.
 
-**Leaves out:** every paid role, formation and insurance, meetups, education, #61 GPU work and any paid evidence licensing.
+**Leaves out:** every paid role, insurance, paid legal help with formation (the own-nonprofit routes price only the state and IRS fees and an agent, with volunteers preparing the filings), meetups, education, #61 GPU work and any paid evidence licensing.
 
 **What it means:** the public services run and can be tested and reviewed, but every operating decision and fix still depends on volunteers. Hosting is the biggest line; usage, monitoring and restore costs beyond the planned components stay Unknown until the leaderboard runs, and the stress case's USD 200 ceiling shows how far they could go.
 
-**Risks:** *essential-resource dependence* is high, with one provider each for the leaderboard (DigitalOcean), the planner API (Render) and cloud devices (Google); *exit cost* is Unknown because #20 hasn't priced a migration; *overage and renewal* applies to every usage line, which doubles in stress; *ownership continuity* still rests on volunteers who would hold production credentials.
+**Risks** (qualitative): *essential-resource dependence* is high, with one provider each for the leaderboard (DigitalOcean), the planner API (Render) and cloud devices (Google); *exit cost* is Unknown because #20 hasn't priced a migration; *overage and renewal* applies to every usage line, which doubles in stress; *ownership continuity* still rests on volunteers who would hold production credentials.
 
 <!-- generated:tier:light:start -->
 #### Cost lines
@@ -195,6 +211,7 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 | Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
 | Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
 | Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
@@ -223,7 +240,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Expected | $3,580 | $8,552 | $25 | $8,527 | $8,527 | $8,527 |
 | Stress | $5,228 | $11,398 | $25 | $11,373 | $11,373 | $11,373 |
 
-**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Sales and use taxes on purchases; Catalog release signing.
+**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing.
 
 #### Gross funding needed by route
 
@@ -231,7 +248,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community | $9,008 | $0 | $327 | **$9,334** | $9,309 | $9,309 | $9,309 | 3 |
+| Community (before income tax) | $9,008 | $0 | $327 | **$9,334** | $9,309 | $9,309 | $9,309 | 4 |
 | OSC | $8,552 | $989 | $346 | **$9,886** | $9,857 | $9,857 | $9,857 | 3 |
 | SFC | $8,552 | $989 | $346 | **$9,886** | $9,857 | $9,857 | $9,857 | 3 |
 | SPI | $8,552 | $467 | $327 | **$9,346** | $9,319 | $9,319 | $9,319 | 3 |
@@ -255,7 +272,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community | $450 ($467 gross) | $901 ($933 gross) | $2,246 ($2,327 gross) | $4,491 ($4,654 gross) |
+| Community (before income tax) | $450 ($467 gross) | $901 ($933 gross) | $2,246 ($2,327 gross) | $4,491 ($4,654 gross) |
 | OSC | $428 ($494 gross) | $855 ($989 gross) | $2,132 ($2,464 gross) | $4,263 ($4,929 gross) |
 | SFC | $428 ($494 gross) | $855 ($989 gross) | $2,132 ($2,464 gross) | $4,263 ($4,929 gross) |
 | SPI | $428 ($467 gross) | $855 ($935 gross) | $2,132 ($2,330 gross) | $4,263 ($4,659 gross) |
@@ -297,9 +314,9 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 **Leaves out:** paid maintainers, fundraising staff, a device lab, a second yearly review and every charter role except the coordinator.
 
-**What it means:** the project gets one accountable paid person and a legal home, which most grants and many donors need. Receipts pass USD 50,000, so the own-nonprofit routes need the full Form 1023 and a Form 990-EZ each year.
+**What it means:** the project gets one accountable paid person and a legal home that can take charitable gifts: a 501(c)(3) sponsor (SPI, or SFC once eligible) or our own nonprofit, which most grants and many donors need. OSC is a 501(c)(6) host: gifts through it aren't charitable deductions, and candidates that need a charitable recipient, such as Benevity's workplace giving, can't route money through it. Receipts pass USD 50,000, so the own-nonprofit routes need the full Form 1023 and a Form 990-EZ each year.
 
-**Risks:** *cash concentration* — one grant would likely be most of the money; *restricted-fund exposure* — research and education grants are usually restricted, while hosting and the coordinator need unrestricted money; *ownership continuity* — the coordinator becomes the single paid point of failure; *sponsor influence* — any vendor credit must stay away from ranking and editorial decisions under the vendor-neutrality policy.
+**Risks** (qualitative): *cash concentration* — one grant would likely be most of the money; *restricted-fund exposure* — research and education grants are usually restricted, while hosting and the coordinator need unrestricted money; *ownership continuity* — the coordinator becomes the single paid point of failure; *sponsor influence* — any vendor credit must stay away from ranking and editorial decisions under the vendor-neutrality policy.
 
 <!-- generated:tier:moderate:start -->
 #### Cost lines
@@ -336,6 +353,7 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 | Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
 | Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
 | Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
 | Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
@@ -352,9 +370,9 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 
 #### Year 1 by month
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
 
-| Net cash, OSC | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Recurring (b) | $642 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $86,616 |
 | One-time (b) | $473 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $473 |
@@ -363,7 +381,7 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
 
 #### Totals (a), (b) and (c)
 
-Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
+Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -371,7 +389,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Expected | $3,580 | $87,089 | $473 | $97,279 | $97,279 | $97,279 |
 | Stress | $5,228 | $90,712 | $473 | $100,901 | $100,901 | $100,901 |
 
-**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Catalog release signing; Communications kit beyond apparel.
+**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
 #### Gross funding needed by route
 
@@ -379,7 +397,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community | $88,969 | $0 | $1,585 | **$90,554** | $101,465 | $101,465 | $101,465 | 6 |
+| Community (before income tax) | $88,969 | $0 | $1,585 | **$90,554** | $101,465 | $101,465 | $101,465 | 7 |
 | OSC | $87,089 | $9,868 | $1,727 | **$98,685** | $110,231 | $110,231 | $110,231 | 7 |
 | SFC | $87,089 | $9,868 | $1,727 | **$98,685** | $110,231 | $110,231 | $110,231 | 7 |
 | SPI | $87,089 | $4,670 | $1,634 | **$93,393** | $104,321 | $104,321 | $104,321 | 7 |
@@ -412,7 +430,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community | $4,448 ($4,528 gross) | $8,897 ($9,055 gross) | $24,922 ($25,366 gross) | $49,845 ($50,733 gross) |
+| Community (before income tax) | $4,448 ($4,528 gross) | $8,897 ($9,055 gross) | $24,922 ($25,366 gross) | $49,845 ($50,733 gross) |
 | OSC | $4,354 ($4,934 gross) | $8,709 ($9,868 gross) | $24,320 ($27,558 gross) | $48,640 ($55,116 gross) |
 | SFC | $4,354 ($4,934 gross) | $8,709 ($9,868 gross) | $24,320 ($27,558 gross) | $48,640 ($55,116 gross) |
 | SPI | $4,354 ($4,670 gross) | $8,709 ($9,339 gross) | $24,320 ($26,080 gross) | $48,640 ($52,160 gross) |
@@ -468,7 +486,7 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 **What it means:** the core repositories get steady paid maintenance and the project can raise money on purpose rather than by chance. Receipts pass USD 200,000, so an own nonprofit files the full Form 990. The device lab holds owned devices for interactive and release testing; automated runs stay on hosted device minutes, which is a different scope.
 
-**Risks:** *ownership continuity* improves but five paid people still lack the charter roles that approve spending and review research; *restricted-fund exposure* grows with program grants; *cash concentration* needs at least two independent funders; *exit cost* now includes contracts and owned equipment.
+**Risks** (qualitative): *ownership continuity* improves but five paid people still lack the charter roles that approve spending and review research; *restricted-fund exposure* grows with program grants; *cash concentration* needs at least two independent funders; *exit cost* now includes contracts and owned equipment.
 
 <!-- generated:tier:substantial:start -->
 #### Cost lines
@@ -507,6 +525,7 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 | Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
 | Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
 | Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
 | Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
@@ -526,9 +545,9 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 
 #### Year 1 by month
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
 
-| Net cash, OSC | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Recurring (b) | $738 | $5,834 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $298,315 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
@@ -537,7 +556,7 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
 
 #### Totals (a), (b) and (c)
 
-Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
+Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -545,7 +564,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Expected | $3,580 | $301,634 | $3,318 | $357,453 | $357,453 | $357,453 |
 | Stress | $5,228 | $307,118 | $3,318 | $362,937 | $362,937 | $362,937 |
 
-**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Catalog release signing; Communications kit beyond apparel.
+**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
 #### Gross funding needed by route
 
@@ -553,7 +572,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community | $305,240 | $0 | $3,239 | **$308,479** | $365,452 | $365,452 | $365,452 | 6 |
+| Community (before income tax) | $305,240 | $0 | $3,239 | **$308,479** | $365,452 | $365,452 | $365,452 | 7 |
 | OSC | $301,634 | $33,911 | $3,561 | **$339,105** | $401,859 | $401,859 | $401,859 | 7 |
 | SFC | $301,634 | $33,911 | $3,561 | **$339,105** | $401,859 | $401,859 | $401,859 | 7 |
 | SPI | $301,634 | $16,053 | $3,371 | **$321,058** | $380,472 | $380,472 | $380,472 | 7 |
@@ -588,7 +607,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community | $15,262 ($15,424 gross) | $30,524 ($30,848 gross) | $90,404 ($91,363 gross) | $180,807 ($182,726 gross) |
+| Community (before income tax) | $15,262 ($15,424 gross) | $30,524 ($30,848 gross) | $90,404 ($91,363 gross) | $180,807 ($182,726 gross) |
 | OSC | $15,082 ($16,955 gross) | $30,163 ($33,911 gross) | $89,363 ($100,465 gross) | $178,727 ($200,929 gross) |
 | SFC | $15,082 ($16,955 gross) | $30,163 ($33,911 gross) | $89,363 ($100,465 gross) | $178,727 ($200,929 gross) |
 | SPI | $15,082 ($16,053 gross) | $30,163 ($32,106 gross) | $89,363 ($95,118 gross) | $178,727 ($190,236 gross) |
@@ -648,7 +667,7 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 **What it means:** about six full-time equivalents run the project with clear separation between operating, finance, legal and research review. Once it is running, host fees alone are about USD 107,000 a year at OSC or SFC against about USD 51,000 at SPI, so the route decision is worth more than USD 50,000 a year at this size.
 
-**Risks:** *cash concentration* and *restricted-fund exposure* are the main threats to a payroll this size; a six-month reserve is close to USD 480,000; *ownership continuity* is finally covered by named roles, though they are still unfilled; *sponsor influence* needs active review because larger funders bring larger asks.
+**Risks** (qualitative): *cash concentration* and *restricted-fund exposure* are the main threats to a payroll this size; a six-month reserve is close to USD 480,000; *ownership continuity* is finally covered by named roles, though they are still unfilled; *sponsor influence* needs active review because larger funders bring larger asks.
 
 <!-- generated:tier:full:start -->
 #### Cost lines
@@ -686,6 +705,7 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 | Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
 | Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
 | Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
 | Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
@@ -710,9 +730,9 @@ Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes col
 
 #### Year 1 by month
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
 
-| Net cash, OSC | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Recurring (b) | $953 | $29,950 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $837,758 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
@@ -721,7 +741,7 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
 
 #### Totals (a), (b) and (c)
 
-Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
+Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). (a) is lines with a real price or existing estimate; (b) adds planning assumptions.
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -729,7 +749,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Expected | $3,580 | $841,077 | $3,318 | $953,709 | $953,709 | $953,709 |
 | Stress | $5,228 | $849,158 | $3,318 | $961,790 | $961,790 | $961,790 |
 
-**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Catalog release signing; Communications kit beyond apparel.
+**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
 #### Gross funding needed by route
 
@@ -737,7 +757,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community | $842,285 | $0 | $5,938 | **$848,223** | $962,257 | $962,257 | $962,257 | 6 |
+| Community (before income tax) | $842,285 | $0 | $5,938 | **$848,223** | $962,257 | $962,257 | $962,257 | 7 |
 | OSC | $841,077 | $94,186 | $6,593 | **$941,855** | $1,067,983 | $1,067,983 | $1,067,983 | 7 |
 | SFC | $841,077 | $94,186 | $6,593 | **$941,855** | $1,067,983 | $1,067,983 | $1,067,983 | 7 |
 | SPI | $841,077 | $44,596 | $6,243 | **$891,916** | $1,011,356 | $1,011,356 | $1,011,356 | 7 |
@@ -778,7 +798,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community | $42,114 ($42,411 gross) | $84,229 ($84,822 gross) | $238,880 ($240,564 gross) | $477,760 ($481,128 gross) |
+| Community (before income tax) | $42,114 ($42,411 gross) | $84,229 ($84,822 gross) | $238,880 ($240,564 gross) | $477,760 ($481,128 gross) |
 | OSC | $42,054 ($47,093 gross) | $84,108 ($94,186 gross) | $238,427 ($266,996 gross) | $476,854 ($533,991 gross) |
 | SFC | $42,054 ($47,093 gross) | $84,108 ($94,186 gross) | $238,427 ($266,996 gross) | $476,854 ($533,991 gross) |
 | SPI | $42,054 ($44,596 gross) | $84,108 ($89,192 gross) | $238,427 ($252,839 gross) | $476,854 ($505,678 gross) |
@@ -830,15 +850,44 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 | Get Computers — organizational equipment distribution — Computer Aid International | Conditional refurbished equipment access with fees; no verified loan offer or received gift | not stated | N04, N05 | Community, OSC, SFC, SPI, Own (OH), Own (NV) | Conditional refurbished equipment with fees; beneficiary fit unverified. |
 <!-- generated:tier:full:end -->
 
+## Risk indicators
+
+Measured with the method in [`risk-indicators.md`](../risk-indicators.md), under each tier's headline route in the expected scenario. The method calculates an indicator only from actual records: receipts, activated benefits, and accepted lists of workloads and operations. The project has none of these yet, so every indicator is Unknown in every tier. Unknown is neither zero nor a pass.
+
+<!-- generated:risks:start -->
+| Indicator | Result in every tier | Why |
+| --- | --- | --- |
+| Cash concentration | Unknown | No cash has been received or committed, so there is no denominator. |
+| Essential-resource dependence | Unknown | No accepted essential-workload list or review of viable alternatives ([#50](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/50)). |
+| Expiring support | Unknown | No activated-benefit inventory ([#69](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/69)). The totals never count a credit or free quota. |
+| Restricted-fund exposure | Unknown | No cash balances, restrictions or obligations are recorded. |
+| Exit cost | Unknown | #20's migration and exit line is still unpriced, and no export or replacement has been tested. |
+| Sponsor influence | Unknown | No candidate's terms have had the clause-level review, and none have been accepted. Any term touching rankings, results or editorial control blocks acceptance. |
+| Overage and renewal | Unknown | No spend caps, actual limits or renewal authority are recorded for any service. |
+| Ownership continuity | Unknown | No accepted list of critical operations or continuity arrangements ([#69](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/69)). A funded role is not a filled one. |
+<!-- generated:risks:end -->
+
+The method keeps known subtotals beside an Unknown result. These come from the plan itself, and none of them is a lower-risk result. The [charter](../charter.md)'s five required roles are the program coordinator, financial authority, legal reviewer, independent research reviewer and operating owner.
+
+<!-- generated:risk-subtotals:start -->
+| Indicator: what the plan already shows | Bootstrap | Light | Moderate | Substantial | Fully funded |
+| --- | --- | --- | --- | --- | --- |
+| Essential-resource dependence: hosting and device-testing services, by the provider they're priced on | GoDaddy (2) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) |
+| Expiring support: listed benefits with an end date | Test Lab no-cost testing allowance, ends 2027-09-30 | Test Lab no-cost testing allowance, ends 2027-09-30 | None | None | None |
+| Overage and renewal: the stress scenario's increase in ongoing cost | None | 33.4% ($2,846 a year) | 3.7% ($3,622 a year) | 1.5% ($5,484 a year) | 0.8% ($8,081 a year) |
+| Ownership continuity: paid positions funded and filled | None | None | 1 funded, 0 filled | 5 funded, 0 filled | 13 funded, 0 filled |
+| Ownership continuity: the charter's five required roles with funding | 0 of 5 | 0 of 5 | 1 of 5 | 1 of 5 | 5 of 5 |
+<!-- generated:risk-subtotals:end -->
+
 ## Proposed three-year path
 
-This is a proposal, not an adopted plan. Each step happens only when its trigger is met, and the project can step back down if funding drops below the current tier's ongoing gross for three months in a row.
+This is a proposal, not an adopted plan. Each step happens only when its trigger is met. The project steps back down a tier when committed funding for the next twelve months falls below the current tier's ongoing gross on the route in use, at three monthly reviews in a row.
 
 | When (relative) | Tier | Trigger to move up |
 | --- | --- | --- |
 | Year 1, from month 1 | Bootstrap | Starts now. Record what the domain and hosting actually cost and who pays. |
 | Year 1, around month 4-6 | Light | The leaderboard's deployment gates ([leaderboard #25](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/issues/25)) and the planner API's service-baseline gates pass; a host (OSC or SPI) accepts us, or another route is settled; and committed money covers Light's Year 1 gross on that route plus the chosen reserve. |
-| Year 2 | Moderate | A full sponsor agreement is signed or our own nonprofit is formed and its Form 1023 filed; at least twelve months of Moderate's ongoing gross is committed, for example from a grant award; and the coordinator's role description is accepted under the charter. |
+| Year 2 | Moderate | A 501(c)(3) sponsor agreement (SPI, or SFC once eligible) is signed, or our own nonprofit is formed and its Form 1023 filed; at least twelve months of Moderate's ongoing gross is committed, for example from a grant award; and the coordinator's role description is accepted under the charter. |
 | Year 3, if triggered | Substantial | Moderate has run at least six months; at least two independent funders supply the cash, none more than half; twelve months of Substantial's ongoing gross and a three-month reserve are committed; and the device-lab need is evidenced by the Android and Apple device matrices. |
 | After Year 3 | Fully funded | Multi-year commitments cover twelve months of the full tier's ongoing gross plus a six-month reserve, and the charter roles have accepted mandates. |
 

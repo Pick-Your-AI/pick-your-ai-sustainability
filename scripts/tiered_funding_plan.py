@@ -49,6 +49,12 @@ TIERS = ("bootstrap", "light", "moderate", "substantial", "full")
 SCENARIOS = ("lean", "expected", "stress")
 ROUTES = ("community", "osc", "sfc", "spi", "independent_oh", "independent_nv")
 HOST_ROUTES = ("osc", "sfc", "spi")
+# The eight indicators, in the order docs/risk-indicators.md defines them.
+RISK_INDICATORS = ("Cash concentration", "Essential-resource dependence", "Expiring support",
+                   "Restricted-fund exposure", "Exit cost", "Sponsor influence", "Overage and renewal",
+                   "Ownership continuity")
+# The method's result states that carry no measured value; "Calculated" needs actual records.
+RISK_RESULTS = {"unknown": "Unknown", "not_applicable": "Not applicable"}
 INDEPENDENT_ROUTES = ("independent_oh", "independent_nv")
 SHARED_PATHS = ("community", "osc", "sfc", "spi", "independent_1023", "independent_1023_ez")
 EZ_PATH, FULL_PATH = "independent_1023_ez", "independent_1023"
@@ -253,8 +259,12 @@ def validate(plan, source_ids=None):
     for tier in tiers:
         require(tier["headline_route"] in ROUTES, f"{tier['id']}: unknown headline route")
         integer(tier["online_gift_share_bps"], f"{tier['id']}.online_gift_share_bps", maximum=10000)
-        for key in ("title", "covers", "biggest_unknowns"):
+        for key in ("title", "covers", "biggest_unknowns", "headline_short", "headline_label"):
             text(tier[key], f"{tier['id']}.{key}")
+        if tier["order"] >= 3:
+            # The posted tier definitions put Moderate and above with a 501(c)(3) sponsor or our own nonprofit.
+            require(tier["headline_route"] in {"sfc", "spi"} | set(INDEPENDENT_ROUTES),
+                    f"{tier['id']}: headline route must be able to take charitable gifts")
     routes = plan["routes"]
     require([route["id"] for route in routes] == list(ROUTES), "routes must match the #20 alternatives")
     for route in routes:
@@ -264,6 +274,8 @@ def validate(plan, source_ids=None):
         require(route["fee_legal_path"] == (None if expected_kind == "independent" else route["id"]),
                 f"{route['id']}: fee path must map to the #20 legal path")
         text(route["gate"], f"{route['id']}.gate")
+        if "gross_label" in route:
+            text(route["gross_label"], f"{route['id']}.gross_label")
 
     rates = plan["rates"]
     wages = {}
@@ -334,6 +346,8 @@ def validate(plan, source_ids=None):
     require(sum(line["formula"] == "n01_hosting" for line in lines) == 1,
             "N01 hosting is priced exactly once; the ceiling replaces it, never adds to it")
     require(sum(line["formula"] == "n01_extras" for line in lines) == 1, "one N01 extras line")
+    require(sum(1 for line in lines if line.get("charter_role")) == 5,
+            "docs/charter.md names five required roles; mark each role line once")
     for line in lines:
         name, formula = line["id"], line["formula"]
         require(formula in FORMULA_KEYS, f"{name}: unknown formula")
@@ -347,6 +361,14 @@ def validate(plan, source_ids=None):
                 len(set(line["routes"])) == len(line["routes"]) and set(line["routes"]) <= set(ROUTES)),
                 f"{name}: routes must be 'all' or known route IDs")
         refs(line["source_refs"], name)
+        if "providers" in line:
+            names = line["providers"]
+            require(isinstance(names, list) and names and len(names) == len(set(names)),
+                    f"{name}.providers: list each priced provider once")
+            for provider in names:
+                text(provider, f"{name}.providers")
+        if "charter_role" in line:
+            require(line["charter_role"] is True and formula == "role", f"{name}: charter_role marks role lines")
         unknown = formula in {"unknown", "n01_extras"}
         require(unknown == (line["price_basis"] == "unknown"),
                 f"{name}: only unknown lines may lack a price basis, and they can't carry one")
@@ -424,6 +446,14 @@ def validate(plan, source_ids=None):
         require(candidate["tiers"] and set(candidate["tiers"]) <= set(TIERS), f"{identity}: tiers")
         require(candidate["routes"] and set(candidate["routes"]) <= set(ROUTES), f"{identity}: routes")
         text(candidate["route_and_gates"], f"{identity}.route_and_gates")
+        if "support_ends_on" in candidate:
+            calendar_date(candidate["support_ends_on"], f"{identity}.support_ends_on")
+    indicators = plan["risk_indicators"]
+    require([item["indicator"] for item in indicators] == list(RISK_INDICATORS),
+            "risk_indicators: list the eight indicators of docs/risk-indicators.md, in order")
+    for item in indicators:
+        require(item["result"] in RISK_RESULTS, f"{item['indicator']}: no measured value without actual records")
+        text(item["reason"], f"{item['indicator']}.reason")
     for recheck in plan["price_rechecks"]:
         refs(recheck["source_refs"], f"recheck {recheck['item']}")
         require(type(recheck["changed"]) is bool, "recheck changed flag must be boolean")
@@ -945,19 +975,30 @@ def routes_text(routes, labels):
     return "All" if routes == "all" else ", ".join(labels[route] for route in routes)
 
 
+def gross_labels(plan):
+    return {route["id"]: route.get("gross_label", route["short_label"]) for route in plan["routes"]}
+
+
+def require_shared_host_net(calculated, tier):
+    # Labels such as "any fiscal host" are true only while every host route has the same net.
+    for scenario in SCENARIOS:
+        nets = {json.dumps(find(calculated, tier["id"], scenario, route)["net"], sort_keys=True)
+                for route in HOST_ROUTES}
+        require(len(nets) == 1, f"{tier['id']}: host routes no longer share one net; revise the headline label")
+
+
 def summary_block(plan, calculated):
-    labels = {route["id"]: route["short_label"] for route in plan["routes"]}
+    labels = gross_labels(plan)
     scenario = plan["parameters"]["headline_scenario"]
     rows = []
     for tier in plan["tiers"]:
         headline = find(calculated, tier["id"], scenario, tier["headline_route"])
-        host_nets = {find(calculated, tier["id"], scenario, route)["net"]["b"]["y1"] for route in HOST_ROUTES}
-        route_label = ("any fiscal host" if tier["headline_route"] in HOST_ROUTES and len(host_nets) == 1
-                       else labels[tier["headline_route"]].lower())
+        if tier["headline_route"] in HOST_ROUTES:
+            require_shared_host_net(calculated, tier)
         gross = " · ".join(f"{labels[route]} {usd(find(calculated, tier['id'], scenario, route)['gross']['y1']['gross'])}"
                            for route in ROUTES)
         rows.append([f"**{tier['title']}**", tier["covers"],
-                     f"{usd(headline['net']['b']['y1'])} ({route_label})",
+                     f"{usd(headline['net']['b']['y1'])} ({tier['headline_short']})",
                      usd(headline["net"]["b"]["ongoing"]), gross, tier["biggest_unknowns"]])
     return table(["Tier", "What it covers", "Year 1 cash (net)", "Ongoing yearly cost",
                   "Gross funding needed in Year 1, by route", "Biggest unknowns"], rows,
@@ -973,8 +1014,8 @@ def tier_block(plan, calculated, tier_id):
     headline_route = tier["headline_route"]
     expected = find(calculated, tier_id, scenario)
     headline = find(calculated, tier_id, scenario, headline_route)
-    route_name = ("any fiscal host (OSC, SFC or SPI; the net is the same)" if headline_route in HOST_ROUTES
-                  else next(route["label"] for route in plan["routes"] if route["id"] == headline_route))
+    route_name = tier["headline_label"]
+    money_labels = gross_labels(plan)
     out = []
 
     rows = []
@@ -1042,7 +1083,7 @@ def tier_block(plan, calculated, tier_id):
     for route in ROUTES:
         item = find(calculated, tier_id, scenario, route)
         gross = item["gross"]
-        gross_rows.append([labels[route], usd(item["net"]["b"]["y1"]), usd(gross["y1"]["host_fee"]),
+        gross_rows.append([money_labels[route], usd(item["net"]["b"]["y1"]), usd(gross["y1"]["host_fee"]),
                            usd(gross["y1"]["processing"]), f"**{usd(gross['y1']['gross'])}**",
                            usd(gross["y2"]["gross"]), usd(gross["y3"]["gross"]), usd(gross["ongoing"]["gross"]),
                            str(len(item["unknown_line_ids"]))])
@@ -1103,7 +1144,7 @@ def tier_block(plan, calculated, tier_id):
     option_rows = []
     for route in ROUTES:
         item = find(calculated, tier_id, scenario, route)
-        cells = [labels[route]]
+        cells = [money_labels[route]]
         for bps in plan["parameters"]["contingency_options_bps"]:
             option = item["contingency"][str(bps)]["y1"]
             extra_gross = option["gross_with_base"] - item["gross"]["y1"]["gross"]
@@ -1139,6 +1180,61 @@ def tier_block(plan, calculated, tier_id):
     return "\n".join(out)
 
 
+def routes_block(plan, calculated):
+    paths = calculated["shared_inputs"]["legal_paths"]
+    rows = []
+    for route in plan["routes"]:
+        if route["kind"] == "independent":
+            fee = "None; Form 1023 or 1023-EZ fee instead"
+        else:
+            fee = f"{paths[route['id']]['host_fee_bps'] / 100:g}% (read from #20)"
+        rows.append([route["label"], fee, route["gate"]])
+    return table(["Route", "Host fee", "Gates and limits"], rows)
+
+
+def percent_text(part, whole):
+    tenths = rounded(part * 1000, whole) if whole else 0
+    return f"{tenths // 10}.{tenths % 10}%"
+
+
+def risks_block(plan):
+    rows = [[item["indicator"], RISK_RESULTS[item["result"]], item["reason"]] for item in plan["risk_indicators"]]
+    return table(["Indicator", "Result in every tier", "Why"], rows)
+
+
+def risk_subtotals_block(plan, calculated):
+    """Subtotals the plan itself supplies. The method keeps them beside an Unknown result, never as a score."""
+    names = {item["opportunity_id"]: item["program_name"] for item in calculated["funding_candidates"]}
+    rows = {"Essential-resource dependence: hosting and device-testing services, by the provider they're priced on": [],
+            "Expiring support: listed benefits with an end date": [],
+            "Overage and renewal: the stress scenario's increase in ongoing cost": [],
+            "Ownership continuity: paid positions funded and filled": [],
+            "Ownership continuity: the charter's five required roles with funding": []}
+    columns = list(rows.values())
+    for tier in plan["tiers"]:
+        tier_id, route = tier["id"], tier["headline_route"]
+        lines = [line for line in plan["lines"] if tier_id in line["tiers"]]
+        counts = {}
+        for line in lines:
+            for provider in line.get("providers", []):
+                counts[provider] = counts.get(provider, 0) + 1
+        columns[0].append(", ".join(f"{name} ({count})" for name, count in
+                                    sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))) or "None")
+        ending = [f"{names[item['opportunity_id']]}, ends {item['support_ends_on']}"
+                  for item in plan["funding_candidates"] if "support_ends_on" in item and tier_id in item["tiers"]]
+        columns[1].append("; ".join(ending) or "None")
+        expected = find(calculated, tier_id, "expected", route)["net"]["b"]["ongoing"]
+        stress = find(calculated, tier_id, "stress", route)["net"]["b"]["ongoing"]
+        columns[2].append("None" if stress == expected else
+                          f"{percent_text(stress - expected, expected)} ({usd(stress - expected)} a year)")
+        people = sum(line["tiers"][tier_id]["people"] for line in lines if line["formula"] == "role")
+        columns[3].append(f"{people} funded, 0 filled" if people else "None")
+        charter = sum(1 for line in lines if line.get("charter_role"))
+        columns[4].append(f"{charter} of 5")
+    header = ["Indicator: what the plan already shows"] + [tier["title"] for tier in plan["tiers"]]
+    return table(header, [[name] + values for name, values in rows.items()])
+
+
 def rechecks_block(plan):
     rows = [[item["item"], item["recorded"], item["current"], "Yes" if item["changed"] else "No",
              ", ".join(item["source_refs"])] for item in plan["price_rechecks"]]
@@ -1152,7 +1248,9 @@ def sources_block(plan):
 
 
 def doc_blocks(plan, calculated):
-    blocks = {"summary": summary_block(plan, calculated), "rechecks": rechecks_block(plan),
+    blocks = {"summary": summary_block(plan, calculated), "routes": routes_block(plan, calculated),
+              "risks": risks_block(plan), "risk-subtotals": risk_subtotals_block(plan, calculated),
+              "rechecks": rechecks_block(plan),
               "sources": sources_block(plan)}
     for tier in TIERS:
         blocks[f"tier:{tier}"] = tier_block(plan, calculated, tier)

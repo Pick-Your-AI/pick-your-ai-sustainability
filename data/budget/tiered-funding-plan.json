@@ -29,6 +29,8 @@
       "order": 1,
       "title": "Bootstrap",
       "headline_route": "community",
+      "headline_short": "community",
+      "headline_label": "the community route, with no host",
       "covers": "Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused.",
       "biggest_unknowns": "What we actually pay today for the domain and hosting; purchase taxes.",
       "online_gift_share_bps": 10000
@@ -38,6 +40,8 @@
       "order": 2,
       "title": "Light",
       "headline_route": "osc",
+      "headline_short": "any fiscal host",
+      "headline_label": "any fiscal host (OSC, SFC or SPI; the net is the same)",
       "covers": "Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year.",
       "biggest_unknowns": "Leaderboard usage and monitoring extras; catalog release signing; purchase taxes.",
       "online_gift_share_bps": 10000
@@ -46,7 +50,9 @@
       "id": "moderate",
       "order": 3,
       "title": "Moderate",
-      "headline_route": "osc",
+      "headline_route": "spi",
+      "headline_short": "a 501(c)(3) sponsor",
+      "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
       "covers": "Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work.",
       "biggest_unknowns": "Insurance cover under a host; evidence licensing; communications kit scope.",
       "online_gift_share_bps": 5000
@@ -55,7 +61,9 @@
       "id": "substantial",
       "order": 4,
       "title": "Substantial",
-      "headline_route": "osc",
+      "headline_route": "spi",
+      "headline_short": "a 501(c)(3) sponsor",
+      "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
       "covers": "Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs.",
       "biggest_unknowns": "Insurance cover under a host; outgoing payment costs; evidence licensing.",
       "online_gift_share_bps": 3000
@@ -64,7 +72,9 @@
       "id": "full",
       "order": 5,
       "title": "Fully funded",
-      "headline_route": "osc",
+      "headline_route": "spi",
+      "headline_short": "a 501(c)(3) sponsor",
+      "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
       "covers": "Every charter role paid, five maintainers, research engineering, an education lead, monthly research runs, a 14-person meetup, plus reserve and contingency options.",
       "biggest_unknowns": "Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes.",
       "online_gift_share_bps": 2000
@@ -75,6 +85,7 @@
       "id": "community",
       "label": "Present community, no host",
       "short_label": "Community",
+      "gross_label": "Community (before income tax)",
       "kind": "community",
       "fee_legal_path": "community",
       "state": null,
@@ -87,7 +98,7 @@
       "kind": "host",
       "fee_legal_path": "osc",
       "state": null,
-      "gate": "501(c)(6) host, so gifts aren't charitable deductions. Admission unverified. Fee base differs between OSC's fees page (external funds) and its agreement Exhibit A (all deposits)."
+      "gate": "501(c)(6) host, so gifts through it aren't charitable deductions, and funders that need a charitable recipient can't use it. Admission unverified. Fee base differs between OSC's fees page (external funds) and its agreement Exhibit A (all deposits)."
     },
     {
       "id": "sfc",
@@ -279,6 +290,7 @@
       "price_basis": "repository_estimate",
       "quantity_basis": "structural",
       "routes": "all",
+      "providers": ["DigitalOcean"],
       "source_refs": ["SHARED-20", "HOSTING-LEADERBOARD", "DO-DROPLETS", "DO-DATABASES", "DO-BACKUPS"],
       "note": "Four planned components read from #20 (USD 112.70/month). Stress replaces them with the USD 200 same-scope ceiling; the two are never added.",
       "tiers": {
@@ -313,6 +325,7 @@
       "price_basis": "published_price",
       "quantity_basis": "structural",
       "routes": "all",
+      "providers": ["GoDaddy"],
       "source_refs": ["DOMAIN-AI", "WEBSITE-ARCH"],
       "note": "GoDaddy's .ai renewal rate. The .ai registry bills two years at a time, so real cash lands as about USD 320 every other year; our actual registrar, term and renewal date are Unknown.",
       "tiers": {
@@ -356,6 +369,7 @@
       "price_basis": "published_price",
       "quantity_basis": "structural",
       "routes": "all",
+      "providers": ["GoDaddy"],
       "source_refs": ["GODADDY-HOSTING", "WEBSITE-ARCH"],
       "note": "Economy plan renewal rate; our actual plan and term are Unknown.",
       "tiers": {
@@ -467,6 +481,7 @@
       "price_basis": "published_price",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "providers": ["Google"],
       "source_refs": ["DDP-PRICING", "TEST-LAB-FAQ", "ANDROID-ACCEPTANCE"],
       "note": "Minutes per month are my planning assumption, priced at the standard rates that start in April 2027. Usage-driven, so lean and stress scale it.",
       "tiers": {
@@ -976,6 +991,24 @@
       }
     },
     {
+      "id": "n09_personal_income_tax",
+      "title": "Income and self-employment tax on money received personally",
+      "need_ids": ["N09"],
+      "formula": "unknown",
+      "price_basis": "unknown",
+      "quantity_basis": "structural",
+      "routes": ["community"],
+      "source_refs": ["SHARED-20"],
+      "unknown_reason": "Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved.",
+      "tiers": {
+        "bootstrap": {},
+        "light": {},
+        "moderate": {},
+        "substantial": {},
+        "full": {}
+      }
+    },
+    {
       "id": "n10_planner_api_hosting",
       "title": "Shared planner API and database on Render",
       "need_ids": ["N10"],
@@ -983,6 +1016,7 @@
       "price_basis": "repository_estimate",
       "quantity_basis": "structural",
       "routes": "all",
+      "providers": ["Render"],
       "source_refs": ["ANDROID-SERVICE", "RENDER-PRICING", "RENDER-CHANGELOG"],
       "note": "Provisional USD 100-200/month envelope, not a quote. Lean uses the low end, stress the high end, expected the midpoint.",
       "tiers": {
@@ -1000,6 +1034,7 @@
       "price_basis": "published_price",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "providers": ["Render", "DigitalOcean"],
       "source_refs": ["CATALOG-PLANNING", "RENDER-PRICING", "DO-SPACES"],
       "note": "Placeholder at the smallest published plans. The pipeline defers worker provisioning and object storage until it has measured need.",
       "components": [
@@ -1157,6 +1192,7 @@
       "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "charter_role": true,
       "source_refs": ["BLS-OEWS", "BLS-ECEC", "CHARTER"],
       "tiers": {
         "moderate": {"wage": "project_management_specialists", "ratio": "part_time", "people": 1, "weekly_hours": 20, "start_month": 3},
@@ -1224,6 +1260,7 @@
       "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "charter_role": true,
       "source_refs": ["BLS-OEWS", "BLS-ECEC", "CHARTER"],
       "tiers": {
         "full": {"wage": "accountants_and_auditors", "ratio": "part_time", "people": 1, "weekly_hours": 10, "start_month": 2}
@@ -1237,6 +1274,7 @@
       "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "charter_role": true,
       "source_refs": ["BLS-OEWS", "BLS-ECEC", "CHARTER"],
       "tiers": {
         "full": {"wage": "lawyers", "ratio": "part_time", "people": 1, "weekly_hours": 4, "start_month": 2}
@@ -1250,6 +1288,7 @@
       "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "charter_role": true,
       "source_refs": ["BLS-OEWS", "BLS-ECEC", "CHARTER"],
       "tiers": {
         "full": {
@@ -1269,6 +1308,7 @@
       "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
+      "charter_role": true,
       "source_refs": ["BLS-OEWS", "BLS-ECEC", "CHARTER"],
       "tiers": {
         "full": {
@@ -1451,7 +1491,8 @@
       "tiers": ["bootstrap", "light"],
       "need_ids": ["N05"],
       "routes": ["community", "osc", "sfc", "spi", "independent_oh", "independent_nv"],
-      "route_and_gates": "Daily no-cost quota until Test Lab shuts down on 2027-09-30; the replacement requires billing."
+      "route_and_gates": "Daily no-cost quota until Test Lab shuts down on 2027-09-30; the replacement requires billing.",
+      "support_ends_on": "2027-09-30"
     },
     {
       "opportunity_id": "CODERABBIT-OSS-PRODUCT",
@@ -1636,6 +1677,48 @@
       "need_ids": ["N04", "N05"],
       "routes": ["community", "osc", "sfc", "spi", "independent_oh", "independent_nv"],
       "route_and_gates": "Conditional refurbished equipment with fees; beneficiary fit unverified."
+    }
+  ],
+  "risk_indicators": [
+    {
+      "indicator": "Cash concentration",
+      "result": "unknown",
+      "reason": "No cash has been received or committed, so there is no denominator."
+    },
+    {
+      "indicator": "Essential-resource dependence",
+      "result": "unknown",
+      "reason": "No accepted essential-workload list or review of viable alternatives ([#50](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/50))."
+    },
+    {
+      "indicator": "Expiring support",
+      "result": "unknown",
+      "reason": "No activated-benefit inventory ([#69](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/69)). The totals never count a credit or free quota."
+    },
+    {
+      "indicator": "Restricted-fund exposure",
+      "result": "unknown",
+      "reason": "No cash balances, restrictions or obligations are recorded."
+    },
+    {
+      "indicator": "Exit cost",
+      "result": "unknown",
+      "reason": "#20's migration and exit line is still unpriced, and no export or replacement has been tested."
+    },
+    {
+      "indicator": "Sponsor influence",
+      "result": "unknown",
+      "reason": "No candidate's terms have had the clause-level review, and none have been accepted. Any term touching rankings, results or editorial control blocks acceptance."
+    },
+    {
+      "indicator": "Overage and renewal",
+      "result": "unknown",
+      "reason": "No spend caps, actual limits or renewal authority are recorded for any service."
+    },
+    {
+      "indicator": "Ownership continuity",
+      "result": "unknown",
+      "reason": "No accepted list of critical operations or continuity arrangements ([#69](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/69)). A funded role is not a filled one."
     }
   ],
   "price_rechecks": [
@@ -2442,6 +2525,18 @@
                 "y2": null,
                 "y3": null,
                 "ongoing": null
+              },
+              {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
               }
             ],
             "routes": [
@@ -2468,7 +2563,7 @@
                   "b_recurring": {"y1": 40287, "y2": 40287, "y3": 40287, "ongoing": 40287}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n09_purchase_taxes"],
+                "unknown_line_ids": ["n09_purchase_taxes", "n09_personal_income_tax"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 44339, "host_fee": 0, "processing": 1552},
@@ -3014,6 +3109,18 @@
                 "y2": null,
                 "y3": null,
                 "ongoing": null
+              },
+              {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
               }
             ],
             "routes": [
@@ -3040,7 +3147,7 @@
                   "b_recurring": {"y1": 40287, "y2": 40287, "y3": 40287, "ongoing": 40287}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n09_purchase_taxes"],
+                "unknown_line_ids": ["n09_purchase_taxes", "n09_personal_income_tax"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 44339, "host_fee": 0, "processing": 1552},
@@ -3586,6 +3693,18 @@
                 "y2": null,
                 "y3": null,
                 "ongoing": null
+              },
+              {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
               }
             ],
             "routes": [
@@ -3612,7 +3731,7 @@
                   "b_recurring": {"y1": 40287, "y2": 40287, "y3": 40287, "ongoing": 40287}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n09_purchase_taxes"],
+                "unknown_line_ids": ["n09_purchase_taxes", "n09_personal_income_tax"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 44339, "host_fee": 0, "processing": 1552},
@@ -4226,6 +4345,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -4286,7 +4417,7 @@
                   "b_recurring": {"y1": 778341, "y2": 778341, "y3": 778341, "ongoing": 778341}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 809162, "host_fee": 0, "processing": 28321},
@@ -4894,6 +5025,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -4954,7 +5097,7 @@
                   "b_recurring": {"y1": 898273, "y2": 898273, "y3": 898273, "ongoing": 898273}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 933444, "host_fee": 0, "processing": 32671},
@@ -5562,6 +5705,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -5622,7 +5777,7 @@
                   "b_recurring": {"y1": 1182899, "y2": 1182899, "y3": 1182899, "ongoing": 1182899}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 1228393, "host_fee": 0, "processing": 42994},
@@ -6026,7 +6181,7 @@
       },
       {
         "tier": "moderate",
-        "headline_route": "osc",
+        "headline_route": "spi",
         "scenarios": [
           {
             "scenario": "lean",
@@ -6368,6 +6523,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -6512,7 +6679,7 @@
                   "b_recurring": {"y1": 8701898, "y2": 9776444, "y3": 9776444, "ongoing": 9776444}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 8859438, "host_fee": 0, "processing": 155040},
@@ -7252,6 +7419,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -7396,7 +7575,7 @@
                   "b_recurring": {"y1": 8894423, "y2": 9968969, "y3": 9968969, "ongoing": 9968969}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 9055392, "host_fee": 0, "processing": 158469},
@@ -8136,6 +8315,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -8280,7 +8471,7 @@
                   "b_recurring": {"y1": 9256659, "y2": 10331205, "y3": 10331205, "ongoing": 10331205}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 9424080, "host_fee": 0, "processing": 164921},
@@ -8684,7 +8875,7 @@
       },
       {
         "tier": "substantial",
-        "headline_route": "osc",
+        "headline_route": "spi",
         "scenarios": [
           {
             "scenario": "lean",
@@ -9050,6 +9241,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -9230,7 +9433,7 @@
                   "b_recurring": {"y1": 29920892, "y2": 35845370, "y3": 35845370, "ongoing": 35845370}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 30528441, "host_fee": 0, "processing": 320549},
@@ -9994,6 +10197,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -10174,7 +10389,7 @@
                   "b_recurring": {"y1": 30236954, "y2": 36161432, "y3": 36161432, "ongoing": 36161432}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 30847856, "host_fee": 0, "processing": 323902},
@@ -10938,6 +11153,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -11118,7 +11345,7 @@
                   "b_recurring": {"y1": 30785344, "y2": 36709822, "y3": 36709822, "ongoing": 36709822}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 31402066, "host_fee": 0, "processing": 329722},
@@ -11522,7 +11749,7 @@
       },
       {
         "tier": "full",
-        "headline_route": "osc",
+        "headline_route": "spi",
         "scenarios": [
           {
             "scenario": "lean",
@@ -11876,6 +12103,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -12116,7 +12355,7 @@
                   "b_recurring": {"y1": 83493295, "y2": 95103871, "y3": 95103871, "ongoing": 95103871}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 84370891, "host_fee": 0, "processing": 590596},
@@ -12868,6 +13107,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -13108,7 +13359,7 @@
                   "b_recurring": {"y1": 83941503, "y2": 95552079, "y3": 95552079, "ongoing": 95552079}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n01_hosting_extras", "n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 84822259, "host_fee": 0, "processing": 593756},
@@ -13860,6 +14111,18 @@
                 "ongoing": null
               },
               {
+                "id": "n09_personal_income_tax",
+                "need_ids": ["N09"],
+                "routes": ["community"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n10_planner_api_hosting",
                 "need_ids": ["N10"],
                 "routes": "all",
@@ -14100,7 +14363,7 @@
                   "b_recurring": {"y1": 84749607, "y2": 96360183, "y3": 96360183, "ongoing": 96360183}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n11_release_signing", "n14_communications_kit"],
+                "unknown_line_ids": ["n07_evidence_licensing", "n09_insurance_other_routes", "n09_purchase_taxes", "n09_personal_income_tax", "n11_release_signing", "n14_communications_kit"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 85636059, "host_fee": 0, "processing": 599452},

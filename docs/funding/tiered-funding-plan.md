@@ -9,11 +9,11 @@ This plan prices Pick Your AI over three years at five levels, from keeping the 
 <!-- generated:summary:start -->
 | Tier | What it covers | Year 1 cash (net) | Ongoing yearly cost | Gross funding needed in Year 1, by route | Biggest unknowns |
 | --- | --- | ---: | ---: | --- | --- |
-| **Bootstrap** | Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused. | $428 (community) | $403 | Community (before income tax) $443 · OSC $495 · SFC $495 · SPI $468 · Own (OH) $960 · Own (NV) $1,169 | What we actually pay today for the domain and hosting; purchase taxes. |
-| **Light** | Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year. | $8,528 (any fiscal host) | $8,503 | Community (before income tax) $9,310 · OSC $9,859 · SFC $9,859 · SPI $9,321 · Own (OH) $9,827 · Own (NV) $10,036 | Leaderboard usage and monitoring extras; catalog release signing; purchase taxes. |
-| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $86,868 (a 501(c)(3) sponsor) | $97,058 | Community (before income tax) $90,329 · OSC $98,434 · SFC $98,434 · SPI $93,156 · Own (OH) $93,775 · Own (NV) $93,980 | Insurance cover under a host; evidence licensing; communications kit scope. |
-| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,168 (a 501(c)(3) sponsor) | $356,987 | Community (before income tax) $308,008 · OSC $338,581 · SFC $338,581 · SPI $320,562 · Own (OH) $311,444 · Own (NV) $311,647 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
-| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, a paid position for every other current contributor (28 people in all), monthly research runs, a 14-person meetup, plus reserve and contingency options. | $1,907,126 (a 501(c)(3) sponsor) | $2,233,110 | Community (before income tax) $1,922,693 · OSC $2,135,639 · SFC $2,135,639 · SPI $2,022,403 · Own (OH) $1,926,117 · Own (NV) $1,926,320 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
+| **Bootstrap** | Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused. | $428 (community) | $403 | Community (before income tax) $443 · OSC $495 · SFC $495 · SPI $468 · Own (OH) $960 · Own (NV) $962 | What we actually pay today for the domain and hosting; purchase taxes. |
+| **Light** | Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year. | $8,528 (any fiscal host) | $8,503 | Community (before income tax) $9,310 · OSC $9,859 · SFC $9,859 · SPI $9,321 · Own (OH) $9,827 · Own (NV) $9,828 | Leaderboard usage and monitoring extras; catalog release signing; purchase taxes. |
+| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $86,868 (a 501(c)(3) sponsor) | $97,058 | Community (before income tax) $90,329 · OSC $98,434 · SFC $98,434 · SPI $93,156 · Own (OH) $93,775 · Own (NV) $93,776 | Insurance cover under a host; evidence licensing; communications kit scope. |
+| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,168 (a 501(c)(3) sponsor) | $356,987 | Community (before income tax) $308,008 · OSC $338,581 · SFC $338,581 · SPI $320,562 · Own (OH) $311,444 · Own (NV) $311,445 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
+| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, a paid position for every other current contributor (28 people in all), monthly research runs, a 14-person meetup, plus reserve and contingency options. | $1,907,126 (a 501(c)(3) sponsor) | $2,233,110 | Community (before income tax) $1,922,693 · OSC $2,135,639 · SFC $2,135,639 · SPI $2,022,403 · Own (OH) $1,926,117 · Own (NV) $1,926,118 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
 <!-- generated:summary:end -->
 
 How to read it:
@@ -81,7 +81,7 @@ Year 1 cash for each line item in the expected scenario, whole US dollars. Where
 | Payroll service for our own employees | N09 | Own (OH), Own (NV) | — | — | $550 (then $660 a year) | $827 (then $948 a year) | $2,255 (then $2,604 a year) |
 | Contractor payment service without a host | N09 | Community | — | — | $410 (then $492 a year) | $673 (then $780 a year) | $2,101 (then $2,436 a year) |
 | Ohio nonprofit articles of incorporation | N09 | Own (OH) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) |
-| Nevada articles, initial list and first-year business license | N09 | Own (NV) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) |
+| Nevada articles and initial list | N09 | Own (NV) | $100 (one-time) | $100 (one-time) | $100 (one-time) | $100 (one-time) | $100 (one-time) |
 | Nevada annual list of officers | N09 | Own (NV) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) |
 | Nevada charitable solicitation registration | N09 | Own (NV) | $0 | $0 | $0 | $0 | $0 |
 | Registered (statutory) agent service | N09 | Own (OH), Own (NV) | $125 | $125 | $125 | $125 | $125 |
@@ -130,7 +130,7 @@ Each route's gates come from the host's published terms and #20. No route or sta
 | Software Freedom Conservancy (fiscal sponsor) | 10% (read from #20) | Usually wants projects about a year old; our repositories date from October 2026. Negotiated agreement often takes months. Fee base differs between the FAQ (revenue SFC processes) and the template (project gross revenue). |
 | Software in the Public Interest (fiscal sponsor) | 5% (read from #20) | Board acceptance required. 5% of donated amounts, with attributable transaction costs charged separately. |
 | Own 501(c)(3), formed in Ohio | None; Form 1023 or 1023-EZ fee instead | Own board, state and federal filings. Form 1023-EZ only if receipts stay at or under USD 50,000 in each of the first three years and assets at or under USD 250,000. State not chosen. |
-| Own 501(c)(3), formed in Nevada | None; Form 1023 or 1023-EZ fee instead | Same federal gates as Ohio. Nevada adds an initial and annual list and a first-year state business license before 501(c) recognition. State not chosen. |
+| Own 501(c)(3), formed in Nevada | None; Form 1023 or 1023-EZ fee instead | Same federal gates as Ohio. Nevada adds an initial and annual list; a corporation formed under NRS chapter 82 needs no state business license. State not chosen. |
 <!-- generated:routes:end -->
 
 ## Why the tiers are split this way
@@ -181,7 +181,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
 | Device checks on volunteers' own devices and emulators | N04, N05 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada articles and initial list | N09 | 2 items totalling $100, once (itemized below) | One time, Year 1 month 1 | $100 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
@@ -197,10 +197,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 
 | Line | Item | Unit price | Quantity | Amount |
 | --- | --- | ---: | --- | ---: |
-| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
-| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles and initial list | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles and initial list | **Total** |  |  | **$100** |
 
 #### Year 1 by month
 
@@ -298,7 +297,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | SFC | $428 | $49 | $17 | **$495** | $466 | $466 | $466 | 1 |
 | SPI | $428 | $23 | $16 | **$468** | $440 | $440 | $440 | 1 |
 | Own (OH) | $927 | $0 | $34 | **$960** | $547 | $547 | $547 | 1 |
-| Own (NV) | $1,128 | $0 | $41 | **$1,169** | $599 | $599 | $599 | 1 |
+| Own (NV) | $928 | $0 | $34 | **$962** | $599 | $599 | $599 | 1 |
 
 #### IRS thresholds
 
@@ -307,7 +306,7 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
 | Own (OH) | Form 1023-EZ ($275) | $960 / $547 / $547 | 990-N | 990-N | 990-N | 990-N |
-| Own (NV) | Form 1023-EZ ($275) | $1,169 / $599 / $599 | 990-N | 990-N | 990-N | 990-N |
+| Own (NV) | Form 1023-EZ ($275) | $962 / $599 / $599 | 990-N | 990-N | 990-N | 990-N |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross neither the 1023-EZ limit nor the Form 990 line.
 
@@ -322,7 +321,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 | SFC | $21 ($25 gross) | $43 ($49 gross) | $101 ($116 gross) | $201 ($233 gross) |
 | SPI | $21 ($23 gross) | $43 ($47 gross) | $101 ($110 gross) | $201 ($220 gross) |
 | Own (OH) | $46 ($48 gross) | $93 ($96 gross) | $132 ($137 gross) | $264 ($274 gross) |
-| Own (NV) | $56 ($58 gross) | $113 ($117 gross) | $144 ($150 gross) | $289 ($299 gross) |
+| Own (NV) | $46 ($48 gross) | $93 ($96 gross) | $144 ($150 gross) | $289 ($299 gross) |
 
 #### Candidate funding sources
 
@@ -373,7 +372,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Independent security or accessibility review, alternating yearly | N08 | 40 h × $90.72 an hour = $3,628.80 a year | Yearly, month 10 | $3,629 | $3,629 | $3,629 | $3,629 | (b) published benchmark, assumed quantity | All |
 | Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada articles and initial list | N09 | 2 items totalling $100, once (itemized below) | One time, Year 1 month 1 | $100 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
@@ -404,10 +403,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
 | #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
 | #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
-| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
-| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles and initial list | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles and initial list | **Total** |  |  | **$100** |
 | Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
@@ -520,7 +518,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | SFC | $8,528 | $986 | $345 | **$9,859** | $9,831 | $9,831 | $9,831 | 3 |
 | SPI | $8,528 | $466 | $326 | **$9,321** | $9,293 | $9,293 | $9,293 | 3 |
 | Own (OH) | $9,483 | $0 | $344 | **$9,827** | $9,466 | $9,466 | $9,466 | 3 |
-| Own (NV) | $9,684 | $0 | $351 | **$10,036** | $9,466 | $9,466 | $9,466 | 3 |
+| Own (NV) | $9,484 | $0 | $344 | **$9,828** | $9,466 | $9,466 | $9,466 | 3 |
 
 #### IRS thresholds
 
@@ -529,7 +527,7 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
 | Own (OH) | Form 1023-EZ ($275) | $9,827 / $9,466 / $9,466 | 990-N | 990-N | 990-N | 990-N |
-| Own (NV) | Form 1023-EZ ($275) | $10,036 / $9,466 / $9,466 | 990-N | 990-N | 990-N | 990-N |
+| Own (NV) | Form 1023-EZ ($275) | $9,828 / $9,466 / $9,466 | 990-N | 990-N | 990-N | 990-N |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross neither the 1023-EZ limit nor the Form 990 line.
 
@@ -544,7 +542,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 | SFC | $426 ($493 gross) | $853 ($986 gross) | $2,126 ($2,458 gross) | $4,252 ($4,915 gross) |
 | SPI | $426 ($466 gross) | $853 ($932 gross) | $2,126 ($2,323 gross) | $4,252 ($4,647 gross) |
 | Own (OH) | $474 ($491 gross) | $948 ($983 gross) | $2,284 ($2,366 gross) | $4,567 ($4,733 gross) |
-| Own (NV) | $484 ($502 gross) | $968 ($1,004 gross) | $2,284 ($2,366 gross) | $4,567 ($4,733 gross) |
+| Own (NV) | $474 ($491 gross) | $948 ($983 gross) | $2,284 ($2,366 gross) | $4,567 ($4,733 gross) |
 
 #### Candidate funding sources
 
@@ -609,7 +607,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 1 person, $55 a month | Monthly while paid roles are active | $550 | $660 | $660 | $660 | (b) published price, assumed quantity | Own (OH), Own (NV) |
 | Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 1 person, $41 a month | Monthly while paid roles are active | $410 | $492 | $492 | $492 | (b) published price, assumed quantity | Community |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada articles and initial list | N09 | 2 items totalling $100, once (itemized below) | One time, Year 1 month 1 | $100 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
@@ -656,10 +654,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
-| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
-| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles and initial list | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles and initial list | **Total** |  |  | **$100** |
 | Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
@@ -791,7 +788,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | SFC | $86,868 | $9,843 | $1,723 | **$98,434** | $109,980 | $109,980 | $109,980 | 7 |
 | SPI | $86,868 | $4,658 | $1,630 | **$93,156** | $104,083 | $104,083 | $104,083 | 7 |
 | Own (OH) | $92,134 | $0 | $1,641 | **$93,775** | $103,544 | $103,544 | $103,544 | 5 |
-| Own (NV) | $92,335 | $0 | $1,645 | **$93,980** | $103,392 | $103,392 | $103,392 | 5 |
+| Own (NV) | $92,135 | $0 | $1,641 | **$93,776** | $103,392 | $103,392 | $103,392 | 5 |
 
 #### IRS thresholds
 
@@ -800,7 +797,7 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
 | Own (OH) | Form 1023 ($600) | $93,775 / $103,544 / $103,544 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
-| Own (NV) | Form 1023 ($600) | $93,980 / $103,392 / $103,392 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
+| Own (NV) | Form 1023 ($600) | $93,776 / $103,392 / $103,392 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit.
 
@@ -825,7 +822,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 | SFC | $4,343 ($4,922 gross) | $8,687 ($9,843 gross) | $24,264 ($27,495 gross) | $48,529 ($54,990 gross) |
 | SPI | $4,343 ($4,658 gross) | $8,687 ($9,316 gross) | $24,264 ($26,021 gross) | $48,529 ($52,042 gross) |
 | Own (OH) | $4,607 ($4,689 gross) | $9,213 ($9,378 gross) | $25,433 ($25,886 gross) | $50,866 ($51,772 gross) |
-| Own (NV) | $4,617 ($4,699 gross) | $9,234 ($9,398 gross) | $25,396 ($25,848 gross) | $50,791 ($51,696 gross) |
+| Own (NV) | $4,607 ($4,689 gross) | $9,214 ($9,378 gross) | $25,396 ($25,848 gross) | $50,791 ($51,696 gross) |
 
 #### Candidate funding sources
 
@@ -904,7 +901,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 5 people, $79 a month | Monthly while paid roles are active | $827 | $948 | $948 | $948 | (b) published price, assumed quantity | Own (OH), Own (NV) |
 | Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 5 people, $65 a month | Monthly while paid roles are active | $673 | $780 | $780 | $780 | (b) published price, assumed quantity | Community |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada articles and initial list | N09 | 2 items totalling $100, once (itemized below) | One time, Year 1 month 1 | $100 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
@@ -960,10 +957,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
-| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
-| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles and initial list | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles and initial list | **Total** |  |  | **$100** |
 | Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
@@ -1101,7 +1097,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | SFC | $301,168 | $33,858 | $3,555 | **$338,581** | $401,335 | $401,335 | $401,335 | 7 |
 | SPI | $301,168 | $16,028 | $3,366 | **$320,562** | $379,976 | $379,976 | $379,976 | 7 |
 | Own (OH) | $308,174 | $0 | $3,270 | **$311,444** | $367,981 | $367,981 | $367,981 | 5 |
-| Own (NV) | $308,375 | $0 | $3,272 | **$311,647** | $367,830 | $367,830 | $367,830 | 5 |
+| Own (NV) | $308,175 | $0 | $3,270 | **$311,445** | $367,830 | $367,830 | $367,830 | 5 |
 
 #### IRS thresholds
 
@@ -1110,7 +1106,7 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
 | Own (OH) | Form 1023 ($600) | $311,444 / $367,981 / $367,981 | 990 | 990 | 990 | 990 |
-| Own (NV) | Form 1023 ($600) | $311,647 / $367,830 / $367,830 | 990 | 990 | 990 | 990 |
+| Own (NV) | Form 1023 ($600) | $311,445 / $367,830 / $367,830 | 990 | 990 | 990 | 990 |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit and the USD 200,000 line that requires the full Form 990.
 
@@ -1137,7 +1133,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 | SFC | $15,058 ($16,929 gross) | $30,117 ($33,858 gross) | $89,247 ($100,334 gross) | $178,494 ($200,667 gross) |
 | SPI | $15,058 ($16,028 gross) | $30,117 ($32,056 gross) | $89,247 ($94,994 gross) | $178,494 ($189,988 gross) |
 | Own (OH) | $15,409 ($15,572 gross) | $30,817 ($31,144 gross) | $91,029 ($91,995 gross) | $182,059 ($183,991 gross) |
-| Own (NV) | $15,419 ($15,582 gross) | $30,837 ($31,165 gross) | $90,992 ($91,957 gross) | $181,984 ($183,915 gross) |
+| Own (NV) | $15,409 ($15,572 gross) | $30,817 ($31,144 gross) | $90,992 ($91,957 gross) | $181,984 ($183,915 gross) |
 
 #### Candidate funding sources
 
@@ -1219,7 +1215,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 28 people, $217 a month | Monthly while paid roles are active | $2,255 | $2,604 | $2,604 | $2,604 | (b) published price, assumed quantity | Own (OH), Own (NV) |
 | Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 28 people, $203 a month | Monthly while paid roles are active | $2,101 | $2,436 | $2,436 | $2,436 | (b) published price, assumed quantity | Community |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada articles and initial list | N09 | 2 items totalling $100, once (itemized below) | One time, Year 1 month 1 | $100 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
@@ -1281,10 +1277,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
-| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
-| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
-| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles and initial list | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles and initial list | **Total** |  |  | **$100** |
 | Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
@@ -1428,7 +1423,7 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | SFC | $1,907,126 | $213,564 | $14,949 | **$2,135,639** | $2,500,683 | $2,500,683 | $2,500,683 | 7 |
 | SPI | $1,907,126 | $101,120 | $14,157 | **$2,022,403** | $2,368,091 | $2,368,091 | $2,368,091 | 7 |
 | Own (OH) | $1,912,635 | $0 | $13,483 | **$1,926,117** | $2,254,755 | $2,254,755 | $2,254,755 | 5 |
-| Own (NV) | $1,912,836 | $0 | $13,484 | **$1,926,320** | $2,254,604 | $2,254,604 | $2,254,604 | 5 |
+| Own (NV) | $1,912,636 | $0 | $13,483 | **$1,926,118** | $2,254,604 | $2,254,604 | $2,254,604 | 5 |
 
 #### IRS thresholds
 
@@ -1437,7 +1432,7 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
 | Own (OH) | Form 1023 ($600) | $1,926,117 / $2,254,755 / $2,254,755 | 990 | 990 | 990 | 990 |
-| Own (NV) | Form 1023 ($600) | $1,926,320 / $2,254,604 / $2,254,604 | 990 | 990 | 990 | 990 |
+| Own (NV) | Form 1023 ($600) | $1,926,118 / $2,254,604 / $2,254,604 | 990 | 990 | 990 | 990 |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit and the USD 200,000 line that requires the full Form 990.
 
@@ -1471,7 +1466,7 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 | SFC | $95,356 ($106,782 gross) | $190,713 ($213,564 gross) | $558,278 ($625,171 gross) | $1,116,555 ($1,250,342 gross) |
 | SPI | $95,356 ($101,120 gross) | $190,713 ($202,240 gross) | $558,278 ($592,023 gross) | $1,116,555 ($1,184,046 gross) |
 | Own (OH) | $95,632 ($96,306 gross) | $191,263 ($192,612 gross) | $559,743 ($563,689 gross) | $1,119,486 ($1,127,377 gross) |
-| Own (NV) | $95,642 ($96,316 gross) | $191,284 ($192,632 gross) | $559,705 ($563,651 gross) | $1,119,411 ($1,127,302 gross) |
+| Own (NV) | $95,632 ($96,306 gross) | $191,264 ($192,612 gross) | $559,705 ($563,651 gross) | $1,119,411 ($1,127,302 gross) |
 
 #### Candidate funding sources
 
@@ -1684,7 +1679,8 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 | OHIO-AG-FEES | Ohio Administrative Code | [link](https://codes.ohio.gov/ohio-administrative-code/rule-109:1-2-02) | 2026-12-01 | official fee schedule | Charitable registration fee by prior-year contributions: under USD 5,000 none; USD 5,000-24,999 USD 50; USD 25,000-49,999 USD 100; USD 50,000 or more USD 200. |
 | OHIO-PR-146 | Pick Your AI | [link](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/146) | 2026-12-01 | open, unaccepted repository proposal | Ohio addendum: USD 99 articles, a USD 25 statement of continued existence every five years, and Attorney General registration conditions. |
 | NEVADA-NRS-82-531 | Justia (Nevada Revised Statutes) | [link](https://law.justia.com/codes/nevada/2022/chapter-82/statute-82-531/) | 2026-12-01 | statute, secondary host | USD 50 to file nonprofit articles of incorporation. |
-| NEVADA-COMPLIANCE | Harbor Compliance | [link](https://harborcompliance.com/nevada-nonprofit-compliance) | 2026-12-01 | published price, secondary | Initial and annual list of officers USD 50, plus a USD 200 business license fee unless the corporation holds 501(c) exemption. |
+| NEVADA-NRS-76 | Nevada Legislature (NRS chapter 76) | [link](https://www.leg.state.nv.us/nrs/nrs-076.html) | 2026-12-01 | statute | NRS 76.020(2)(e): a business organized under NRS chapter 82 or 84 is not a business that needs a state business license. NRS 76.105(6): the yearly exemption claim does not apply to it. |
+| NEVADA-COMPLIANCE | Harbor Compliance | [link](https://harborcompliance.com/nevada-nonprofit-compliance) | 2026-12-01 | published price, secondary | Initial and annual list of officers USD 50. Its USD 200 business license, unless the corporation holds 501(c) exemption, conflicts with NRS 76.020(2)(e) for chapter 82 corporations; the plan follows the statute. |
 | NEVADA-CHARITABLE | Northwest Registered Agent | [link](https://www.northwestregisteredagent.com/nevada-nonprofit.html) | 2026-12-01 | published terms, secondary | Charitable solicitation registration is filed with the initial and annual lists and has no registration fee. |
 | IRS-990N | Internal Revenue Service | [link](https://www.irs.gov/charities-non-profits/annual-electronic-filing-requirement-for-small-exempt-organizations-form-990-n-e-postcard) | 2026-12-01 | official guidance | Receipts are normally USD 50,000 or less if: first year USD 75,000 or less; between one and three years, an average of USD 60,000 or less over the first two years; three years or older, an average of USD 50,000 or less. |
 | IRS-990EZ | Internal Revenue Service | [link](https://www.irs.gov/instructions/i990ez) | 2026-12-01 | official instructions | Form 990-EZ needs gross receipts under USD 200,000 and year-end assets under USD 500,000; otherwise Form 990. |

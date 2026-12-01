@@ -617,12 +617,21 @@ class TieredFundingPlanTests(unittest.TestCase):
         self.assertIn("all-in ceiling, $200 a month", rows[("light", "stress", "n01_leaderboard_hosting", "all")]["build_up"])
         self.assertNotIn("itemized below", LINES_CSV_PATH.read_text(encoding="utf-8"))
 
+    def test_nevada_route_carries_no_state_business_license(self):
+        # NRS 76.020(2)(e) puts a chapter 82 nonprofit corporation outside the state business license.
+        line = self.line("n09_state_formation_nv")
+        self.assertEqual([item["label"] for item in line["components"]], ["Articles of incorporation", "Initial list of officers"])
+        self.assertIn("NEVADA-NRS-76", line["source_refs"])
+        text = DOC_PATH.read_text(encoding="utf-8").lower()
+        self.assertNotIn("business license, first year", text)
+        self.assertNotIn("first-year state business license", text)
+
     def test_bundled_items_add_up_to_their_lines(self):
         shared = self.result["shared_inputs"]
         self.assertEqual(sum(shared["n01_components_monthly_cents"].values()), shared["n01_planned_monthly_cents"])
         units = self.result["unit_costs"]
         self.assertEqual(sum(units["eval_49_per_rate_point_cents"].values()), units["eval_49_study_cents"])
-        expected = {"n04_n05_device_lab": 284500, "n09_state_formation_nv": 30000, "n11_catalog_runtime_storage": 1200}
+        expected = {"n04_n05_device_lab": 284500, "n09_state_formation_nv": 10000, "n11_catalog_runtime_storage": 1200}
         for line_id, total in expected.items():
             line = self.line(line_id)
             self.assertEqual(sum(item["unit_cents"] * item["quantity"] for item in line["components"]), total)

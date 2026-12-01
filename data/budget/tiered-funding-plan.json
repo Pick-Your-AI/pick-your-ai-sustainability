@@ -145,7 +145,7 @@
       "kind": "independent",
       "fee_legal_path": null,
       "state": "NV",
-      "gate": "Same federal gates as Ohio. Nevada adds an initial and annual list and a first-year state business license before 501(c) recognition. State not chosen."
+      "gate": "Same federal gates as Ohio. Nevada adds an initial and annual list; a corporation formed under NRS chapter 82 needs no state business license. State not chosen."
     }
   ],
   "rates": {
@@ -817,7 +817,7 @@
     },
     {
       "id": "n09_state_formation_nv",
-      "title": "Nevada articles, initial list and first-year business license",
+      "title": "Nevada articles and initial list",
       "need_ids": ["N09"],
       "category": "filings",
       "function": "management",
@@ -825,12 +825,11 @@
       "price_basis": "published_price",
       "quantity_basis": "structural",
       "routes": ["independent_nv"],
-      "source_refs": ["NEVADA-NRS-82-531", "NEVADA-COMPLIANCE"],
-      "note": "The USD 200 business license applies before 501(c) recognition; after recognition an exemption can be claimed with each annual list.",
+      "source_refs": ["NEVADA-NRS-82-531", "NEVADA-COMPLIANCE", "NEVADA-NRS-76"],
+      "note": "No state business license: a corporation formed under NRS chapter 82 is not a business under NRS 76.020(2)(e), and the yearly exemption claim does not apply to it (NRS 76.105(6)).",
       "components": [
         {"label": "Articles of incorporation", "unit_cents": 5000, "quantity": 1, "source_ref": "NEVADA-NRS-82-531"},
-        {"label": "Initial list of officers", "unit_cents": 5000, "quantity": 1, "source_ref": "NEVADA-COMPLIANCE"},
-        {"label": "State business license, first year", "unit_cents": 20000, "quantity": 1, "source_ref": "NEVADA-COMPLIANCE"}
+        {"label": "Initial list of officers", "unit_cents": 5000, "quantity": 1, "source_ref": "NEVADA-COMPLIANCE"}
       ],
       "tiers": {
         "bootstrap": {"year": 1, "month": 1},
@@ -2391,12 +2390,20 @@
       "finding": "USD 50 to file nonprofit articles of incorporation."
     },
     {
+      "id": "NEVADA-NRS-76",
+      "publisher": "Nevada Legislature (NRS chapter 76)",
+      "url": "https://www.leg.state.nv.us/nrs/nrs-076.html",
+      "checked_on": "2026-12-01",
+      "evidence_class": "statute",
+      "finding": "NRS 76.020(2)(e): a business organized under NRS chapter 82 or 84 is not a business that needs a state business license. NRS 76.105(6): the yearly exemption claim does not apply to it."
+    },
+    {
       "id": "NEVADA-COMPLIANCE",
       "publisher": "Harbor Compliance",
       "url": "https://harborcompliance.com/nevada-nonprofit-compliance",
       "checked_on": "2026-12-01",
       "evidence_class": "published price, secondary",
-      "finding": "Initial and annual list of officers USD 50, plus a USD 200 business license fee unless the corporation holds 501(c) exemption."
+      "finding": "Initial and annual list of officers USD 50. Its USD 200 business license, unless the corporation holds 501(c) exemption, conflicts with NRS 76.020(2)(e) for chapter 82 corporations; the plan follows the statute."
     },
     {
       "id": "NEVADA-CHARITABLE",
@@ -2676,8 +2683,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -3080,20 +3087,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [59598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 100287,
+                    "y1_months": [39598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 80287,
                     "y2": 45287,
                     "y3": 45287,
                     "ongoing": 45287
                   },
                   "b": {
-                    "y1_months": [72098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 112787,
+                    "y1_months": [52098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 92787,
                     "y2": 57787,
                     "y3": 57787,
                     "ongoing": 57787
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 52787, "y2": 57787, "y3": 57787, "ongoing": 57787}
                 },
                 "complete_total": null,
@@ -3123,20 +3130,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 116878, "host_fee": 0, "processing": 4091},
+                  "y1": {"gross": 96152, "host_fee": 0, "processing": 3365},
                   "y2": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "y3": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "ongoing": {"gross": 59883, "host_fee": 0, "processing": 2096}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 5639, "gross_with_base": 122721},
+                    "y1": {"net": 4639, "gross_with_base": 100960},
                     "y2": {"net": 2889, "gross_with_base": 62877},
                     "y3": {"net": 2889, "gross_with_base": 62877},
                     "ongoing": {"net": 2889, "gross_with_base": 62877}
                   },
                   "1000": {
-                    "y1": {"net": 11279, "gross_with_base": 128566},
+                    "y1": {"net": 9279, "gross_with_base": 105768},
                     "y2": {"net": 5779, "gross_with_base": 65871},
                     "y3": {"net": 5779, "gross_with_base": 65871},
                     "ongoing": {"net": 5779, "gross_with_base": 65871}
@@ -3260,8 +3267,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -3664,20 +3671,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [59598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 100287,
+                    "y1_months": [39598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 80287,
                     "y2": 45287,
                     "y3": 45287,
                     "ongoing": 45287
                   },
                   "b": {
-                    "y1_months": [72098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 112787,
+                    "y1_months": [52098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 92787,
                     "y2": 57787,
                     "y3": 57787,
                     "ongoing": 57787
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 52787, "y2": 57787, "y3": 57787, "ongoing": 57787}
                 },
                 "complete_total": null,
@@ -3707,20 +3714,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 116878, "host_fee": 0, "processing": 4091},
+                  "y1": {"gross": 96152, "host_fee": 0, "processing": 3365},
                   "y2": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "y3": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "ongoing": {"gross": 59883, "host_fee": 0, "processing": 2096}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 5639, "gross_with_base": 122721},
+                    "y1": {"net": 4639, "gross_with_base": 100960},
                     "y2": {"net": 2889, "gross_with_base": 62877},
                     "y3": {"net": 2889, "gross_with_base": 62877},
                     "ongoing": {"net": 2889, "gross_with_base": 62877}
                   },
                   "1000": {
-                    "y1": {"net": 11279, "gross_with_base": 128566},
+                    "y1": {"net": 9279, "gross_with_base": 105768},
                     "y2": {"net": 5779, "gross_with_base": 65871},
                     "y3": {"net": 5779, "gross_with_base": 65871},
                     "ongoing": {"net": 5779, "gross_with_base": 65871}
@@ -3844,8 +3851,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -4248,20 +4255,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [59598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 100287,
+                    "y1_months": [39598, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 80287,
                     "y2": 45287,
                     "y3": 45287,
                     "ongoing": 45287
                   },
                   "b": {
-                    "y1_months": [72098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
-                    "y1": 112787,
+                    "y1_months": [52098, 1199, 28699, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199, 1199],
+                    "y1": 92787,
                     "y2": 57787,
                     "y3": 57787,
                     "ongoing": 57787
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 52787, "y2": 57787, "y3": 57787, "ongoing": 57787}
                 },
                 "complete_total": null,
@@ -4291,20 +4298,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 116878, "host_fee": 0, "processing": 4091},
+                  "y1": {"gross": 96152, "host_fee": 0, "processing": 3365},
                   "y2": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "y3": {"gross": 59883, "host_fee": 0, "processing": 2096},
                   "ongoing": {"gross": 59883, "host_fee": 0, "processing": 2096}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 5639, "gross_with_base": 122721},
+                    "y1": {"net": 4639, "gross_with_base": 100960},
                     "y2": {"net": 2889, "gross_with_base": 62877},
                     "y3": {"net": 2889, "gross_with_base": 62877},
                     "ongoing": {"net": 2889, "gross_with_base": 62877}
                   },
                   "1000": {
-                    "y1": {"net": 11279, "gross_with_base": 128566},
+                    "y1": {"net": 9279, "gross_with_base": 105768},
                     "y2": {"net": 5779, "gross_with_base": 65871},
                     "y3": {"net": 5779, "gross_with_base": 65871},
                     "ongoing": {"net": 5779, "gross_with_base": 65871}
@@ -4494,8 +4501,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -4934,20 +4941,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [84668, 26269, 53769, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
-                    "y1": 401127,
+                    "y1_months": [64668, 26269, 53769, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
+                    "y1": 381127,
                     "y2": 346127,
                     "y3": 346127,
                     "ongoing": 346127
                   },
                   "b": {
-                    "y1_months": [103168, 32269, 59769, 33436, 32269, 32269, 32269, 32269, 32269, 395149, 32269, 32269],
-                    "y1": 849674,
+                    "y1_months": [83168, 32269, 59769, 33436, 32269, 32269, 32269, 32269, 32269, 395149, 32269, 32269],
+                    "y1": 829674,
                     "y2": 794674,
                     "y3": 794674,
                     "ongoing": 794674
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 789674, "y2": 794674, "y3": 794674, "ongoing": 794674}
                 },
                 "complete_total": null,
@@ -4977,20 +4984,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 880491, "host_fee": 0, "processing": 30817},
+                  "y1": {"gross": 859766, "host_fee": 0, "processing": 30092},
                   "y2": {"gross": 823496, "host_fee": 0, "processing": 28822},
                   "y3": {"gross": 823496, "host_fee": 0, "processing": 28822},
                   "ongoing": {"gross": 823496, "host_fee": 0, "processing": 28822}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 42484, "gross_with_base": 924516},
+                    "y1": {"net": 41484, "gross_with_base": 902754},
                     "y2": {"net": 39734, "gross_with_base": 864671},
                     "y3": {"net": 39734, "gross_with_base": 864671},
                     "ongoing": {"net": 39734, "gross_with_base": 864671}
                   },
                   "1000": {
-                    "y1": {"net": 84967, "gross_with_base": 968540},
+                    "y1": {"net": 82967, "gross_with_base": 945742},
                     "y2": {"net": 79467, "gross_with_base": 905846},
                     "y3": {"net": 79467, "gross_with_base": 905846},
                     "ongoing": {"net": 79467, "gross_with_base": 905846}
@@ -5174,8 +5181,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -5614,20 +5621,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [89668, 31269, 58769, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
-                    "y1": 461127,
+                    "y1_months": [69668, 31269, 58769, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
+                    "y1": 441127,
                     "y2": 406127,
                     "y3": 406127,
                     "ongoing": 406127
                   },
                   "b": {
-                    "y1_months": [112968, 42069, 69569, 44402, 42069, 42069, 42069, 42069, 42069, 404949, 42069, 42069],
-                    "y1": 968440,
+                    "y1_months": [92968, 42069, 69569, 44402, 42069, 42069, 42069, 42069, 42069, 404949, 42069, 42069],
+                    "y1": 948440,
                     "y2": 913440,
                     "y3": 913440,
                     "ongoing": 913440
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 908440, "y2": 913440, "y3": 913440, "ongoing": 913440}
                 },
                 "complete_total": null,
@@ -5657,20 +5664,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 1003565, "host_fee": 0, "processing": 35125},
+                  "y1": {"gross": 982839, "host_fee": 0, "processing": 34399},
                   "y2": {"gross": 946570, "host_fee": 0, "processing": 33130},
                   "y3": {"gross": 946570, "host_fee": 0, "processing": 33130},
                   "ongoing": {"gross": 946570, "host_fee": 0, "processing": 33130}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 48422, "gross_with_base": 1053743},
+                    "y1": {"net": 47422, "gross_with_base": 1031981},
                     "y2": {"net": 45672, "gross_with_base": 993898},
                     "y3": {"net": 45672, "gross_with_base": 993898},
                     "ongoing": {"net": 45672, "gross_with_base": 993898}
                   },
                   "1000": {
-                    "y1": {"net": 96844, "gross_with_base": 1103921},
+                    "y1": {"net": 94844, "gross_with_base": 1081123},
                     "y2": {"net": 91344, "gross_with_base": 1041227},
                     "y3": {"net": 91344, "gross_with_base": 1041227},
                     "ongoing": {"net": 91344, "gross_with_base": 1041227}
@@ -5854,8 +5861,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -6294,20 +6301,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [103398, 44999, 72499, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
-                    "y1": 625887,
+                    "y1_months": [83398, 44999, 72499, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
+                    "y1": 605887,
                     "y2": 570887,
                     "y3": 570887,
                     "ongoing": 570887
                   },
                   "b": {
-                    "y1_months": [136298, 65399, 92899, 70065, 65399, 65399, 65399, 65399, 65399, 428279, 65399, 65399],
-                    "y1": 1250733,
+                    "y1_months": [116298, 65399, 92899, 70065, 65399, 65399, 65399, 65399, 65399, 428279, 65399, 65399],
+                    "y1": 1230733,
                     "y2": 1195733,
                     "y3": 1195733,
                     "ongoing": 1195733
                   },
-                  "b_one_time": {"y1": 60000, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 40000, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 1190733, "y2": 1195733, "y3": 1195733, "ongoing": 1195733}
                 },
                 "complete_total": null,
@@ -6337,20 +6344,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 1296096, "host_fee": 0, "processing": 45363},
+                  "y1": {"gross": 1275371, "host_fee": 0, "processing": 44638},
                   "y2": {"gross": 1239102, "host_fee": 0, "processing": 43369},
                   "y3": {"gross": 1239102, "host_fee": 0, "processing": 43369},
                   "ongoing": {"gross": 1239102, "host_fee": 0, "processing": 43369}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 50537, "gross_with_base": 1348466},
+                    "y1": {"net": 49537, "gross_with_base": 1326705},
                     "y2": {"net": 47787, "gross_with_base": 1288622},
                     "y3": {"net": 47787, "gross_with_base": 1288622},
                     "ongoing": {"net": 47787, "gross_with_base": 1288622}
                   },
                   "1000": {
-                    "y1": {"net": 101073, "gross_with_base": 1400835},
+                    "y1": {"net": 99073, "gross_with_base": 1378037},
                     "y2": {"net": 95573, "gross_with_base": 1338141},
                     "y3": {"net": 95573, "gross_with_base": 1338141},
                     "ongoing": {"net": 95573, "gross_with_base": 1338141}
@@ -6600,8 +6607,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -7196,20 +7203,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [84668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
-                    "y1": 433627,
+                    "y1_months": [64668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
+                    "y1": 413627,
                     "y2": 346127,
                     "y3": 346127,
                     "ongoing": 346127
                   },
                   "b": {
-                    "y1_months": [357576, 44457, 644297, 583130, 583130, 584297, 1123130, 585813, 1539337, 946010, 590120, 1459686],
-                    "y1": 9040983,
+                    "y1_months": [337576, 44457, 644297, 583130, 583130, 584297, 1123130, 585813, 1539337, 946010, 590120, 1459686],
+                    "y1": 9020983,
                     "y2": 9965717,
                     "y3": 9965717,
                     "ongoing": 9965717
                   },
-                  "b_one_time": {"y1": 204620, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 184620, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 8836363, "y2": 9965717, "y3": 9965717, "ongoing": 9965717}
                 },
                 "complete_total": null,
@@ -7239,20 +7246,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 9202018, "host_fee": 0, "processing": 161035},
+                  "y1": {"gross": 9181662, "host_fee": 0, "processing": 160679},
                   "y2": {"gross": 10143223, "host_fee": 0, "processing": 177506},
                   "y3": {"gross": 10143223, "host_fee": 0, "processing": 177506},
                   "ongoing": {"gross": 10143223, "host_fee": 0, "processing": 177506}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 452049, "gross_with_base": 9662119},
+                    "y1": {"net": 451049, "gross_with_base": 9640745},
                     "y2": {"net": 498286, "gross_with_base": 10650385},
                     "y3": {"net": 498286, "gross_with_base": 10650385},
                     "ongoing": {"net": 498286, "gross_with_base": 10650385}
                   },
                   "1000": {
-                    "y1": {"net": 904098, "gross_with_base": 10122220},
+                    "y1": {"net": 902098, "gross_with_base": 10099828},
                     "y2": {"net": 996572, "gross_with_base": 11157546},
                     "y3": {"net": 996572, "gross_with_base": 11157546},
                     "ongoing": {"net": 996572, "gross_with_base": 11157546}
@@ -7496,8 +7503,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -8092,20 +8099,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [89668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
-                    "y1": 493627,
+                    "y1_months": [69668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
+                    "y1": 473627,
                     "y2": 406127,
                     "y3": 406127,
                     "ongoing": 406127
                   },
                   "b": {
-                    "y1_months": [367376, 54257, 655263, 592930, 592930, 595263, 1132930, 598296, 1550303, 955810, 599920, 1538230],
-                    "y1": 9233508,
+                    "y1_months": [347376, 54257, 655263, 592930, 592930, 595263, 1132930, 598296, 1550303, 955810, 599920, 1538230],
+                    "y1": 9213508,
                     "y2": 10158242,
                     "y3": 10158242,
                     "ongoing": 10158242
                   },
-                  "b_one_time": {"y1": 204620, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 184620, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 9028888, "y2": 10158242, "y3": 10158242, "ongoing": 10158242}
                 },
                 "complete_total": null,
@@ -8135,20 +8142,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 9397973, "host_fee": 0, "processing": 164465},
+                  "y1": {"gross": 9377616, "host_fee": 0, "processing": 164108},
                   "y2": {"gross": 10339178, "host_fee": 0, "processing": 180936},
                   "y3": {"gross": 10339178, "host_fee": 0, "processing": 180936},
                   "ongoing": {"gross": 10339178, "host_fee": 0, "processing": 180936}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 461675, "gross_with_base": 9867871},
+                    "y1": {"net": 460675, "gross_with_base": 9846497},
                     "y2": {"net": 507912, "gross_with_base": 10856136},
                     "y3": {"net": 507912, "gross_with_base": 10856136},
                     "ongoing": {"net": 507912, "gross_with_base": 10856136}
                   },
                   "1000": {
-                    "y1": {"net": 923351, "gross_with_base": 10337770},
+                    "y1": {"net": 921351, "gross_with_base": 10315378},
                     "y2": {"net": 1015824, "gross_with_base": 11373095},
                     "y3": {"net": 1015824, "gross_with_base": 11373095},
                     "ongoing": {"net": 1015824, "gross_with_base": 11373095}
@@ -8392,8 +8399,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -8988,20 +8995,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [103398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
-                    "y1": 658387,
+                    "y1_months": [83398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
+                    "y1": 638387,
                     "y2": 570887,
                     "y3": 570887,
                     "ongoing": 570887
                   },
                   "b": {
-                    "y1_months": [390706, 77587, 680926, 616260, 616260, 620926, 1156260, 626992, 1575966, 979140, 623250, 1631471],
-                    "y1": 9595744,
+                    "y1_months": [370706, 77587, 680926, 616260, 616260, 620926, 1156260, 626992, 1575966, 979140, 623250, 1631471],
+                    "y1": 9575744,
                     "y2": 10520478,
                     "y3": 10520478,
                     "ongoing": 10520478
                   },
-                  "b_one_time": {"y1": 204620, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 184620, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 9391124, "y2": 10520478, "y3": 10520478, "ongoing": 10520478}
                 },
                 "complete_total": null,
@@ -9031,20 +9038,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 9766661, "host_fee": 0, "processing": 170917},
+                  "y1": {"gross": 9746304, "host_fee": 0, "processing": 170560},
                   "y2": {"gross": 10707866, "host_fee": 0, "processing": 187388},
                   "y3": {"gross": 10707866, "host_fee": 0, "processing": 187388},
                   "ongoing": {"gross": 10707866, "host_fee": 0, "processing": 187388}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 467787, "gross_with_base": 10242780},
+                    "y1": {"net": 466787, "gross_with_base": 10221406},
                     "y2": {"net": 514024, "gross_with_base": 11231045},
                     "y3": {"net": 514024, "gross_with_base": 11231045},
                     "ongoing": {"net": 514024, "gross_with_base": 11231045}
                   },
                   "1000": {
-                    "y1": {"net": 935574, "gross_with_base": 10718899},
+                    "y1": {"net": 933574, "gross_with_base": 10696507},
                     "y2": {"net": 1028048, "gross_with_base": 11754225},
                     "y3": {"net": 1028048, "gross_with_base": 11754225},
                     "ongoing": {"net": 1028048, "gross_with_base": 11754225}
@@ -9318,8 +9325,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -9950,20 +9957,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [84668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
-                    "y1": 433627,
+                    "y1_months": [64668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
+                    "y1": 413627,
                     "y2": 346127,
                     "y3": 346127,
                     "ongoing": 346127
                   },
                   "b": {
-                    "y1_months": [374564, 885785, 1239288, 3038733, 2490563, 2786770, 3570563, 2491730, 4105603, 3067413, 2502213, 3968187],
-                    "y1": 30521412,
+                    "y1_months": [354564, 885785, 1239288, 3038733, 2490563, 2786770, 3570563, 2491730, 4105603, 3067413, 2502213, 3968187],
+                    "y1": 30501412,
                     "y2": 36080690,
                     "y3": 36080690,
                     "ongoing": 36080690
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 30032292, "y2": 36080690, "y3": 36080690, "ongoing": 36080690}
                 },
                 "complete_total": null,
@@ -9993,20 +10000,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 30845288, "host_fee": 0, "processing": 323876},
+                  "y1": {"gross": 30825075, "host_fee": 0, "processing": 323663},
                   "y2": {"gross": 36463557, "host_fee": 0, "processing": 382867},
                   "y3": {"gross": 36463557, "host_fee": 0, "processing": 382867},
                   "ongoing": {"gross": 36463557, "host_fee": 0, "processing": 382867}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 1526071, "gross_with_base": 32387552},
+                    "y1": {"net": 1525071, "gross_with_base": 32366329},
                     "y2": {"net": 1804035, "gross_with_base": 38286736},
                     "y3": {"net": 1804035, "gross_with_base": 38286736},
                     "ongoing": {"net": 1804035, "gross_with_base": 38286736}
                   },
                   "1000": {
-                    "y1": {"net": 3052141, "gross_with_base": 33929816},
+                    "y1": {"net": 3050141, "gross_with_base": 33907583},
                     "y2": {"net": 3608069, "gross_with_base": 40109913},
                     "y3": {"net": 3608069, "gross_with_base": 40109913},
                     "ongoing": {"net": 3608069, "gross_with_base": 40109913}
@@ -10274,8 +10281,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -10906,20 +10913,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [89668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
-                    "y1": 493627,
+                    "y1_months": [69668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
+                    "y1": 473627,
                     "y2": 406127,
                     "y3": 406127,
                     "ongoing": 406127
                   },
                   "b": {
-                    "y1_months": [389164, 901551, 1253888, 3057182, 2505163, 2802536, 3585163, 2507496, 4120203, 3085862, 2516813, 4112453],
-                    "y1": 30837474,
+                    "y1_months": [369164, 901551, 1253888, 3057182, 2505163, 2802536, 3585163, 2507496, 4120203, 3085862, 2516813, 4112453],
+                    "y1": 30817474,
                     "y2": 36396752,
                     "y3": 36396752,
                     "ongoing": 36396752
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 30348354, "y2": 36396752, "y3": 36396752, "ongoing": 36396752}
                 },
                 "complete_total": null,
@@ -10949,20 +10956,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 31164703, "host_fee": 0, "processing": 327229},
+                  "y1": {"gross": 31144491, "host_fee": 0, "processing": 327017},
                   "y2": {"gross": 36782973, "host_fee": 0, "processing": 386221},
                   "y3": {"gross": 36782973, "host_fee": 0, "processing": 386221},
                   "ongoing": {"gross": 36782973, "host_fee": 0, "processing": 386221}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 1541874, "gross_with_base": 32722939},
+                    "y1": {"net": 1540874, "gross_with_base": 32701716},
                     "y2": {"net": 1819838, "gross_with_base": 38622122},
                     "y3": {"net": 1819838, "gross_with_base": 38622122},
                     "ongoing": {"net": 1819838, "gross_with_base": 38622122}
                   },
                   "1000": {
-                    "y1": {"net": 3083747, "gross_with_base": 34281173},
+                    "y1": {"net": 3081747, "gross_with_base": 34258940},
                     "y2": {"net": 3639675, "gross_with_base": 40461270},
                     "y3": {"net": 3639675, "gross_with_base": 40461270},
                     "ongoing": {"net": 3639675, "gross_with_base": 40461270}
@@ -11230,8 +11237,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -11862,20 +11869,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [103398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
-                    "y1": 658387,
+                    "y1_months": [83398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
+                    "y1": 638387,
                     "y2": 570887,
                     "y3": 570887,
                     "ongoing": 570887
                   },
                   "b": {
-                    "y1_months": [422094, 936814, 1286818, 3097811, 2538093, 2837799, 3618093, 2542759, 4153133, 3126491, 2549743, 4276216],
-                    "y1": 31385864,
+                    "y1_months": [402094, 936814, 1286818, 3097811, 2538093, 2837799, 3618093, 2542759, 4153133, 3126491, 2549743, 4276216],
+                    "y1": 31365864,
                     "y2": 36945142,
                     "y3": 36945142,
                     "ongoing": 36945142
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 30896744, "y2": 36945142, "y3": 36945142, "ongoing": 36945142}
                 },
                 "complete_total": null,
@@ -11905,20 +11912,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 31718913, "host_fee": 0, "processing": 333049},
+                  "y1": {"gross": 31698700, "host_fee": 0, "processing": 332836},
                   "y2": {"gross": 37337182, "host_fee": 0, "processing": 392040},
                   "y3": {"gross": 37337182, "host_fee": 0, "processing": 392040},
                   "ongoing": {"gross": 37337182, "host_fee": 0, "processing": 392040}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 1557293, "gross_with_base": 33292731},
+                    "y1": {"net": 1556293, "gross_with_base": 33271508},
                     "y2": {"net": 1835257, "gross_with_base": 39191914},
                     "y3": {"net": 1835257, "gross_with_base": 39191914},
                     "ongoing": {"net": 1835257, "gross_with_base": 39191914}
                   },
                   "1000": {
-                    "y1": {"net": 3114586, "gross_with_base": 34866549},
+                    "y1": {"net": 3112586, "gross_with_base": 34844315},
                     "y2": {"net": 3670514, "gross_with_base": 41046646},
                     "y3": {"net": 3670514, "gross_with_base": 41046646},
                     "ongoing": {"net": 3670514, "gross_with_base": 41046646}
@@ -12180,8 +12187,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -12884,20 +12891,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [84668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
-                    "y1": 433627,
+                    "y1_months": [64668, 26269, 86269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269, 26269],
+                    "y1": 413627,
                     "y2": 346127,
                     "y3": 346127,
                     "ongoing": 346127
                   },
                   "b": {
-                    "y1_months": [360955, 3266432, 18005755, 18777632, 17943072, 18054555, 19563072, 18051872, 19925755, 18815872, 17959382, 20110996],
-                    "y1": 190835350,
+                    "y1_months": [340955, 3266432, 18005755, 18777632, 17943072, 18054555, 19563072, 18051872, 19925755, 18815872, 17959382, 20110996],
+                    "y1": 190815350,
                     "y2": 223433926,
                     "y3": 223433926,
                     "ongoing": 223433926
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 190346230, "y2": 223433926, "y3": 223433926, "ongoing": 223433926}
                 },
                 "complete_total": null,
@@ -12927,20 +12934,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 192180614, "host_fee": 0, "processing": 1345264},
+                  "y1": {"gross": 192160473, "host_fee": 0, "processing": 1345123},
                   "y2": {"gross": 225008989, "host_fee": 0, "processing": 1575063},
                   "y3": {"gross": 225008989, "host_fee": 0, "processing": 1575063},
                   "ongoing": {"gross": 225008989, "host_fee": 0, "processing": 1575063}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 9541768, "gross_with_base": 201789646},
+                    "y1": {"net": 9540768, "gross_with_base": 201768497},
                     "y2": {"net": 11171696, "gross_with_base": 236259438},
                     "y3": {"net": 11171696, "gross_with_base": 236259438},
                     "ongoing": {"net": 11171696, "gross_with_base": 236259438}
                   },
                   "1000": {
-                    "y1": {"net": 19083535, "gross_with_base": 211398676},
+                    "y1": {"net": 19081535, "gross_with_base": 211376521},
                     "y2": {"net": 22343393, "gross_with_base": 247509888},
                     "y3": {"net": 22343393, "gross_with_base": 247509888},
                     "ongoing": {"net": 22343393, "gross_with_base": 247509888}
@@ -13196,8 +13203,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -13900,20 +13907,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [89668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
-                    "y1": 493627,
+                    "y1_months": [69668, 31269, 91269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269, 31269],
+                    "y1": 473627,
                     "y2": 406127,
                     "y3": 406127,
                     "ongoing": 406127
                   },
                   "b": {
-                    "y1_months": [386321, 3291798, 18033804, 18802998, 17968438, 18082604, 19588438, 18077238, 19953804, 18841238, 17984748, 20272129],
-                    "y1": 191283558,
+                    "y1_months": [366321, 3291798, 18033804, 18802998, 17968438, 18082604, 19588438, 18077238, 19953804, 18841238, 17984748, 20272129],
+                    "y1": 191263558,
                     "y2": 223882134,
                     "y3": 223882134,
                     "ongoing": 223882134
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 190794438, "y2": 223882134, "y3": 223882134, "ongoing": 223882134}
                 },
                 "complete_total": null,
@@ -13943,20 +13950,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 192631982, "host_fee": 0, "processing": 1348424},
+                  "y1": {"gross": 192611841, "host_fee": 0, "processing": 1348283},
                   "y2": {"gross": 225460356, "host_fee": 0, "processing": 1578222},
                   "y3": {"gross": 225460356, "host_fee": 0, "processing": 1578222},
                   "ongoing": {"gross": 225460356, "host_fee": 0, "processing": 1578222}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 9564178, "gross_with_base": 202263581},
+                    "y1": {"net": 9563178, "gross_with_base": 202242433},
                     "y2": {"net": 11194107, "gross_with_base": 236733375},
                     "y3": {"net": 11194107, "gross_with_base": 236733375},
                     "ongoing": {"net": 11194107, "gross_with_base": 236733375}
                   },
                   "1000": {
-                    "y1": {"net": 19128356, "gross_with_base": 211895180},
+                    "y1": {"net": 19126356, "gross_with_base": 211873025},
                     "y2": {"net": 22388213, "gross_with_base": 248006392},
                     "y3": {"net": 22388213, "gross_with_base": 248006392},
                     "ongoing": {"net": 22388213, "gross_with_base": 248006392}
@@ -14212,8 +14219,8 @@
                 "routes": ["independent_nv"],
                 "class": "a",
                 "kind": "one_time",
-                "y1_months": [30000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                "y1": 30000,
+                "y1_months": [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                "y1": 10000,
                 "y2": 0,
                 "y3": 0,
                 "ongoing": 0
@@ -14916,20 +14923,20 @@
                 "host_fee_bps": 0,
                 "net": {
                   "a": {
-                    "y1_months": [103398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
-                    "y1": 658387,
+                    "y1_months": [83398, 44999, 104999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999, 44999],
+                    "y1": 638387,
                     "y2": 570887,
                     "y3": 570887,
                     "ongoing": 570887
                   },
                   "b": {
-                    "y1_months": [440784, 3346261, 18093633, 18857461, 18022901, 18142433, 19642901, 18131701, 20013633, 18895701, 18039211, 20465042],
-                    "y1": 192091662,
+                    "y1_months": [420784, 3346261, 18093633, 18857461, 18022901, 18142433, 19642901, 18131701, 20013633, 18895701, 18039211, 20465042],
+                    "y1": 192071662,
                     "y2": 224690238,
                     "y3": 224690238,
                     "ongoing": 224690238
                   },
-                  "b_one_time": {"y1": 489120, "y2": 0, "y3": 0, "ongoing": 0},
+                  "b_one_time": {"y1": 469120, "y2": 0, "y3": 0, "ongoing": 0},
                   "b_recurring": {"y1": 191602542, "y2": 224690238, "y3": 224690238, "ongoing": 224690238}
                 },
                 "complete_total": null,
@@ -14959,20 +14966,20 @@
                   }
                 ],
                 "gross": {
-                  "y1": {"gross": 193445782, "host_fee": 0, "processing": 1354120},
+                  "y1": {"gross": 193425641, "host_fee": 0, "processing": 1353979},
                   "y2": {"gross": 226274157, "host_fee": 0, "processing": 1583919},
                   "y3": {"gross": 226274157, "host_fee": 0, "processing": 1583919},
                   "ongoing": {"gross": 226274157, "host_fee": 0, "processing": 1583919}
                 },
                 "contingency": {
                   "500": {
-                    "y1": {"net": 9592583, "gross_with_base": 203105987},
+                    "y1": {"net": 9591583, "gross_with_base": 203084839},
                     "y2": {"net": 11222512, "gross_with_base": 237575780},
                     "y3": {"net": 11222512, "gross_with_base": 237575780},
                     "ongoing": {"net": 11222512, "gross_with_base": 237575780}
                   },
                   "1000": {
-                    "y1": {"net": 19185166, "gross_with_base": 212766191},
+                    "y1": {"net": 19183166, "gross_with_base": 212744036},
                     "y2": {"net": 22445024, "gross_with_base": 248877404},
                     "y3": {"net": 22445024, "gross_with_base": 248877404},
                     "ongoing": {"net": 22445024, "gross_with_base": 248877404}

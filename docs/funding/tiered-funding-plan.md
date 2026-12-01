@@ -885,6 +885,8 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 
 **Reserve and contingency.** Following #20, contingency is an allowance on the net need, excluding the stress ceiling, which carries its own. A reserve is a cash stock equal to three or six months of ongoing recurring cost, built once and never added to the yearly totals. Both are options for the team, not adopted policy.
 
+**Reproducing the numbers.** `python scripts/tiered_funding_plan.py --check` verifies the JSON, the CSV and every generated table here. `--write` renders and checks all three outputs before replacing any file, refuses to write over its inputs, the opportunity register or the accepted #20 files, and replaces each file atomically. The three files are not replaced as one transaction: if a write is interrupted, the error names the files already replaced, and rerunning `--write` fixes them.
+
 **Double counting.** The needs ledger's rules hold: the N01 ceiling replaces its allocation; CI is counted once, at zero; hosting backups and exports stay inside N01 while catalog storage is a separate scope; credits, waivers and donated tools are listed but never subtracted; the device lab appears once for both platforms; and Research #39 user-build costs stay out. Host-included accounting is never charged again.
 
 ## Caveats

@@ -6,15 +6,28 @@ multipliers) are read from data/budget/operating-budget.json and never copied.
 Unknown lines stay null and are listed; they are never counted as zero. A
 reserve is a cash stock, not an expense. Nothing here approves spending,
 selects a legal route or state, or assigns anyone to a role.
+
+--write renders and checks every output before replacing any file. It refuses
+to write over its own inputs, another output, the opportunity register or the
+accepted #20 files, including through symlinks, ".." segments and hard links,
+and it replaces each output atomically. The three outputs are not one
+transaction: if the operating system fails partway, files already replaced
+stay replaced, the error names them, rerunning --write converges, and --check
+reports any mismatch.
 """
 
 import argparse
+import contextlib
 import csv
+from datetime import date
 import io
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +36,9 @@ DEFAULT_SHARED = ROOT / "data/budget/operating-budget.json"
 DEFAULT_REGISTER = ROOT / "data/opportunities.json"
 DEFAULT_CSV = ROOT / "data/budget/tiered-funding-plan-summary.csv"
 DEFAULT_DOC = ROOT / "docs/funding/tiered-funding-plan.md"
+# Never written by this calculator, whatever paths the command line names.
+PROTECTED_PATHS = (DEFAULT_SHARED, ROOT / "scripts/operating_budget.py",
+                   ROOT / "docs/funding/operating-budget.md", DEFAULT_REGISTER)
 SCHEMA = "pya-tiered-funding-plan/v1"
 SHARED_SCHEMA = "pya-operating-budget/v1"
 MONTHS = 12
@@ -102,6 +118,16 @@ def integer(value, location, *, minimum=0, maximum=None, nullable=False):
 
 def text(value, location):
     require(isinstance(value, str) and value.strip(), f"{location}: expected nonblank text")
+
+
+def calendar_date(value, location):
+    """Strict YYYY-MM-DD spelling that is also a real calendar date."""
+    require(isinstance(value, str) and re.fullmatch(r"20[0-9]{2}-[01][0-9]-[0-3][0-9]", value),
+            f"{location}: must be YYYY-MM-DD")
+    try:
+        date.fromisoformat(value)
+    except ValueError as error:
+        raise ValueError(f"{location}: not a real calendar date: {value}") from error
 
 
 def month_list(values, location):
@@ -202,14 +228,14 @@ def validate(plan, source_ids=None):
         for key in ("publisher", "url", "evidence_class", "finding"):
             text(source[key], f"source {source['id']}.{key}")
         require(source["url"].startswith("https://"), f"source {source['id']}: https link required")
-        require(re.fullmatch(r"20[0-9]{2}-[01][0-9]-[0-3][0-9]", source["checked_on"] or ""),
-                f"source {source['id']}: checked_on must be YYYY-MM-DD")
+        calendar_date(source["checked_on"], f"source {source['id']}.checked_on")
     known = set(ids) if source_ids is None else set(source_ids)
 
     def refs(values, location):
         require(isinstance(values, list) and values and all(ref in known for ref in values),
                 f"{location}: every number needs known source provenance")
 
+    calendar_date(plan["research"]["prepared_on"], "research.prepared_on")
     parameters = plan["parameters"]
     require(parameters["currency"] == "USD", "v1 calculates USD cents only; never mix currencies")
     require(parameters["year1_months"] == MONTHS and parameters["years"] == len(YEARS),
@@ -1166,6 +1192,46 @@ def dumps(value, indent=0):
     return json.dumps(value, ensure_ascii=False)
 
 
+def same_file(left, right):
+    """True when two paths name one file, through symlinks, ".." segments or hard links."""
+    if left.resolve() == right.resolve():
+        return True
+    try:
+        return os.path.samefile(left, right)
+    except OSError:
+        return False  # One path doesn't exist yet and their resolved spellings differ.
+
+
+def check_write_targets(outputs, read_only):
+    """Refuse a write that would land on an input, another output or a protected file."""
+    protected = list(read_only) + [("an accepted file", path) for path in PROTECTED_PATHS]
+    for index, (label, path) in enumerate(outputs):
+        for other_label, other in outputs[index + 1:]:
+            require(not same_file(path, other), f"{label} and {other_label} name the same file: {path}")
+        for other_label, other in protected:
+            require(not same_file(path, other),
+                    f"{label} would overwrite {other_label} ({other}); refusing to write")
+        target = path.resolve()
+        require(target.parent.is_dir(), f"{label}: directory does not exist: {target.parent}")
+        require(not target.exists() or target.is_file(), f"{label}: not a regular file: {target}")
+
+
+def replace_file(path, content):
+    """Replace one file atomically: write a same-directory temporary file, then os.replace."""
+    target = path.resolve()
+    mode = stat.S_IMODE(target.stat().st_mode) if target.exists() else 0o644
+    descriptor, temporary = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="") as handle:
+            handle.write(content)
+        os.chmod(temporary, mode)
+        os.replace(temporary, target)
+    except BaseException:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(temporary)
+        raise
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
@@ -1176,9 +1242,14 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify the committed JSON, CSV and doc tables")
     mode.add_argument("--write", action="store_true",
-                      help="replace only calculated outputs, the CSV and generated doc tables")
+                      help="render and check every output first, then replace the plan's calculated "
+                           "block, the CSV and the generated doc tables")
     args = parser.parse_args(argv)
+    written = []
     try:
+        outputs = (("--input", args.input), ("--csv", args.csv), ("--doc", args.doc))
+        if args.write:
+            check_write_targets(outputs, (("--shared", args.shared), ("--register", args.register)))
         plan = load_json(args.input)
         calculated = calculate(plan, load_json(args.shared, integers_only=False),
                                load_json(args.register, integers_only=False))
@@ -1195,13 +1266,19 @@ def main(argv=None):
                   "integer-cent JSON, CSV and documentation tables reproduced")
         elif args.write:
             plan["calculated"] = calculated
-            args.input.write_text(dumps(plan) + "\n", encoding="utf-8")
-            args.csv.write_text(summary, encoding="utf-8")
-            args.doc.write_text(apply_blocks(document_text, blocks), encoding="utf-8")
+            # Preflight: render every output, including the doc markers, before writing any file.
+            rendered = [(args.input, dumps(plan) + "\n"), (args.csv, summary),
+                        (args.doc, apply_blocks(document_text, blocks))]
+            for path, content in rendered:
+                replace_file(path, content)
+                written.append(str(path))
         else:
             print(summary, end="")
     except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
         print(f"ERROR: {type(error).__name__}: {error}", file=sys.stderr)
+        if written:
+            print("ERROR: already replaced before the failure: " + ", ".join(written) +
+                  "; rerun --write, and --check reports any remaining mismatch", file=sys.stderr)
         return 1
     return 0
 

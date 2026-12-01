@@ -5,10 +5,12 @@ import copy
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +97,87 @@ class TieredFundingPlanTests(unittest.TestCase):
                 self.assertEqual((temp / source.name).read_bytes(), source.read_bytes(), source.name)
         for path, content in protected.items():
             self.assertEqual(path.read_bytes(), content, path.name)
+
+    def write_fixture(self, temp):
+        """Copy every input and output of --write into one temporary directory."""
+        paths = {}
+        for key, source in (("input", PLAN_PATH), ("csv", CSV_PATH), ("doc", DOC_PATH),
+                            ("shared", SHARED_PATH), ("register", REGISTER_PATH)):
+            paths[key] = temp / source.name
+            shutil.copy(source, paths[key])
+        return paths
+
+    def run_write(self, paths, **overrides):
+        chosen = {**paths, **overrides}
+        arguments = ["--write"]
+        for key in ("input", "shared", "register", "csv", "doc"):
+            arguments += [f"--{key}", str(chosen[key])]
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+            status = PLAN.main(arguments)
+        return status, stderr.getvalue()
+
+    def snapshot(self, directory):
+        return {path.name: path.read_bytes() for path in sorted(directory.iterdir())
+                if path.is_file() and not path.is_symlink()}
+
+    def test_write_refuses_aliased_paths_and_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            (temp / "shared-symlink.json").symlink_to(paths["shared"])
+            os.link(paths["shared"], temp / "shared-hardlink.json")
+            (temp / "sub").mkdir()
+            cases = {
+                "CSV onto the shared #20 input": {"csv": paths["shared"]},
+                "CSV onto the register": {"csv": paths["register"]},
+                "doc onto the shared #20 input": {"doc": paths["shared"]},
+                "CSV onto the plan": {"csv": paths["input"]},
+                "doc onto the CSV": {"doc": paths["csv"]},
+                "CSV through a symlink": {"csv": temp / "shared-symlink.json"},
+                "CSV through a hard link": {"csv": temp / "shared-hardlink.json"},
+                "CSV through a dot-dot segment": {"csv": temp / "sub" / ".." / paths["shared"].name},
+            }
+            before = self.snapshot(temp)
+            for name, override in cases.items():
+                status, stderr = self.run_write(paths, **override)
+                self.assertEqual(status, 1, name)
+                self.assertTrue("refusing to write" in stderr or "name the same file" in stderr, (name, stderr))
+                self.assertEqual(self.snapshot(temp), before, name)
+
+    def test_write_never_targets_the_accepted_files(self):
+        protected = [path.resolve() for path in PLAN.PROTECTED_PATHS]
+        for path in (SHARED_PATH, REGISTER_PATH, ROOT / "scripts/operating_budget.py",
+                     ROOT / "docs/funding/operating-budget.md"):
+            self.assertIn(path.resolve(), protected)
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            guarded = temp / "guarded.json"
+            guarded.write_text("{}", encoding="utf-8")
+            with mock.patch.object(PLAN, "PROTECTED_PATHS", (guarded,)):
+                status, stderr = self.run_write(paths, csv=guarded)
+            self.assertEqual(status, 1)
+            self.assertIn("an accepted file", stderr)
+            self.assertEqual(guarded.read_text(encoding="utf-8"), "{}")
+
+    def test_write_preflight_failure_leaves_every_output_unchanged(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            stale = json.loads(paths["input"].read_text(encoding="utf-8"))
+            stale["calculated"] = None
+            paths["input"].write_text(json.dumps(stale), encoding="utf-8")
+            paths["csv"].write_text("stale\n", encoding="utf-8")
+            document = paths["doc"].read_text(encoding="utf-8")
+            paths["doc"].write_text(document.replace("<!-- generated:sources:end -->", ""), encoding="utf-8")
+            before = self.snapshot(temp)
+            status, stderr = self.run_write(paths)
+            self.assertEqual(status, 1)
+            self.assertIn("documentation markers", stderr)
+            self.assertNotIn("already replaced", stderr)
+            self.assertEqual(self.snapshot(temp), before)
+            self.assertFalse([path for path in temp.iterdir() if path.name.endswith(".tmp")])
 
     def test_check_mode_rejects_stale_outputs(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -373,6 +456,20 @@ class TieredFundingPlanTests(unittest.TestCase):
         plan = copy.deepcopy(self.plan)
         plan["funding_candidates"][0]["opportunity_id"] = "NOT-A-RECORD"
         self.assertRejected(plan, "not in data/opportunities.json")
+
+    def test_provenance_dates_must_be_real_calendar_dates(self):
+        for value in ("2026-00-00", "2026-19-39", "2026-02-30", "2026-12-01\n", "20261201", "2026-12-1", None):
+            plan = copy.deepcopy(self.plan)
+            plan["sources"][0]["checked_on"] = value
+            with self.assertRaises(ValueError, msg=repr(value)):
+                PLAN.validate(plan)
+        plan = copy.deepcopy(self.plan)
+        plan["research"]["prepared_on"] = "2026-02-29"
+        with self.assertRaises(ValueError):
+            PLAN.validate(plan)
+        plan["research"]["prepared_on"] = "2028-02-29"
+        plan["sources"][0]["checked_on"] = "2026-12-01"
+        PLAN.validate(plan)
 
     def test_validation_rejects_unsafe_inputs(self):
         with tempfile.TemporaryDirectory() as temp:

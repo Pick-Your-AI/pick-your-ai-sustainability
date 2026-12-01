@@ -1,0 +1,1210 @@
+#!/usr/bin/env python3
+"""Calculate the three-year tiered funding plan offline, in integer cents.
+
+Shared #20 inputs (N01 hosting, legal-route fees and the lean/expected/stress
+multipliers) are read from data/budget/operating-budget.json and never copied.
+Unknown lines stay null and are listed; they are never counted as zero. A
+reserve is a cash stock, not an expense. Nothing here approves spending,
+selects a legal route or state, or assigns anyone to a role.
+"""
+
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+import re
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_INPUT = ROOT / "data/budget/tiered-funding-plan.json"
+DEFAULT_SHARED = ROOT / "data/budget/operating-budget.json"
+DEFAULT_REGISTER = ROOT / "data/opportunities.json"
+DEFAULT_CSV = ROOT / "data/budget/tiered-funding-plan-summary.csv"
+DEFAULT_DOC = ROOT / "docs/funding/tiered-funding-plan.md"
+SCHEMA = "pya-tiered-funding-plan/v1"
+SHARED_SCHEMA = "pya-operating-budget/v1"
+MONTHS = 12
+YEARS = (1, 2, 3)
+ONGOING = "ongoing"
+PERIODS = ("y1", "y2", "y3", "ongoing")
+TIERS = ("bootstrap", "light", "moderate", "substantial", "full")
+SCENARIOS = ("lean", "expected", "stress")
+ROUTES = ("community", "osc", "sfc", "spi", "independent_oh", "independent_nv")
+HOST_ROUTES = ("osc", "sfc", "spi")
+INDEPENDENT_ROUTES = ("independent_oh", "independent_nv")
+SHARED_PATHS = ("community", "osc", "sfc", "spi", "independent_1023", "independent_1023_ez")
+EZ_PATH, FULL_PATH = "independent_1023_ez", "independent_1023"
+RATIOS = ("full_time", "part_time")
+PRICE_BASES = ("repository_estimate", "published_price", "published_benchmark", "unknown")
+QUANTITY_BASES = ("structural", "planning_assumption")
+PRICED_BASES = ("repository_estimate", "published_price")
+RETURN_FORMS = ("990-N", "990-EZ", "990")
+PART_TIME_LIMIT_HOURS = 30
+# Accounting a fiscal host already performs must never be charged twice (#20).
+HOST_INCLUDED_LINES = ("n09_bookkeeping_software", "n09_bookkeeping_labor")
+ROUTE_COST_LINES = ("n09_federal_application_fee", "n09_irs_return_preparation",
+                    "n09_ohio_charitable_registration")
+FORMULA_KEYS = {
+    "n01_hosting": {"start_month"},
+    "n01_extras": set(),
+    "fixed_monthly": {"unit_cents", "quantity", "start_month"},
+    "fixed_annual": {"unit_cents", "quantity", "months", "years"},
+    "fixed_one_time": {"unit_cents", "quantity", "year", "month"},
+    "bundle_one_time": {"year", "month"},
+    "envelope_monthly": {"low_cents", "high_cents", "start_month"},
+    "meetup": {"attendees", "group_low_cents", "group_high_cents", "month"},
+    "eval_study": {"months"},
+    "gpu_campaign": {"months"},
+    "device_minutes": {"physical_minutes", "emulator_minutes", "start_month"},
+    "role": {"wage", "ratio", "people", "weekly_hours", "start_month"},
+    "labor_monthly": {"wage", "ratio", "hours_per_month", "start_month"},
+    "labor_annual": {"wage", "ratio", "hours", "months"},
+    "labor_one_time": {"wage", "ratio", "hours", "year", "month"},
+    "stipends": {"count", "amount_cents", "installments"},
+    "payroll": {"base_cents", "per_person_cents"},
+    "known_zero": set(),
+    "unknown": set(),
+}
+ONE_TIME_FORMULAS = {"fixed_one_time", "bundle_one_time", "labor_one_time"}
+USAGE_FORMULAS = {"eval_study", "gpu_campaign", "device_minutes"}
+ENVELOPE_FORMULAS = {"envelope_monthly", "meetup"}
+COMPONENT_FORMULAS = {"fixed_monthly", "bundle_one_time"}
+MONTHLY_FORMULAS = {"n01_hosting", "fixed_monthly", "envelope_monthly", "device_minutes",
+                    "role", "labor_monthly"}
+CSV_COLUMNS = (
+    "tier", "scenario", "route", "headline_route", "net_a_year1_cents", "net_b_year1_cents",
+    "net_b_year1_one_time_cents", "net_b_year1_recurring_cents", "net_b_year2_cents",
+    "net_b_year3_cents", "net_b_ongoing_cents", "unknown_line_count", "unknown_line_ids",
+    "gross_year1_cents", "host_fee_year1_cents", "processing_year1_cents", "gross_year2_cents",
+    "gross_year3_cents", "gross_ongoing_cents", "contingency_500bps_year1_cents",
+    "contingency_1000bps_year1_cents", "reserve_3_months_cents", "reserve_6_months_cents",
+    "federal_application_form", "return_form_year1", "return_form_year2",
+    "return_form_year3", "return_form_ongoing",
+)
+BLOCK = re.compile(r"<!-- generated:([a-z0-9:_-]+):start -->\n(.*?)<!-- generated:\1:end -->",
+                   re.DOTALL)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def integer(value, location, *, minimum=0, maximum=None, nullable=False):
+    if value is None and nullable:
+        return
+    require(type(value) is int and value >= minimum,
+            f"{location}: expected an integer >= {minimum}, not a boolean, float or string")
+    require(maximum is None or value <= maximum, f"{location}: exceeds {maximum}")
+
+
+def text(value, location):
+    require(isinstance(value, str) and value.strip(), f"{location}: expected nonblank text")
+
+
+def month_list(values, location):
+    require(isinstance(values, list) and values, f"{location}: expected a nonempty month list")
+    for value in values:
+        integer(value, location, minimum=1, maximum=MONTHS)
+    require(values == sorted(set(values)), f"{location}: months must be unique and ascending")
+
+
+def rounded(numerator, denominator=10000):
+    """Nonnegative rational to an integer: nearest, exact halves upward (#20's rule)."""
+    require(numerator >= 0 and denominator > 0, "rounding expects nonnegative values")
+    return (2 * numerator + denominator) // (2 * denominator)
+
+
+def scaled(value, basis_points):
+    return None if value is None else rounded(value * basis_points)
+
+
+def complete_sum(values):
+    values = list(values)
+    return None if any(value is None for value in values) else sum(values)
+
+
+def reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"duplicate JSON property: {key}")
+        result[key] = value
+    return result
+
+
+def reject_nonfinite(value):
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
+def reject_float(value):
+    raise ValueError(f"use integer cents or basis points, not a JSON float: {value}")
+
+
+def load_json(path, *, integers_only=True):
+    """Strict load. The plan itself must use integer cents and basis points."""
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys,
+                      parse_constant=reject_nonfinite,
+                      parse_float=reject_float if integers_only else float)
+
+
+def shared_inputs(shared):
+    """Read, never copy, the accepted #20 inputs this plan depends on."""
+    require(isinstance(shared, dict) and shared.get("schema_version") == SHARED_SCHEMA,
+            f"shared inputs must be {SHARED_SCHEMA}")
+    hosting = shared["hosting"]
+    for key in ("vm_count", "vm_unit_monthly_cents", "database_count", "database_unit_monthly_cents",
+                "backup_bps_of_vm_cost", "export_monthly_cents", "same_scope_ceiling_monthly_cents"):
+        integer(hosting[key], f"operating-budget hosting.{key}")
+    require(hosting["backup_bps_of_vm_cost"] <= 10000, "operating-budget backup share exceeds 100%")
+    vm = hosting["vm_count"] * hosting["vm_unit_monthly_cents"]
+    components = {
+        "vms": vm,
+        "databases": hosting["database_count"] * hosting["database_unit_monthly_cents"],
+        "backups": rounded(vm * hosting["backup_bps_of_vm_cost"]),
+        "exports": hosting["export_monthly_cents"],
+    }
+    paths = {}
+    for path in shared["legal_paths"]:
+        integer(path["host_fee_bps"], f"{path['id']}.host_fee_bps", maximum=10000)
+        integer(path["federal_application_fee_cents"], f"{path['id']}.federal_application_fee_cents")
+        text(path["host_fee_basis"], f"{path['id']}.host_fee_basis")
+        paths[path["id"]] = {key: path[key] for key in
+                             ("host_fee_bps", "federal_application_fee_cents", "host_fee_basis")}
+    require(set(paths) == set(SHARED_PATHS), "operating-budget legal paths changed; review the plan")
+    scenarios = {}
+    for scenario in shared["scenarios"]:
+        integer(scenario["workload_multiplier_bps"], f"{scenario['id']}.workload_multiplier_bps")
+        require(scenario["hosting_profile"] in {"planned", "same_scope_ceiling"},
+                "unknown hosting profile in operating-budget")
+        scenarios[scenario["id"]] = {"workload_multiplier_bps": scenario["workload_multiplier_bps"],
+                                     "hosting_profile": scenario["hosting_profile"]}
+    require(tuple(sorted(scenarios)) == tuple(sorted(SCENARIOS)),
+            "operating-budget must keep lean, expected and stress")
+    return {
+        "schema_version": SHARED_SCHEMA,
+        "n01_components_monthly_cents": components,
+        "n01_planned_monthly_cents": sum(components.values()),
+        "n01_ceiling_monthly_cents": hosting["same_scope_ceiling_monthly_cents"],
+        "legal_paths": paths,
+        "scenarios": scenarios,
+    }
+
+
+def validate(plan, source_ids=None):
+    require(isinstance(plan, dict) and plan.get("schema_version") == SCHEMA,
+            f"expected schema_version {SCHEMA}")
+    sources = plan["sources"]
+    ids = [source["id"] for source in sources]
+    require(len(ids) == len(set(ids)), "duplicate source ID")
+    for source in sources:
+        for key in ("publisher", "url", "evidence_class", "finding"):
+            text(source[key], f"source {source['id']}.{key}")
+        require(source["url"].startswith("https://"), f"source {source['id']}: https link required")
+        require(re.fullmatch(r"20[0-9]{2}-[01][0-9]-[0-3][0-9]", source["checked_on"] or ""),
+                f"source {source['id']}: checked_on must be YYYY-MM-DD")
+    known = set(ids) if source_ids is None else set(source_ids)
+
+    def refs(values, location):
+        require(isinstance(values, list) and values and all(ref in known for ref in values),
+                f"{location}: every number needs known source provenance")
+
+    parameters = plan["parameters"]
+    require(parameters["currency"] == "USD", "v1 calculates USD cents only; never mix currencies")
+    require(parameters["year1_months"] == MONTHS and parameters["years"] == len(YEARS),
+            "horizon is twelve relative months plus Years 2 and 3")
+    require(parameters["start_month"] is None, "relative months only; no calendar start date")
+    require(parameters["selected_tier"] is None and parameters["selected_route"] is None,
+            "this plan proposes; it doesn't select a tier or route")
+    require(parameters["headline_scenario"] in SCENARIOS, "unknown headline scenario")
+    require(parameters["contingency_options_bps"] == [500, 1000],
+            "contingency options are the 5% and 10% choices")
+    require(parameters["reserve_options_months"] == [3, 6], "reserve options are 3 and 6 months")
+
+    tiers = plan["tiers"]
+    require([tier["id"] for tier in tiers] == list(TIERS), "tiers must be the five ordered tiers")
+    for tier in tiers:
+        require(tier["headline_route"] in ROUTES, f"{tier['id']}: unknown headline route")
+        integer(tier["online_gift_share_bps"], f"{tier['id']}.online_gift_share_bps", maximum=10000)
+        for key in ("title", "covers", "biggest_unknowns"):
+            text(tier[key], f"{tier['id']}.{key}")
+    routes = plan["routes"]
+    require([route["id"] for route in routes] == list(ROUTES), "routes must match the #20 alternatives")
+    for route in routes:
+        expected_kind = ("community" if route["id"] == "community" else
+                         "host" if route["id"] in HOST_ROUTES else "independent")
+        require(route["kind"] == expected_kind, f"{route['id']}: wrong route kind")
+        require(route["fee_legal_path"] == (None if expected_kind == "independent" else route["id"]),
+                f"{route['id']}: fee path must map to the #20 legal path")
+        text(route["gate"], f"{route['id']}.gate")
+
+    rates = plan["rates"]
+    wages = {}
+    for wage in rates["wages"]:
+        require(wage["id"] not in wages, f"duplicate wage {wage['id']}")
+        integer(wage["median_hourly_cents"], f"wage {wage['id']}", minimum=1)
+        refs([wage["source_ref"]], f"wage {wage['id']}")
+        wages[wage["id"]] = wage["median_hourly_cents"]
+    employer = rates["employer_cost"]
+    refs([employer["source_ref"]], "employer cost")
+    for ratio in RATIOS:
+        integer(employer[ratio]["wages_cents"], f"{ratio}.wages_cents", minimum=1)
+        integer(employer[ratio]["total_compensation_cents"], f"{ratio}.total_compensation_cents",
+                minimum=employer[ratio]["wages_cents"])
+    integer(rates["airfare_round_trip_cents"], "airfare")
+    refs([rates["airfare_source_ref"]], "airfare")
+
+    compute = plan["compute"]
+    evaluation = compute["eval_49"]
+    for key in ("attempts_per_route", "input_tokens_per_attempt", "output_tokens_per_attempt"):
+        integer(evaluation[key], f"eval_49.{key}", minimum=1)
+    require(evaluation["rate_points"], "eval_49 needs at least one published rate point")
+    for point in evaluation["rate_points"]:
+        integer(point["input_cents_per_million_tokens"], "rate point input")
+        integer(point["output_cents_per_million_tokens"], "rate point output")
+        refs([point["source_ref"]], f"rate point {point['id']}")
+    for key in ("gpu_hours", "gpu_hour_cents", "storage_gb", "storage_gb_month_cents", "storage_months"):
+        integer(compute["gpu_61"][key], f"gpu_61.{key}")
+    for key in ("physical_minute_cents", "emulator_minute_cents"):
+        integer(compute["device_minutes"][key], f"device_minutes.{key}")
+    for block in ("eval_49", "gpu_61", "device_minutes"):
+        refs(compute[block]["source_refs"], f"compute {block}")
+
+    processing = plan["processing"]
+    integer(processing["card_percent_bps"], "card_percent_bps", maximum=10000)
+    integer(processing["card_fixed_cents"], "card_fixed_cents")
+    integer(processing["average_gift_cents"], "average_gift_cents", minimum=1)
+    refs(processing["source_refs"], "processing")
+
+    irs = plan["irs"]
+    refs(irs["source_refs"], "irs")
+    for key, value in irs.items():
+        if key.endswith("_cents"):
+            integer(value, f"irs.{key}")
+    integer(irs["federal_application_month"], "federal_application_month", minimum=1, maximum=MONTHS)
+    integer(irs["return_filing_month"], "return_filing_month", minimum=1, maximum=MONTHS)
+    preparation = irs["return_preparation"]
+    require(preparation["wage"] in wages and preparation["ratio"] in RATIOS, "return preparation rate")
+    require(set(preparation["hours_by_form"]) == set(RETURN_FORMS), "return hours by form")
+    for form, hours in preparation["hours_by_form"].items():
+        integer(hours, f"hours for {form}")
+
+    ohio = plan["ohio_charitable_registration"]
+    refs(ohio["source_refs"], "ohio registration")
+    previous = -1
+    for position, bracket in enumerate(ohio["brackets"]):
+        integer(bracket["fee_cents"], "ohio bracket fee")
+        limit = bracket["contributions_below_cents"]
+        if position == len(ohio["brackets"]) - 1:
+            require(limit is None, "the last Ohio bracket must be open-ended")
+        else:
+            integer(limit, "ohio bracket limit", minimum=previous + 1)
+            previous = limit
+
+    lines = plan["lines"]
+    line_ids = [line["id"] for line in lines]
+    require(len(line_ids) == len(set(line_ids)), "duplicate line ID: a cost must appear once")
+    require(sum(line["formula"] == "n01_hosting" for line in lines) == 1,
+            "N01 hosting is priced exactly once; the ceiling replaces it, never adds to it")
+    require(sum(line["formula"] == "n01_extras" for line in lines) == 1, "one N01 extras line")
+    for line in lines:
+        name, formula = line["id"], line["formula"]
+        require(formula in FORMULA_KEYS, f"{name}: unknown formula")
+        text(line["title"], f"{name}.title")
+        require(line["price_basis"] in PRICE_BASES, f"{name}: unknown price basis")
+        require(line["quantity_basis"] in QUANTITY_BASES, f"{name}: unknown quantity basis")
+        require(isinstance(line["need_ids"], list) and line["need_ids"] and
+                all(re.fullmatch(r"N[0-9]{2}", need or "") for need in line["need_ids"]),
+                f"{name}: tie every line to a need ID")
+        require(line["routes"] == "all" or (isinstance(line["routes"], list) and line["routes"] and
+                len(set(line["routes"])) == len(line["routes"]) and set(line["routes"]) <= set(ROUTES)),
+                f"{name}: routes must be 'all' or known route IDs")
+        refs(line["source_refs"], name)
+        unknown = formula in {"unknown", "n01_extras"}
+        require(unknown == (line["price_basis"] == "unknown"),
+                f"{name}: only unknown lines may lack a price basis, and they can't carry one")
+        if formula == "unknown" or formula == "n01_extras":
+            text(line["unknown_reason"], f"{name}.unknown_reason")
+        if formula in USAGE_FORMULAS:
+            require(line["price_basis"] == "published_price", f"{name}: usage lines need published rates")
+        if name in HOST_INCLUDED_LINES:
+            require(line["routes"] != "all" and not set(line["routes"]) & set(HOST_ROUTES),
+                    f"{name}: a host fee already includes ordinary accounting")
+        if "taxes" in name:
+            require("N01" not in line["need_ids"], f"{name}: N01 taxes stay in the N01 extras line")
+        if formula == "bundle_one_time":
+            require("components" in line, f"{name}: a bundle needs its priced components")
+        if formula in COMPONENT_FORMULAS and "components" in line:
+            require(line["components"], f"{name}: empty component list")
+            for component in line["components"]:
+                text(component["label"], f"{name} component label")
+                integer(component["unit_cents"], f"{name} component")
+                integer(component["quantity"], f"{name} component quantity", minimum=1)
+                refs([component["source_ref"]], f"{name} component")
+        else:
+            require("components" not in line, f"{name}: components only apply to bundles")
+        require(line["tiers"] and set(line["tiers"]) <= set(TIERS), f"{name}: unknown tier")
+        for tier, spec in line["tiers"].items():
+            where = f"{name}[{tier}]"
+            expected = set(FORMULA_KEYS[formula])
+            if formula == "fixed_monthly" and "components" in line:
+                expected.discard("unit_cents")
+            require(set(spec) == expected, f"{where}: expected keys {sorted(expected)}")
+            for key, value in spec.items():
+                if key in ("months",):
+                    month_list(value, where)
+                elif key == "years":
+                    require(isinstance(value, list) and set(value) <= set(YEARS) and 3 in value and
+                            value == sorted(set(value)), f"{where}: recurring years must include year 3")
+                elif key in ("start_month", "month"):
+                    integer(value, f"{where}.{key}", minimum=1, maximum=MONTHS)
+                elif key == "year":
+                    integer(value, f"{where}.year", minimum=1, maximum=3)
+                elif key == "wage":
+                    require(value in wages, f"{where}: unknown wage {value}")
+                elif key == "ratio":
+                    require(value in RATIOS, f"{where}: unknown cost ratio")
+                elif key == "installments":
+                    require(sum(item["share_bps"] for item in value) == 10000, f"{where}: shares must total 100%")
+                    for item in value:
+                        integer(item["month"], f"{where} installment month", minimum=1, maximum=MONTHS)
+                        integer(item["share_bps"], f"{where} installment share", minimum=1, maximum=10000)
+                else:
+                    integer(value, f"{where}.{key}")
+            if formula == "role":
+                integer(spec["people"], f"{where}.people", minimum=1)
+                integer(spec["weekly_hours"], f"{where}.weekly_hours", minimum=1, maximum=60)
+                expected_ratio = "full_time" if spec["weekly_hours"] >= PART_TIME_LIMIT_HOURS else "part_time"
+                require(spec["ratio"] == expected_ratio,
+                        f"{where}: {spec['weekly_hours']} hours/week uses the {expected_ratio} cost ratio")
+            if formula == "envelope_monthly":
+                require(spec["low_cents"] <= spec["high_cents"], f"{where}: low end above high end")
+            if formula == "meetup":
+                require(spec["group_low_cents"] <= spec["group_high_cents"], f"{where}: low above high")
+    route_lines = plan["route_cost_lines"]
+    require([line["id"] for line in route_lines] == list(ROUTE_COST_LINES), "route cost lines changed")
+    for line in route_lines:
+        refs(line["source_refs"], line["id"])
+        require(set(line["routes"]) <= set(INDEPENDENT_ROUTES), f"{line['id']}: own-nonprofit routes only")
+        require(line["kind"] in {"one_time", "recurring"}, f"{line['id']}: unknown kind")
+    candidates = plan["funding_candidates"]
+    seen = set()
+    for candidate in candidates:
+        identity = candidate["opportunity_id"]
+        require(identity not in seen, f"duplicate candidate {identity}")
+        seen.add(identity)
+        require(candidate["role"] in {"cash", "could_lower"}, f"{identity}: unknown role")
+        require(candidate["tiers"] and set(candidate["tiers"]) <= set(TIERS), f"{identity}: tiers")
+        require(candidate["routes"] and set(candidate["routes"]) <= set(ROUTES), f"{identity}: routes")
+        text(candidate["route_and_gates"], f"{identity}.route_and_gates")
+    for recheck in plan["price_rechecks"]:
+        refs(recheck["source_refs"], f"recheck {recheck['item']}")
+        require(type(recheck["changed"]) is bool, "recheck changed flag must be boolean")
+
+
+def loaded_rates(plan):
+    employer = plan["rates"]["employer_cost"]
+    return {wage["id"]: {ratio: rounded(wage["median_hourly_cents"] * employer[ratio]["total_compensation_cents"],
+                                        employer[ratio]["wages_cents"])
+                         for ratio in RATIOS}
+            for wage in plan["rates"]["wages"]}
+
+
+def unit_costs(plan):
+    evaluation = plan["compute"]["eval_49"]
+    per_point = {}
+    for point in evaluation["rate_points"]:
+        per_point[point["id"]] = rounded(
+            evaluation["attempts_per_route"] *
+            (evaluation["input_tokens_per_attempt"] * point["input_cents_per_million_tokens"] +
+             evaluation["output_tokens_per_attempt"] * point["output_cents_per_million_tokens"]),
+            1_000_000)
+    gpu = plan["compute"]["gpu_61"]
+    minutes = plan["compute"]["device_minutes"]
+    return {
+        "eval_49_per_rate_point_cents": per_point,
+        "eval_49_study_cents": sum(per_point.values()),
+        "gpu_61_campaign_cents": gpu["gpu_hours"] * gpu["gpu_hour_cents"] +
+        gpu["storage_gb"] * gpu["storage_gb_month_cents"] * gpu["storage_months"],
+        "physical_minute_cents": minutes["physical_minute_cents"],
+        "emulator_minute_cents": minutes["emulator_minute_cents"],
+    }
+
+
+def envelope(low, high, scenario):
+    # A provisional range keeps both ends visible: lean low, stress high, expected midpoint.
+    return low if scenario == "lean" else high if scenario == "stress" else rounded(low + high, 2)
+
+
+def components_total(line):
+    return sum(item["unit_cents"] * item["quantity"] for item in line["components"])
+
+
+def role_people(plan, tier):
+    roles = [line["tiers"][tier] for line in plan["lines"]
+             if line["formula"] == "role" and tier in line["tiers"]]
+
+    def people(year, month):
+        return sum(spec["people"] for spec in roles if year != 1 or month >= spec["start_month"])
+    return people
+
+
+def month_function(line, spec, context, scenario):
+    formula = line["formula"]
+    profile = context["shared"]["scenarios"][scenario]
+    bps = profile["workload_multiplier_bps"]
+    ceiling = profile["hosting_profile"] == "same_scope_ceiling"
+    rates = context["loaded_rates"]
+    units = context["units"]
+
+    def monthly(value, start):
+        return lambda year, month: value if year != 1 or month >= start else 0
+
+    def annual(value, months, years=YEARS):
+        recurring = 3 in years
+        return lambda year, month: (value if month in months and
+                                    (recurring if year == ONGOING else year in years) else 0)
+
+    def once(value, at_year, at_month):
+        return lambda year, month: value if year == at_year and month == at_month else 0
+
+    if formula == "n01_hosting":
+        # The all-in USD 200 ceiling replaces the four planned components in stress.
+        value = (context["shared"]["n01_ceiling_monthly_cents"] if ceiling
+                 else context["shared"]["n01_planned_monthly_cents"])
+        return monthly(value, spec["start_month"])
+    if formula == "n01_extras":
+        # Zero in stress only because the ceiling already includes these costs.
+        return (lambda year, month: 0) if ceiling else (lambda year, month: None)
+    if formula == "fixed_monthly":
+        unit = components_total(line) if "components" in line else spec["unit_cents"]
+        return monthly(unit * spec["quantity"], spec["start_month"])
+    if formula == "fixed_annual":
+        return annual(spec["unit_cents"] * spec["quantity"], spec["months"], tuple(spec["years"]))
+    if formula == "fixed_one_time":
+        return once(spec["unit_cents"] * spec["quantity"], spec["year"], spec["month"])
+    if formula == "bundle_one_time":
+        return once(components_total(line), spec["year"], spec["month"])
+    if formula == "envelope_monthly":
+        return monthly(envelope(spec["low_cents"], spec["high_cents"], scenario), spec["start_month"])
+    if formula == "meetup":
+        group = envelope(spec["group_low_cents"], spec["group_high_cents"], scenario)
+        return annual(group + spec["attendees"] * context["airfare_cents"], [spec["month"]])
+    if formula == "eval_study":
+        return annual(scaled(units["eval_49_study_cents"], bps), spec["months"])
+    if formula == "gpu_campaign":
+        return annual(scaled(units["gpu_61_campaign_cents"], bps), spec["months"])
+    if formula == "device_minutes":
+        base = (spec["physical_minutes"] * units["physical_minute_cents"] +
+                spec["emulator_minutes"] * units["emulator_minute_cents"])
+        return monthly(scaled(base, bps), spec["start_month"])
+    if formula == "role":
+        rate = rates[spec["wage"]][spec["ratio"]]
+        return monthly(rounded(rate * spec["people"] * spec["weekly_hours"] * 52, MONTHS),
+                       spec["start_month"])
+    if formula == "labor_monthly":
+        return monthly(rates[spec["wage"]][spec["ratio"]] * spec["hours_per_month"], spec["start_month"])
+    if formula == "labor_annual":
+        return annual(rates[spec["wage"]][spec["ratio"]] * spec["hours"], spec["months"])
+    if formula == "labor_one_time":
+        return once(rates[spec["wage"]][spec["ratio"]] * spec["hours"], spec["year"], spec["month"])
+    if formula == "stipends":
+        total = spec["count"] * spec["amount_cents"]
+        by_month = {}
+        for item in spec["installments"]:
+            by_month[item["month"]] = by_month.get(item["month"], 0) + rounded(total * item["share_bps"])
+        return lambda year, month: by_month.get(month, 0)
+    if formula == "payroll":
+        people = context["role_people"]
+        return lambda year, month: (spec["base_cents"] + spec["per_person_cents"] * people(year, month)
+                                    if people(year, month) else 0)
+    if formula == "known_zero":
+        return lambda year, month: 0
+    return lambda year, month: None
+
+
+def schedule(function, one_time):
+    months = [function(1, month) for month in range(1, MONTHS + 1)]
+    values = {"y1_months": months, "y1": complete_sum(months)}
+    for year in (2, 3):
+        values[f"y{year}"] = complete_sum(function(year, month) for month in range(1, MONTHS + 1))
+    values["ongoing"] = 0 if one_time else complete_sum(function(ONGOING, month)
+                                                         for month in range(1, MONTHS + 1))
+    return values
+
+
+def line_class(line, values):
+    if values["y1"] is None or any(values[period] is None for period in PERIODS):
+        return "unknown"
+    if line["price_basis"] == "unknown":
+        return "a"  # Only N01 extras inside the all-in stress ceiling reach this branch.
+    if line["price_basis"] in PRICED_BASES and line["quantity_basis"] == "structural":
+        return "a"
+    return "b"
+
+
+def gross_up(net, host_bps, gift_share_bps, processing):
+    """Smallest integer-cent gross whose host and processing fees still leave `net`."""
+    if net is None:
+        return None
+    average = processing["average_gift_cents"]
+    processing_rate = gift_share_bps * (processing["card_percent_bps"] * average +
+                                        processing["card_fixed_cents"] * 10000)
+    processing_denominator = 10000 * 10000 * average
+
+    def fees(gross):
+        return rounded(gross * host_bps), rounded(gross * processing_rate, processing_denominator)
+
+    combined_denominator = processing_denominator * 10000
+    combined_numerator = host_bps * processing_denominator + processing_rate * 10000
+    require(2 * combined_numerator <= combined_denominator, "fees would consume half of receipts")
+    gross = max(net, net * combined_denominator // (combined_denominator - combined_numerator) - 2)
+    while gross - sum(fees(gross)) < net:
+        gross += 1
+    host_fee, processing_fee = fees(gross)
+    return {"gross": gross, "host_fee": host_fee, "processing": processing_fee}
+
+
+def ohio_fee(plan, contributions):
+    for bracket in plan["ohio_charitable_registration"]["brackets"]:
+        if bracket["contributions_below_cents"] is None or contributions < bracket["contributions_below_cents"]:
+            return bracket["fee_cents"]
+    raise ValueError("unreachable Ohio bracket")
+
+
+def return_form(plan, receipts_so_far, steady=False):
+    irs = plan["irs"]
+    latest = receipts_so_far[-1]
+    if steady:
+        small = latest <= irs["form_990n_three_year_average_max_cents"]
+    elif len(receipts_so_far) == 1:
+        small = latest <= irs["form_990n_first_year_max_cents"]
+    elif len(receipts_so_far) == 2:
+        small = sum(receipts_so_far) <= 2 * irs["form_990n_two_year_average_max_cents"]
+    else:
+        small = sum(receipts_so_far[-3:]) <= 3 * irs["form_990n_three_year_average_max_cents"]
+    if small:
+        return "990-N"
+    return "990-EZ" if latest < irs["form_990ez_gross_receipts_below_cents"] else "990"
+
+
+def preparation_cost(plan, rates, form):
+    preparation = plan["irs"]["return_preparation"]
+    return rates[preparation["wage"]][preparation["ratio"]] * preparation["hours_by_form"][form]
+
+
+def totals(entries):
+    result = {}
+    for label, classes in (("a", {"a"}), ("b", {"a", "b"})):
+        chosen = [entry for entry in entries if entry["class"] in classes]
+        months = [sum(entry["y1_months"][i] for entry in chosen) for i in range(MONTHS)]
+        result[label] = {"y1_months": months, "y1": sum(months)}
+        for period in ("y2", "y3", "ongoing"):
+            result[label][period] = sum(entry[period] for entry in chosen)
+    for kind in ("one_time", "recurring"):
+        chosen = [entry for entry in entries if entry["class"] in {"a", "b"} and entry["kind"] == kind]
+        result[f"b_{kind}"] = {period: sum(entry[period] for entry in chosen) for period in PERIODS}
+    return result
+
+
+def route_line(definition, line_class_name, values):
+    return {"id": definition["id"], "need_ids": definition["need_ids"], "class": line_class_name,
+            "kind": definition["kind"], **values}
+
+
+def evaluate_route(plan, context, tier, scenario, route, entries):
+    tier_info = context["tiers"][tier]
+    shared = context["shared"]
+    processing = plan["processing"]
+    share = tier_info["online_gift_share_bps"]
+    route_info = context["routes"][route]
+    applicable = [entry for entry in entries if entry["routes"] == "all" or route in entry["routes"]]
+    unknown_ids = [entry["id"] for entry in applicable if entry["class"] == "unknown"]
+    base = totals(applicable)
+    irs_out = None
+    extra_lines = []
+    if route_info["kind"] == "independent":
+        definitions = {line["id"]: line for line in plan["route_cost_lines"]}
+        irs = plan["irs"]
+        ohio = route_info["state"] == "OH"
+        rates = context["loaded_rates"]
+        path = EZ_PATH
+        for _ in range(2):
+            fee = shared["legal_paths"][path]["federal_application_fee_cents"]
+            fee_months = [fee if month == irs["federal_application_month"] else 0
+                          for month in range(1, MONTHS + 1)]
+            y1 = base["b"]["y1"] + fee
+            gross1 = gross_up(y1, 0, share, processing)["gross"]
+            form1 = return_form(plan, [gross1])
+            prep2 = preparation_cost(plan, rates, form1)
+            ohio2 = ohio_fee(plan, gross1) if ohio else 0
+            gross2 = gross_up(base["b"]["y2"] + prep2 + ohio2, 0, share, processing)["gross"]
+            form2 = return_form(plan, [gross1, gross2])
+            prep3 = preparation_cost(plan, rates, form2)
+            ohio3 = ohio_fee(plan, gross2) if ohio else 0
+            gross3 = gross_up(base["b"]["y3"] + prep3 + ohio3, 0, share, processing)["gross"]
+            ez_eligible = all(gross <= irs["form_1023_ez_max_projected_gross_receipts_cents"]
+                              for gross in (gross1, gross2, gross3))
+            if path == EZ_PATH and not ez_eligible:
+                path = FULL_PATH
+                continue
+            break
+        form3 = return_form(plan, [gross1, gross2, gross3])
+        steady_extra, steady_form = 0, None
+        for _ in range(len(RETURN_FORMS) + 2):
+            steady_gross = gross_up(base["b"]["ongoing"] + steady_extra, 0, share, processing)["gross"]
+            steady_form = return_form(plan, [steady_gross], steady=True)
+            new_extra = (preparation_cost(plan, rates, steady_form) +
+                         (ohio_fee(plan, steady_gross) if ohio else 0))
+            if new_extra == steady_extra:
+                break
+            steady_extra = new_extra
+        else:
+            raise ValueError(f"{tier}/{scenario}/{route}: ongoing return form did not settle")
+        filing = irs["return_filing_month"]
+        prep_ongoing = preparation_cost(plan, rates, steady_form)
+        extra_lines.append(route_line(definitions["n09_federal_application_fee"], "a", {
+            "y1_months": fee_months, "y1": fee, "y2": 0, "y3": 0, "ongoing": 0}))
+        extra_lines.append(route_line(definitions["n09_irs_return_preparation"], "b", {
+            "y1_months": [0] * MONTHS, "y1": 0, "y2": prep2, "y3": prep3, "ongoing": prep_ongoing}))
+        if ohio:
+            first = plan["ohio_charitable_registration"]
+            extra_lines.append(route_line(definitions["n09_ohio_charitable_registration"], "b", {
+                "y1_months": [0] * MONTHS, "y1": 0, "y2": ohio2, "y3": ohio3,
+                "ongoing": steady_extra - prep_ongoing}))
+            require(first["first_year_month"] >= 1 and first["renewal_month"] == filing,
+                    "Ohio renewal follows the return month")
+        irs_out = {
+            "applies_to_project": True,
+            "federal_application_form": "1023-EZ" if path == EZ_PATH else "1023",
+            "federal_application_fee_cents": fee,
+            "form_1023_ez_eligible_by_receipts": ez_eligible,
+            "annual_return_forms": {"y1": form1, "y2": form2, "y3": form3, "ongoing": steady_form},
+            "return_preparation_cents": {"y2": prep2, "y3": prep3, "ongoing": prep_ongoing},
+        }
+        base = totals(applicable + extra_lines)
+    host_bps = 0 if route_info["kind"] == "independent" else shared["legal_paths"][route]["host_fee_bps"]
+    gross = {period: gross_up(base["b"][period], host_bps, share, processing) for period in PERIODS}
+    if irs_out is not None:
+        require([gross[p]["gross"] for p in ("y1", "y2", "y3")] == [gross1, gross2, gross3],
+                "independent gross must match the IRS iteration")
+    ceiling = {period: 0 for period in PERIODS}
+    profile = shared["scenarios"][scenario]["hosting_profile"]
+    for entry in applicable:
+        if entry["formula"] == "n01_hosting" and profile == "same_scope_ceiling":
+            ceiling = {period: entry[period] for period in PERIODS}
+    contingency = {}
+    for bps in plan["parameters"]["contingency_options_bps"]:
+        option = {}
+        for period in PERIODS:
+            # #20: the all-in N01 ceiling already carries its own contingency.
+            amount = rounded((base["b"][period] - ceiling[period]) * bps)
+            option[period] = {"net": amount, "gross_with_base": gross_up(
+                base["b"][period] + amount, host_bps, share, processing)["gross"]}
+        contingency[str(bps)] = option
+    reserve = {}
+    asset_flags = {}
+    for months in plan["parameters"]["reserve_options_months"]:
+        # A reserve is cash on hand: a stock built once, never a monthly expense.
+        amount = rounded(base["b_recurring"]["ongoing"] * months, MONTHS)
+        reserve[str(months)] = {"net": amount,
+                                "gross_to_raise": gross_up(amount, host_bps, share, processing)["gross"]}
+        asset_flags[str(months)] = {
+            "exceeds_1023_ez_asset_limit": amount > plan["irs"]["form_1023_ez_max_assets_cents"],
+            "reaches_form_990_asset_threshold": amount >= plan["irs"]["form_990ez_assets_below_cents"],
+        }
+    if irs_out is not None:
+        irs_out["reserve_asset_flags"] = asset_flags
+    receipts = [gross[period]["gross"] for period in ("y1", "y2", "y3")]
+    thresholds = {
+        "applies_to_project": route_info["kind"] == "independent",
+        "over_1023_ez_receipts_limit_in_any_year": any(
+            value > plan["irs"]["form_1023_ez_max_projected_gross_receipts_cents"] for value in receipts),
+        "at_or_over_990_receipts_threshold_in_any_year": any(
+            value >= plan["irs"]["form_990ez_gross_receipts_below_cents"] for value in receipts),
+        "return_forms_if_own_receipts": {
+            "y1": return_form(plan, receipts[:1]), "y2": return_form(plan, receipts[:2]),
+            "y3": return_form(plan, receipts), "ongoing": return_form(plan, [gross["ongoing"]["gross"]], True)},
+    }
+    return {
+        "route": route,
+        "fee_legal_path": (route if route_info["kind"] != "independent" else
+                           FULL_PATH if irs_out["federal_application_form"] == "1023" else EZ_PATH),
+        "host_fee_bps": host_bps,
+        "net": base,
+        "complete_total": None if unknown_ids else base["b"],
+        "unknown_line_ids": unknown_ids,
+        "route_lines": extra_lines,
+        "gross": gross,
+        "contingency": contingency,
+        "reserve": reserve,
+        "irs_thresholds": thresholds,
+        "irs": irs_out,
+    }
+
+
+def candidates(plan, register):
+    records = {record["opportunity_id"]: record for record in register["records"]}
+    result = []
+    for candidate in plan["funding_candidates"]:
+        identity = candidate["opportunity_id"]
+        require(identity in records, f"{identity}: not in data/opportunities.json")
+        record = records[identity]
+        disposition = record.get("current_disposition") or ""
+        require(not disposition.startswith("Not Pursuing"), f"{identity}: register says Not Pursuing")
+        result.append({
+            "opportunity_id": identity,
+            "role": candidate["role"],
+            "program_name": record["program_name"],
+            "provider": record["provider"],
+            "support_type": record["support_type"],
+            "currency": record.get("currency"),
+            "verified_deadline": record.get("verified_deadline"),
+            "tiers": candidate["tiers"],
+            "need_ids": candidate["need_ids"],
+            "routes": candidate["routes"],
+            "counted_as_income_or_offset": False,
+        })
+    return result
+
+
+def calculate(plan, shared_document, register):
+    validate(plan)
+    shared = shared_inputs(shared_document)
+    rates = loaded_rates(plan)
+    units = unit_costs(plan)
+    context = {
+        "shared": shared,
+        "loaded_rates": rates,
+        "units": units,
+        "airfare_cents": plan["rates"]["airfare_round_trip_cents"],
+        "tiers": {tier["id"]: tier for tier in plan["tiers"]},
+        "routes": {route["id"]: route for route in plan["routes"]},
+    }
+    tiers_out = []
+    for tier in TIERS:
+        context["role_people"] = role_people(plan, tier)
+        scenarios_out = []
+        for scenario in SCENARIOS:
+            entries = []
+            for line in plan["lines"]:
+                spec = line["tiers"].get(tier)
+                if spec is None:
+                    continue
+                values = schedule(month_function(line, spec, context, scenario),
+                                  line["formula"] in ONE_TIME_FORMULAS)
+                entries.append({
+                    "id": line["id"], "need_ids": line["need_ids"], "formula": line["formula"],
+                    "routes": line["routes"], "class": line_class(line, values),
+                    "kind": "one_time" if line["formula"] in ONE_TIME_FORMULAS else "recurring",
+                    **values,
+                })
+            routes_out = [evaluate_route(plan, context, tier, scenario, route, entries) for route in ROUTES]
+            public_entries = [{key: value for key, value in entry.items() if key != "formula"}
+                              for entry in entries]
+            scenarios_out.append({"scenario": scenario, "lines": public_entries, "routes": routes_out})
+        tiers_out.append({"tier": tier, "headline_route": context["tiers"][tier]["headline_route"],
+                          "scenarios": scenarios_out})
+    return {
+        "currency": "USD",
+        "money_unit": "integer cents",
+        "status": ("Planning only. Totals (a) and (b) are known subtotals; Unknown lines are listed, "
+                   "never counted as zero, so every complete total stays null while any remain."),
+        "shared_inputs": shared,
+        "loaded_hourly_rates_cents": rates,
+        "unit_costs": units,
+        "tiers": tiers_out,
+        "funding_candidates": candidates(plan, register),
+    }
+
+
+def find(calculated, tier, scenario, route=None):
+    tier_out = next(item for item in calculated["tiers"] if item["tier"] == tier)
+    scenario_out = next(item for item in tier_out["scenarios"] if item["scenario"] == scenario)
+    if route is None:
+        return scenario_out
+    return next(item for item in scenario_out["routes"] if item["route"] == route)
+
+
+def csv_text(calculated):
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(CSV_COLUMNS)
+    for tier_out in calculated["tiers"]:
+        for scenario_out in tier_out["scenarios"]:
+            for route in scenario_out["routes"]:
+                net, gross, irs = route["net"], route["gross"], route["irs"] or {}
+                forms = irs.get("annual_return_forms", {})
+                row = [
+                    tier_out["tier"], scenario_out["scenario"], route["route"],
+                    "yes" if route["route"] == tier_out["headline_route"] else "no",
+                    net["a"]["y1"], net["b"]["y1"], net["b_one_time"]["y1"], net["b_recurring"]["y1"],
+                    net["b"]["y2"], net["b"]["y3"], net["b"]["ongoing"], len(route["unknown_line_ids"]),
+                    ";".join(route["unknown_line_ids"]), gross["y1"]["gross"], gross["y1"]["host_fee"],
+                    gross["y1"]["processing"], gross["y2"]["gross"], gross["y3"]["gross"],
+                    gross["ongoing"]["gross"], route["contingency"]["500"]["y1"]["net"],
+                    route["contingency"]["1000"]["y1"]["net"], route["reserve"]["3"]["net"],
+                    route["reserve"]["6"]["net"], irs.get("federal_application_form", ""),
+                    forms.get("y1", ""), forms.get("y2", ""), forms.get("y3", ""), forms.get("ongoing", ""),
+                ]
+                writer.writerow(row)
+    return buffer.getvalue()
+
+
+# ---------------------------------------------------------------- documentation
+
+def usd(cents):
+    return "Unknown" if cents is None else f"${rounded(cents, 100):,}"
+
+
+def cell(value):
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def table(header, rows, align=None):
+    align = align or ["---"] * len(header)
+    lines = ["| " + " | ".join(header) + " |", "| " + " | ".join(align) + " |"]
+    lines += ["| " + " | ".join(cell(value) for value in row) + " |" for row in rows]
+    return "\n".join(lines)
+
+
+def months_text(months):
+    return ", ".join(str(month) for month in months[:-1]) + (" and " if len(months) > 1 else "") + str(months[-1])
+
+
+def timing(line, spec):
+    formula = line["formula"]
+    suffix = " (usage)" if formula in USAGE_FORMULAS else " (range)" if formula in ENVELOPE_FORMULAS else ""
+    if formula in MONTHLY_FORMULAS:
+        return f"Monthly from month {spec['start_month']}{suffix}"
+    if formula == "payroll":
+        return "Monthly while paid roles are active"
+    if formula in {"fixed_annual", "labor_annual", "eval_study", "gpu_campaign"}:
+        years = spec.get("years", [1, 2, 3])
+        count = len(spec["months"])
+        if count == MONTHS:
+            text_value = "Every month"
+        elif count == 1:
+            text_value = f"Yearly, month {spec['months'][0]}"
+        else:
+            label = "Twice a year" if count == 2 else f"{count} times a year"
+            text_value = f"{label}, months {months_text(spec['months'])}"
+        if years != [1, 2, 3]:
+            text_value += f", from Year {years[0]}"
+        return text_value + suffix
+    if formula == "meetup":
+        return f"Yearly, month {spec['month']}{suffix}"
+    if formula == "stipends":
+        return "Yearly, months " + months_text([item["month"] for item in spec["installments"]])
+    if formula in ONE_TIME_FORMULAS:
+        return f"One time, Year {spec['year']} month {spec['month']}"
+    if formula == "known_zero":
+        return "No cash cost"
+    return "Unpriced"
+
+
+def basis_text(line, line_class_name):
+    labels = {"repository_estimate": "repository estimate", "published_price": "published price",
+              "published_benchmark": "published benchmark", "unknown": "Unknown"}
+    if line_class_name == "unknown":
+        return "Unknown"
+    if line["price_basis"] == "unknown":
+        return "(a) inside the stress ceiling"
+    quantity = "" if line["quantity_basis"] == "structural" else ", assumed quantity"
+    return f"({line_class_name}) {labels[line['price_basis']]}{quantity}"
+
+
+def routes_text(routes, labels):
+    return "All" if routes == "all" else ", ".join(labels[route] for route in routes)
+
+
+def summary_block(plan, calculated):
+    labels = {route["id"]: route["short_label"] for route in plan["routes"]}
+    scenario = plan["parameters"]["headline_scenario"]
+    rows = []
+    for tier in plan["tiers"]:
+        headline = find(calculated, tier["id"], scenario, tier["headline_route"])
+        host_nets = {find(calculated, tier["id"], scenario, route)["net"]["b"]["y1"] for route in HOST_ROUTES}
+        route_label = ("any fiscal host" if tier["headline_route"] in HOST_ROUTES and len(host_nets) == 1
+                       else labels[tier["headline_route"]].lower())
+        gross = " · ".join(f"{labels[route]} {usd(find(calculated, tier['id'], scenario, route)['gross']['y1']['gross'])}"
+                           for route in ROUTES)
+        rows.append([f"**{tier['title']}**", tier["covers"],
+                     f"{usd(headline['net']['b']['y1'])} ({route_label})",
+                     usd(headline["net"]["b"]["ongoing"]), gross, tier["biggest_unknowns"]])
+    return table(["Tier", "What it covers", "Year 1 cash (net)", "Ongoing yearly cost",
+                  "Gross funding needed in Year 1, by route", "Biggest unknowns"], rows,
+                 ["---", "---", "---:", "---:", "---", "---"])
+
+
+def tier_block(plan, calculated, tier_id):
+    lines_by_id = {line["id"]: line for line in plan["lines"]}
+    route_defs = {line["id"]: line for line in plan["route_cost_lines"]}
+    labels = {route["id"]: route["short_label"] for route in plan["routes"]}
+    tier = next(item for item in plan["tiers"] if item["id"] == tier_id)
+    scenario = plan["parameters"]["headline_scenario"]
+    headline_route = tier["headline_route"]
+    expected = find(calculated, tier_id, scenario)
+    headline = find(calculated, tier_id, scenario, headline_route)
+    route_name = ("any fiscal host (OSC, SFC or SPI; the net is the same)" if headline_route in HOST_ROUTES
+                  else next(route["label"] for route in plan["routes"] if route["id"] == headline_route))
+    out = []
+
+    rows = []
+    for entry in expected["lines"]:
+        line = lines_by_id[entry["id"]]
+        rows.append([line["title"], ", ".join(entry["need_ids"]), timing(line, line["tiers"][tier_id]),
+                     usd(entry["y1"]), usd(entry["y2"]), usd(entry["y3"]), usd(entry["ongoing"]),
+                     basis_text(line, entry["class"]), routes_text(entry["routes"], labels)])
+    own = find(calculated, tier_id, scenario, "independent_oh")
+    for entry in own["route_lines"]:
+        definition = route_defs[entry["id"]]
+        when = ("One time, Year 1 month " + str(plan["irs"]["federal_application_month"])
+                if entry["kind"] == "one_time" else
+                f"Yearly from Year 2, month {plan['irs']['return_filing_month']}")
+        basis = {"n09_federal_application_fee": "published fee; form follows receipts",
+                 "n09_irs_return_preparation": "published benchmark; form follows receipts",
+                 "n09_ohio_charitable_registration": "published fee; bracket follows receipts"}[entry["id"]]
+        rows.append([definition["title"] + " (Ohio values shown)", ", ".join(entry["need_ids"]), when,
+                     usd(entry["y1"]), usd(entry["y2"]), usd(entry["y3"]), usd(entry["ongoing"]),
+                     f"({entry['class']}) {basis}", routes_text(definition["routes"], labels)])
+    out.append("#### Cost lines\n")
+    out.append(f"Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says "
+               f"which legal routes carry a line.\n")
+    out.append(table(["Line", "Need", "When", "Year 1", "Year 2", "Year 3", "Ongoing/yr", "Basis", "Routes"],
+                     rows, ["---", "---", "---", "---:", "---:", "---:", "---:", "---", "---"]))
+
+    net = headline["net"]
+    month_header = ["Net cash, " + labels[headline_route]] + [f"M{month}" for month in range(1, MONTHS + 1)] + ["Year 1"]
+    one_time_months = [sum(entry["y1_months"][i] for entry in expected["lines"]
+                           if entry["class"] in {"a", "b"} and entry["kind"] == "one_time" and
+                           (entry["routes"] == "all" or headline_route in entry["routes"]))
+                       for i in range(MONTHS)]
+    for entry in headline["route_lines"]:
+        if entry["kind"] == "one_time":
+            one_time_months = [a + b for a, b in zip(one_time_months, entry["y1_months"])]
+    recurring_months = [total - once for total, once in zip(net["b"]["y1_months"], one_time_months)]
+    month_rows = [
+        ["Recurring (b)"] + [usd(value) for value in recurring_months] + [usd(sum(recurring_months))],
+        ["One-time (b)"] + [usd(value) for value in one_time_months] + [usd(sum(one_time_months))],
+        ["**Total (b)**"] + [usd(value) for value in net["b"]["y1_months"]] + [usd(net["b"]["y1"])],
+        ["Of which (a)"] + [usd(value) for value in net["a"]["y1_months"]] + [usd(net["a"]["y1"])],
+    ]
+    out.append(f"\n#### Year 1 by month\n\nExpected scenario under {route_name}.\n")
+    out.append(table(month_header, month_rows, ["---"] + ["---:"] * (MONTHS + 1)))
+
+    scenario_rows = []
+    for name in SCENARIOS:
+        item = find(calculated, tier_id, name, headline_route)["net"]
+        scenario_rows.append([name.capitalize(), usd(item["a"]["y1"]), usd(item["b"]["y1"]),
+                              usd(item["b_one_time"]["y1"]), usd(item["b"]["y2"]), usd(item["b"]["y3"]),
+                              usd(item["b"]["ongoing"])])
+    out.append(f"\n#### Totals (a), (b) and (c)\n\nNet cash under {route_name}. (a) is lines with a real price "
+               "or existing estimate; (b) adds planning assumptions.\n")
+    out.append(table(["Scenario", "(a) Year 1", "(b) Year 1", "of which one-time", "(b) Year 2", "(b) Year 3",
+                      "(b) Ongoing/yr"], scenario_rows, ["---"] + ["---:"] * 6))
+    unknown_titles = []
+    for entry in expected["lines"]:
+        if any(entry["id"] in route["unknown_line_ids"] for route in expected["routes"]):
+            line = lines_by_id[entry["id"]]
+            where = "" if entry["routes"] == "all" else f" ({routes_text(entry['routes'], labels)} only)"
+            unknown_titles.append(line["title"] + where)
+    out.append("\n**(c) Unknown, never counted as zero:** " + "; ".join(unknown_titles) + ".")
+
+    gross_rows = []
+    for route in ROUTES:
+        item = find(calculated, tier_id, scenario, route)
+        gross = item["gross"]
+        gross_rows.append([labels[route], usd(item["net"]["b"]["y1"]), usd(gross["y1"]["host_fee"]),
+                           usd(gross["y1"]["processing"]), f"**{usd(gross['y1']['gross'])}**",
+                           usd(gross["y2"]["gross"]), usd(gross["y3"]["gross"]), usd(gross["ongoing"]["gross"]),
+                           str(len(item["unknown_line_ids"]))])
+    out.append("\n#### Gross funding needed by route\n\nExpected scenario. Gross is the smallest amount "
+               "that still covers net cash (b) after the host fee and payment processing. It excludes "
+               "Unknown lines, so it is a floor.\n")
+    out.append(table(["Route", "Net Year 1 (b)", "Host fee", "Processing", "Gross Year 1", "Gross Year 2",
+                      "Gross Year 3", "Gross ongoing/yr", "Unknown lines"], gross_rows,
+                     ["---"] + ["---:"] * 8))
+
+    irs_rows = []
+    for route in INDEPENDENT_ROUTES:
+        irs = find(calculated, tier_id, scenario, route)["irs"]
+        gross = find(calculated, tier_id, scenario, route)["gross"]
+        forms = irs["annual_return_forms"]
+        irs_rows.append([labels[route], f"Form {irs['federal_application_form']} "
+                         f"({usd(irs['federal_application_fee_cents'])})",
+                         " / ".join(usd(gross[p]["gross"]) for p in ("y1", "y2", "y3")),
+                         forms["y1"], forms["y2"], forms["y3"], forms["ongoing"]])
+    out.append("\n#### IRS thresholds\n\nThese bind only if we form our own nonprofit; under a host, the host "
+               "files and our receipts count toward its totals.\n")
+    out.append(table(["Route", "Exemption application", "Gross receipts Y1 / Y2 / Y3",
+                      "Return for Y1", "Return for Y2", "Return for Y3", "Ongoing return"], irs_rows))
+    flags = find(calculated, tier_id, scenario, headline_route)["irs_thresholds"]
+    crossed = []
+    if flags["over_1023_ez_receipts_limit_in_any_year"]:
+        crossed.append("the Form 1023-EZ USD 50,000 receipts limit")
+    if flags["at_or_over_990_receipts_threshold_in_any_year"]:
+        crossed.append("the USD 200,000 line that requires the full Form 990")
+    out.append("\nIf the headline route's gross were our own nonprofit's receipts, they would cross "
+               + (" and ".join(crossed) if crossed else "neither the 1023-EZ limit nor the Form 990 line") + ".")
+
+    role_rows = []
+    rates = calculated["loaded_hourly_rates_cents"]
+    wages = {wage["id"]: wage for wage in plan["rates"]["wages"]}
+    for entry in expected["lines"]:
+        line = lines_by_id[entry["id"]]
+        spec = line["tiers"][tier_id]
+        if line["formula"] == "role":
+            wage = wages[spec["wage"]]
+            role_rows.append([line["title"], ", ".join(line["need_ids"]),
+                              f"{spec['people']} × {spec['weekly_hours']} h/week from month {spec['start_month']}",
+                              f"{wage['occupation']}: ${wage['median_hourly_cents'] / 100:,.2f}",
+                              spec["ratio"].replace("_", "-"),
+                              f"${rates[spec['wage']][spec['ratio']] / 100:,.2f}", usd(entry["y1"]),
+                              usd(entry["ongoing"])])
+        elif line["formula"] == "stipends":
+            role_rows.append([line["title"], ", ".join(line["need_ids"]),
+                              f"{spec['count']} stipends a year", f"GSoC medium base ${spec['amount_cents'] / 100:,.0f}",
+                              "not wages", "fixed amount", usd(entry["y1"]), usd(entry["ongoing"])])
+    if role_rows:
+        out.append("\n#### Paid roles\n\nRoles only: every role is unfilled, with no names and no commitments. "
+                   "The loaded rate is the BLS median wage times the BLS employer-cost ratio for the schedule.\n")
+        out.append(table(["Role", "Need", "Hours", "Median wage (BLS, May 2025)", "Cost ratio",
+                          "Loaded rate", "Year 1", "Ongoing/yr"], role_rows,
+                         ["---", "---", "---", "---", "---", "---:", "---:", "---:"]))
+
+    option_rows = []
+    for route in ROUTES:
+        item = find(calculated, tier_id, scenario, route)
+        cells = [labels[route]]
+        for bps in plan["parameters"]["contingency_options_bps"]:
+            option = item["contingency"][str(bps)]["y1"]
+            extra_gross = option["gross_with_base"] - item["gross"]["y1"]["gross"]
+            cells.append(f"{usd(option['net'])} ({usd(extra_gross)} gross)")
+        for months in plan["parameters"]["reserve_options_months"]:
+            option = item["reserve"][str(months)]
+            cells.append(f"{usd(option['net'])} ({usd(option['gross_to_raise'])} gross)")
+        option_rows.append(cells)
+    header = (["Route"] + [f"{bps / 100:g}% contingency, Year 1" for bps in plan["parameters"]["contingency_options_bps"]]
+              + [f"{months}-month reserve, cash on hand" for months in plan["parameters"]["reserve_options_months"]])
+    out.append("\n#### Reserve and contingency options\n\nChoices for the team, not adopted. Each cell shows the "
+               "amount and, in brackets, the extra gross funding needed to raise it on that route. Contingency is "
+               "an allowance on (b), excluding the N01 ceiling in stress. A reserve is a cash stock built once from "
+               "ongoing recurring cost; it is never added to the monthly or yearly totals.\n")
+    out.append(table(header, option_rows, ["---"] + ["---:"] * (len(header) - 1)))
+
+    for role, title, note in (("cash", "Candidate funding sources",
+                               "Candidates from `data/opportunities.json`, not income."),
+                              ("could_lower", "Could lower cash needs if awarded",
+                               "Credits, waivers, donated tools and services. Never subtracted from any total.")):
+        rows = []
+        for candidate in calculated["funding_candidates"]:
+            if candidate["role"] != role or tier_id not in candidate["tiers"]:
+                continue
+            gates = next(item["route_and_gates"] for item in plan["funding_candidates"]
+                         if item["opportunity_id"] == candidate["opportunity_id"])
+            rows.append([f"{candidate['program_name']} — {candidate['provider']}", candidate["support_type"],
+                         candidate["currency"] or "not stated", ", ".join(candidate["need_ids"]),
+                         routes_text(candidate["routes"], labels), gates])
+        if rows:
+            out.append(f"\n#### {title}\n\n{note}\n")
+            out.append(table(["Source", "Type", "Currency", "Need", "Routes", "Route and gates"], rows))
+    return "\n".join(out)
+
+
+def rechecks_block(plan):
+    rows = [[item["item"], item["recorded"], item["current"], "Yes" if item["changed"] else "No",
+             ", ".join(item["source_refs"])] for item in plan["price_rechecks"]]
+    return table(["Item", "Recorded in the repositories", "Checked 2026-12-01", "Changed", "Sources"], rows)
+
+
+def sources_block(plan):
+    rows = [[source["id"], source["publisher"], f"[link]({source['url']})", source["checked_on"],
+             source["evidence_class"], source["finding"]] for source in plan["sources"]]
+    return table(["ID", "Publisher", "Link", "Checked", "Evidence", "What it supports"], rows)
+
+
+def doc_blocks(plan, calculated):
+    blocks = {"summary": summary_block(plan, calculated), "rechecks": rechecks_block(plan),
+              "sources": sources_block(plan)}
+    for tier in TIERS:
+        blocks[f"tier:{tier}"] = tier_block(plan, calculated, tier)
+    return blocks
+
+
+def apply_blocks(document_text, blocks):
+    found = [match.group(1) for match in BLOCK.finditer(document_text)]
+    require(sorted(found) == sorted(blocks), f"documentation markers must be exactly {sorted(blocks)}")
+    return BLOCK.sub(lambda match: (f"<!-- generated:{match.group(1)}:start -->\n"
+                                    f"{blocks[match.group(1)]}\n"
+                                    f"<!-- generated:{match.group(1)}:end -->"), document_text)
+
+
+# ---------------------------------------------------------------- output
+
+def dumps(value, indent=0):
+    """Indented JSON with short scalar arrays on one line for reviewable diffs."""
+    pad = " " * indent
+    if isinstance(value, dict):
+        if not value:
+            return "{}"
+        if all(not isinstance(item, (dict, list)) for item in value.values()):
+            inline = "{" + ", ".join(f"{json.dumps(key, ensure_ascii=False)}: {json.dumps(item, ensure_ascii=False)}"
+                                     for key, item in value.items()) + "}"
+            if len(inline) <= 120:
+                return inline
+        items = [f"{pad}  {json.dumps(key, ensure_ascii=False)}: {dumps(item, indent + 2)}"
+                 for key, item in value.items()]
+        return "{\n" + ",\n".join(items) + f"\n{pad}}}"
+    if isinstance(value, list):
+        if not value:
+            return "[]"
+        if all(not isinstance(item, (dict, list)) for item in value):
+            return "[" + ", ".join(json.dumps(item, ensure_ascii=False) for item in value) + "]"
+        return "[\n" + ",\n".join(f"{pad}  {dumps(item, indent + 2)}" for item in value) + f"\n{pad}]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--shared", type=Path, default=DEFAULT_SHARED)
+    parser.add_argument("--register", type=Path, default=DEFAULT_REGISTER)
+    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--doc", type=Path, default=DEFAULT_DOC)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="verify the committed JSON, CSV and doc tables")
+    mode.add_argument("--write", action="store_true",
+                      help="replace only calculated outputs, the CSV and generated doc tables")
+    args = parser.parse_args(argv)
+    try:
+        plan = load_json(args.input)
+        calculated = calculate(plan, load_json(args.shared, integers_only=False),
+                               load_json(args.register, integers_only=False))
+        summary = csv_text(calculated)
+        blocks = doc_blocks(plan, calculated)
+        document_text = args.doc.read_text(encoding="utf-8")
+        if args.check:
+            require(json.dumps(plan.get("calculated"), sort_keys=True) == json.dumps(calculated, sort_keys=True),
+                    "calculated plan is stale or has wrong value types; recalculate with --write")
+            require(args.csv.read_text(encoding="utf-8") == summary, "summary CSV is stale; rerun --write")
+            require(apply_blocks(document_text, blocks) == document_text,
+                    "generated documentation tables are stale; rerun --write")
+            print(f"PASS: {len(TIERS)} tiers × {len(SCENARIOS)} scenarios × {len(ROUTES)} routes; "
+                  "integer-cent JSON, CSV and documentation tables reproduced")
+        elif args.write:
+            plan["calculated"] = calculated
+            args.input.write_text(dumps(plan) + "\n", encoding="utf-8")
+            args.csv.write_text(summary, encoding="utf-8")
+            args.doc.write_text(apply_blocks(document_text, blocks), encoding="utf-8")
+        else:
+            print(summary, end="")
+    except (OSError, ValueError, KeyError, TypeError, StopIteration) as error:
+        print(f"ERROR: {type(error).__name__}: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

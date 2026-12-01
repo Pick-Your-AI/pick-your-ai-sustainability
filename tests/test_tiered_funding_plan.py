@@ -1,0 +1,407 @@
+"""Independent arithmetic and failure controls for the three-year tiered funding plan."""
+
+import contextlib
+import copy
+import importlib.util
+import io
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("tiered_funding_plan", ROOT / "scripts/tiered_funding_plan.py")
+PLAN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(PLAN)
+PLAN_PATH = ROOT / "data/budget/tiered-funding-plan.json"
+SHARED_PATH = ROOT / "data/budget/operating-budget.json"
+REGISTER_PATH = ROOT / "data/opportunities.json"
+CSV_PATH = ROOT / "data/budget/tiered-funding-plan-summary.csv"
+DOC_PATH = ROOT / "docs/funding/tiered-funding-plan.md"
+
+
+def rounded(numerator, denominator=10000):
+    return (2 * numerator + denominator) // (2 * denominator)
+
+
+class TieredFundingPlanTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.shared = PLAN.load_json(SHARED_PATH, integers_only=False)
+        cls.register = PLAN.load_json(REGISTER_PATH, integers_only=False)
+        cls.committed = PLAN.load_json(PLAN_PATH)
+        cls.result = PLAN.calculate(copy.deepcopy(cls.committed), cls.shared, cls.register)
+
+    def setUp(self):
+        self.plan = copy.deepcopy(self.committed)
+
+    def calculate(self, plan=None, shared=None):
+        return PLAN.calculate(plan if plan is not None else self.plan,
+                              shared if shared is not None else self.shared, self.register)
+
+    def line(self, line_id, plan=None):
+        return next(line for line in (plan or self.plan)["lines"] if line["id"] == line_id)
+
+    def entry(self, result, tier, scenario, line_id):
+        return next(item for item in PLAN.find(result, tier, scenario)["lines"] if item["id"] == line_id)
+
+    def routes(self, result=None):
+        for tier in PLAN.TIERS:
+            for scenario in PLAN.SCENARIOS:
+                for route in PLAN.ROUTES:
+                    yield tier, scenario, route, PLAN.find(result or self.result, tier, scenario, route)
+
+    def assertRejected(self, plan, fragment):
+        with self.assertRaises(ValueError) as caught:
+            self.calculate(plan)
+        self.assertIn(fragment, str(caught.exception))
+
+    def test_committed_outputs_reproduce_without_mutating_inputs(self):
+        original = copy.deepcopy(self.plan)
+        result = self.calculate()
+        self.assertEqual(self.plan, original)
+        self.assertEqual(json.dumps(result, sort_keys=True),
+                         json.dumps(self.committed["calculated"], sort_keys=True))
+        self.assertEqual(len(result["tiers"]), 5)
+        for tier in result["tiers"]:
+            self.assertEqual([item["scenario"] for item in tier["scenarios"]], list(PLAN.SCENARIOS))
+            for scenario in tier["scenarios"]:
+                self.assertEqual([item["route"] for item in scenario["routes"]], list(PLAN.ROUTES))
+                for route in scenario["routes"]:
+                    self.assertEqual(len(route["net"]["b"]["y1_months"]), 12)
+
+    def test_check_mode_reproduces_json_csv_and_doc_tables(self):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            self.assertEqual(PLAN.main(["--check"]), 0, stderr.getvalue())
+        self.assertEqual(CSV_PATH.read_text(encoding="utf-8"), PLAN.csv_text(self.result))
+        document = DOC_PATH.read_text(encoding="utf-8")
+        self.assertEqual(PLAN.apply_blocks(document, PLAN.doc_blocks(self.plan, self.result)), document)
+
+    def test_write_is_idempotent_and_never_touches_the_accepted_20_files(self):
+        protected = {path: path.read_bytes() for path in (
+            SHARED_PATH, ROOT / "scripts/operating_budget.py", ROOT / "docs/funding/operating-budget.md")}
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            for source in (PLAN_PATH, CSV_PATH, DOC_PATH):
+                shutil.copy(source, temp / source.name)
+            arguments = ["--write", "--input", str(temp / PLAN_PATH.name), "--csv", str(temp / CSV_PATH.name),
+                         "--doc", str(temp / DOC_PATH.name)]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(PLAN.main(arguments), 0)
+            for source in (PLAN_PATH, CSV_PATH, DOC_PATH):
+                self.assertEqual((temp / source.name).read_bytes(), source.read_bytes(), source.name)
+        for path, content in protected.items():
+            self.assertEqual(path.read_bytes(), content, path.name)
+
+    def test_check_mode_rejects_stale_outputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            stale = copy.deepcopy(self.committed)
+            stale["calculated"]["tiers"][1]["scenarios"][1]["routes"][1]["gross"]["y1"]["gross"] += 1
+            (temp / "plan.json").write_text(json.dumps(stale), encoding="utf-8")
+            stderr = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+                self.assertEqual(PLAN.main(["--check", "--input", str(temp / "plan.json")]), 1)
+            self.assertIn("stale", stderr.getvalue())
+
+    def test_shared_hosting_and_route_fees_are_read_not_copied(self):
+        inputs = {key: value for key, value in self.plan.items() if key not in {"calculated", "sources"}}
+        flat = json.dumps(inputs)
+        for key in ("host_fee_bps", "federal_application_fee_cents", "vm_unit_monthly_cents",
+                    "same_scope_ceiling_monthly_cents", "workload_multiplier_bps"):
+            self.assertNotIn(key, flat)
+        hosting = self.shared["hosting"]
+        vm = hosting["vm_count"] * hosting["vm_unit_monthly_cents"]
+        planned = (vm + hosting["database_count"] * hosting["database_unit_monthly_cents"] +
+                   rounded(vm * hosting["backup_bps_of_vm_cost"]) + hosting["export_monthly_cents"])
+        self.assertEqual(planned, 11270)
+        self.assertEqual(self.result["shared_inputs"]["n01_planned_monthly_cents"], planned)
+        changed = copy.deepcopy(self.shared)
+        changed["hosting"]["vm_unit_monthly_cents"] = 2500
+        next(path for path in changed["legal_paths"] if path["id"] == "osc")["host_fee_bps"] = 1200
+        result = self.calculate(shared=changed)
+        self.assertEqual(self.entry(result, "light", "expected", "n01_leaderboard_hosting")["y1_months"][0],
+                         5000 + 3030 + 1500 + 2000)
+        self.assertEqual(PLAN.find(result, "light", "expected", "osc")["host_fee_bps"], 1200)
+
+    def test_ceiling_replaces_the_allocation_and_is_never_added(self):
+        for tier in ("light", "moderate", "substantial", "full"):
+            for scenario in ("lean", "expected"):
+                hosting = self.entry(self.result, tier, scenario, "n01_leaderboard_hosting")
+                extras = self.entry(self.result, tier, scenario, "n01_hosting_extras")
+                self.assertEqual(hosting["y1_months"], [11270] * 12)
+                self.assertEqual(extras["y1_months"], [None] * 12)
+                self.assertEqual(extras["class"], "unknown")
+            hosting = self.entry(self.result, tier, "stress", "n01_leaderboard_hosting")
+            extras = self.entry(self.result, tier, "stress", "n01_hosting_extras")
+            self.assertEqual(hosting["y1_months"], [20000] * 12)
+            self.assertEqual(extras["y1_months"], [0] * 12)
+            self.assertNotIn(11270 + 20000, hosting["y1_months"])
+        duplicate = copy.deepcopy(self.plan)
+        clone = copy.deepcopy(self.line("n01_leaderboard_hosting", duplicate))
+        clone["id"] = "n01_second_hosting"
+        duplicate["lines"].append(clone)
+        self.assertRejected(duplicate, "N01 hosting is priced exactly once")
+
+    def test_contingency_excludes_the_stress_ceiling(self):
+        route = PLAN.find(self.result, "light", "stress", "osc")
+        hosting = self.entry(self.result, "light", "stress", "n01_leaderboard_hosting")
+        for period in PLAN.PERIODS:
+            base = route["net"]["b"][period] - hosting[period]
+            self.assertEqual(route["contingency"]["1000"][period]["net"], rounded(base * 1000))
+
+    def test_unknown_lines_stay_null_and_are_never_counted_as_zero(self):
+        for _, _, _, route in self.routes():
+            self.assertTrue(route["unknown_line_ids"])
+            self.assertIn("n09_purchase_taxes", route["unknown_line_ids"])
+            self.assertIsNone(route["complete_total"])
+        taxes = self.entry(self.result, "bootstrap", "expected", "n09_purchase_taxes")
+        self.assertEqual(taxes["y1_months"], [None] * 12)
+        for period in PLAN.PERIODS:
+            self.assertIsNone(taxes[period])
+        plan = copy.deepcopy(self.plan)
+        domain = self.line("n02_domain_renewal", plan)
+        domain.update(formula="unknown", price_basis="unknown", unknown_reason="Actual registrar invoice pending")
+        domain["tiers"] = {tier: {} for tier in domain["tiers"]}
+        result = self.calculate(plan)
+        before = PLAN.find(self.result, "bootstrap", "expected", "community")
+        after = PLAN.find(result, "bootstrap", "expected", "community")
+        self.assertIn("n02_domain_renewal", after["unknown_line_ids"])
+        self.assertEqual(before["net"]["b"]["y1"] - after["net"]["b"]["y1"], 15999)
+        self.assertIsNone(self.entry(result, "bootstrap", "expected", "n02_domain_renewal")["y1"])
+
+    def test_host_included_accounting_is_never_charged_twice(self):
+        for tier in ("light", "moderate", "substantial", "full"):
+            hosts = {route: PLAN.find(self.result, tier, "expected", route)["net"]["b"]["ongoing"]
+                     for route in PLAN.HOST_ROUTES}
+            self.assertEqual(len(set(hosts.values())), 1, tier)
+            for line_id in PLAN.HOST_INCLUDED_LINES:
+                line = self.line(line_id)
+                self.assertFalse(set(line["routes"]) & set(PLAN.HOST_ROUTES))
+        light = PLAN.find(self.result, "light", "expected", "community")["net"]["b"]["ongoing"]
+        light_host = PLAN.find(self.result, "light", "expected", "osc")["net"]["b"]["ongoing"]
+        self.assertEqual(light - light_host, 12 * 3800)
+        plan = copy.deepcopy(self.plan)
+        self.line("n09_bookkeeping_software", plan)["routes"].append("spi")
+        self.assertRejected(plan, "a host fee already includes ordinary accounting")
+
+    def test_route_variants_are_exclusive(self):
+        oh_only = {"n09_state_formation_oh"}
+        nv_only = {"n09_state_formation_nv", "n09_nv_annual_list", "n09_nv_charitable_registration"}
+        hosts_only = {"n09_sponsor_agreement_review", "n09_outgoing_payment_costs"}
+        own_only = {"n09_formation_legal_review", "n09_insurance_general_liability",
+                    "n09_insurance_directors_officers", "n09_registered_agent", "n09_payroll_service_independent"}
+        for line_id in oh_only:
+            self.assertEqual(self.line(line_id)["routes"], ["independent_oh"])
+        for line_id in nv_only:
+            self.assertEqual(self.line(line_id)["routes"], ["independent_nv"])
+        for line_id in hosts_only:
+            self.assertEqual(set(self.line(line_id)["routes"]), set(PLAN.HOST_ROUTES))
+        for line_id in own_only:
+            self.assertEqual(set(self.line(line_id)["routes"]), set(PLAN.INDEPENDENT_ROUTES))
+        for _, _, route_id, route in self.routes():
+            route_lines = {line["id"] for line in route["route_lines"]}
+            if route_id in PLAN.INDEPENDENT_ROUTES:
+                self.assertIn("n09_federal_application_fee", route_lines)
+                self.assertEqual("n09_ohio_charitable_registration" in route_lines, route_id == "independent_oh")
+            else:
+                self.assertFalse(route_lines)
+                self.assertIsNone(route["irs"])
+
+    def test_net_totals_are_exact_sums_with_no_reserve_or_contingency_added(self):
+        for tier, scenario, route_id, route in self.routes():
+            known = [item for item in PLAN.find(self.result, tier, scenario)["lines"]
+                     if item["class"] != "unknown" and (item["routes"] == "all" or route_id in item["routes"])]
+            known += route["route_lines"]
+            for period in ("y1", "y2", "y3", "ongoing"):
+                self.assertEqual(route["net"]["b"][period], sum(item[period] for item in known))
+            self.assertEqual(route["net"]["b"]["y1_months"],
+                             [sum(item["y1_months"][i] for item in known) for i in range(12)])
+            priced = [item for item in known if item["class"] == "a"]
+            self.assertEqual(route["net"]["a"]["y1"], sum(item["y1"] for item in priced))
+
+    def test_reserve_is_cash_on_hand_built_from_ongoing_recurring_cost(self):
+        for _, _, _, route in self.routes():
+            ongoing = route["net"]["b_recurring"]["ongoing"]
+            self.assertEqual(route["net"]["b_one_time"]["ongoing"], 0)
+            for months in ("3", "6"):
+                self.assertEqual(route["reserve"][months]["net"], rounded(ongoing * int(months), 12))
+                self.assertGreaterEqual(route["reserve"][months]["gross_to_raise"], route["reserve"][months]["net"])
+
+    def test_gross_up_is_the_smallest_amount_that_covers_net_need(self):
+        processing = self.plan["processing"]
+        self.assertEqual(PLAN.gross_up(100000, 1000, 0, processing),
+                         {"gross": 111111, "host_fee": 11111, "processing": 0})
+        self.assertEqual(PLAN.gross_up(0, 1000, 10000, processing)["gross"], 0)
+
+        def fees(gross, host_bps, share):
+            average = processing["average_gift_cents"]
+            rate = share * (processing["card_percent_bps"] * average + processing["card_fixed_cents"] * 10000)
+            return rounded(gross * host_bps) + rounded(gross * rate, 10000 * 10000 * average)
+
+        for net in list(range(1, 400, 7)) + [99999, 100000, 2500000, 85000003]:
+            for host_bps in (0, 500, 1000):
+                for share in (0, 2000, 10000):
+                    result = PLAN.gross_up(net, host_bps, share, processing)
+                    gross = result["gross"]
+                    self.assertGreaterEqual(gross - fees(gross, host_bps, share), net)
+                    self.assertTrue(all(candidate - fees(candidate, host_bps, share) < net
+                                        for candidate in range(max(0, gross - 25), gross)))
+        tiers = {tier["id"]: tier["online_gift_share_bps"] for tier in self.plan["tiers"]}
+        for tier, _, route_id, route in self.routes():
+            for period in PLAN.PERIODS:
+                gross = route["gross"][period]
+                self.assertEqual(gross["host_fee"] + gross["processing"],
+                                 fees(gross["gross"], route["host_fee_bps"], tiers[tier]))
+                self.assertGreaterEqual(gross["gross"] - gross["host_fee"] - gross["processing"],
+                                        route["net"]["b"][period])
+            expected_bps = 0 if route_id in PLAN.INDEPENDENT_ROUTES or route_id == "community" else \
+                next(path for path in self.shared["legal_paths"] if path["id"] == route_id)["host_fee_bps"]
+            self.assertEqual(route["host_fee_bps"], expected_bps)
+
+    def test_fee_base_caveats_are_kept(self):
+        paths = self.result["shared_inputs"]["legal_paths"]
+        self.assertIn("ExhibitA", paths["osc"]["host_fee_basis"])
+        self.assertIn("gross revenue", paths["sfc"]["host_fee_basis"])
+        gates = {route["id"]: route["gate"] for route in self.plan["routes"]}
+        self.assertIn("Exhibit A", gates["osc"])
+        self.assertIn("gross revenue", gates["sfc"])
+        document = DOC_PATH.read_text(encoding="utf-8")
+        self.assertIn("Exhibit A", document)
+        self.assertIn("project gross revenue", document)
+
+    def test_irs_forms_follow_receipts(self):
+        for tier in ("bootstrap", "light"):
+            for route in PLAN.INDEPENDENT_ROUTES:
+                irs = PLAN.find(self.result, tier, "expected", route)["irs"]
+                self.assertEqual((irs["federal_application_form"], irs["federal_application_fee_cents"]),
+                                 ("1023-EZ", 27500))
+                self.assertEqual(set(irs["annual_return_forms"].values()), {"990-N"})
+        for tier in ("moderate", "substantial", "full"):
+            for route in PLAN.INDEPENDENT_ROUTES:
+                result = PLAN.find(self.result, tier, "expected", route)
+                self.assertEqual(result["irs"]["federal_application_form"], "1023")
+                self.assertEqual(result["irs"]["federal_application_fee_cents"], 60000)
+                self.assertFalse(result["irs"]["form_1023_ez_eligible_by_receipts"])
+                self.assertTrue(result["irs_thresholds"]["over_1023_ez_receipts_limit_in_any_year"])
+                preparation = next(line for line in result["route_lines"] if line["id"] == "n09_irs_return_preparation")
+                self.assertEqual(preparation["y1"], 0)
+        plan = self.plan
+        self.assertEqual(PLAN.return_form(plan, [7500000]), "990-N")
+        self.assertEqual(PLAN.return_form(plan, [7500001]), "990-EZ")
+        self.assertEqual(PLAN.return_form(plan, [19999999]), "990-EZ")
+        self.assertEqual(PLAN.return_form(plan, [20000000]), "990")
+        self.assertEqual(PLAN.return_form(plan, [6000000, 6000000]), "990-N")
+        self.assertEqual(PLAN.return_form(plan, [6000000, 6000001]), "990-EZ")
+        self.assertEqual(PLAN.return_form(plan, [5000000, 5000000, 5000000]), "990-N")
+        self.assertEqual(PLAN.return_form(plan, [5000000, 5000000, 5000001]), "990-EZ")
+        self.assertEqual(PLAN.return_form(plan, [5000000], steady=True), "990-N")
+        self.assertEqual(PLAN.return_form(plan, [5000001], steady=True), "990-EZ")
+        self.assertEqual([PLAN.ohio_fee(plan, value) for value in (499999, 500000, 2499999, 2500000, 4999999,
+                                                                   5000000)], [0, 5000, 5000, 10000, 10000, 20000])
+
+    def test_one_time_costs_land_once_and_stay_out_of_ongoing(self):
+        play = self.entry(self.result, "light", "expected", "n05_google_play_registration")
+        self.assertEqual(play["y1_months"], [2500] + [0] * 11)
+        self.assertEqual((play["y2"], play["y3"], play["ongoing"], play["kind"]), (0, 0, 0, "one_time"))
+        lab = self.entry(self.result, "substantial", "expected", "n04_n05_device_lab")
+        self.assertEqual(lab["y1_months"][1], 284500)
+        self.assertEqual(sum(lab["y1_months"]), 284500)
+        labels = [item["label"] for item in self.line("n04_n05_device_lab")["components"]]
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(self.line("n04_n05_device_lab")["need_ids"], ["N04", "N05"])
+
+    def test_only_usage_lines_scale_and_ranges_show_both_ends(self):
+        minutes = {scenario: self.entry(self.result, "light", scenario, "n05_cloud_device_minutes")["y1"]
+                   for scenario in PLAN.SCENARIOS}
+        self.assertEqual(minutes["expected"], 12 * (300 * 20 + 600 * 6))
+        self.assertEqual(minutes["lean"] * 2, minutes["expected"])
+        self.assertEqual(minutes["stress"], 2 * minutes["expected"])
+        for line_id in ("n02_domain_renewal", "n15_program_coordinator", "n15_contributor_stipends"):
+            values = {self.entry(self.result, "moderate", scenario, line_id)["y1"] for scenario in PLAN.SCENARIOS}
+            self.assertEqual(len(values), 1, line_id)
+        render = {scenario: self.entry(self.result, "light", scenario, "n10_planner_api_hosting")["y1_months"][0]
+                  for scenario in PLAN.SCENARIOS}
+        self.assertEqual(render, {"lean": 10000, "expected": 15000, "stress": 20000})
+
+    def test_research_compute_uses_assumptions_not_synthetic_controls(self):
+        units = self.result["unit_costs"]
+        self.assertEqual(units["eval_49_per_rate_point_cents"], {"rate_point_mid": 605, "rate_point_high": 1728})
+        self.assertEqual(units["eval_49_study_cents"], 2333)
+        self.assertEqual(units["gpu_61_campaign_cents"], 24 * 209 + 50 * 7)
+        for value in (units["eval_49_study_cents"], units["gpu_61_campaign_cents"]):
+            self.assertNotIn(value, {470, 940, 1880})
+        self.assertEqual(self.plan["compute"]["eval_49"]["attempts_per_route"], 288)
+
+    def test_roles_use_published_rates_and_carry_no_names(self):
+        employer = self.plan["rates"]["employer_cost"]
+        for wage in self.plan["rates"]["wages"]:
+            for ratio in PLAN.RATIOS:
+                self.assertEqual(self.result["loaded_hourly_rates_cents"][wage["id"]][ratio],
+                                 rounded(wage["median_hourly_cents"] * employer[ratio]["total_compensation_cents"],
+                                         employer[ratio]["wages_cents"]))
+        allowed = {"id", "title", "need_ids", "formula", "price_basis", "quantity_basis", "routes",
+                   "source_refs", "note", "tiers"}
+        for line in self.plan["lines"]:
+            if line["formula"] == "role":
+                self.assertLessEqual(set(line), allowed, line["id"])
+                self.assertEqual(line["price_basis"], "published_benchmark")
+        coordinator = self.entry(self.result, "moderate", "expected", "n15_program_coordinator")
+        rate = self.result["loaded_hourly_rates_cents"]["project_management_specialists"]["part_time"]
+        self.assertEqual(coordinator["y1_months"][2], rounded(rate * 20 * 52, 12))
+        self.assertEqual(coordinator["y1_months"][:2], [0, 0])
+        plan = copy.deepcopy(self.plan)
+        self.line("n15_program_coordinator", plan)["tiers"]["full"]["ratio"] = "part_time"
+        self.assertRejected(plan, "uses the full_time cost ratio")
+
+    def test_candidates_come_from_the_register_and_are_never_income(self):
+        records = {record["opportunity_id"]: record for record in self.register["records"]}
+        for candidate in self.result["funding_candidates"]:
+            self.assertIn(candidate["opportunity_id"], records)
+            self.assertFalse(candidate["counted_as_income_or_offset"])
+            self.assertEqual(candidate["currency"], records[candidate["opportunity_id"]].get("currency"))
+        euro = next(item for item in self.result["funding_candidates"] if item["opportunity_id"] == "NLNET-CODESUPPLY")
+        self.assertEqual(euro["currency"], "EUR")
+        plan = copy.deepcopy(self.plan)
+        plan["funding_candidates"] = []
+        stripped = self.calculate(plan)
+        for tier, scenario, route_id, route in self.routes():
+            self.assertEqual(PLAN.find(stripped, tier, scenario, route_id)["net"], route["net"])
+        plan = copy.deepcopy(self.plan)
+        plan["funding_candidates"][0]["opportunity_id"] = "NOT-A-RECORD"
+        self.assertRejected(plan, "not in data/opportunities.json")
+
+    def test_validation_rejects_unsafe_inputs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "plan.json"
+            path.write_text('{"amount": 112.7}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                PLAN.load_json(path)
+            path.write_text('{"a": 1, "a": 2}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                PLAN.load_json(path)
+        cases = [
+            (lambda plan: plan["parameters"].update(start_month="2027-01"), "no calendar start date"),
+            (lambda plan: plan["parameters"].update(currency="EUR"), "never mix currencies"),
+            (lambda plan: plan["parameters"].update(selected_route="osc"), "doesn't select"),
+            (lambda plan: self.line("n02_domain_renewal", plan).update(routes=["moon"]), "routes must be"),
+            (lambda plan: self.line("n02_domain_renewal", plan).update(source_refs=["NOPE"]), "provenance"),
+            (lambda plan: self.line("n02_domain_renewal", plan)["tiers"]["light"].update(unit_cents=True),
+             "not a boolean"),
+            (lambda plan: self.line("n09_purchase_taxes", plan)["need_ids"].append("N01"), "N01 taxes"),
+            (lambda plan: plan["lines"].append(copy.deepcopy(self.line("n02_domain_renewal", plan))),
+             "duplicate line ID"),
+            (lambda plan: self.line("n07_evidence_licensing", plan).update(price_basis="published_price"),
+             "only unknown lines"),
+        ]
+        for mutate, fragment in cases:
+            plan = copy.deepcopy(self.plan)
+            mutate(plan)
+            self.assertRejected(plan, fragment)
+
+
+if __name__ == "__main__":
+    unittest.main()

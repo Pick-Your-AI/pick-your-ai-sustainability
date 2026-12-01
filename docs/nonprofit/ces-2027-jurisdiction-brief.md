@@ -31,7 +31,7 @@ Only whether a state deserves qualified review, and what has to be known first. 
 | Charitable trust registration | None identified in this check (**Unknown**) | A separate regime (ORC 109.26), with asset-based fees (OAC 109:1-1-04) |
 | State costs in the draft plan, three years | USD 100 in Year 1 (articles and initial list), USD 50 a year after; paid agent USD 125 a year | USD 99 in Year 1; paid agent USD 125 a year. The plan has **no line for Ohio charitable registration fees** yet; they depend on applicability |
 
-Today's statute check found that the draft plan had charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, so I removed it in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194). No tier's headline route changed.
+Today's statute check found that the draft plan had charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, so it was removed in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194). No tier's headline route changed.
 
 The state fees are small either way. The cost that could matter is registering in two states, which turns on the missing facts above.
 

@@ -61,7 +61,7 @@ Use it when a prospect proposes terms, at the show or afterwards. "Decline" mean
 
 ## The checklist applied to two hypothetical offers
 
-These are invented cases for a volunteer reviewer to check. My application is filled in; the reviewer's confirmation is pending, as issue #190 asks.
+These are invented cases for a volunteer reviewer to check. The checklist has been applied below; a volunteer reviewer's confirmation is still pending, as issue #190 asks.
 
 **Offer A, acknowledgment.** A hardware maker offers USD 2,000 toward the yearly meetup and asks for its name and logo on the meetup page with a thank-you.
 

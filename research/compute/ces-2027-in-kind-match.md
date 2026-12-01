@@ -12,7 +12,7 @@ The pinned workload is small. One #49 study costs about USD 23 at published list
 
 | Field | Pinned value | Source and status |
 | --- | --- | --- |
-| Workload | The #49 explanation-fidelity study: demand-model scenario `evaluation-proposal-49`, workload `evaluation-study`, need N06 | Protocol accepted as partial ([review 6278189775](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/49#issuecomment-6278189775)); demand model accepted and merged at `b3184c4` |
+| Workload | The #49 explanation-fidelity study, proposed and not yet run: demand-model scenario `evaluation-proposal-49`, workload `evaluation-study`, need N06 | Protocol accepted as partial ([review 6278189775](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/49#issuecomment-6278189775)); demand model accepted and merged at `b3184c4` |
 | Run count | 12 case families × 2 wordings × 2 instruction packages × 3 repetitions = 144 logical slots a route, at most 2 attempts a slot (288 a route), at most two routes: 576 attempts a study | [Protocol section 3.3](evaluation-proposal.md#33-volume-ordering-and-fixed-controls) and the demand model's stored outputs |
 | Token budget | 3,000 input and 1,500 output tokens an attempt: 864,000 input and 432,000 output tokens a route, 1,728,000 and 864,000 a study | Planning assumption from the draft plan; #49 leaves token counts null |
 | Model and runtime | Two hosted API routes, still placeholders. At admission each route pins the returned model and version identifier, API version, service class, region if known, harness commit and decoding settings; a version change is a stop event | Protocol section 3.3; route selection is open |
@@ -82,12 +82,12 @@ After the team accepts this research, and before any application:
 
 ## 6. At CES
 
-Vendor conversations are general introductions; volunteers use the [conversation card](../../docs/sponsorship/ces-2027-conversation-card.md) (#190). Useful things to say: we run a small, published benchmark study, about USD 23 a study at list prices; we can only accept research access whose terms let us publish results; credits never buy placement, rankings or a review of results. Record interest. Don't accept credits, sign up or agree to terms at the event.
+Vendor conversations are general introductions; volunteers use the [conversation card](../../docs/sponsorship/ces-2027-conversation-card.md) (#190). Useful things to say: we have published a proposed benchmark protocol, and at our list-price assumptions a study would cost about USD 23; running it, choosing the exact models and publishing results are still to come. We can only accept research access whose terms let us publish results, and credits never buy placement, rankings or a review of results. Don't describe the study as already run, and don't present its cost as money a credit would save us; that is only the most it could. Record interest. Don't accept credits, sign up or agree to terms at the event.
 
 ## Limits
 
 - Token counts per attempt are a planning assumption, since #49 leaves them null. The rate points are published list prices recorded in the draft plan and only size the cost.
 - Exact models, runtime settings and corpus bytes aren't pinned until route admission. The run counts are author-selected study bounds, not measurements.
-- The #61 GPU-hour figure is a planning assumption, and the multi-GPU G1 cell needs more than one GPU at a time, so its hours may be undercounted. The #61 issue in the Research repository couldn't be read in this session.
+- The #61 GPU-hour figure is a planning assumption, and the multi-GPU G1 cell needs more than one GPU at a time, so its hours may be undercounted. A source review of this brief ([review 6141113797](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/195#pullrequestreview-6141113797)) found Research #61 still open, with its empirical peak-memory and error-bound criteria outstanding and paid compute needing coordinator approval; nothing here admits hardware or spending.
 - Register records were verified on 2026-10-19, and several are being refreshed in open PRs ([#158](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/158), [#162](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/162), [#165](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/165), [#183](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/183)).
 - This proposes an ordering for review against one pinned workload. It doesn't change the accepted #50 finding that headline credits don't rank programs, and it doesn't select a route, apply for anything or assign anyone.

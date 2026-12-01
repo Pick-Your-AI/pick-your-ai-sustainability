@@ -272,10 +272,18 @@ def validate(plan, source_ids=None):
         integer(tier["online_gift_share_bps"], f"{tier['id']}.online_gift_share_bps", maximum=10000)
         for key in ("title", "covers", "biggest_unknowns", "headline_short", "headline_label"):
             text(tier[key], f"{tier['id']}.{key}")
+        charitable = {"sfc", "spi"} | set(INDEPENDENT_ROUTES)
         if tier["order"] >= 3:
             # The posted tier definitions put Moderate and above with a 501(c)(3) sponsor or our own nonprofit.
-            require(tier["headline_route"] in {"sfc", "spi"} | set(INDEPENDENT_ROUTES),
+            require(tier["headline_route"] in charitable,
                     f"{tier['id']}: headline route must be able to take charitable gifts")
+        net_routes = tier["net_routes"]
+        require(type(net_routes) is list and net_routes and len(set(net_routes)) == len(net_routes)
+                and all(route in ROUTES for route in net_routes),
+                f"{tier['id']}: net_routes must be distinct known routes")
+        require(net_routes[0] == tier["headline_route"], f"{tier['id']}: net_routes must start with the headline route")
+        require(tier["order"] < 3 or set(net_routes) <= charitable,
+                f"{tier['id']}: every route in net_routes must be able to take charitable gifts")
     routes = plan["routes"]
     require([route["id"] for route in routes] == list(ROUTES), "routes must match the #20 alternatives")
     for route in routes:
@@ -285,8 +293,15 @@ def validate(plan, source_ids=None):
         require(route["fee_legal_path"] == (None if expected_kind == "independent" else route["id"]),
                 f"{route['id']}: fee path must map to the #20 legal path")
         text(route["gate"], f"{route['id']}.gate")
+        text(route["short_label"], f"{route['id']}.short_label")
         if "gross_label" in route:
             text(route["gross_label"], f"{route['id']}.gross_label")
+    short_labels = {route["id"]: route["short_label"] for route in routes}
+    for tier in tiers:
+        # A headline label promises one net for every host it names, so it must name exactly the net routes.
+        named = {route for route in HOST_ROUTES if short_labels[route] in tier["headline_label"]}
+        require(named == set(tier["net_routes"]) & set(HOST_ROUTES),
+                f"{tier['id']}: headline_label must name exactly the hosts in net_routes")
 
     rates = plan["rates"]
     wages = {}
@@ -1081,8 +1096,13 @@ def business_measures(plan, calculated, tier_id):
     grown = escalated(plan, calculated, tier_id, scenario, route)
     ongoing = net["b"]["ongoing"]
     cost_of_funds = gross["ongoing"]["host_fee"] + gross["ongoing"]["processing"]
+    groups = gross_groups(calculated, tier)
+    other_gross = [host_terms(plan, calculated, tier_id, routes)
+                   + (find(calculated, tier_id, scenario, routes[0])["gross"]["ongoing"]["gross"],)
+                   for routes in groups[1:]]
     return {
-        "route": tier["headline_short"], "y1": net["b"]["y1"], "one_time": net["b_one_time"]["y1"],
+        "route": tier["headline_short"], "gross_host": host_terms(plan, calculated, tier_id, groups[0]),
+        "other_gross": other_gross, "y1": net["b"]["y1"], "one_time": net["b_one_time"]["y1"],
         "ongoing": ongoing, "burn": rounded(ongoing, MONTHS), "gross": gross["ongoing"]["gross"],
         "gifts_a_month": funding["gifts_a_month"], "grants": funding["periods"]["ongoing"]["grants"],
         "cost_of_funds": cost_of_funds, "cost_of_funds_share": percent_text(cost_of_funds, gross["ongoing"]["gross"]),
@@ -1438,12 +1458,55 @@ def gross_labels(plan):
     return {route["id"]: route.get("gross_label", route["short_label"]) for route in plan["routes"]}
 
 
-def require_shared_host_net(calculated, tier):
-    # Labels such as "any fiscal host" are true only while every host route has the same net.
-    for scenario in SCENARIOS:
-        nets = {json.dumps(find(calculated, tier["id"], scenario, route)["net"], sort_keys=True)
-                for route in HOST_ROUTES}
-        require(len(nets) == 1, f"{tier['id']}: host routes no longer share one net; revise the headline label")
+def route_figures(calculated, tier_id, route, key):
+    return json.dumps([find(calculated, tier_id, scenario, route)[key] for scenario in SCENARIOS], sort_keys=True)
+
+
+def require_shared_net(calculated, tier):
+    # A headline label such as "any fiscal host" is true only while every route it names has the same net.
+    nets = {route_figures(calculated, tier["id"], route, "net") for route in tier["net_routes"]}
+    require(len(nets) == 1, f"{tier['id']}: the routes in net_routes no longer share one net; revise the headline label")
+
+
+def require_shared_gross(calculated, tier_id, routes):
+    # One gross label may name several routes only while each needs the same gross, fees and all.
+    grosses = {route_figures(calculated, tier_id, route, "gross") for route in routes}
+    require(len(grosses) == 1, f"{tier_id}: {', '.join(routes)} no longer need the same gross; label them apart")
+
+
+def gross_groups(calculated, tier):
+    """The tier's net routes grouped by host fee, the headline route's group first.
+
+    The net is the same on every route a headline label names; the gross isn't, because hosts charge different
+    fees. So gross figures name the routes they hold for, and each group must need one gross.
+    """
+    require_shared_net(calculated, tier)
+    by_fee = {}
+    for route in tier["net_routes"]:
+        by_fee.setdefault(find(calculated, tier["id"], "expected", route)["host_fee_bps"], []).append(route)
+    groups = sorted(by_fee.values(), key=lambda routes: tier["headline_route"] not in routes)
+    for routes in groups:
+        require_shared_gross(calculated, tier["id"], routes)
+    return groups
+
+
+def routes_named(plan, routes):
+    labels = {route["id"]: route["short_label"] for route in plan["routes"]}
+    names = [labels[route] for route in routes]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+
+def host_terms(plan, calculated, tier_id, routes):
+    """The routes a gross figure holds for and the host fee they share, in bps: ("OSC or SFC", 1000)."""
+    return routes_named(plan, routes), find(calculated, tier_id, "expected", routes[0])["host_fee_bps"]
+
+
+def fee_text(bps):
+    return f"{bps / 100:g}%"
+
+
+def fee_words(bps):
+    return f"{fee_text(bps)} host fee" if bps else "no host fee"
 
 
 def summary_block(plan, calculated):
@@ -1452,8 +1515,7 @@ def summary_block(plan, calculated):
     rows = []
     for tier in plan["tiers"]:
         headline = find(calculated, tier["id"], scenario, tier["headline_route"])
-        if tier["headline_route"] in HOST_ROUTES:
-            require_shared_host_net(calculated, tier)
+        require_shared_net(calculated, tier)
         gross = " · ".join(f"{labels[route]} {usd(find(calculated, tier['id'], scenario, route)['gross']['y1']['gross'])}"
                            for route in ROUTES)
         rows.append([f"**{tier['title']}**", tier["covers"],
@@ -1690,6 +1752,20 @@ def business_sections(plan, calculated, tier_id):
     item = find(calculated, tier_id, scenario, route)
     net, gross = item["net"]["b"], item["gross"]
     where = f"Expected scenario under {tier['headline_label']}"
+    # The net holds for every route the label names; fees and gross hold only for the routes they name.
+    groups = gross_groups(calculated, tier)
+    names, bps = host_terms(plan, calculated, tier_id, groups[0])
+    hosted = route in HOST_ROUTES
+    on = f", {names}" if hosted else ""
+    others = []
+    for routes in groups[1:]:
+        other_names, other_bps = host_terms(plan, calculated, tier_id, routes)
+        others.append({"label": f"{other_names} ({fee_text(other_bps)})", "words": f"{other_names} ({fee_words(other_bps)})",
+                       "route": routes[0], "gross": find(calculated, tier_id, scenario, routes[0])["gross"]})
+    fees_note = ""
+    if hosted:
+        fees_note = (f" Fees and gross depend on the host, so those rows name it: {names} ({fee_words(bps)})"
+                     + "".join(f", then {other['words']}" for other in others) + ".")
     out = []
 
     rows, unknown_total = [], 0
@@ -1706,12 +1782,16 @@ def business_sections(plan, calculated, tier_id):
                     + [percent_text(row["periods"]["ongoing"], net["ongoing"]), str(row["unknown"] or "")])
     rows.append(["**Operating cost (net)**"] + [f"**{usd(net[period])}**" for period in PERIODS]
                 + ["100.0%", str(unknown_total or "")])
-    rows.append(["Host fee"] + [usd(gross[period]["host_fee"]) for period in PERIODS] + ["", ""])
-    rows.append(["Card processing"] + [usd(gross[period]["processing"]) for period in PERIODS] + ["", ""])
-    rows.append(["**Funding to raise (gross)**"] + [f"**{usd(gross[period]['gross'])}**" for period in PERIODS]
+    rows.append([f"Host fee{on}" + (f" ({fee_text(bps)})" if hosted else "")]
+                + [usd(gross[period]["host_fee"]) for period in PERIODS] + ["", ""])
+    rows.append([f"Card processing{on}"] + [usd(gross[period]["processing"]) for period in PERIODS] + ["", ""])
+    rows.append([f"**Funding to raise (gross){on}**"] + [f"**{usd(gross[period]['gross'])}**" for period in PERIODS]
                 + ["", ""])
+    for other in others:
+        rows.append([f"Funding to raise (gross), {other['label']}"]
+                    + [usd(other["gross"][period]["gross"]) for period in PERIODS] + ["", ""])
     out.append(f"\n#### Operating budget by category\n\n{where}. Every line item above sits in one category. "
-               "Unknown lines are counted beside their category, never added.\n")
+               f"Unknown lines are counted beside their category, never added.{fees_note}\n")
     out.append(table(["Category", "Year 1", "Year 2", "Year 3", "Full year", "Share of full year", "Unknown lines"],
                      rows, ["---", "---:", "---:", "---:", "---:", "---:", "---:"]))
 
@@ -1720,10 +1800,15 @@ def business_sections(plan, calculated, tier_id):
     rows = [[function_labels[name], usd(functions[name]["y1"]), usd(functions[name]["ongoing"]),
              percent_text(functions[name]["ongoing"], net["ongoing"])] for name in FUNCTIONS]
     rows.append(["**Operating cost (net)**", f"**{usd(net['y1'])}**", f"**{usd(net['ongoing'])}**", "100.0%"])
-    rows.append(["Host fee and card processing, on top", usd(fees["y1"]), usd(fees["ongoing"]),
-                 percent_text(fees["ongoing"], gross["ongoing"]["gross"]) + " of gross"])
+    rows.append([f"Host fee and card processing, on top{on}" + (f" ({fee_text(bps)})" if hosted else ""),
+                 usd(fees["y1"]), usd(fees["ongoing"]), percent_text(fees["ongoing"], gross["ongoing"]["gross"]) + " of gross"])
+    for other in others:
+        other_fees = {period: other["gross"][period]["host_fee"] + other["gross"][period]["processing"]
+                      for period in ("y1", "ongoing")}
+        rows.append([f"The same at {other['label']}, instead", usd(other_fees["y1"]), usd(other_fees["ongoing"]),
+                     percent_text(other_fees["ongoing"], other["gross"]["ongoing"]["gross"]) + " of gross"])
     out.append(f"\n#### Budget by function\n\n{where}. {budget['function_assumption']} Overhead is management "
-               "and general plus fundraising.\n")
+               f"and general plus fundraising.{fees_note}\n")
     out.append(table(["Function", "Year 1", "Full year", "Share of full year"], rows,
                      ["---", "---:", "---:", "---:"]))
 
@@ -1733,12 +1818,18 @@ def business_sections(plan, calculated, tier_id):
             + [usd(periods[period]["gifts"]) for period in PERIODS] + [usd(rounded(periods["ongoing"]["gifts"], MONTHS))],
             ["Grants and large gifts"] + [usd(periods[period]["grants"]) for period in PERIODS]
             + [usd(rounded(periods["ongoing"]["grants"], MONTHS))],
-            ["**Total to raise (gross)**"] + [f"**{usd(periods[period]['total'])}**" for period in PERIODS]
+            [f"**Total to raise (gross){on}**"] + [f"**{usd(periods[period]['total'])}**" for period in PERIODS]
             + [f"**{usd(rounded(periods['ongoing']['total'], MONTHS))}**"]]
     average = plan["processing"]["average_gift_cents"]
-    out.append(f"\n#### Funding plan\n\n{where}. Small gifts pay card fees and grants arrive by bank transfer, as "
+    raised = f"{where}."
+    if hosted:
+        raised = f"Expected scenario, raised through {names} ({fee_words(bps)})." + "".join(
+            f" Through {other['words']}, a full year needs {usd(other['gross']['ongoing']['gross'])} instead."
+            for other in others)
+    count = funding["gifts_a_month"]
+    out.append(f"\n#### Funding plan\n\n{raised} Small gifts pay card fees and grants arrive by bank transfer, as "
                f"the gross-up assumes. At a {price(average)} average gift, a full year takes about "
-               f"{funding['gifts_a_month']:,} small gifts a month. The candidates below say who might give.\n")
+               f"{count:,} small {'gift' if count == 1 else 'gifts'} a month. The candidates below say who might give.\n")
     out.append(table(["Source", "Year 1", "Year 2", "Year 3", "Full year", "A month, full year"], rows,
                      ["---", "---:", "---:", "---:", "---:", "---:"]))
 
@@ -1751,8 +1842,10 @@ def business_sections(plan, calculated, tier_id):
             ["**Cash position**"] + [f"**{signed_usd(value)}**" for value in flow["positions"]]
             + [f"**{signed_usd(flow['positions'][-1])}**"]]
     if flow["low"] < 0:
+        # Offer a grant as the way to cover the low point only where the funding plan has grants at all.
+        grant = ", or a grant paid up front" if funding["share_bps"] < 10000 else ""
         verdict = (f"The low point is {signed_usd(flow['low'])} at the end of month {flow['low_month']}, so Year 1 "
-                   f"needs {usd(-flow['low'])} in the bank at the start, before any reserve, or a grant paid up front.")
+                   f"needs {usd(-flow['low'])} in the bank at the start, before any reserve{grant}.")
     else:
         verdict = "Cash never goes below zero, so Year 1 needs no starting cash before any reserve."
     out.append(f"\n#### Cash flow, Year 1\n\n{where}. {budget['cash_flow_assumption']} {verdict}\n")
@@ -1771,8 +1864,12 @@ def business_sections(plan, calculated, tier_id):
                          usd(row["y3_grown"])])
     rows.append(["**Operating cost (net)**"] + [f"**{usd(grown['net'][key])}**"
                                                 for key in ("y2", "y2_grown", "y3", "y3_grown")])
-    rows.append(["Funding to raise (gross)"] + [usd(grown["gross"][key]) for key in ("y2", "y2_grown", "y3", "y3_grown")])
-    out.append(f"\n#### Years 2 and 3 with raises and inflation\n\n{where}. {budget['escalation_assumption']}\n")
+    rows.append([f"Funding to raise (gross){on}"] + [usd(grown["gross"][key]) for key in ("y2", "y2_grown", "y3", "y3_grown")])
+    for other in others:
+        other_grown = escalated(plan, calculated, tier_id, scenario, other["route"])
+        rows.append([f"Funding to raise (gross), {other['label']}"]
+                    + [usd(other_grown["gross"][key]) for key in ("y2", "y2_grown", "y3", "y3_grown")])
+    out.append(f"\n#### Years 2 and 3 with raises and inflation\n\n{where}. {budget['escalation_assumption']}{fees_note}\n")
     out.append(table(["", "Year 2, today's prices", "Year 2, with raises and inflation", "Year 3, today's prices",
                       "Year 3, with raises and inflation"], rows, ["---", "---:", "---:", "---:", "---:"]))
     return "\n".join(out)
@@ -1791,7 +1888,10 @@ def business_summary_block(plan, calculated):
         row("of which one-time startup costs", lambda m: usd(m["one_time"])),
         row("Full-year operating cost (net)", lambda m: usd(m["ongoing"])),
         row("Monthly burn, full year", lambda m: usd(m["burn"])),
+        row("Host and fee behind the gross figures", lambda m: f"{m['gross_host'][0]}, {fee_words(m['gross_host'][1])}"),
         row("Full-year funding to raise (gross)", lambda m: usd(m["gross"])),
+        row("Full-year funding to raise (gross), other host named", lambda m: "; ".join(
+            f"{usd(gross)} at {names}, {fee_words(bps)}" for names, bps, gross in m["other_gross"]) or "—"),
         row(f"Small online gifts a month, at {average} each", lambda m: f"{m['gifts_a_month']:,}"),
         row("Grants and large gifts a year", lambda m: usd(m["grants"])),
         row("Host fee and card processing, share of gross", lambda m: f"{m['cost_of_funds_share']} ({usd(m['cost_of_funds'])})"),
@@ -1942,13 +2042,21 @@ def marker_spans(document_text, names):
 
 def apply_blocks(document_text, blocks):
     spans = marker_spans(document_text, blocks)
+    for name, block in blocks.items():
+        # Generated text comes partly from data (source findings, gates, notes). Marker text inside it would
+        # leave a document that the next --check or --write can't parse, so it is refused before anything is
+        # written. Ordinary HTML comments are fine; only the reserved prefix is.
+        require(MARKER_PREFIX not in block,
+                f"documentation markers: the {name} block contains the reserved text {MARKER_PREFIX!r}")
     out, position = [], 0
     for name, (begin, end) in sorted(spans.items(), key=lambda item: item[1][0]):
         out.append(document_text[position:begin])
         out.append(f"<!-- generated:{name}:start -->\n{blocks[name]}\n<!-- generated:{name}:end -->")
         position = end
     out.append(document_text[position:])
-    return "".join(out)
+    rendered = "".join(out)
+    marker_spans(rendered, blocks)  # The rendered document must keep exactly the same marker inventory.
+    return rendered
 
 
 # ---------------------------------------------------------------- output

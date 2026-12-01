@@ -818,6 +818,148 @@ class TieredFundingPlanTests(unittest.TestCase):
             mutate(plan)
             self.assertRejected(plan, fragment)
 
+    def test_gross_figures_name_the_host_they_assume(self):
+        expected = {"bootstrap": [["community"]], "light": [["osc", "sfc"], ["spi"]],
+                    "moderate": [["spi"], ["sfc"]], "substantial": [["spi"], ["sfc"]], "full": [["spi"], ["sfc"]]}
+
+        def figures(tier_id, route, key):
+            return json.dumps([PLAN.find(self.result, tier_id, scenario, route)[key] for scenario in PLAN.SCENARIOS],
+                              sort_keys=True)
+
+        for tier in self.plan["tiers"]:
+            groups = PLAN.gross_groups(self.result, tier)
+            self.assertEqual(groups, expected[tier["id"]], tier["id"])
+            self.assertEqual(len({figures(tier["id"], route, "net") for route in tier["net_routes"]}), 1, tier["id"])
+            for routes in groups:
+                self.assertEqual(len({figures(tier["id"], route, "gross") for route in routes}), 1, (tier["id"], routes))
+            if len(groups) > 1:
+                # The hosts a headline label names share the net but not the gross, so no one label covers both.
+                self.assertNotEqual(figures(tier["id"], groups[0][0], "gross"),
+                                    figures(tier["id"], groups[1][0], "gross"))
+        spi = PLAN.usd(PLAN.find(self.result, "light", "expected", "spi")["gross"]["ongoing"]["gross"])
+        sfc = PLAN.usd(PLAN.find(self.result, "full", "expected", "sfc")["gross"]["ongoing"]["gross"])
+        block = PLAN.business_summary_block(self.plan, self.result)
+        self.assertIn("| Host and fee behind the gross figures | Community, no host fee | OSC or SFC, 10% host fee | "
+                      "SPI, 5% host fee |", block)
+        self.assertIn(f"| — | {spi} at SPI, 5% host fee |", block)
+        self.assertIn(f"{sfc} at SFC, 10% host fee |", block)
+        self.assertIn(block, DOC_PATH.read_text(encoding="utf-8"))
+        light = PLAN.business_sections(self.plan, self.result, "light")
+        for text in ("| **Funding to raise (gross), OSC or SFC** |", "| Funding to raise (gross), SPI (5%) |",
+                     "| **Total to raise (gross), OSC or SFC** |",
+                     f"Through SPI (5% host fee), a full year needs {spi} instead."):
+            self.assertIn(text, light)
+        for tier in self.plan["tiers"]:
+            if tier["headline_route"] not in PLAN.HOST_ROUTES:
+                continue
+            for row in PLAN.business_sections(self.plan, self.result, tier["id"]).splitlines():
+                label = row.split("|")[1].strip(" *") if row.startswith("| ") else ""
+                if label.startswith(("Host fee", "Card processing", "Funding to raise", "Total to raise")):
+                    self.assertTrue(any(name in label for name in ("OSC", "SFC", "SPI")), (tier["id"], label))
+
+    def test_a_host_label_never_covers_differing_gross_or_net(self):
+        tiers = {tier["id"]: tier for tier in self.plan["tiers"]}
+        tampered = copy.deepcopy(self.result)
+        PLAN.find(tampered, "light", "stress", "sfc")["gross"]["y2"]["gross"] += 1
+        with self.assertRaises(ValueError) as caught:
+            PLAN.gross_groups(tampered, tiers["light"])
+        self.assertIn("label them apart", str(caught.exception))
+        for render in (lambda: PLAN.business_summary_block(self.plan, tampered),
+                       lambda: PLAN.business_sections(self.plan, tampered, "light")):
+            with self.assertRaises(ValueError):
+                render()
+        tampered = copy.deepcopy(self.result)
+        PLAN.find(tampered, "moderate", "lean", "sfc")["net"]["b"]["y3"] += 1
+        with self.assertRaises(ValueError) as caught:
+            PLAN.gross_groups(tampered, tiers["moderate"])
+        self.assertIn("no longer share one net", str(caught.exception))
+        with self.assertRaises(ValueError):
+            PLAN.summary_block(self.plan, tampered)
+        cases = [
+            ("light", ["osc", "sfc"], "must name exactly the hosts in net_routes"),
+            ("light", ["sfc", "osc", "spi"], "must start with the headline route"),
+            ("moderate", ["spi", "sfc", "osc"], "able to take charitable gifts"),
+            ("full", ["spi", "spi"], "distinct known routes"),
+        ]
+        for tier_id, routes, fragment in cases:
+            plan = copy.deepcopy(self.plan)
+            next(tier for tier in plan["tiers"] if tier["id"] == tier_id)["net_routes"] = routes
+            self.assertRejected(plan, fragment)
+
+    def test_cash_flow_and_gift_wording_follow_the_figures(self):
+        document = DOC_PATH.read_text(encoding="utf-8")
+        self.assertNotIn("closes most of the gap", document)
+        self.assertNotIn("gap", self.plan["budget"]["cash_flow_assumption"])
+        for tier in self.plan["tiers"]:
+            section = PLAN.business_sections(self.plan, self.result, tier["id"])
+            prose = section[section.index("#### Cash flow, Year 1"):].split("\n\n")[1]
+            flow = PLAN.cash_flow(self.result, tier["id"], "expected", tier["headline_route"])
+            if flow["low"] < 0:
+                self.assertIn(f"needs {PLAN.usd(-flow['low'])} in the bank at the start", prose)
+                self.assertNotIn("never goes below zero", prose)
+            else:
+                self.assertIn("Cash never goes below zero", prose)
+                self.assertNotIn("low point", prose)
+            # A grant is offered for the low point only where cash goes negative and the funding plan has grants.
+            self.assertEqual("grant" in prose, flow["low"] < 0 and tier["online_gift_share_bps"] < 10000, tier["id"])
+            count = PLAN.funding_plan(self.plan, self.result, tier["id"], "expected", tier["headline_route"])["gifts_a_month"]
+            self.assertIn(f"about {count:,} small {'gift' if count == 1 else 'gifts'} a month.", section)
+        self.assertIn("about 1 small gift a month.", PLAN.business_sections(self.plan, self.result, "bootstrap"))
+        self.assertNotRegex(document, r"\babout 1 small gifts\b")
+        plan = copy.deepcopy(self.plan)
+        next(tier for tier in plan["tiers"] if tier["id"] == "light")["online_gift_share_bps"] = 5000
+        section = PLAN.business_sections(plan, self.calculate(plan), "light")
+        self.assertIn("before any reserve, or a grant paid up front.", section)
+
+    def run_check(self, paths):
+        arguments = ["--check"]
+        for key in ("input", "shared", "register", "csv", "lines_csv", "doc"):
+            arguments += [f"--{key.replace('_', '-')}", str(paths[key])]
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+            status = PLAN.main(arguments)
+        return status, stderr.getvalue()
+
+    def test_generated_marker_text_in_rendered_data_is_refused_before_writing(self):
+        document = "A\n<!-- generated:a:start -->\nold\n<!-- generated:a:end -->\nB\n"
+        self.assertEqual(PLAN.apply_blocks(document, {"a": "x <!-- note --> y"}),
+                         "A\n<!-- generated:a:start -->\nx <!-- note --> y\n<!-- generated:a:end -->\nB\n")
+        with self.assertRaises(ValueError) as caught:
+            PLAN.apply_blocks(document, {"a": "x <!-- generated:a:end --> y"})
+        self.assertIn("reserved text", str(caught.exception))
+        hostile = {
+            "matching start marker": "<!-- generated:sources:start -->",
+            "matching end marker": "<!-- generated:sources:end -->",
+            "unknown start marker": "<!-- generated:other:start -->",
+            "malformed reserved prefix": "<!-- generated:",
+            "marker joined by a line break": "<!--\ngenerated:sources:start -->",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            original = json.loads(paths["input"].read_text(encoding="utf-8"))
+            for name, marker in hostile.items():
+                plan = copy.deepcopy(original)
+                plan["sources"][0]["finding"] += " " + marker
+                paths["input"].write_text(json.dumps(plan), encoding="utf-8")
+                before = self.snapshot(temp)
+                status, stderr = self.run_write(paths)
+                self.assertEqual(status, 1, name)
+                self.assertIn("reserved text", stderr, name)
+                self.assertNotIn("already replaced", stderr, name)
+                self.assertEqual(self.snapshot(temp), before, name)
+                self.assertFalse([path for path in temp.iterdir() if path.name.endswith(".tmp")], name)
+            # An ordinary HTML comment in the same field renders, a second write changes nothing and --check passes.
+            plan = copy.deepcopy(original)
+            plan["sources"][0]["finding"] += " <!-- rechecked before booking -->"
+            paths["input"].write_text(json.dumps(plan), encoding="utf-8")
+            self.assertEqual(self.run_write(paths), (0, ""))
+            written = self.snapshot(temp)
+            self.assertIn(b"<!-- rechecked before booking -->", written[paths["doc"].name])
+            self.assertEqual(self.run_write(paths), (0, ""))
+            self.assertEqual(self.snapshot(temp), written)
+            self.assertEqual(self.run_check(paths), (0, ""))
+
 
 if __name__ == "__main__":
     unittest.main()

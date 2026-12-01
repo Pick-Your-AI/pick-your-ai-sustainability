@@ -27,7 +27,7 @@ How to read it:
 
 ### Business view
 
-The plan is budgeted the way a business would budget, nonprofit or not. For each tier, on its assumed route in the expected scenario: what it costs to start and to run, how much has to be raised and from whom, how many people it pays, how much of the money reaches the program, the cash it needs in hand, and what raises and inflation do by Year 3. Each tier's section breaks these down further: an operating budget by category, a budget by function, a funding plan, a Year 1 cash flow and an escalated Years 2 and 3.
+The plan is budgeted the way a business would budget, nonprofit or not. For each tier, on its assumed route in the expected scenario: what it costs to start and to run, how much has to be raised and from whom, how many people it pays, how much of the money reaches the program, the cash it needs in hand, and what raises and inflation do by Year 3. Net figures are the same under every host a tier's route names. Gross figures aren't, because hosts charge different fees, so each gross figure names the host it assumes, with the other named host's figure beside it. Each tier's section breaks these down further: an operating budget by category, a budget by function, a funding plan, a Year 1 cash flow and an escalated Years 2 and 3.
 
 <!-- generated:business:start -->
 | Measure | Bootstrap | Light | Moderate | Substantial | Fully funded |
@@ -37,7 +37,9 @@ The plan is budgeted the way a business would budget, nonprofit or not. For each
 | of which one-time startup costs | $25 | $25 | $473 | $3,318 | $3,318 |
 | Full-year operating cost (net) | $403 | $8,503 | $97,279 | $357,453 | $953,709 |
 | Monthly burn, full year | $34 | $709 | $8,107 | $29,788 | $79,476 |
+| Host and fee behind the gross figures | Community, no host fee | OSC or SFC, 10% host fee | SPI, 5% host fee | SPI, 5% host fee | SPI, 5% host fee |
 | Full-year funding to raise (gross) | $417 | $9,831 | $104,321 | $380,472 | $1,011,356 |
+| Full-year funding to raise (gross), other host named | — | $9,293 at SPI, 5% host fee | $110,231 at SFC, 10% host fee | $401,859 at SFC, 10% host fee | $1,067,983 at SFC, 10% host fee |
 | Small online gifts a month, at $50 each | 1 | 17 | 87 | 191 | 338 |
 | Grants and large gifts a year | $0 | $0 | $52,160 | $266,330 | $809,085 |
 | Host fee and card processing, share of gross | 3.5% ($15) | 13.5% ($1,327) | 6.7% ($7,042) | 6.0% ($23,019) | 5.7% ($57,647) |
@@ -254,7 +256,7 @@ Expected scenario under the community route, with no host. Each line is assigned
 
 #### Funding plan
 
-Expected scenario under the community route, with no host. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 1 small gifts a month. The candidates below say who might give.
+Expected scenario under the community route, with no host. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 1 small gift a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -264,7 +266,7 @@ Expected scenario under the community route, with no host. Small gifts pay card 
 
 #### Cash flow, Year 1
 
-Expected scenario under the community route, with no host. Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. The low point is −$260 at the end of month 1, so Year 1 needs $260 in the bank at the start, before any reserve, or a grant paid up front.
+Expected scenario under the community route, with no host. Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say. The low point is −$260 at the end of month 1, so Year 1 needs $260 in the bank at the start, before any reserve.
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -443,7 +445,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 
 #### Operating budget by category
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added. Fees and gross depend on the host, so those rows name it: OSC or SFC (10% host fee), then SPI (5% host fee).
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -454,13 +456,14 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). 
 | Domain and developer memberships | $284 | $259 | $259 | $259 | 3.0% |  |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | **Operating cost (net)** | **$8,528** | **$8,503** | **$8,503** | **$8,503** | 100.0% | 3 |
-| Host fee | $986 | $983 | $983 | $983 |  |  |
-| Card processing | $345 | $344 | $344 | $344 |  |  |
-| **Funding to raise (gross)** | **$9,859** | **$9,831** | **$9,831** | **$9,831** |  |  |
+| Host fee, OSC or SFC (10%) | $986 | $983 | $983 | $983 |  |  |
+| Card processing, OSC or SFC | $345 | $344 | $344 | $344 |  |  |
+| **Funding to raise (gross), OSC or SFC** | **$9,859** | **$9,831** | **$9,831** | **$9,831** |  |  |
+| Funding to raise (gross), SPI (5%) | $9,321 | $9,293 | $9,293 | $9,293 |  |  |
 
 #### Budget by function
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising. Fees and gross depend on the host, so those rows name it: OSC or SFC (10% host fee), then SPI (5% host fee).
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
@@ -468,21 +471,22 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). 
 | Management and general | $0 | $0 | 0.0% |
 | Fundraising | $0 | $0 | 0.0% |
 | **Operating cost (net)** | **$8,528** | **$8,503** | 100.0% |
-| Host fee and card processing, on top | $1,331 | $1,327 | 13.5% of gross |
+| Host fee and card processing, on top, OSC or SFC (10%) | $1,331 | $1,327 | 13.5% of gross |
+| The same at SPI (5%), instead | $792 | $790 | 8.5% of gross |
 
 #### Funding plan
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 17 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through OSC or SFC (10% host fee). Through SPI (5% host fee), a full year needs $9,293 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 17 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Small online gifts (100% of receipts) | $9,859 | $9,831 | $9,831 | $9,831 | $819 |
 | Grants and large gifts | $0 | $0 | $0 | $0 | $0 |
-| **Total to raise (gross)** | **$9,859** | **$9,831** | **$9,831** | **$9,831** | **$819** |
+| **Total to raise (gross), OSC or SFC** | **$9,859** | **$9,831** | **$9,831** | **$9,831** | **$819** |
 
 #### Cash flow, Year 1
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. The low point is −$656 at the end of month 10, so Year 1 needs $656 in the bank at the start, before any reserve, or a grant paid up front.
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say. The low point is −$656 at the end of month 10, so Year 1 needs $656 in the bank at the start, before any reserve.
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -493,14 +497,15 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). 
 
 #### Years 2 and 3 with raises and inflation
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices. Fees and gross depend on the host, so those rows name it: OSC or SFC (10% host fee), then SPI (5% host fee).
 
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
 | Paid roles and hourly services (+3.4% a year) | $3,629 | $3,752 | $3,629 | $3,880 |
 | Other purchases (+3.7% a year) | $4,875 | $5,055 | $4,875 | $5,242 |
 | **Operating cost (net)** | **$8,503** | **$8,807** | **$8,503** | **$9,122** |
-| Funding to raise (gross) | $9,831 | $10,182 | $9,831 | $10,545 |
+| Funding to raise (gross), OSC or SFC | $9,831 | $10,182 | $9,831 | $10,545 |
+| Funding to raise (gross), SPI (5%) | $9,293 | $9,625 | $9,293 | $9,969 |
 
 #### Gross funding needed by route
 
@@ -703,7 +708,7 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 #### Operating budget by category
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -721,13 +726,14 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | **Operating cost (net)** | **$87,089** | **$97,279** | **$97,279** | **$97,279** | 100.0% | 7 |
-| Host fee | $4,670 | $5,216 | $5,216 | $5,216 |  |  |
-| Card processing | $1,634 | $1,826 | $1,826 | $1,826 |  |  |
-| **Funding to raise (gross)** | **$93,393** | **$104,321** | **$104,321** | **$104,321** |  |  |
+| Host fee, SPI (5%) | $4,670 | $5,216 | $5,216 | $5,216 |  |  |
+| Card processing, SPI | $1,634 | $1,826 | $1,826 | $1,826 |  |  |
+| **Funding to raise (gross), SPI** | **$93,393** | **$104,321** | **$104,321** | **$104,321** |  |  |
+| Funding to raise (gross), SFC (10%) | $98,685 | $110,231 | $110,231 | $110,231 |  |  |
 
 #### Budget by function
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
@@ -735,21 +741,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Management and general | $27,107 | $31,990 | 32.9% |
 | Fundraising | $0 | $0 | 0.0% |
 | **Operating cost (net)** | **$87,089** | **$97,279** | 100.0% |
-| Host fee and card processing, on top | $6,304 | $7,042 | 6.7% of gross |
+| Host fee and card processing, on top, SPI (5%) | $6,304 | $7,042 | 6.7% of gross |
+| The same at SFC (10%), instead | $11,595 | $12,952 | 11.8% of gross |
 
 #### Funding plan
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 87 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $110,231 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 87 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Small online gifts (50% of receipts) | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
 | Grants and large gifts | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
-| **Total to raise (gross)** | **$93,393** | **$104,321** | **$104,321** | **$104,321** | **$8,693** |
+| **Total to raise (gross), SPI** | **$93,393** | **$104,321** | **$104,321** | **$104,321** | **$8,693** |
 
 #### Cash flow, Year 1
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -760,7 +767,7 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 #### Years 2 and 3 with raises and inflation
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
@@ -768,7 +775,8 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Other purchases (+3.7% a year) | $14,719 | $15,264 | $14,719 | $15,829 |
 | Stipends and government fees (unchanged) | $12,000 | $12,000 | $12,000 | $12,000 |
 | **Operating cost (net)** | **$97,279** | **$100,223** | **$97,279** | **$103,268** |
-| Funding to raise (gross) | $104,321 | $107,478 | $104,321 | $110,743 |
+| Funding to raise (gross), SPI | $104,321 | $107,478 | $104,321 | $110,743 |
+| Funding to raise (gross), SFC (10%) | $110,231 | $113,567 | $110,231 | $117,018 |
 
 #### Gross funding needed by route
 
@@ -1009,7 +1017,7 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 #### Operating budget by category
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1028,13 +1036,14 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | **Operating cost (net)** | **$301,634** | **$357,453** | **$357,453** | **$357,453** | 100.0% | 7 |
-| Host fee | $16,053 | $19,024 | $19,024 | $19,024 |  |  |
-| Card processing | $3,371 | $3,995 | $3,995 | $3,995 |  |  |
-| **Funding to raise (gross)** | **$321,058** | **$380,472** | **$380,472** | **$380,472** |  |  |
+| Host fee, SPI (5%) | $16,053 | $19,024 | $19,024 | $19,024 |  |  |
+| Card processing, SPI | $3,371 | $3,995 | $3,995 | $3,995 |  |  |
+| **Funding to raise (gross), SPI** | **$321,058** | **$380,472** | **$380,472** | **$380,472** |  |  |
+| Funding to raise (gross), SFC (10%) | $339,105 | $401,859 | $401,859 | $401,859 |  |  |
 
 #### Budget by function
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
@@ -1042,21 +1051,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Management and general | $29,773 | $31,990 | 8.9% |
 | Fundraising | $28,353 | $34,024 | 9.5% |
 | **Operating cost (net)** | **$301,634** | **$357,453** | 100.0% |
-| Host fee and card processing, on top | $19,424 | $23,019 | 6.0% of gross |
+| Host fee and card processing, on top, SPI (5%) | $19,424 | $23,019 | 6.0% of gross |
+| The same at SFC (10%), instead | $37,471 | $44,405 | 11.0% of gross |
 
 #### Funding plan
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 191 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $401,859 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 191 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Small online gifts (30% of receipts) | $96,317 | $114,142 | $114,142 | $114,142 | $9,512 |
 | Grants and large gifts | $224,741 | $266,330 | $266,330 | $266,330 | $22,194 |
-| **Total to raise (gross)** | **$321,058** | **$380,472** | **$380,472** | **$380,472** | **$31,706** |
+| **Total to raise (gross), SPI** | **$321,058** | **$380,472** | **$380,472** | **$380,472** | **$31,706** |
 
 #### Cash flow, Year 1
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1067,7 +1077,7 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 #### Years 2 and 3 with raises and inflation
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
@@ -1075,7 +1085,8 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Other purchases (+3.7% a year) | $24,083 | $24,974 | $24,083 | $25,898 |
 | Stipends and government fees (unchanged) | $24,000 | $24,000 | $24,000 | $24,000 |
 | **Operating cost (net)** | **$357,453** | **$368,863** | **$357,453** | **$380,663** |
-| Funding to raise (gross) | $380,472 | $392,616 | $380,472 | $405,176 |
+| Funding to raise (gross), SPI | $380,472 | $392,616 | $380,472 | $405,176 |
+| Funding to raise (gross), SFC (10%) | $401,859 | $414,686 | $401,859 | $427,952 |
 
 #### Gross funding needed by route
 
@@ -1331,7 +1342,7 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 #### Operating budget by category
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1350,13 +1361,14 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | **Operating cost (net)** | **$841,077** | **$953,709** | **$953,709** | **$953,709** | 100.0% | 7 |
-| Host fee | $44,596 | $50,568 | $50,568 | $50,568 |  |  |
-| Card processing | $6,243 | $7,079 | $7,079 | $7,079 |  |  |
-| **Funding to raise (gross)** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** |  |  |
+| Host fee, SPI (5%) | $44,596 | $50,568 | $50,568 | $50,568 |  |  |
+| Card processing, SPI | $6,243 | $7,079 | $7,079 | $7,079 |  |  |
+| **Funding to raise (gross), SPI** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** |  |  |
+| Funding to raise (gross), SFC (10%) | $941,855 | $1,067,983 | $1,067,983 | $1,067,983 |  |  |
 
 #### Budget by function
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
@@ -1364,21 +1376,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Management and general | $111,231 | $120,853 | 12.7% |
 | Fundraising | $41,584 | $45,365 | 4.8% |
 | **Operating cost (net)** | **$841,077** | **$953,709** | 100.0% |
-| Host fee and card processing, on top | $50,839 | $57,647 | 5.7% of gross |
+| Host fee and card processing, on top, SPI (5%) | $50,839 | $57,647 | 5.7% of gross |
+| The same at SFC (10%), instead | $100,778 | $114,274 | 10.7% of gross |
 
 #### Funding plan
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 338 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $1,067,983 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 338 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Small online gifts (20% of receipts) | $178,383 | $202,271 | $202,271 | $202,271 | $16,856 |
 | Grants and large gifts | $713,533 | $809,085 | $809,085 | $809,085 | $67,424 |
-| **Total to raise (gross)** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** | **$84,280** |
+| **Total to raise (gross), SPI** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** | **$84,280** |
 
 #### Cash flow, Year 1
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1389,7 +1402,7 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 #### Years 2 and 3 with raises and inflation
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices. Fees and gross depend on the host, so those rows name it: SPI (5% host fee), then SFC (10% host fee).
 
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
@@ -1397,7 +1410,8 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Other purchases (+3.7% a year) | $33,671 | $34,917 | $33,671 | $36,209 |
 | Stipends and government fees (unchanged) | $36,000 | $36,000 | $36,000 | $36,000 |
 | **Operating cost (net)** | **$953,709** | **$985,012** | **$953,709** | **$1,017,383** |
-| Funding to raise (gross) | $1,011,356 | $1,044,551 | $1,011,356 | $1,078,879 |
+| Funding to raise (gross), SPI | $1,011,356 | $1,044,551 | $1,011,356 | $1,078,879 |
+| Funding to raise (gross), SFC (10%) | $1,067,983 | $1,103,037 | $1,067,983 | $1,139,287 |
 
 #### Gross funding needed by route
 

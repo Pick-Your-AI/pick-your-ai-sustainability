@@ -31,6 +31,7 @@
       "headline_route": "community",
       "headline_short": "community",
       "headline_label": "the community route, with no host",
+      "net_routes": ["community"],
       "covers": "Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused.",
       "biggest_unknowns": "What we actually pay today for the domain and hosting; purchase taxes.",
       "online_gift_share_bps": 10000
@@ -42,6 +43,7 @@
       "headline_route": "osc",
       "headline_short": "any fiscal host",
       "headline_label": "any fiscal host (OSC, SFC or SPI; the net is the same)",
+      "net_routes": ["osc", "sfc", "spi"],
       "covers": "Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year.",
       "biggest_unknowns": "Leaderboard usage and monitoring extras; catalog release signing; purchase taxes.",
       "online_gift_share_bps": 10000
@@ -53,6 +55,7 @@
       "headline_route": "spi",
       "headline_short": "a 501(c)(3) sponsor",
       "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
+      "net_routes": ["spi", "sfc"],
       "covers": "Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work.",
       "biggest_unknowns": "Insurance cover under a host; evidence licensing; communications kit scope.",
       "online_gift_share_bps": 5000
@@ -64,6 +67,7 @@
       "headline_route": "spi",
       "headline_short": "a 501(c)(3) sponsor",
       "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
+      "net_routes": ["spi", "sfc"],
       "covers": "Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs.",
       "biggest_unknowns": "Insurance cover under a host; outgoing payment costs; evidence licensing.",
       "online_gift_share_bps": 3000
@@ -75,6 +79,7 @@
       "headline_route": "spi",
       "headline_short": "a 501(c)(3) sponsor",
       "headline_label": "a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same)",
+      "net_routes": ["spi", "sfc"],
       "covers": "Every charter role paid, five maintainers, research engineering, an education lead, monthly research runs, a 14-person meetup, plus reserve and contingency options.",
       "biggest_unknowns": "Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes.",
       "online_gift_share_bps": 2000
@@ -278,7 +283,7 @@
     "escalation_bps": {"wages": 340, "prices": 370, "none": 0},
     "escalation_source_refs": ["BLS-ECI-2026Q3", "BLS-CPI-2026-09"],
     "escalation_assumption": "Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.",
-    "cash_flow_assumption": "Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap."
+    "cash_flow_assumption": "Money comes in evenly through the year, net of any host fee and of card processing; costs go out in the months the line items say."
   },
   "irs": {
     "source_refs": ["IRS-990N", "IRS-990EZ", "IRS-1023EZ", "SHARED-20"],

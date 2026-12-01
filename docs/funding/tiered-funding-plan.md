@@ -25,6 +25,31 @@ How to read it:
 - Year 1 is shown by relative month. No calendar start date is chosen; "month 1" is whenever a tier starts.
 - **Line items.** The table below lists every line item in every tier. Each tier's section then shows how each line is built (unit price × quantity), what's inside the bundled lines, and every line's Year 1 cash month by month. The [line-item CSV](../../data/budget/tiered-funding-plan-lines.csv) has every line for every tier and scenario, by month and year, in exact cents, with its sources.
 
+### Business view
+
+The plan is budgeted the way a business would budget, nonprofit or not. For each tier, on its assumed route in the expected scenario: what it costs to start and to run, how much has to be raised and from whom, how many people it pays, how much of the money reaches the program, the cash it needs in hand, and what raises and inflation do by Year 3. Each tier's section breaks these down further: an operating budget by category, a budget by function, a funding plan, a Year 1 cash flow and an escalated Years 2 and 3.
+
+<!-- generated:business:start -->
+| Measure | Bootstrap | Light | Moderate | Substantial | Fully funded |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Assumed legal route | community | any fiscal host | a 501(c)(3) sponsor | a 501(c)(3) sponsor | a 501(c)(3) sponsor |
+| Year 1 cash need (net) | $428 | $8,552 | $87,089 | $301,634 | $841,077 |
+| of which one-time startup costs | $25 | $25 | $473 | $3,318 | $3,318 |
+| Full-year operating cost (net) | $403 | $8,527 | $97,279 | $357,453 | $953,709 |
+| Monthly burn, full year | $34 | $711 | $8,107 | $29,788 | $79,476 |
+| Full-year funding to raise (gross) | $417 | $9,857 | $104,321 | $380,472 | $1,011,356 |
+| Small online gifts a month, at $50 each | 1 | 17 | 87 | 191 | 338 |
+| Grants and large gifts a year | $0 | $0 | $52,160 | $266,330 | $809,085 |
+| Host fee and card processing, share of gross | 3.5% ($15) | 13.5% ($1,331) | 6.7% ($7,042) | 6.0% ($23,019) | 5.7% ($57,647) |
+| Paid staff, full-time equivalents | 0.00 | 0.00 | 0.50 | 2.00 | 5.80 |
+| Paid roles, share of operating cost | 0.0% | 0.0% | 65.8% | 80.9% | 90.4% |
+| Program share of operating cost | 100.0% | 100.0% | 67.1% | 81.5% | 82.6% |
+| Cash to hold at the start of Year 1 | $260 (low in month 1) | $660 (low in month 10) | $0 | $0 | $0 |
+| Three-month operating reserve, cash on hand | $101 | $2,132 | $24,320 | $89,363 | $238,427 |
+| Year 3 operating cost with raises and inflation | $433 | $9,147 | $103,268 | $380,663 | $1,017,383 |
+| Year 3 funding to raise with raises and inflation | $449 | $10,574 | $110,743 | $405,176 | $1,078,879 |
+<!-- generated:business:end -->
+
 ### Line items by tier
 
 Year 1 cash for each line item in the expected scenario, whole US dollars. Where a recurring line's full-year cost differs from Year 1, because it starts partway through Year 1 or in Year 2, the yearly amount follows in brackets. A dash means the tier doesn't include the line. Routes says which legal routes carry it, so a column doesn't add up to one route's total. Each tier's section has the arithmetic and the months.
@@ -199,6 +224,64 @@ Net cash under the community route, with no host. (a) is lines with a real price
 
 **(c) Unknown, never counted as zero:** Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only).
 
+#### Operating budget by category
+
+Expected scenario under the community route, with no host. Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+
+| Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hosting, software and cloud services | $144 | $144 | $144 | $144 | 35.7% |  |
+| Device testing | $0 | $0 | $0 | $0 | 0.0% |  |
+| Domain and developer memberships | $284 | $259 | $259 | $259 | 64.3% |  |
+| Taxes | Unknown | Unknown | Unknown | Unknown | — | 2 |
+| **Operating cost (net)** | **$428** | **$403** | **$403** | **$403** | 100.0% | 2 |
+| Host fee | $0 | $0 | $0 | $0 |  |  |
+| Card processing | $16 | $15 | $15 | $15 |  |  |
+| **Funding to raise (gross)** | **$443** | **$417** | **$417** | **$417** |  |  |
+
+#### Budget by function
+
+Expected scenario under the community route, with no host. Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+
+| Function | Year 1 | Full year | Share of full year |
+| --- | ---: | ---: | ---: |
+| Program | $428 | $403 | 100.0% |
+| Management and general | $0 | $0 | 0.0% |
+| Fundraising | $0 | $0 | 0.0% |
+| **Operating cost (net)** | **$428** | **$403** | 100.0% |
+| Host fee and card processing, on top | $16 | $15 | 3.5% of gross |
+
+#### Funding plan
+
+Expected scenario under the community route, with no host. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 1 small gifts a month. The candidates below say who might give.
+
+| Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small online gifts (100% of receipts) | $443 | $417 | $417 | $417 | $35 |
+| Grants and large gifts | $0 | $0 | $0 | $0 | $0 |
+| **Total to raise (gross)** | **$443** | **$417** | **$417** | **$417** | **$35** |
+
+#### Cash flow, Year 1
+
+Expected scenario under the community route, with no host. Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. The low point is −$260 at the end of month 1, so Year 1 needs $260 in the bank at the start, before any reserve, or a grant paid up front.
+
+| Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Money in, after fees | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $36 | $428 |
+| Money out | $296 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $428 |
+| Net for the month | −$260 | $24 | $24 | $24 | $24 | $24 | $24 | $24 | $24 | $24 | $24 | $24 | $0 |
+| **Cash position** | **−$260** | **−$237** | **−$213** | **−$189** | **−$166** | **−$142** | **−$118** | **−$95** | **−$71** | **−$47** | **−$24** | **$0** | **$0** |
+
+#### Years 2 and 3 with raises and inflation
+
+Expected scenario under the community route, with no host. Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+
+|  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
+| --- | ---: | ---: | ---: | ---: |
+| Other purchases (+3.7% a year) | $403 | $418 | $403 | $433 |
+| **Operating cost (net)** | **$403** | **$418** | **$403** | **$433** |
+| Funding to raise (gross) | $417 | $433 | $417 | $449 |
+
 #### Gross funding needed by route
 
 Expected scenario. Gross is the smallest amount that still covers net cash (b) after the host fee and payment processing. It excludes Unknown lines, so it is a floor.
@@ -356,6 +439,67 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Stress | $5,228 | $11,398 | $25 | $11,373 | $11,373 | $11,373 |
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing.
+
+#### Operating budget by category
+
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+
+| Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Professional services by the hour | $3,629 | $3,629 | $3,629 | $3,629 | 42.6% |  |
+| Hosting, software and cloud services | $3,440 | $3,440 | $3,440 | $3,440 | 40.3% | 2 |
+| Device testing | $1,152 | $1,152 | $1,152 | $1,152 | 13.5% |  |
+| Research compute | $47 | $47 | $47 | $47 | 0.5% |  |
+| Domain and developer memberships | $284 | $259 | $259 | $259 | 3.0% |  |
+| Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| **Operating cost (net)** | **$8,552** | **$8,527** | **$8,527** | **$8,527** | 100.0% | 3 |
+| Host fee | $989 | $986 | $986 | $986 |  |  |
+| Card processing | $346 | $345 | $345 | $345 |  |  |
+| **Funding to raise (gross)** | **$9,886** | **$9,857** | **$9,857** | **$9,857** |  |  |
+
+#### Budget by function
+
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+
+| Function | Year 1 | Full year | Share of full year |
+| --- | ---: | ---: | ---: |
+| Program | $8,552 | $8,527 | 100.0% |
+| Management and general | $0 | $0 | 0.0% |
+| Fundraising | $0 | $0 | 0.0% |
+| **Operating cost (net)** | **$8,552** | **$8,527** | 100.0% |
+| Host fee and card processing, on top | $1,335 | $1,331 | 13.5% of gross |
+
+#### Funding plan
+
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 17 small gifts a month. The candidates below say who might give.
+
+| Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small online gifts (100% of receipts) | $9,886 | $9,857 | $9,857 | $9,857 | $821 |
+| Grants and large gifts | $0 | $0 | $0 | $0 | $0 |
+| **Total to raise (gross)** | **$9,886** | **$9,857** | **$9,857** | **$9,857** | **$821** |
+
+#### Cash flow, Year 1
+
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. The low point is −$660 at the end of month 10, so Year 1 needs $660 in the bank at the start, before any reserve, or a grant paid up front.
+
+| Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Money in, after fees | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $713 | $8,552 |
+| Money out | $667 | $383 | $383 | $406 | $383 | $383 | $383 | $383 | $383 | $4,035 | $383 | $383 | $8,552 |
+| Net for the month | $46 | $330 | $330 | $307 | $330 | $330 | $330 | $330 | $330 | −$3,322 | $330 | $330 | $0 |
+| **Cash position** | **$46** | **$376** | **$706** | **$1,012** | **$1,342** | **$1,672** | **$2,002** | **$2,332** | **$2,662** | **−$660** | **−$330** | **$0** | **$0** |
+
+#### Years 2 and 3 with raises and inflation
+
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+
+|  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
+| --- | ---: | ---: | ---: | ---: |
+| Paid roles and hourly services (+3.4% a year) | $3,629 | $3,752 | $3,629 | $3,880 |
+| Other purchases (+3.7% a year) | $4,898 | $5,079 | $4,898 | $5,267 |
+| **Operating cost (net)** | **$8,527** | **$8,831** | **$8,527** | **$9,147** |
+| Funding to raise (gross) | $9,857 | $10,210 | $9,857 | $10,574 |
 
 #### Gross funding needed by route
 
@@ -556,6 +700,75 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
+#### Operating budget by category
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+
+| Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paid roles | $53,317 | $63,981 | $63,981 | $63,981 | 65.8% |  |
+| Contributor stipends | $12,000 | $12,000 | $12,000 | $12,000 | 12.3% |  |
+| Professional services by the hour | $7,028 | $6,579 | $6,579 | $6,579 | 6.8% |  |
+| Hosting, software and cloud services | $3,440 | $3,440 | $3,440 | $3,440 | 3.5% | 2 |
+| Device testing | $1,152 | $1,152 | $1,152 | $1,152 | 1.2% |  |
+| Research compute | $147 | $147 | $147 | $147 | 0.2% |  |
+| Domain and developer memberships | $284 | $259 | $259 | $259 | 0.3% |  |
+| Meetups and travel | $9,430 | $9,430 | $9,430 | $9,430 | 9.7% |  |
+| Communications and apparel | $291 | $291 | $291 | $291 | 0.3% | 1 |
+| Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| **Operating cost (net)** | **$87,089** | **$97,279** | **$97,279** | **$97,279** | 100.0% | 7 |
+| Host fee | $4,670 | $5,216 | $5,216 | $5,216 |  |  |
+| Card processing | $1,634 | $1,826 | $1,826 | $1,826 |  |  |
+| **Funding to raise (gross)** | **$93,393** | **$104,321** | **$104,321** | **$104,321** |  |  |
+
+#### Budget by function
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+
+| Function | Year 1 | Full year | Share of full year |
+| --- | ---: | ---: | ---: |
+| Program | $59,982 | $65,289 | 67.1% |
+| Management and general | $27,107 | $31,990 | 32.9% |
+| Fundraising | $0 | $0 | 0.0% |
+| **Operating cost (net)** | **$87,089** | **$97,279** | 100.0% |
+| Host fee and card processing, on top | $6,304 | $7,042 | 6.7% of gross |
+
+#### Funding plan
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 87 small gifts a month. The candidates below say who might give.
+
+| Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small online gifts (50% of receipts) | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
+| Grants and large gifts | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
+| **Total to raise (gross)** | **$93,393** | **$104,321** | **$104,321** | **$104,321** | **$8,693** |
+
+#### Cash flow, Year 1
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+
+| Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Money in, after fees | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $87,089 |
+| Money out | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $87,089 |
+| Net for the month | $6,142 | $6,875 | $1,520 | $1,543 | $1,543 | $1,520 | −$3,857 | $1,489 | −$8,031 | −$2,086 | $1,252 | −$7,910 | $0 |
+| **Cash position** | **$6,142** | **$13,017** | **$14,537** | **$16,080** | **$17,623** | **$19,142** | **$15,285** | **$16,775** | **$8,744** | **$6,658** | **$7,910** | **$0** | **$0** |
+
+#### Years 2 and 3 with raises and inflation
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+
+|  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
+| --- | ---: | ---: | ---: | ---: |
+| Paid roles and hourly services (+3.4% a year) | $70,560 | $72,959 | $70,560 | $75,440 |
+| Other purchases (+3.7% a year) | $14,719 | $15,264 | $14,719 | $15,829 |
+| Stipends and government fees (unchanged) | $12,000 | $12,000 | $12,000 | $12,000 |
+| **Operating cost (net)** | **$97,279** | **$100,223** | **$97,279** | **$103,268** |
+| Funding to raise (gross) | $104,321 | $107,478 | $104,321 | $110,743 |
+
 #### Gross funding needed by route
 
 Expected scenario. Gross is the smallest amount that still covers net cash (b) after the host fee and payment processing. It excludes Unknown lines, so it is a floor.
@@ -584,10 +797,11 @@ If the headline route's gross were our own nonprofit's receipts, they would cros
 
 Roles only: every role is unfilled, with no names and no commitments. The loaded rate is the BLS median wage times the BLS employer-cost ratio for the schedule.
 
-| Role | Need | Hours | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| Program coordinator (charter role) | N09, N15 | 1 × 20 h/week from month 3 | Project Management Specialists (13-1082): $49.19 | part-time | $61.52 | $53,317 | $63,981 |
-| Contributor stipends | N15 | 4 stipends a year | GSoC medium base $3,000 | not wages | fixed amount | $12,000 | $12,000 |
+| Role | Need | Hours | FTE | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
+| --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
+| Program coordinator (charter role) | N09, N15 | 1 × 20 h/week from month 3 | 0.50 | Project Management Specialists (13-1082): $49.19 | part-time | $61.52 | $53,317 | $63,981 |
+| Contributor stipends | N15 | 4 stipends a year |  | GSoC medium base $3,000 | not wages | fixed amount | $12,000 | $12,000 |
+| **Total** |  |  | **0.50** |  |  |  | **$65,317** | **$75,981** |
 
 #### Reserve and contingency options
 
@@ -792,6 +1006,76 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
+#### Operating budget by category
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+
+| Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paid roles | $230,508 | $289,346 | $289,346 | $289,346 | 80.9% |  |
+| Contributor stipends | $24,000 | $24,000 | $24,000 | $24,000 | 6.7% |  |
+| Professional services by the hour | $20,473 | $20,024 | $20,024 | $20,024 | 5.6% |  |
+| Hosting, software and cloud services | $4,340 | $4,640 | $4,640 | $4,640 | 1.3% | 2 |
+| Device testing | $2,304 | $2,304 | $2,304 | $2,304 | 0.6% |  |
+| Research compute | $247 | $247 | $247 | $247 | 0.1% |  |
+| Equipment | $2,845 | $0 | $0 | $0 | 0.0% |  |
+| Domain and developer memberships | $284 | $259 | $259 | $259 | 0.1% |  |
+| Meetups and travel | $16,050 | $16,050 | $16,050 | $16,050 | 4.5% |  |
+| Communications and apparel | $583 | $583 | $583 | $583 | 0.2% | 1 |
+| Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| **Operating cost (net)** | **$301,634** | **$357,453** | **$357,453** | **$357,453** | 100.0% | 7 |
+| Host fee | $16,053 | $19,024 | $19,024 | $19,024 |  |  |
+| Card processing | $3,371 | $3,995 | $3,995 | $3,995 |  |  |
+| **Funding to raise (gross)** | **$321,058** | **$380,472** | **$380,472** | **$380,472** |  |  |
+
+#### Budget by function
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+
+| Function | Year 1 | Full year | Share of full year |
+| --- | ---: | ---: | ---: |
+| Program | $243,508 | $291,439 | 81.5% |
+| Management and general | $29,773 | $31,990 | 8.9% |
+| Fundraising | $28,353 | $34,024 | 9.5% |
+| **Operating cost (net)** | **$301,634** | **$357,453** | 100.0% |
+| Host fee and card processing, on top | $19,424 | $23,019 | 6.0% of gross |
+
+#### Funding plan
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 191 small gifts a month. The candidates below say who might give.
+
+| Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small online gifts (30% of receipts) | $96,317 | $114,142 | $114,142 | $114,142 | $9,512 |
+| Grants and large gifts | $224,741 | $266,330 | $266,330 | $266,330 | $22,194 |
+| **Total to raise (gross)** | **$321,058** | **$380,472** | **$380,472** | **$380,472** | **$31,706** |
+
+#### Cash flow, Year 1
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+
+| Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Money in, after fees | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $301,634 |
+| Money out | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $301,634 |
+| Net for the month | $23,925 | $16,457 | $13,540 | −$5,075 | $445 | −$2,528 | −$10,355 | $422 | −$15,705 | −$5,362 | −$137 | −$15,628 | $0 |
+| **Cash position** | **$23,925** | **$40,382** | **$53,922** | **$48,848** | **$49,293** | **$46,764** | **$36,410** | **$36,832** | **$21,127** | **$15,765** | **$15,628** | **$0** | **$0** |
+
+#### Years 2 and 3 with raises and inflation
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+
+|  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
+| --- | ---: | ---: | ---: | ---: |
+| Paid roles and hourly services (+3.4% a year) | $309,371 | $319,889 | $309,371 | $330,765 |
+| Other purchases (+3.7% a year) | $24,083 | $24,974 | $24,083 | $25,898 |
+| Stipends and government fees (unchanged) | $24,000 | $24,000 | $24,000 | $24,000 |
+| **Operating cost (net)** | **$357,453** | **$368,863** | **$357,453** | **$380,663** |
+| Funding to raise (gross) | $380,472 | $392,616 | $380,472 | $405,176 |
+
 #### Gross funding needed by route
 
 Expected scenario. Gross is the smallest amount that still covers net cash (b) after the host fee and payment processing. It excludes Unknown lines, so it is a floor.
@@ -820,12 +1104,13 @@ If the headline route's gross were our own nonprofit's receipts, they would cros
 
 Roles only: every role is unfilled, with no names and no commitments. The loaded rate is the BLS median wage times the BLS employer-cost ratio for the schedule.
 
-| Role | Need | Hours | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| Program coordinator (charter role) | N09, N15 | 1 × 20 h/week from month 2 | Project Management Specialists (13-1082): $49.19 | part-time | $61.52 | $58,649 | $63,981 |
-| Part-time core maintainers | N15 | 3 × 15 h/week from month 4 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $143,506 | $191,342 |
-| Contributor stipends | N15 | 8 stipends a year | GSoC medium base $3,000 | not wages | fixed amount | $24,000 | $24,000 |
-| Fundraising and grant writing | N16, N15 | 1 × 15 h/week from month 3 | Fundraisers (13-1131): $34.88 | part-time | $43.62 | $28,353 | $34,024 |
+| Role | Need | Hours | FTE | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
+| --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
+| Program coordinator (charter role) | N09, N15 | 1 × 20 h/week from month 2 | 0.50 | Project Management Specialists (13-1082): $49.19 | part-time | $61.52 | $58,649 | $63,981 |
+| Part-time core maintainers | N15 | 3 × 15 h/week from month 4 | 1.13 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $143,506 | $191,342 |
+| Contributor stipends | N15 | 8 stipends a year |  | GSoC medium base $3,000 | not wages | fixed amount | $24,000 | $24,000 |
+| Fundraising and grant writing | N16, N15 | 1 × 15 h/week from month 3 | 0.38 | Fundraisers (13-1131): $34.88 | part-time | $43.62 | $28,353 | $34,024 |
+| **Total** |  |  | **2.00** |  |  |  | **$254,508** | **$313,346** |
 
 #### Reserve and contingency options
 
@@ -1043,6 +1328,76 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
+#### Operating budget by category
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Every line item above sits in one category. Unknown lines are counted beside their category, never added.
+
+| Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paid roles | $747,012 | $862,612 | $862,612 | $862,612 | 90.4% |  |
+| Contributor stipends | $36,000 | $36,000 | $36,000 | $36,000 | 3.8% |  |
+| Professional services by the hour | $21,874 | $21,426 | $21,426 | $21,426 | 2.2% |  |
+| Hosting, software and cloud services | $5,190 | $5,540 | $5,540 | $5,540 | 0.6% | 2 |
+| Device testing | $4,608 | $4,608 | $4,608 | $4,608 | 0.5% |  |
+| Research compute | $495 | $495 | $495 | $495 | 0.1% |  |
+| Equipment | $2,845 | $0 | $0 | $0 | 0.0% |  |
+| Domain and developer memberships | $284 | $259 | $259 | $259 | 0.0% |  |
+| Meetups and travel | $21,895 | $21,895 | $21,895 | $21,895 | 2.3% |  |
+| Communications and apparel | $874 | $874 | $874 | $874 | 0.1% | 1 |
+| Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
+| **Operating cost (net)** | **$841,077** | **$953,709** | **$953,709** | **$953,709** | 100.0% | 7 |
+| Host fee | $44,596 | $50,568 | $50,568 | $50,568 |  |  |
+| Card processing | $6,243 | $7,079 | $7,079 | $7,079 |  |  |
+| **Funding to raise (gross)** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** |  |  |
+
+#### Budget by function
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Each line is assigned to the function it serves, as a nonprofit's Form 990 statement of functional expenses does. The coordinator is split evenly between program work and management. These are my planning assumptions, for the team to adjust. Overhead is management and general plus fundraising.
+
+| Function | Year 1 | Full year | Share of full year |
+| --- | ---: | ---: | ---: |
+| Program | $688,262 | $787,491 | 82.6% |
+| Management and general | $111,231 | $120,853 | 12.7% |
+| Fundraising | $41,584 | $45,365 | 4.8% |
+| **Operating cost (net)** | **$841,077** | **$953,709** | 100.0% |
+| Host fee and card processing, on top | $50,839 | $57,647 | 5.7% of gross |
+
+#### Funding plan
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 338 small gifts a month. The candidates below say who might give.
+
+| Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small online gifts (20% of receipts) | $178,383 | $202,271 | $202,271 | $202,271 | $16,856 |
+| Grants and large gifts | $713,533 | $809,085 | $809,085 | $809,085 | $67,424 |
+| **Total to raise (gross)** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** | **$84,280** |
+
+#### Cash flow, Year 1
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Money comes in evenly through the year, net of the host fee and card processing; costs go out in the months the line items say. A grant paid at the start of the year closes most of the gap. Cash never goes below zero, so Year 1 needs no starting cash before any reserve.
+
+| Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Money in, after fees | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $841,077 |
+| Money out | $1,426 | $32,795 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $841,077 |
+| Net for the month | $68,663 | $37,295 | −$2,717 | −$11,009 | −$2,664 | −$3,805 | −$18,864 | −$3,752 | −$22,517 | −$11,392 | −$3,537 | −$25,701 | $0 |
+| **Cash position** | **$68,663** | **$105,958** | **$103,241** | **$92,231** | **$89,568** | **$85,762** | **$66,899** | **$63,147** | **$40,630** | **$29,238** | **$25,701** | **$0** | **$0** |
+
+#### Years 2 and 3 with raises and inflation
+
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same). Wage-linked lines rise with civilian total compensation in the Employment Cost Index (3.4% over the year to September 2026); other purchases rise with all-items CPI-U (3.7% over the year to September 2026, raised by energy; the index less food and energy rose 2.6%). Stipends and government fees stay as set. Year 1 is at today's prices, Year 2 one year of growth, Year 3 two. The core plan stays in today's prices.
+
+|  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
+| --- | ---: | ---: | ---: | ---: |
+| Paid roles and hourly services (+3.4% a year) | $884,038 | $914,095 | $884,038 | $945,174 |
+| Other purchases (+3.7% a year) | $33,671 | $34,917 | $33,671 | $36,209 |
+| Stipends and government fees (unchanged) | $36,000 | $36,000 | $36,000 | $36,000 |
+| **Operating cost (net)** | **$953,709** | **$985,012** | **$953,709** | **$1,017,383** |
+| Funding to raise (gross) | $1,011,356 | $1,044,551 | $1,011,356 | $1,078,879 |
+
 #### Gross funding needed by route
 
 Expected scenario. Gross is the smallest amount that still covers net cash (b) after the host fee and payment processing. It excludes Unknown lines, so it is a floor.
@@ -1071,18 +1426,19 @@ If the headline route's gross were our own nonprofit's receipts, they would cros
 
 Roles only: every role is unfilled, with no names and no commitments. The loaded rate is the BLS median wage times the BLS employer-cost ratio for the schedule.
 
-| Role | Need | Hours | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: |
-| Program coordinator (charter role) | N09, N15 | 1 × 40 h/week from month 2 | Project Management Specialists (13-1082): $49.19 | full-time | $71.85 | $136,994 | $149,448 |
-| Part-time core maintainers | N15 | 5 × 20 h/week from month 3 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $354,337 | $425,204 |
-| Contributor stipends | N15 | 12 stipends a year | GSoC medium base $3,000 | not wages | fixed amount | $36,000 | $36,000 |
-| Financial authority (charter role) | N09, N15 | 1 × 10 h/week from month 2 | Accountants and Auditors (13-2011): $40.23 | part-time | $50.31 | $23,981 | $26,161 |
-| Legal reviewer (charter role) | N09, N15 | 1 × 4 h/week from month 2 | Lawyers (23-1011): $76.76 | part-time | $96.00 | $18,304 | $19,968 |
-| Independent research reviewer (charter role) | N06, N15 | 1 × 8 h/week from month 2 | Computer and Information Research Scientists (15-1221): $67.45 | part-time | $84.35 | $32,165 | $35,090 |
-| Operating owner (charter role) | N01, N10, N15 | 1 × 20 h/week from month 2 | Network and Computer Systems Administrators (15-1244): $47.66 | part-time | $59.60 | $56,819 | $61,984 |
-| Research engineer | N06, N15 | 1 × 20 h/week from month 3 | Data Scientists (15-2051): $57.80 | part-time | $72.29 | $62,651 | $75,182 |
-| Education program lead | N12, N15 | 1 × 10 h/week from month 3 | Instructional Coordinators (25-9031): $37.23 | part-time | $46.56 | $20,176 | $24,211 |
-| Fundraising and grant writing | N16, N15 | 1 × 20 h/week from month 2 | Fundraisers (13-1131): $34.88 | part-time | $43.62 | $41,584 | $45,365 |
+| Role | Need | Hours | FTE | Median wage (BLS, May 2025) | Cost ratio | Loaded rate | Year 1 | Ongoing/yr |
+| --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
+| Program coordinator (charter role) | N09, N15 | 1 × 40 h/week from month 2 | 1.00 | Project Management Specialists (13-1082): $49.19 | full-time | $71.85 | $136,994 | $149,448 |
+| Part-time core maintainers | N15 | 5 × 20 h/week from month 3 | 2.50 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $354,337 | $425,204 |
+| Contributor stipends | N15 | 12 stipends a year |  | GSoC medium base $3,000 | not wages | fixed amount | $36,000 | $36,000 |
+| Financial authority (charter role) | N09, N15 | 1 × 10 h/week from month 2 | 0.25 | Accountants and Auditors (13-2011): $40.23 | part-time | $50.31 | $23,981 | $26,161 |
+| Legal reviewer (charter role) | N09, N15 | 1 × 4 h/week from month 2 | 0.10 | Lawyers (23-1011): $76.76 | part-time | $96.00 | $18,304 | $19,968 |
+| Independent research reviewer (charter role) | N06, N15 | 1 × 8 h/week from month 2 | 0.20 | Computer and Information Research Scientists (15-1221): $67.45 | part-time | $84.35 | $32,165 | $35,090 |
+| Operating owner (charter role) | N01, N10, N15 | 1 × 20 h/week from month 2 | 0.50 | Network and Computer Systems Administrators (15-1244): $47.66 | part-time | $59.60 | $56,819 | $61,984 |
+| Research engineer | N06, N15 | 1 × 20 h/week from month 3 | 0.50 | Data Scientists (15-2051): $57.80 | part-time | $72.29 | $62,651 | $75,182 |
+| Education program lead | N12, N15 | 1 × 10 h/week from month 3 | 0.25 | Instructional Coordinators (25-9031): $37.23 | part-time | $46.56 | $20,176 | $24,211 |
+| Fundraising and grant writing | N16, N15 | 1 × 20 h/week from month 2 | 0.50 | Fundraisers (13-1131): $34.88 | part-time | $43.62 | $41,584 | $45,365 |
+| **Total** |  |  | **5.80** |  |  |  | **$783,012** | **$898,612** |
 
 #### Reserve and contingency options
 
@@ -1230,6 +1586,8 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 
 **Double counting.** The needs ledger's rules hold: the N01 ceiling replaces its allocation; CI is counted once, at zero; hosting backups and exports stay inside N01 while catalog storage is a separate scope; credits, waivers and donated tools are listed but never subtracted; the device lab appears once for both platforms; and Research #39 user-build costs stay out. Host-included accounting is never charged again.
 
+**Business view.** Every line item, including the own-nonprofit filing lines, carries one budget category and one function, so the category and function tables add up to the operating cost (net) exactly; the calculator refuses to render them otherwise. Funding to raise is the route's gross, split into small online gifts and grants or large gifts by the same share the gross-up uses. The Year 1 cash flow spreads that year's net income evenly over twelve months against the months the line items fall in; the low point is the cash to hold at the start. Full-time equivalents count 40 hours a week as one. Raises and inflation are applied only in the escalated Years 2 and 3 tables: wage-linked lines (paid roles and hourly services) grow with the ECI's civilian total compensation, other purchases with all-items CPI-U, and stipends and government fees not at all; growth compounds once a year from today's prices. The rest of the plan stays in today's prices.
+
 ## Caveats
 
 - This is a planning model, not legal, tax or financial advice. It doesn't decide a route, state, tier or role.
@@ -1247,6 +1605,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 - Whether and when we release the apps (Apple's USD 99 a year and Google Play's USD 25).
 - The hours, headcount and stipend sizes for paid roles, and the share of money expected from grants versus small gifts.
 - Meetup size and venue, and the reserve and contingency the team wants.
+- How each line splits across program, management and fundraising, when grant money would actually arrive, and whether to plan Years 2 and 3 with the BLS raise and inflation rates or others.
 
 ## Sources
 
@@ -1293,6 +1652,8 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 | RUNPOD | Runpod | [link](https://www.runpod.io/pricing) | 2026-12-01 | current published price | A100 PCIe 80 GB on Secure Cloud USD 2.09/hour; network storage USD 0.07/GB-month under 1 TB. |
 | BLS-OEWS | U.S. Bureau of Labor Statistics | [link](https://www.bls.gov/news.release/ocwage.t01.htm) | 2026-12-01 | published benchmark | May 2025 national median hourly wages by occupation (released 2026-05-15). |
 | BLS-ECEC | U.S. Bureau of Labor Statistics | [link](https://www.bls.gov/news.release/ecec.t05.htm) | 2026-12-01 | published benchmark | June 2026, private industry: full-time total compensation USD 54.00/hour against wages of USD 36.97; part-time USD 25.20 against USD 20.15 (released 2026-09-09). |
+| BLS-ECI-2026Q3 | U.S. Bureau of Labor Statistics | [link](https://www.bls.gov/news.release/archives/eci_10302026.htm) | 2026-12-01 | published benchmark | Employment Cost Index, September 2026 (released 2026-10-30): civilian total compensation rose 3.4% over 12 months, not seasonally adjusted; wages and salaries 3.1%, benefits 3.9%. |
+| BLS-CPI-2026-09 | U.S. Bureau of Labor Statistics | [link](https://www.bls.gov/news.release/archives/cpi_10142026.htm) | 2026-12-01 | published benchmark | CPI-U, September 2026 (released 2026-10-14): all items rose 3.7% over 12 months before seasonal adjustment; all items less food and energy rose 2.6%. BLS could not publish most October 2026 12-month changes because October 2025 data were not collected. |
 | GSOC-STIPENDS | Google Summer of Code | [link](https://developers.google.com/open-source/gsoc/help/student-stipends/) | 2026-12-01 | published benchmark | Base stipends before purchasing-power adjustment: small USD 1,500 (about 90 hours), medium USD 3,000 (about 175 hours), large USD 6,000 (about 350 hours); paid 45% midway and 55% at the end. |
 | INSUREON-NONPROFIT | Insureon | [link](https://www.insureon.com/nonprofit-business-insurance/cost) | 2026-12-01 | published benchmark | Nonprofit directors and officers insurance averages USD 67/month (USD 801/year). |
 | INSUREON-GL | Insureon | [link](https://www.insureon.com/nonprofit-insurance/cost) | 2026-12-01 | published benchmark | Nonprofit general liability averages USD 42/month (USD 500/year). |

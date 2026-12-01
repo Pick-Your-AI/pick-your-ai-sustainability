@@ -431,8 +431,8 @@ class TieredFundingPlanTests(unittest.TestCase):
                 self.assertEqual(self.result["loaded_hourly_rates_cents"][wage["id"]][ratio],
                                  rounded(wage["median_hourly_cents"] * employer[ratio]["total_compensation_cents"],
                                          employer[ratio]["wages_cents"]))
-        allowed = {"id", "title", "need_ids", "formula", "price_basis", "quantity_basis", "routes",
-                   "charter_role", "source_refs", "note", "tiers"}
+        allowed = {"id", "title", "need_ids", "category", "function", "formula", "price_basis", "quantity_basis",
+                   "routes", "charter_role", "source_refs", "note", "tiers"}
         for line in self.plan["lines"]:
             if line["formula"] == "role":
                 self.assertLessEqual(set(line), allowed, line["id"])
@@ -641,6 +641,91 @@ class TieredFundingPlanTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
                 self.assertEqual(PLAN.main(arguments), 1)
             self.assertIn("line-item CSV is stale", stderr.getvalue())
+
+    def test_category_and_function_budgets_add_up_on_every_route(self):
+        for tier, scenario, route_id, route in self.routes():
+            net = route["net"]["b"]
+            categories = PLAN.category_budget(self.plan, self.result, tier, scenario, route_id)
+            functions = PLAN.function_budget(self.plan, self.result, tier, scenario, route_id)
+            for period in PLAN.PERIODS:
+                where = (tier, scenario, route_id, period)
+                self.assertEqual(sum(row["periods"][period] for _, row in categories), net[period], where)
+                self.assertEqual(sum(functions[name][period] for name in PLAN.FUNCTIONS), net[period], where)
+            months = [sum(row["months"][index] for _, row in categories) for index in range(12)]
+            self.assertEqual(months, net["y1_months"], (tier, scenario, route_id))
+            unknown = sum(row["unknown"] for _, row in categories)
+            self.assertEqual(unknown, len(route["unknown_line_ids"]), (tier, scenario, route_id))
+        coordinator = self.entry(self.result, "moderate", "expected", "n15_program_coordinator")
+        self.assertEqual(PLAN.split_cents(coordinator["ongoing"], PLAN.function_split(self.line("n15_program_coordinator"))),
+                         {"program": coordinator["ongoing"] - coordinator["ongoing"] // 2,
+                          "management": coordinator["ongoing"] // 2, "fundraising": 0})
+        plan = copy.deepcopy(self.plan)
+        self.line("n13_meetup", plan)["category"] = "parties"
+        self.assertRejected(plan, "unknown budget category")
+        plan = copy.deepcopy(self.plan)
+        self.line("n13_meetup", plan)["function"] = {"program": 6000, "fundraising": 3000}
+        self.assertRejected(plan, "split of 10000 bps")
+
+    def test_funding_plan_cash_flow_and_escalation_reconcile(self):
+        processing = self.plan["processing"]
+        for tier in self.plan["tiers"]:
+            for route_id in PLAN.ROUTES:
+                route = PLAN.find(self.result, tier["id"], "expected", route_id)
+                funding = PLAN.funding_plan(self.plan, self.result, tier["id"], "expected", route_id)
+                for period in PLAN.PERIODS:
+                    item = funding["periods"][period]
+                    self.assertEqual(item["gifts"] + item["grants"], route["gross"][period]["gross"])
+                    self.assertEqual(item["gifts"], rounded(item["total"] * tier["online_gift_share_bps"]))
+                gifts = funding["periods"]["ongoing"]["gifts"]
+                self.assertEqual(funding["gifts_a_month"], -(-gifts // (12 * processing["average_gift_cents"])))
+                flow = PLAN.cash_flow(self.result, tier["id"], "expected", route_id)
+                self.assertEqual(sum(flow["in"]), route["net"]["b"]["y1"])
+                self.assertEqual(max(flow["in"]) - min(flow["in"]), 0 if route["net"]["b"]["y1"] % 12 == 0 else 1)
+                running, positions = 0, []
+                for incoming, outgoing in zip(flow["in"], route["net"]["b"]["y1_months"]):
+                    running += incoming - outgoing
+                    positions.append(running)
+                self.assertEqual(flow["positions"], positions)
+                self.assertEqual((positions[-1], flow["low"]), (0, min(positions + [0])))
+                grown = PLAN.escalated(self.plan, self.result, tier["id"], "expected", route_id)
+                self.assertEqual((grown["net"]["y2"], grown["net"]["y3"]), (route["net"]["b"]["y2"], route["net"]["b"]["y3"]))
+                self.assertEqual(grown["gross"]["y2"], route["gross"]["y2"]["gross"], (tier["id"], route_id))
+                self.assertGreaterEqual(grown["net"]["y3_grown"], grown["net"]["y2_grown"])
+        bootstrap = PLAN.cash_flow(self.result, "bootstrap", "expected", "community")
+        self.assertEqual(bootstrap["low_month"], 1)
+        self.assertEqual(bootstrap["low"], bootstrap["in"][0] - bootstrap["out"][0])
+        coordinator = self.entry(self.result, "moderate", "expected", "n15_program_coordinator")
+        wages = self.plan["budget"]["escalation_bps"]["wages"]
+        grown = PLAN.escalated(self.plan, self.result, "moderate", "expected", "spi")["classes"]["wages"]
+        self.assertIn(rounded(coordinator["y3"] * (10000 + wages) ** 2, 10000 ** 2),
+                      range(0, grown["y3_grown"] + 1))
+        self.assertEqual(self.plan["budget"]["escalation_bps"], {"wages": 340, "prices": 370, "none": 0})
+
+    def test_business_view_reports_the_measures(self):
+        measures = {tier: PLAN.business_measures(self.plan, self.result, tier) for tier in PLAN.TIERS}
+        hours = {tier: sum(line["tiers"][tier]["people"] * line["tiers"][tier]["weekly_hours"]
+                           for line in self.plan["lines"] if line["formula"] == "role" and tier in line["tiers"])
+                 for tier in PLAN.TIERS}
+        for tier in PLAN.TIERS:
+            self.assertEqual(measures[tier]["fte"], rounded(hours[tier] * 100, 40))
+        self.assertEqual(PLAN.fte_text(measures["substantial"]["fte"]), "2.00")
+        self.assertEqual(PLAN.fte_text(measures["full"]["fte"]), "5.80")
+        self.assertEqual(measures["moderate"]["burn"], rounded(measures["moderate"]["ongoing"], 12))
+        self.assertEqual(measures["bootstrap"]["start_cash"],
+                         -PLAN.cash_flow(self.result, "bootstrap", "expected", "community")["low"])
+        block = PLAN.business_summary_block(self.plan, self.result)
+        for label in ("Monthly burn", "Paid staff, full-time equivalents", "Cash to hold at the start of Year 1",
+                      "Program share of operating cost", "Year 3 funding to raise with raises and inflation"):
+            self.assertIn(f"| {label}", block)
+        document = DOC_PATH.read_text(encoding="utf-8")
+        self.assertIn(block, document)
+        for heading in ("Operating budget by category", "Budget by function", "Funding plan", "Cash flow, Year 1",
+                        "Years 2 and 3 with raises and inflation"):
+            self.assertEqual(document.count(f"#### {heading}\n"), 5, heading)
+        rows = {(row["tier"], row["scenario"], row["line_id"], row["routes"]): row for row in self.line_rows()}
+        self.assertEqual(rows[("moderate", "expected", "n15_program_coordinator", "all")]["function"],
+                         "program 50%; management 50%")
+        self.assertEqual(rows[("full", "expected", "n16_fundraising_grant_writing", "all")]["category"], "staff")
 
     def test_provenance_dates_must_be_real_calendar_dates(self):
         for value in ("2026-00-00", "2026-19-39", "2026-02-30", "2026-12-01\n", "20261201", "2026-12-1", None):

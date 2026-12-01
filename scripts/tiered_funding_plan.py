@@ -55,6 +55,9 @@ HOST_ROUTES = ("osc", "sfc", "spi")
 RISK_INDICATORS = ("Cash concentration", "Essential-resource dependence", "Expiring support",
                    "Restricted-fund exposure", "Exit cost", "Sponsor influence", "Overage and renewal",
                    "Ownership continuity")
+# Budget functions, as a nonprofit's statement of functional expenses names them, and escalation classes.
+FUNCTIONS = ("program", "management", "fundraising")
+ESCALATIONS = ("wages", "prices", "none")
 # The method's result states that carry no measured value; "Calculated" needs actual records.
 RISK_RESULTS = {"unknown": "Unknown", "not_applicable": "Not applicable"}
 INDEPENDENT_ROUTES = ("independent_oh", "independent_nv")
@@ -108,7 +111,8 @@ CSV_COLUMNS = (
     "return_form_year3", "return_form_ongoing",
 )
 LINE_CSV_COLUMNS = (
-    "tier", "scenario", "line_id", "title", "need_ids", "routes", "kind", "class", "timing", "build_up",
+    "tier", "scenario", "line_id", "title", "need_ids", "routes", "kind", "class", "category", "function", "timing",
+    "build_up",
 ) + tuple(f"y1_m{month}_cents" for month in range(1, 13)) + (
     "year1_cents", "year2_cents", "year3_cents", "ongoing_cents", "source_refs",
 )
@@ -461,6 +465,27 @@ def validate(plan, source_ids=None):
     for item in indicators:
         require(item["result"] in RISK_RESULTS, f"{item['indicator']}: no measured value without actual records")
         text(item["reason"], f"{item['indicator']}.reason")
+    budget = plan["budget"]
+    category_ids = [item["id"] for item in budget["categories"]]
+    require(len(category_ids) == len(set(category_ids)), "budget categories: duplicate ID")
+    for item in budget["categories"]:
+        text(item["label"], f"category {item['id']}.label")
+        require(item["escalation"] in ESCALATIONS, f"category {item['id']}: escalation must be wages, prices or none")
+    require([item["id"] for item in budget["functions"]] == list(FUNCTIONS),
+            "budget functions must be program, management and fundraising")
+    for item in budget["functions"]:
+        text(item["label"], f"function {item['id']}.label")
+    require(set(budget["escalation_bps"]) == set(ESCALATIONS) and budget["escalation_bps"]["none"] == 0,
+            "escalation_bps: wages, prices and none (zero)")
+    for key in ESCALATIONS:
+        integer(budget["escalation_bps"][key], f"escalation_bps.{key}", maximum=10000)
+    refs(budget["escalation_source_refs"], "budget.escalation")
+    for key in ("function_assumption", "escalation_assumption", "cash_flow_assumption"):
+        text(budget[key], f"budget.{key}")
+    for item in plan["lines"] + plan["route_cost_lines"]:
+        require(item.get("category") in category_ids, f"{item['id']}: unknown budget category")
+        function_split(item)
+        require(item.get("escalation", "prices") in ESCALATIONS, f"{item['id']}: unknown escalation")
     for recheck in plan["price_rechecks"]:
         refs(recheck["source_refs"], f"recheck {recheck['item']}")
         require(type(recheck["changed"]) is bool, "recheck changed flag must be boolean")
@@ -915,6 +940,163 @@ def csv_text(calculated):
     return buffer.getvalue()
 
 
+def function_split(item):
+    """A line's share of each function in basis points: one function, or a split that sums to 10,000."""
+    value = item["function"]
+    split = {value: 10000} if isinstance(value, str) else dict(value)
+    require(split and set(split) <= set(FUNCTIONS) and all(type(bps) is int and bps > 0 for bps in split.values())
+            and sum(split.values()) == 10000,
+            f"{item['id']}: function must be program, management or fundraising, or a split of 10000 bps")
+    return {name: split.get(name, 0) for name in FUNCTIONS}
+
+
+def function_text(item):
+    split = function_split(item)
+    parts = [(name, bps) for name, bps in split.items() if bps]
+    return parts[0][0] if len(parts) == 1 else "; ".join(f"{name} {bps / 100:g}%" for name, bps in parts)
+
+
+def split_cents(amount, split):
+    """Integer cents shared by basis points; the rounding remainder goes to the largest share."""
+    parts = {name: amount * bps // 10000 for name, bps in split.items()}
+    parts[max(FUNCTIONS, key=lambda name: split[name])] += amount - sum(parts.values())
+    return parts
+
+
+def escalation_class(plan, item):
+    if "escalation" in item:
+        return item["escalation"]
+    return next(category["escalation"] for category in plan["budget"]["categories"] if category["id"] == item["category"])
+
+
+def route_items(plan, calculated, tier_id, scenario, route):
+    """Every line on one route as (definition, entry): the tier's lines that the route carries, then its own."""
+    definitions = {item["id"]: item for item in plan["lines"] + plan["route_cost_lines"]}
+    entries = [entry for entry in find(calculated, tier_id, scenario)["lines"]
+               if entry["routes"] == "all" or route in entry["routes"]]
+    entries += find(calculated, tier_id, scenario, route)["route_lines"]
+    return [(definitions[entry["id"]], entry) for entry in entries]
+
+
+def category_budget(plan, calculated, tier_id, scenario, route):
+    """Net cash by budget category for each period; Unknown lines are counted beside their category, never added."""
+    totals = {}
+    for definition, entry in route_items(plan, calculated, tier_id, scenario, route):
+        row = totals.setdefault(definition["category"], {"periods": {period: 0 for period in PERIODS},
+                                                         "months": [0] * MONTHS, "unknown": 0, "priced": 0})
+        if entry["class"] == "unknown":
+            row["unknown"] += 1
+            continue
+        row["priced"] += 1
+        for period in PERIODS:
+            row["periods"][period] += entry[period]
+        row["months"] = [total + value for total, value in zip(row["months"], entry["y1_months"])]
+    return [(category, totals[category]) for category in (item["id"] for item in plan["budget"]["categories"])
+            if category in totals]
+
+
+def function_budget(plan, calculated, tier_id, scenario, route):
+    totals = {name: {period: 0 for period in PERIODS} for name in FUNCTIONS}
+    for definition, entry in route_items(plan, calculated, tier_id, scenario, route):
+        if entry["class"] == "unknown":
+            continue
+        split = function_split(definition)
+        for period in PERIODS:
+            for name, part in split_cents(entry[period], split).items():
+                totals[name][period] += part
+    return totals
+
+
+def funding_plan(plan, calculated, tier_id, scenario, route):
+    """Gross funding split into small online gifts and grants or large gifts, as the processing model assumes."""
+    share = next(tier["online_gift_share_bps"] for tier in plan["tiers"] if tier["id"] == tier_id)
+    gross = find(calculated, tier_id, scenario, route)["gross"]
+    periods = {}
+    for period in PERIODS:
+        total = gross[period]["gross"]
+        gifts = rounded(total * share)
+        periods[period] = {"gifts": gifts, "grants": total - gifts, "total": total}
+    average = plan["processing"]["average_gift_cents"]
+    gifts_a_month = -(-periods["ongoing"]["gifts"] // (MONTHS * average))
+    return {"share_bps": share, "periods": periods, "gifts_a_month": gifts_a_month}
+
+
+def cash_flow(calculated, tier_id, scenario, route):
+    """Year 1 by month: even income net of fees against the months that costs fall in."""
+    net = find(calculated, tier_id, scenario, route)["net"]["b"]
+    total = net["y1"]
+    money_in = [total * month // MONTHS - total * (month - 1) // MONTHS for month in range(1, MONTHS + 1)]
+    positions, position = [], 0
+    for incoming, outgoing in zip(money_in, net["y1_months"]):
+        position += incoming - outgoing
+        positions.append(position)
+    low = min(positions + [0])
+    return {"in": money_in, "out": list(net["y1_months"]), "positions": positions, "low": low,
+            "low_month": positions.index(low) + 1 if low < 0 else None}
+
+
+def escalated(plan, calculated, tier_id, scenario, route):
+    """Years 2 and 3 with raises and inflation, beside today's prices, by escalation class; then the gross."""
+    rates = plan["budget"]["escalation_bps"]
+    classes = {name: {"y2": 0, "y3": 0, "y2_grown": 0, "y3_grown": 0} for name in ESCALATIONS}
+    for definition, entry in route_items(plan, calculated, tier_id, scenario, route):
+        if entry["class"] == "unknown":
+            continue
+        name = escalation_class(plan, definition)
+        growth = 10000 + rates[name]
+        row = classes[name]
+        row["y2"] += entry["y2"]
+        row["y3"] += entry["y3"]
+        row["y2_grown"] += rounded(entry["y2"] * growth)
+        row["y3_grown"] += rounded(entry["y3"] * growth * growth, 10000 * 10000)
+    net = {key: sum(row[key] for row in classes.values()) for key in ("y2", "y3", "y2_grown", "y3_grown")}
+    route_out = find(calculated, tier_id, scenario, route)
+    share = next(tier["online_gift_share_bps"] for tier in plan["tiers"] if tier["id"] == tier_id)
+    gross = {key: gross_up(value, route_out["host_fee_bps"], share, plan["processing"])["gross"]
+             for key, value in net.items()}
+    return {"classes": classes, "net": net, "gross": gross}
+
+
+def fte_hundredths(people, weekly_hours):
+    return rounded(people * weekly_hours * 100, 40)
+
+
+def fte_text(hundredths):
+    return f"{hundredths // 100}.{hundredths % 100:02d}"
+
+
+def business_measures(plan, calculated, tier_id):
+    """The figures a business budget leads with, for one tier on its headline route in the expected scenario."""
+    tier = next(item for item in plan["tiers"] if item["id"] == tier_id)
+    route, scenario = tier["headline_route"], plan["parameters"]["headline_scenario"]
+    item = find(calculated, tier_id, scenario, route)
+    net, gross = item["net"], item["gross"]
+    functions = function_budget(plan, calculated, tier_id, scenario, route)
+    roles = [(line, line["tiers"][tier_id]) for line in plan["lines"]
+             if line["formula"] == "role" and tier_id in line["tiers"]]
+    role_cost = sum(entry["ongoing"] for entry in find(calculated, tier_id, scenario)["lines"]
+                    if lines_formula(plan, entry["id"]) == "role")
+    funding = funding_plan(plan, calculated, tier_id, scenario, route)
+    flow = cash_flow(calculated, tier_id, scenario, route)
+    grown = escalated(plan, calculated, tier_id, scenario, route)
+    ongoing = net["b"]["ongoing"]
+    cost_of_funds = gross["ongoing"]["host_fee"] + gross["ongoing"]["processing"]
+    return {
+        "route": tier["headline_short"], "y1": net["b"]["y1"], "one_time": net["b_one_time"]["y1"],
+        "ongoing": ongoing, "burn": rounded(ongoing, MONTHS), "gross": gross["ongoing"]["gross"],
+        "gifts_a_month": funding["gifts_a_month"], "grants": funding["periods"]["ongoing"]["grants"],
+        "cost_of_funds": cost_of_funds, "cost_of_funds_share": percent_text(cost_of_funds, gross["ongoing"]["gross"]),
+        "fte": fte_hundredths(1, sum(spec["people"] * spec["weekly_hours"] for _, spec in roles)),
+        "role_share": percent_text(role_cost, ongoing), "program_share": percent_text(functions["program"]["ongoing"], ongoing),
+        "start_cash": -flow["low"], "low_month": flow["low_month"], "reserve_3": item["reserve"]["3"]["net"],
+        "y3_grown": grown["net"]["y3_grown"], "y3_gross_grown": grown["gross"]["y3_grown"],
+    }
+
+
+def lines_formula(plan, line_id):
+    return next((line["formula"] for line in plan["lines"] if line["id"] == line_id), None)
+
+
 def price(cents):
     """A unit price in exact dollars and cents; whole-dollar amounts drop the cents."""
     if cents is None:
@@ -1166,14 +1348,15 @@ def line_csv_text(plan, calculated):
                 spec = line["tiers"][tier_id]
                 routes = "all" if entry["routes"] == "all" else ";".join(entry["routes"])
                 writer.writerow([tier_id, scenario, line["id"], line["title"], ";".join(entry["need_ids"]), routes,
-                                 entry["kind"], entry["class"], timing(line, spec),
+                                 entry["kind"], entry["class"], line["category"], function_text(line), timing(line, spec),
                                  build_up(plan, calculated, tier_id, line, spec, scenario)]
                                 + amounts(entry) + [";".join(line["source_refs"])])
             for route_out in scenario_out["routes"]:
                 for entry in route_out["route_lines"]:
                     definition = route_defs[entry["id"]]
                     writer.writerow([tier_id, scenario, entry["id"], definition["title"], ";".join(entry["need_ids"]),
-                                     route_out["route"], entry["kind"], entry["class"],
+                                     route_out["route"], entry["kind"], entry["class"], definition["category"],
+                                     function_text(definition),
                                      route_timing(plan, entry), route_build_up(plan, calculated, entry, route_out)]
                                     + amounts(entry) + [";".join(definition["source_refs"])])
     return buffer.getvalue()
@@ -1381,6 +1564,7 @@ def tier_block(plan, calculated, tier_id):
             where = "" if entry["routes"] == "all" else f" ({routes_text(entry['routes'], labels)} only)"
             unknown_titles.append(line["title"] + where)
     out.append("\n**(c) Unknown, never counted as zero:** " + "; ".join(unknown_titles) + ".")
+    out.append(business_sections(plan, calculated, tier_id))
 
     gross_rows = []
     for route in ROUTES:
@@ -1422,27 +1606,36 @@ def tier_block(plan, calculated, tier_id):
     role_rows = []
     rates = calculated["loaded_hourly_rates_cents"]
     wages = {wage["id"]: wage for wage in plan["rates"]["wages"]}
+    hours_total = y1_total = ongoing_total = 0
     for entry in expected["lines"]:
         line = lines_by_id[entry["id"]]
         spec = line["tiers"][tier_id]
         if line["formula"] == "role":
             wage = wages[spec["wage"]]
+            fte = fte_hundredths(spec["people"], spec["weekly_hours"])
+            hours_total += spec["people"] * spec["weekly_hours"]
             role_rows.append([line["title"], ", ".join(line["need_ids"]),
                               f"{spec['people']} × {spec['weekly_hours']} h/week from month {spec['start_month']}",
-                              f"{wage['occupation']}: ${wage['median_hourly_cents'] / 100:,.2f}",
+                              fte_text(fte), f"{wage['occupation']}: ${wage['median_hourly_cents'] / 100:,.2f}",
                               spec["ratio"].replace("_", "-"),
                               f"${rates[spec['wage']][spec['ratio']] / 100:,.2f}", usd(entry["y1"]),
                               usd(entry["ongoing"])])
         elif line["formula"] == "stipends":
             role_rows.append([line["title"], ", ".join(line["need_ids"]),
-                              f"{spec['count']} stipends a year", f"GSoC medium base ${spec['amount_cents'] / 100:,.0f}",
+                              f"{spec['count']} stipends a year", "", f"GSoC medium base ${spec['amount_cents'] / 100:,.0f}",
                               "not wages", "fixed amount", usd(entry["y1"]), usd(entry["ongoing"])])
+        else:
+            continue
+        y1_total += entry["y1"]
+        ongoing_total += entry["ongoing"]
     if role_rows:
+        role_rows.append(["**Total**", "", "", f"**{fte_text(fte_hundredths(1, hours_total))}**", "", "", "", f"**{usd(y1_total)}**",
+                          f"**{usd(ongoing_total)}**"])
         out.append("\n#### Paid roles\n\nRoles only: every role is unfilled, with no names and no commitments. "
                    "The loaded rate is the BLS median wage times the BLS employer-cost ratio for the schedule.\n")
-        out.append(table(["Role", "Need", "Hours", "Median wage (BLS, May 2025)", "Cost ratio",
+        out.append(table(["Role", "Need", "Hours", "FTE", "Median wage (BLS, May 2025)", "Cost ratio",
                           "Loaded rate", "Year 1", "Ongoing/yr"], role_rows,
-                         ["---", "---", "---", "---", "---", "---:", "---:", "---:"]))
+                         ["---", "---", "---", "---:", "---", "---", "---:", "---:", "---:"]))
 
     option_rows = []
     for route in ROUTES:
@@ -1481,6 +1674,137 @@ def tier_block(plan, calculated, tier_id):
             out.append(f"\n#### {title}\n\n{note}\n")
             out.append(table(["Source", "Type", "Currency", "Need", "Routes", "Route and gates"], rows))
     return "\n".join(out)
+
+
+def signed_usd(cents):
+    return f"−{usd(-cents)}" if cents < 0 else usd(cents)
+
+
+def business_sections(plan, calculated, tier_id):
+    """A tier's operating budget, functions, funding plan, cash flow and escalation, on its headline route."""
+    tier = next(item for item in plan["tiers"] if item["id"] == tier_id)
+    route, scenario = tier["headline_route"], plan["parameters"]["headline_scenario"]
+    budget = plan["budget"]
+    category_labels = {item["id"]: item["label"] for item in budget["categories"]}
+    function_labels = {item["id"]: item["label"] for item in budget["functions"]}
+    item = find(calculated, tier_id, scenario, route)
+    net, gross = item["net"]["b"], item["gross"]
+    where = f"Expected scenario under {tier['headline_label']}"
+    out = []
+
+    rows, unknown_total = [], 0
+    categories = category_budget(plan, calculated, tier_id, scenario, route)
+    for period in PERIODS:
+        require(sum(row["periods"][period] for _, row in categories) == net[period],
+                f"{tier_id}: categories don't add up to the net")
+    for category, row in categories:
+        unknown_total += row["unknown"]
+        if not row["priced"]:
+            rows.append([category_labels[category]] + ["Unknown"] * len(PERIODS) + ["—", str(row["unknown"])])
+            continue
+        rows.append([category_labels[category]] + [usd(row["periods"][period]) for period in PERIODS]
+                    + [percent_text(row["periods"]["ongoing"], net["ongoing"]), str(row["unknown"] or "")])
+    rows.append(["**Operating cost (net)**"] + [f"**{usd(net[period])}**" for period in PERIODS]
+                + ["100.0%", str(unknown_total or "")])
+    rows.append(["Host fee"] + [usd(gross[period]["host_fee"]) for period in PERIODS] + ["", ""])
+    rows.append(["Card processing"] + [usd(gross[period]["processing"]) for period in PERIODS] + ["", ""])
+    rows.append(["**Funding to raise (gross)**"] + [f"**{usd(gross[period]['gross'])}**" for period in PERIODS]
+                + ["", ""])
+    out.append(f"\n#### Operating budget by category\n\n{where}. Every line item above sits in one category. "
+               "Unknown lines are counted beside their category, never added.\n")
+    out.append(table(["Category", "Year 1", "Year 2", "Year 3", "Full year", "Share of full year", "Unknown lines"],
+                     rows, ["---", "---:", "---:", "---:", "---:", "---:", "---:"]))
+
+    functions = function_budget(plan, calculated, tier_id, scenario, route)
+    fees = {period: gross[period]["host_fee"] + gross[period]["processing"] for period in PERIODS}
+    rows = [[function_labels[name], usd(functions[name]["y1"]), usd(functions[name]["ongoing"]),
+             percent_text(functions[name]["ongoing"], net["ongoing"])] for name in FUNCTIONS]
+    rows.append(["**Operating cost (net)**", f"**{usd(net['y1'])}**", f"**{usd(net['ongoing'])}**", "100.0%"])
+    rows.append(["Host fee and card processing, on top", usd(fees["y1"]), usd(fees["ongoing"]),
+                 percent_text(fees["ongoing"], gross["ongoing"]["gross"]) + " of gross"])
+    out.append(f"\n#### Budget by function\n\n{where}. {budget['function_assumption']} Overhead is management "
+               "and general plus fundraising.\n")
+    out.append(table(["Function", "Year 1", "Full year", "Share of full year"], rows,
+                     ["---", "---:", "---:", "---:"]))
+
+    funding = funding_plan(plan, calculated, tier_id, scenario, route)
+    periods = funding["periods"]
+    rows = [[f"Small online gifts ({funding['share_bps'] / 100:g}% of receipts)"]
+            + [usd(periods[period]["gifts"]) for period in PERIODS] + [usd(rounded(periods["ongoing"]["gifts"], MONTHS))],
+            ["Grants and large gifts"] + [usd(periods[period]["grants"]) for period in PERIODS]
+            + [usd(rounded(periods["ongoing"]["grants"], MONTHS))],
+            ["**Total to raise (gross)**"] + [f"**{usd(periods[period]['total'])}**" for period in PERIODS]
+            + [f"**{usd(rounded(periods['ongoing']['total'], MONTHS))}**"]]
+    average = plan["processing"]["average_gift_cents"]
+    out.append(f"\n#### Funding plan\n\n{where}. Small gifts pay card fees and grants arrive by bank transfer, as "
+               f"the gross-up assumes. At a {price(average)} average gift, a full year takes about "
+               f"{funding['gifts_a_month']:,} small gifts a month. The candidates below say who might give.\n")
+    out.append(table(["Source", "Year 1", "Year 2", "Year 3", "Full year", "A month, full year"], rows,
+                     ["---", "---:", "---:", "---:", "---:", "---:"]))
+
+    flow = cash_flow(calculated, tier_id, scenario, route)
+    header = ["Year 1 cash"] + [f"M{month}" for month in range(1, MONTHS + 1)] + ["Year 1"]
+    rows = [["Money in, after fees"] + [usd(value) for value in flow["in"]] + [usd(sum(flow["in"]))],
+            ["Money out"] + [usd(value) for value in flow["out"]] + [usd(sum(flow["out"]))],
+            ["Net for the month"] + [signed_usd(a - b) for a, b in zip(flow["in"], flow["out"])]
+            + [signed_usd(sum(flow["in"]) - sum(flow["out"]))],
+            ["**Cash position**"] + [f"**{signed_usd(value)}**" for value in flow["positions"]]
+            + [f"**{signed_usd(flow['positions'][-1])}**"]]
+    if flow["low"] < 0:
+        verdict = (f"The low point is {signed_usd(flow['low'])} at the end of month {flow['low_month']}, so Year 1 "
+                   f"needs {usd(-flow['low'])} in the bank at the start, before any reserve, or a grant paid up front.")
+    else:
+        verdict = "Cash never goes below zero, so Year 1 needs no starting cash before any reserve."
+    out.append(f"\n#### Cash flow, Year 1\n\n{where}. {budget['cash_flow_assumption']} {verdict}\n")
+    out.append(table(header, rows, ["---"] + ["---:"] * (MONTHS + 1)))
+
+    grown = escalated(plan, calculated, tier_id, scenario, route)
+    rates = budget["escalation_bps"]
+    class_labels = {"wages": f"Paid roles and hourly services (+{rates['wages'] / 100:g}% a year)",
+                    "prices": f"Other purchases (+{rates['prices'] / 100:g}% a year)",
+                    "none": "Stipends and government fees (unchanged)"}
+    rows = []
+    for name in ESCALATIONS:
+        row = grown["classes"][name]
+        if any(row.values()):
+            rows.append([class_labels[name], usd(row["y2"]), usd(row["y2_grown"]), usd(row["y3"]),
+                         usd(row["y3_grown"])])
+    rows.append(["**Operating cost (net)**"] + [f"**{usd(grown['net'][key])}**"
+                                                for key in ("y2", "y2_grown", "y3", "y3_grown")])
+    rows.append(["Funding to raise (gross)"] + [usd(grown["gross"][key]) for key in ("y2", "y2_grown", "y3", "y3_grown")])
+    out.append(f"\n#### Years 2 and 3 with raises and inflation\n\n{where}. {budget['escalation_assumption']}\n")
+    out.append(table(["", "Year 2, today's prices", "Year 2, with raises and inflation", "Year 3, today's prices",
+                      "Year 3, with raises and inflation"], rows, ["---", "---:", "---:", "---:", "---:"]))
+    return "\n".join(out)
+
+
+def business_summary_block(plan, calculated):
+    measures = {tier: business_measures(plan, calculated, tier) for tier in TIERS}
+    average = price(plan["processing"]["average_gift_cents"])
+
+    def row(label, value):
+        return [label] + [value(measures[tier]) for tier in TIERS]
+
+    rows = [
+        row("Assumed legal route", lambda m: m["route"]),
+        row("Year 1 cash need (net)", lambda m: usd(m["y1"])),
+        row("of which one-time startup costs", lambda m: usd(m["one_time"])),
+        row("Full-year operating cost (net)", lambda m: usd(m["ongoing"])),
+        row("Monthly burn, full year", lambda m: usd(m["burn"])),
+        row("Full-year funding to raise (gross)", lambda m: usd(m["gross"])),
+        row(f"Small online gifts a month, at {average} each", lambda m: f"{m['gifts_a_month']:,}"),
+        row("Grants and large gifts a year", lambda m: usd(m["grants"])),
+        row("Host fee and card processing, share of gross", lambda m: f"{m['cost_of_funds_share']} ({usd(m['cost_of_funds'])})"),
+        row("Paid staff, full-time equivalents", lambda m: fte_text(m["fte"])),
+        row("Paid roles, share of operating cost", lambda m: m["role_share"]),
+        row("Program share of operating cost", lambda m: m["program_share"]),
+        row("Cash to hold at the start of Year 1", lambda m: usd(m["start_cash"])
+            + (f" (low in month {m['low_month']})" if m["low_month"] else "")),
+        row("Three-month operating reserve, cash on hand", lambda m: usd(m["reserve_3"])),
+        row("Year 3 operating cost with raises and inflation", lambda m: usd(m["y3_grown"])),
+        row("Year 3 funding to raise with raises and inflation", lambda m: usd(m["y3_gross_grown"])),
+    ]
+    return table(["Measure"] + [tier["title"] for tier in plan["tiers"]], rows, ["---"] + ["---:"] * len(TIERS))
 
 
 def line_items_block(plan, calculated):
@@ -1579,7 +1903,8 @@ def sources_block(plan):
 
 
 def doc_blocks(plan, calculated):
-    blocks = {"summary": summary_block(plan, calculated), "line-items": line_items_block(plan, calculated),
+    blocks = {"summary": summary_block(plan, calculated), "business": business_summary_block(plan, calculated),
+              "line-items": line_items_block(plan, calculated),
               "routes": routes_block(plan, calculated),
               "risks": risks_block(plan), "risk-subtotals": risk_subtotals_block(plan, calculated),
               "rechecks": rechecks_block(plan),

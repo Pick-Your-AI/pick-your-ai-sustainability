@@ -29,7 +29,7 @@ Only whether a state deserves qualified review, and what has to be known first. 
 | State business license | **None** for a corporation formed under chapter 82: it isn't a "business" under [NRS 76.020(2)(e)](https://www.leg.state.nv.us/nrs/nrs-076.html), and the yearly exemption claim doesn't apply (NRS 76.105(6)) | None identified at state level |
 | Charitable solicitation | A nonprofit corporation that seeks tax-deductible gifts registers with the Secretary of State before soliciting. A domestic corporation files the registration statement, or the exemption form, with its initial and annual list ([NAC 82.215](https://www.law.cornell.edu/regulations/nevada/NAC-82-215); [NRS 82A](https://www.leg.state.nv.us/division/legal/lawlibrary/NRs/NRS-082A.html) for other charities). A secondary source reports no fee | Register with the Attorney General before the first Ohio solicitation unless exempt (ORC 1716.02). The small-organization exemption needs both conditions in ORC 1716.03(G). Annual reports carry contribution-based fees (OAC 109:1-2-02) |
 | Charitable trust registration | None identified in this check (**Unknown**) | A separate regime (ORC 109.26), with asset-based fees (OAC 109:1-1-04) |
-| State costs in the draft plan, three years | USD 100 in Year 1 (articles and initial list), USD 50 a year after; paid agent USD 125 a year | USD 99 in Year 1; paid agent USD 125 a year. The plan has **no line for Ohio charitable registration fees** yet; they depend on applicability |
+| State costs in the draft plan, three years | USD 100 in Year 1 (articles and initial list), USD 50 a year after; paid agent USD 125 a year | USD 99 in Year 1; paid agent USD 125 a year; Attorney General charitable registration from Year 2, with the fee set by the prior year's contributions (none under USD 5,000, then USD 50, 100 or 200): USD 50 a year at Light and USD 200 at Moderate and above. Whether registration applies to the project is still **Unknown** |
 
 A statute check on 2026-12-01 found that the draft plan had charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, so it was removed in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194). No tier's headline route changed.
 
@@ -56,6 +56,6 @@ Prepared for review and unsent. Sending them needs the outreach permission in th
 ## What to return to #15
 
 - **Supported:** the dated comparison above, the business-license correction, and the separation of state formation from federal recognition.
-- **Unknown:** every nexus fact, Nevada's director count and trust rules, foreign-registration costs, Ohio charitable registration fees, and the solicitation scope.
+- **Unknown:** every nexus fact, Nevada's director count and trust rules, foreign-registration costs, whether Ohio's charitable registrations apply, and the solicitation scope.
 - **Working position for discussion, not a decision:** don't pick a state at CES. Settle host or own nonprofit first. If it's own nonprofit, start from the state where the organizers and the work actually are, and change that only on qualified advice.
 - **Authority:** no decision-maker is verified. Filing, appointments and any formal choice need separate authorization; this brief grants none.

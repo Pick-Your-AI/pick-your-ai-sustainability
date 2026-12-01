@@ -941,6 +941,13 @@ class TieredFundingPlanTests(unittest.TestCase):
              "but team.github_people is 28"),
             (lambda plan: self.line("n17_ai_development_seats", plan)["tiers"]["full"].update(quantity=7),
              "7 seats for 22 coordinator and developers"),
+            (lambda plan: self.line("n17_ai_development_seats", plan)["tiers"].pop("full"),
+             "seats belong in exactly the tiers with paid developers (substantial, full), not substantial"),
+            (lambda plan: self.line("n17_ai_development_seats", plan)["tiers"].pop("substantial"),
+             "seats belong in exactly the tiers with paid developers (substantial, full), not full"),
+            (lambda plan: self.line("n17_ai_development_seats", plan)["tiers"].update(
+                moderate={"unit_cents": 2500, "quantity": 1, "start_month": 3}),
+             "not moderate, substantial, full"),
             (lambda plan: plan["team"].update(counted_on="2026-12-32"), "not a real calendar date"),
         ]
         for mutate, fragment in cases:

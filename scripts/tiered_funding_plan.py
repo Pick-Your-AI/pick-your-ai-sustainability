@@ -256,7 +256,14 @@ def validate_headcounts(plan, refs):
     require(set(shirts["tiers"]) == set(meetup["tiers"]) and
             all(shirts["tiers"][tier]["quantity"] == meetup["tiers"][tier]["attendees"] for tier in meetup["tiers"]),
             "n14_apparel: one shirt per meetup attendee, in every tier with a meetup")
-    # AI seats go to the coordinator and every paid developer.
+    # AI seats go to the coordinator and every paid developer, in exactly the tiers that pay developers: a tier
+    # dropped from the seat line, or seats added where no developer is paid (Moderate), is refused.
+    developer_tiers = {tier for line in roles for tier, spec in line["tiers"].items() if spec["wage"] in DEVELOPER_WAGES}
+    seat_tiers = set(lines["n17_ai_development_seats"]["tiers"])
+    require(seat_tiers == developer_tiers,
+            "n17_ai_development_seats: seats belong in exactly the tiers with paid developers ("
+            + ", ".join(tier for tier in TIERS if tier in developer_tiers) + "), not "
+            + (", ".join(tier for tier in TIERS if tier in seat_tiers) or "none"))
     for tier, spec in lines["n17_ai_development_seats"]["tiers"].items():
         users = sum(line["tiers"][tier]["people"] for line in roles if tier in line["tiers"]
                     and (line["id"] == "n15_program_coordinator" or line["tiers"][tier]["wage"] in DEVELOPER_WAGES))

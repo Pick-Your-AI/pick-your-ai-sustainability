@@ -56,7 +56,7 @@ The accepted #50 method keeps face value, useful coverage and avoided cash apart
 
 - **Face value against use.** A USD 1,000 one-year credit would cover at most USD 207.36 of planned spend even at Full, so at least USD 792.64 of it would expire unused. Running extra studies to use it up wouldn't be avoided spend.
 - **Incremental cost (I).** Application and reporting time, account custody and monitoring, acknowledgment obligations, and the risk of paid overage when a payment method is on file. These are labor and risk, not plan cash, and aren't converted to dollars here. They have to be smaller than the coverage for the support to be worth taking; at Light, with USD 6 to 17 a year of coverage per route, they almost certainly aren't.
-- **Scale.** In-kind compute can avoid at most USD 494.60 a year, about 0.03% of the Full tier's Year 1 net budget (USD 1,907,126) and 0.17% of Moderate's (USD 86,868). It doesn't change which tier the project can reach.
+- **Scale.** In-kind compute can avoid at most USD 494.60 a year at Full, about 0.03% of that tier's Year 1 net budget (USD 1,907,126), and at most USD 146.98 at Moderate, about 0.17% of its USD 86,868. It doesn't change which tier the project can reach.
 
 ## 4. Ranked options for volunteer review
 

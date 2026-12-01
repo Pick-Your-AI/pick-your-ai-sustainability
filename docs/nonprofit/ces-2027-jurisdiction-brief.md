@@ -22,7 +22,7 @@ Only whether a state deserves qualified review, and what has to be known first. 
 
 | | Nevada (NRS chapter 82) | Ohio (ORC chapter 1702) |
 | --- | --- | --- |
-| Formation filing | Articles of incorporation, USD 50 ([NRS 82.531](https://law.justia.com/codes/nevada/2017/chapter-82/statute-82.531/), read on a secondary statute host) | Articles (Form 532B), USD 99; one or more incorporators, an Ohio principal-office place and purposes (ORC 1702.04) |
+| Formation filing | Articles of incorporation, USD 50 ([NRS 82.531](https://law.justia.com/codes/nevada/2017/chapter-82/statute-82.531/), read on a secondary host's 2017 copy; recheck the current statute before relying on it) | Articles (Form 532B), USD 99; one or more incorporators, an Ohio principal-office place and purposes (ORC 1702.04) |
 | Agent | Registered agent required ([NRS 82.193](https://law.justia.com/codes/nevada/2024/chapter-82/)) | Statutory agent required (ORC 1702.06) |
 | Directors | Set by NRS 82.196; not read in this check, so **Unknown** | Ordinarily three, with a limited exception (ORC 1702.27) |
 | Recurring state filings | Initial list, then an annual list of officers and directors; USD 50 each per a secondary source | Statement of continued existence within each five years, USD 25 (ORC 1702.59); no annual list |
@@ -31,7 +31,9 @@ Only whether a state deserves qualified review, and what has to be known first. 
 | Charitable trust registration | None identified in this check (**Unknown**) | A separate regime (ORC 109.26), with asset-based fees (OAC 109:1-1-04) |
 | State costs in the draft plan, three years | USD 100 in Year 1 (articles and initial list), USD 50 a year after; paid agent USD 125 a year | USD 99 in Year 1; paid agent USD 125 a year; Attorney General charitable registration from Year 2, with the fee set by the prior year's contributions (none under USD 5,000, then USD 50, 100 or 200): USD 50 a year at Light and USD 200 at Moderate and above. Whether registration applies to the project is still **Unknown** |
 
-A statute check on 2026-12-01 found that the draft plan had charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, so it was removed in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194). No tier's headline route changed.
+A statute check on 2026-12-01 found that the draft plan had charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, so [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194) removes it; until #194 merges, the plan on main still carries it. No tier's headline figures change.
+
+The Nevada citations above were read through secondary hosts or search results on 2026-12-01; recheck each against the current NRS, NAC and Secretary of State pages before anyone relies on them.
 
 The state fees are small either way. The cost that could matter is registering in two states, which turns on the missing facts above.
 

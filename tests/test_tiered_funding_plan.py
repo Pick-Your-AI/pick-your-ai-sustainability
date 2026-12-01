@@ -2,6 +2,7 @@
 
 import contextlib
 import copy
+import csv
 import importlib.util
 import io
 import json
@@ -21,6 +22,7 @@ PLAN_PATH = ROOT / "data/budget/tiered-funding-plan.json"
 SHARED_PATH = ROOT / "data/budget/operating-budget.json"
 REGISTER_PATH = ROOT / "data/opportunities.json"
 CSV_PATH = ROOT / "data/budget/tiered-funding-plan-summary.csv"
+LINES_CSV_PATH = ROOT / "data/budget/tiered-funding-plan-lines.csv"
 DOC_PATH = ROOT / "docs/funding/tiered-funding-plan.md"
 
 
@@ -79,6 +81,7 @@ class TieredFundingPlanTests(unittest.TestCase):
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             self.assertEqual(PLAN.main(["--check"]), 0, stderr.getvalue())
         self.assertEqual(CSV_PATH.read_text(encoding="utf-8"), PLAN.csv_text(self.result))
+        self.assertEqual(LINES_CSV_PATH.read_text(encoding="utf-8"), PLAN.line_csv_text(self.plan, self.result))
         document = DOC_PATH.read_text(encoding="utf-8")
         self.assertEqual(PLAN.apply_blocks(document, PLAN.doc_blocks(self.plan, self.result)), document)
 
@@ -87,13 +90,13 @@ class TieredFundingPlanTests(unittest.TestCase):
             SHARED_PATH, ROOT / "scripts/operating_budget.py", ROOT / "docs/funding/operating-budget.md")}
         with tempfile.TemporaryDirectory() as temp:
             temp = Path(temp)
-            for source in (PLAN_PATH, CSV_PATH, DOC_PATH):
+            for source in (PLAN_PATH, CSV_PATH, LINES_CSV_PATH, DOC_PATH):
                 shutil.copy(source, temp / source.name)
             arguments = ["--write", "--input", str(temp / PLAN_PATH.name), "--csv", str(temp / CSV_PATH.name),
-                         "--doc", str(temp / DOC_PATH.name)]
+                         "--lines-csv", str(temp / LINES_CSV_PATH.name), "--doc", str(temp / DOC_PATH.name)]
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(PLAN.main(arguments), 0)
-            for source in (PLAN_PATH, CSV_PATH, DOC_PATH):
+            for source in (PLAN_PATH, CSV_PATH, LINES_CSV_PATH, DOC_PATH):
                 self.assertEqual((temp / source.name).read_bytes(), source.read_bytes(), source.name)
         for path, content in protected.items():
             self.assertEqual(path.read_bytes(), content, path.name)
@@ -101,8 +104,8 @@ class TieredFundingPlanTests(unittest.TestCase):
     def write_fixture(self, temp):
         """Copy every input and output of --write into one temporary directory."""
         paths = {}
-        for key, source in (("input", PLAN_PATH), ("csv", CSV_PATH), ("doc", DOC_PATH),
-                            ("shared", SHARED_PATH), ("register", REGISTER_PATH)):
+        for key, source in (("input", PLAN_PATH), ("csv", CSV_PATH), ("lines_csv", LINES_CSV_PATH),
+                            ("doc", DOC_PATH), ("shared", SHARED_PATH), ("register", REGISTER_PATH)):
             paths[key] = temp / source.name
             shutil.copy(source, paths[key])
         return paths
@@ -110,8 +113,8 @@ class TieredFundingPlanTests(unittest.TestCase):
     def run_write(self, paths, **overrides):
         chosen = {**paths, **overrides}
         arguments = ["--write"]
-        for key in ("input", "shared", "register", "csv", "doc"):
-            arguments += [f"--{key}", str(chosen[key])]
+        for key in ("input", "shared", "register", "csv", "lines_csv", "doc"):
+            arguments += [f"--{key.replace('_', '-')}", str(chosen[key])]
         stderr = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
             status = PLAN.main(arguments)
@@ -134,6 +137,8 @@ class TieredFundingPlanTests(unittest.TestCase):
                 "doc onto the shared #20 input": {"doc": paths["shared"]},
                 "CSV onto the plan": {"csv": paths["input"]},
                 "doc onto the CSV": {"doc": paths["csv"]},
+                "line-item CSV onto the summary CSV": {"lines_csv": paths["csv"]},
+                "line-item CSV onto the shared #20 input": {"lines_csv": paths["shared"]},
                 "CSV through a symlink": {"csv": temp / "shared-symlink.json"},
                 "CSV through a hard link": {"csv": temp / "shared-hardlink.json"},
                 "CSV through a dot-dot segment": {"csv": temp / "sub" / ".." / paths["shared"].name},
@@ -520,6 +525,122 @@ class TieredFundingPlanTests(unittest.TestCase):
         plan = copy.deepcopy(self.plan)
         del self.line("n15_operating_owner", plan)["charter_role"]
         self.assertRejected(plan, "five required roles")
+
+    def line_rows(self):
+        with LINES_CSV_PATH.open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    def test_line_item_csv_adds_up_to_every_route_net(self):
+        rows = self.line_rows()
+        months = [f"y1_m{month}_cents" for month in range(1, 13)]
+        years = ["year1_cents", "year2_cents", "year3_cents", "ongoing_cents"]
+        for tier, scenario, route_id, route in self.routes():
+            mine = [row for row in rows if row["tier"] == tier and row["scenario"] == scenario and
+                    (row["routes"] == "all" or route_id in row["routes"].split(";"))]
+            priced = [row for row in mine if row["class"] in {"a", "b"}]
+            sums = {key: sum(int(row[key]) for row in priced) for key in months + years}
+            where = (tier, scenario, route_id)
+            self.assertEqual([sums[key] for key in months], route["net"]["b"]["y1_months"], where)
+            self.assertEqual([sums[key] for key in years],
+                             [route["net"]["b"][period] for period in ("y1", "y2", "y3", "ongoing")], where)
+            unknown = sorted(row["line_id"] for row in mine if row["class"] == "unknown")
+            self.assertEqual(unknown, sorted(route["unknown_line_ids"]), where)
+            for row in mine:
+                if row["class"] == "unknown":
+                    self.assertEqual({row[key] for key in months + years}, {""}, row["line_id"])
+                else:
+                    self.assertEqual(sum(int(row[key]) for key in months), int(row["year1_cents"]), row["line_id"])
+
+    def test_build_up_shows_checkable_arithmetic(self):
+        rows = {(row["tier"], row["scenario"], row["line_id"], row["routes"]): row for row in self.line_rows()}
+        rates = self.result["loaded_hourly_rates_cents"]
+        coordinator = rows[("moderate", "expected", "n15_program_coordinator", "all")]
+        monthly = rounded(rates["project_management_specialists"]["part_time"] * 20 * 52, 12)
+        self.assertIn(f"= {PLAN.price(monthly)} a month", coordinator["build_up"])
+        self.assertEqual(int(coordinator["year1_cents"]), monthly * 10)
+        for (tier, scenario, line_id, _), row in rows.items():
+            line = next((item for item in self.plan["lines"] if item["id"] == line_id), None)
+            if line is None or row["class"] == "unknown":
+                continue
+            spec = line["tiers"][tier]
+            if line["formula"] == "fixed_monthly":
+                unit = PLAN.components_total(line) if "components" in line else spec["unit_cents"]
+                self.assertTrue(row["build_up"].endswith(f"{PLAN.price(unit * spec['quantity'])} a month"), row)
+                self.assertEqual(int(row["year1_cents"]), unit * spec["quantity"] * (13 - spec["start_month"]))
+            if line["formula"] == "fixed_annual" and 1 in spec["years"]:
+                each = spec["unit_cents"] * spec["quantity"]
+                self.assertIn(PLAN.price(each), row["build_up"], row)
+                self.assertEqual(int(row["year1_cents"]), each * len(spec["months"]))
+            if line["formula"] == "meetup":
+                group = PLAN.envelope(spec["group_low_cents"], spec["group_high_cents"], scenario)
+                total = group + spec["attendees"] * self.plan["rates"]["airfare_round_trip_cents"]
+                self.assertTrue(row["build_up"].endswith(f"= {PLAN.price(total)}"), row)
+                self.assertEqual(int(row["year1_cents"]), total)
+        self.assertIn("× 0.5 in lean", rows[("light", "lean", "n05_cloud_device_minutes", "all")]["build_up"])
+        self.assertIn("× 2 in stress", rows[("full", "stress", "n06_eval_49_studies", "all")]["build_up"])
+        self.assertIn("uses the midpoint, $150", rows[("light", "expected", "n10_planner_api_hosting", "all")]["build_up"])
+        self.assertIn("all-in ceiling, $200 a month", rows[("light", "stress", "n01_leaderboard_hosting", "all")]["build_up"])
+        self.assertNotIn("itemized below", LINES_CSV_PATH.read_text(encoding="utf-8"))
+
+    def test_bundled_items_add_up_to_their_lines(self):
+        shared = self.result["shared_inputs"]
+        self.assertEqual(sum(shared["n01_components_monthly_cents"].values()), shared["n01_planned_monthly_cents"])
+        units = self.result["unit_costs"]
+        self.assertEqual(sum(units["eval_49_per_rate_point_cents"].values()), units["eval_49_study_cents"])
+        expected = {"n04_n05_device_lab": 284500, "n09_state_formation_nv": 30000, "n11_catalog_runtime_storage": 1200}
+        for line_id, total in expected.items():
+            line = self.line(line_id)
+            self.assertEqual(sum(item["unit_cents"] * item["quantity"] for item in line["components"]), total)
+        device_lab = self.entry(self.result, "full", "expected", "n04_n05_device_lab")
+        self.assertEqual(device_lab["y1_months"][1], 284500)
+        rows = PLAN.bundle_rows(self.plan, self.result, "substantial", "expected")
+        items = [row[1] for row in rows if row[0].startswith("Shared device lab")]
+        self.assertEqual(items[:5], [item["label"] for item in self.line("n04_n05_device_lab")["components"]])
+        self.assertIn("**$2,845**", [row[4] for row in rows])
+        self.assertFalse([row for row in PLAN.bundle_rows(self.plan, self.result, "bootstrap", "expected")
+                          if not row[0].startswith("Nevada")])
+        document = DOC_PATH.read_text(encoding="utf-8")
+        self.assertEqual(document.count("#### Inside the bundled lines"), 5)
+
+    def test_every_tier_shows_its_line_items_month_by_month(self):
+        document = DOC_PATH.read_text(encoding="utf-8")
+        labels = {route["id"]: route["short_label"] for route in self.plan["routes"]}
+        for tier in self.plan["tiers"]:
+            block = document.split(f"<!-- generated:tier:{tier['id']}:start -->")[1].split("#### Totals")[0]
+            months = block.split("#### Year 1 by month")[1]
+            route = tier["headline_route"]
+            self.assertIn(f"| Net cash, {labels[route]} |", months)
+            for entry in PLAN.find(self.result, tier["id"], "expected")["lines"]:
+                applies = entry["routes"] == "all" or route in entry["routes"]
+                title = self.line(entry["id"])["title"]
+                if entry["class"] in {"a", "b"} and applies and entry["y1"]:
+                    self.assertIn(f"| {title} |", months, (tier["id"], title))
+                elif not applies:
+                    self.assertNotIn(f"| {title} |", months, (tier["id"], title))
+            net = PLAN.find(self.result, tier["id"], "expected", route)["net"]["b"]
+            total = "| **Total (b)** | " + " | ".join(PLAN.usd(value) for value in net["y1_months"])
+            self.assertIn(total + f" | {PLAN.usd(net['y1'])} |", months)
+        glance = PLAN.line_items_block(self.plan, self.result)
+        for line in self.plan["lines"]:
+            row = next(item for item in glance.splitlines() if item.startswith(f"| {line['title']} |"))
+            self.assertEqual([cell.strip() == "—" for cell in row.split("|")[4:9]],
+                             [tier not in line["tiers"] for tier in PLAN.TIERS], line["id"])
+        self.assertIn("$53,317 (then $63,981 a year)", glance)
+        self.assertIn(glance, document)
+
+    def test_check_mode_rejects_a_stale_line_item_csv(self):
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            content = paths["lines_csv"].read_text(encoding="utf-8")
+            paths["lines_csv"].write_text(content.replace("15999", "16099", 1), encoding="utf-8")
+            arguments = ["--check"]
+            for key in ("input", "shared", "register", "csv", "lines_csv", "doc"):
+                arguments += [f"--{key.replace('_', '-')}", str(paths[key])]
+            stderr = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+                self.assertEqual(PLAN.main(arguments), 1)
+            self.assertIn("line-item CSV is stale", stderr.getvalue())
 
     def test_provenance_dates_must_be_real_calendar_dates(self):
         for value in ("2026-00-00", "2026-19-39", "2026-02-30", "2026-12-01\n", "20261201", "2026-12-1", None):

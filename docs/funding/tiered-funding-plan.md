@@ -1,6 +1,6 @@
 # Three-year tiered funding plan
 
-Owner issue: [#192](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/192) (`E02-07`) under [E02](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/3). Status: draft for independent review, prepared 2026-12-01. Data: [`tiered-funding-plan.json`](../../data/budget/tiered-funding-plan.json) and the generated [summary CSV](../../data/budget/tiered-funding-plan-summary.csv). Calculator: [`tiered_funding_plan.py`](../../scripts/tiered_funding_plan.py).
+Owner issue: [#192](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/192) (`E02-07`) under [E02](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/3). Status: draft for independent review, prepared 2026-12-01. Data: [`tiered-funding-plan.json`](../../data/budget/tiered-funding-plan.json), the generated [summary CSV](../../data/budget/tiered-funding-plan-summary.csv) and the generated [line-item CSV](../../data/budget/tiered-funding-plan-lines.csv). Calculator: [`tiered_funding_plan.py`](../../scripts/tiered_funding_plan.py).
 
 This plan prices Pick Your AI over three years at five levels, from keeping the project alive on the least cash to fully funded. It is a planning tool. It doesn't adopt a budget, choose a legal route or state, apply for anything, contact anyone, commit money or assign anyone to a role. Every paid role is unfilled, and no funding option may buy rankings, results or editorial control.
 
@@ -23,6 +23,70 @@ How to read it:
 - **Gross funding** is what we would need to raise so that, after the host fee and card processing, the net cash need is covered. Own-nonprofit routes include formation, insurance and filing costs that the hosts would otherwise carry. Community figures are before any income or self-employment tax on money received personally, which is Unknown.
 - **(a)** counts lines with a real price or existing estimate and a fixed quantity. **(b)** adds lines that rest on a planning assumption, such as hours, minutes or headcount. **(c)** lists Unknown lines. Unknown is never counted as zero, so every gross figure is a floor.
 - Year 1 is shown by relative month. No calendar start date is chosen; "month 1" is whenever a tier starts.
+- **Line items.** The table below lists every line item in every tier. Each tier's section then shows how each line is built (unit price × quantity), what's inside the bundled lines, and every line's Year 1 cash month by month. The [line-item CSV](../../data/budget/tiered-funding-plan-lines.csv) has every line for every tier and scenario, by month and year, in exact cents, with its sources.
+
+### Line items by tier
+
+Year 1 cash for each line item in the expected scenario, whole US dollars. Where a recurring line's full-year cost differs from Year 1, because it starts partway through Year 1 or in Year 2, the yearly amount follows in brackets. A dash means the tier doesn't include the line. Routes says which legal routes carry it, so a column doesn't add up to one route's total. Each tier's section has the arithmetic and the months.
+
+<!-- generated:line-items:start -->
+| Line item | Need | Routes | Bootstrap | Light | Moderate | Substantial | Fully funded |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Leaderboard hosting, staging and production | N01 | All | — | $1,352 | $1,352 | $1,352 | $1,352 |
+| Leaderboard usage, monitoring, taxes and restore overlap | N01 | All | — | Unknown | Unknown | Unknown | Unknown |
+| pickyour.ai domain renewal | N02 | All | $160 | $160 | $160 | $160 | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | All | $144 | $144 | $144 | $144 | $144 |
+| CI on GitHub's standard runners in public repositories | N03 | All | $0 | $0 | $0 | $0 | $0 |
+| Apple Developer Program membership | N04 | All | $99 | $99 | $99 | $99 | $99 |
+| Google Play developer registration | N05 | All | $25 (one-time) | $25 (one-time) | $25 (one-time) | $25 (one-time) | $25 (one-time) |
+| Device checks on volunteers' own devices and emulators | N04, N05 | All | $0 | — | — | — | — |
+| Cloud device minutes on Developer Device Platform | N04, N05 | All | — | $1,152 | $1,152 | $2,304 | $4,608 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | N04, N05 | All | — | — | — | $2,845 (one-time) | $2,845 (one-time) |
+| #49 evaluation study runs | N06 | All | — | $47 | $93 | $140 | $280 |
+| #61 empirical GPU measurement campaigns | N06 | All | — | — | $54 | $107 | $215 |
+| Paid source or evidence licensing | N07 | All | — | — | Unknown | Unknown | Unknown |
+| Independent security review | N08 | All | — | $3,629 | $3,629 | $5,443 | $7,258 |
+| Independent accessibility review | N08 | All | — | — | — | $5,730 | $7,640 |
+| Bookkeeping software | N09 | Community, Own (OH), Own (NV) | — | $456 | $456 | $456 | $456 |
+| Bookkeeping hours | N09 | Community, Own (OH), Own (NV) | — | — | $1,463 | $2,925 | — |
+| Payroll service for our own employees | N09 | Own (OH), Own (NV) | — | — | $550 (then $660 a year) | $827 (then $948 a year) | $1,355 (then $1,524 a year) |
+| Contractor payment service without a host | N09 | Community | — | — | $410 (then $492 a year) | $673 (then $780 a year) | $1,201 (then $1,356 a year) |
+| Ohio nonprofit articles of incorporation | N09 | Own (OH) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) |
+| Nevada articles, initial list and first-year business license | N09 | Own (NV) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) |
+| Nevada annual list of officers | N09 | Own (NV) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) |
+| Nevada charitable solicitation registration | N09 | Own (NV) | $0 | $0 | $0 | $0 | $0 |
+| Registered (statutory) agent service | N09 | Own (OH), Own (NV) | $125 | $125 | $125 | $125 | $125 |
+| Legal review of articles, bylaws, policies and the exemption application | N09 | Own (OH), Own (NV) | — | — | $1,121 (one-time) | $1,121 (one-time) | $1,121 (one-time) |
+| Legal review of the host or sponsor agreement | N09 | OSC, SFC, SPI | — | — | $448 (one-time) | $448 (one-time) | $448 (one-time) |
+| General liability insurance | N09, N13 | Own (OH), Own (NV) | — | — | $500 | $500 | $500 |
+| Directors and officers (D&O) insurance | N09 | Own (OH), Own (NV) | — | — | $801 | $801 | $801 |
+| Insurance for project activities and events without our own entity | N09, N13 | Community, OSC, SFC, SPI | — | — | Unknown | Unknown | Unknown |
+| Host payout and outgoing transaction costs | N09 | OSC, SFC, SPI | — | — | Unknown | Unknown | Unknown |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | All | Unknown | Unknown | Unknown | Unknown | Unknown |
+| Income and self-employment tax on money received personally | N09 | Community | Unknown | Unknown | Unknown | Unknown | Unknown |
+| Shared planner API and database on Render | N10 | All | — | $1,800 | $1,800 | $1,800 | $1,800 |
+| Catalog pipeline worker and artifact storage | N11 | All | — | $144 | $144 | $144 | $144 |
+| Catalog release signing | N11 | All | — | Unknown | Unknown | Unknown | Unknown |
+| Education pilot preparation and delivery | N12 | All | — | — | $1,862 | $5,587 | — |
+| Live captioning (CART) for education sessions | N12, N08 | All | — | — | $1,088 | $3,264 | $6,528 |
+| Yearly in-person meetup | N13 | All | — | — | $9,430 | $16,050 | $21,895 |
+| Project T-shirts for meetups and contributors | N14 | All | — | — | $291 | $583 | $874 |
+| Communications kit beyond apparel | N14 | All | — | — | Unknown | Unknown | Unknown |
+| Program coordinator (charter role) | N09, N15 | All | — | — | $53,317 (then $63,981 a year) | $58,649 (then $63,981 a year) | $136,994 (then $149,448 a year) |
+| Part-time core maintainers | N15 | All | — | — | — | $143,506 (then $191,342 a year) | $354,337 (then $425,204 a year) |
+| Contributor stipends | N15 | All | — | — | $12,000 | $24,000 | $36,000 |
+| Financial authority (charter role) | N09, N15 | All | — | — | — | — | $23,981 (then $26,161 a year) |
+| Legal reviewer (charter role) | N09, N15 | All | — | — | — | — | $18,304 (then $19,968 a year) |
+| Independent research reviewer (charter role) | N06, N15 | All | — | — | — | — | $32,165 (then $35,090 a year) |
+| Operating owner (charter role) | N01, N10, N15 | All | — | — | — | — | $56,819 (then $61,984 a year) |
+| Research engineer | N06, N15 | All | — | — | — | — | $62,651 (then $75,182 a year) |
+| Education program lead | N12, N15 | All | — | — | — | — | $20,176 (then $24,211 a year) |
+| Fundraising and grant writing | N16, N15 | All | — | — | — | $28,353 (then $34,024 a year) | $41,584 (then $45,365 a year) |
+| AI-assisted development seats for paid developers | N17 | All | — | — | — | $900 (then $1,200 a year) | $1,750 (then $2,100 a year) |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values) | N09 | Own (OH), Own (NV) | $275 (one-time) | $275 (one-time) | $600 (one-time) | $600 (one-time) | $600 (one-time) |
+| Annual IRS return preparation (Ohio values) | N09 | Own (OH), Own (NV) | $0 | $0 | $0 (then $470 a year) | $0 (then $1,175 a year) | $0 (then $1,175 a year) |
+| Ohio Attorney General charitable registration (Ohio values) | N09 | Own (OH) | $0 | $0 (then $50 a year) | $0 (then $200 a year) | $0 (then $200 a year) | $0 (then $200 a year) |
+<!-- generated:line-items:end -->
 
 ### Legal routes
 
@@ -76,33 +140,48 @@ I started from the five draft definitions in the issue and changed them where th
 <!-- generated:tier:bootstrap:start -->
 #### Cost lines
 
-Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says which legal routes carry a line.
+Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact cents). "How it's built" shows the arithmetic, with Year 1 under lean and stress where they differ. The Routes column says which legal routes carry a line.
 
-| Line | Need | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| pickyour.ai domain renewal | N02 | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
-| Existing GoDaddy cPanel shared hosting for the static site | N02 | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
-| CI on GitHub's standard runners in public repositories | N03 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Apple Developer Program membership | N04 | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
-| Google Play developer registration | N05 | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
-| Device checks on volunteers' own devices and emulators | N04, N05 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Ohio nonprofit articles of incorporation | N09 | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Nevada annual list of officers | N09 | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
-| Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
-| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $275 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
-| Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
-| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published fee; bracket follows receipts | Own (OH) |
+| Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| pickyour.ai domain renewal | N02 | $159.99 a year | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
+| CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
+| Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
+| Device checks on volunteers' own devices and emulators | N04, N05 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
+| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
+| Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023-EZ fee, $275 | One time, Year 1 month 3 | $275 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
+| Annual IRS return preparation (Ohio values shown) | N09 | Form 990-N: an e-notice we file ourselves, no cost | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
+| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $0 a year at this tier | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published fee; bracket follows receipts | Own (OH) |
+
+#### Inside the bundled lines
+
+Each bundled line above, item by item, in the expected scenario. Usage lines show the base amount; lean halves it and stress doubles it.
+
+| Line | Item | Unit price | Quantity | Amount |
+| --- | --- | ---: | --- | ---: |
+| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
+| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
 
 #### Year 1 by month
 
-Expected scenario under the community route, with no host.
+Expected scenario under the community route, with no host: every line item with Year 1 cash on this route, then the totals. Blank cells are months with no payment. Cells are rounded to whole dollars; totals use exact cents. Unknown lines are listed under (c).
 
 | Net cash, Community | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pickyour.ai domain renewal | $160 |  |  |  |  |  |  |  |  |  |  |  | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Apple Developer Program membership | $99 |  |  |  |  |  |  |  |  |  |  |  | $99 |
+| Google Play developer registration | $25 |  |  |  |  |  |  |  |  |  |  |  | $25 |
 | Recurring (b) | $271 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $403 |
 | One-time (b) | $25 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $25 |
 | **Total (b)** | $296 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $428 |
@@ -190,41 +269,77 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 <!-- generated:tier:light:start -->
 #### Cost lines
 
-Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says which legal routes carry a line.
+Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact cents). "How it's built" shows the arithmetic, with Year 1 under lean and stress where they differ. The Routes column says which legal routes carry a line.
 
-| Line | Need | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| Leaderboard hosting, staging and production | N01 | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
-| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal | N02 | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
-| Existing GoDaddy cPanel shared hosting for the static site | N02 | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
-| CI on GitHub's standard runners in public repositories | N03 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Apple Developer Program membership | N04 | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
-| Google Play developer registration | N05 | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
-| Cloud device minutes on Developer Device Platform | N04, N05 | Monthly from month 1 (usage) | $1,152 | $1,152 | $1,152 | $1,152 | (b) published price, assumed quantity | All |
-| #49 evaluation study runs | N06 | Twice a year, months 4 and 10 (usage) | $47 | $47 | $47 | $47 | (b) published price, assumed quantity | All |
-| Independent security review | N08 | Yearly, month 10 | $3,629 | $3,629 | $3,629 | $3,629 | (b) published benchmark, assumed quantity | All |
-| Bookkeeping software | N09 | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
-| Ohio nonprofit articles of incorporation | N09 | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Nevada annual list of officers | N09 | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
-| Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
-| Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
-| Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
-| Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $275 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
-| Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
-| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $50 | $50 | $50 | (b) published fee; bracket follows receipts | Own (OH) |
+| Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
+| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| pickyour.ai domain renewal | N02 | $159.99 a year | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
+| CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
+| Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
+| Cloud device minutes on Developer Device Platform | N04, N05 | 300 physical min × $0.20 + 600 emulator min × $0.06 = $96 a month (itemized below) (Year 1: lean $576, stress $2,304) | Monthly from month 1 (usage) | $1,152 | $1,152 | $1,152 | $1,152 | (b) published price, assumed quantity | All |
+| #49 evaluation study runs | N06 | $23.33 a study; 2 a year = $46.66 (itemized below) (Year 1: lean $23, stress $93) | Twice a year, months 4 and 10 (usage) | $47 | $47 | $47 | $47 | (b) published price, assumed quantity | All |
+| Independent security review | N08 | 40 h × $90.72 an hour = $3,628.80 a year | Yearly, month 10 | $3,629 | $3,629 | $3,629 | $3,629 | (b) published benchmark, assumed quantity | All |
+| Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
+| Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
+| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
+| Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
+| Shared planner API and database on Render | N10 | $100 to $200 a month; expected uses the midpoint, $150 (Year 1: lean $1,200, stress $2,400) | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
+| Catalog pipeline worker and artifact storage | N11 | $7 + $5 = $12 a month (itemized below) | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
+| Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023-EZ fee, $275 | One time, Year 1 month 3 | $275 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
+| Annual IRS return preparation (Ohio values shown) | N09 | Form 990-N: an e-notice we file ourselves, no cost | Yearly from Year 2, month 5 | $0 | $0 | $0 | $0 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
+| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $50 a year at this tier | Yearly from Year 2, month 5 | $0 | $50 | $50 | $50 | (b) published fee; bracket follows receipts | Own (OH) |
+
+#### Inside the bundled lines
+
+Each bundled line above, item by item, in the expected scenario. Usage lines show the base amount; lean halves it and stress doubles it.
+
+| Line | Item | Unit price | Quantity | Amount |
+| --- | --- | ---: | --- | ---: |
+| Leaderboard hosting, staging and production | Virtual machines | $48 | 1 a month | $48 |
+| Leaderboard hosting, staging and production | Managed databases | $30.30 | 1 a month | $30.30 |
+| Leaderboard hosting, staging and production | Backups | $14.40 | 1 a month | $14.40 |
+| Leaderboard hosting, staging and production | Data exports | $20 | 1 a month | $20 |
+| Leaderboard hosting, staging and production | **Planned total a month** |  |  | **$112.70** |
+| Leaderboard hosting, staging and production | Stress: #20's all-in ceiling replaces the four | $200 | 1 a month | $200 |
+| Cloud device minutes on Developer Device Platform | Physical device minutes | $0.20 | 300 a month | $60 |
+| Cloud device minutes on Developer Device Platform | Emulator minutes | $0.06 | 600 a month | $36 |
+| Cloud device minutes on Developer Device Platform | **Total a month, before the scenario multiplier** |  |  | **$96** |
+| #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
+| #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
+| #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
+| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
+| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
+| Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
+| Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
 
 #### Year 1 by month
 
-Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same).
+Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same): every line item with Year 1 cash on this route, then the totals. Blank cells are months with no payment. Cells are rounded to whole dollars; totals use exact cents. Unknown lines are listed under (c).
 
 | Net cash, OSC | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leaderboard hosting, staging and production | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $1,352 |
+| pickyour.ai domain renewal | $160 |  |  |  |  |  |  |  |  |  |  |  | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Apple Developer Program membership | $99 |  |  |  |  |  |  |  |  |  |  |  | $99 |
+| Google Play developer registration | $25 |  |  |  |  |  |  |  |  |  |  |  | $25 |
+| Cloud device minutes on Developer Device Platform | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $1,152 |
+| #49 evaluation study runs |  |  |  | $23 |  |  |  |  |  | $23 |  |  | $47 |
+| Independent security review |  |  |  |  |  |  |  |  |  | $3,629 |  |  | $3,629 |
+| Shared planner API and database on Render | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $1,800 |
+| Catalog pipeline worker and artifact storage | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
 | Recurring (b) | $642 | $383 | $383 | $406 | $383 | $383 | $383 | $383 | $383 | $4,035 | $383 | $383 | $8,527 |
 | One-time (b) | $25 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $25 |
 | **Total (b)** | $667 | $383 | $383 | $406 | $383 | $383 | $383 | $383 | $383 | $4,035 | $383 | $383 | $8,552 |
@@ -321,59 +436,109 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 <!-- generated:tier:moderate:start -->
 #### Cost lines
 
-Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says which legal routes carry a line.
+Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact cents). "How it's built" shows the arithmetic, with Year 1 under lean and stress where they differ. The Routes column says which legal routes carry a line.
 
-| Line | Need | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| Leaderboard hosting, staging and production | N01 | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
-| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal | N02 | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
-| Existing GoDaddy cPanel shared hosting for the static site | N02 | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
-| CI on GitHub's standard runners in public repositories | N03 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Apple Developer Program membership | N04 | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
-| Google Play developer registration | N05 | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
-| Cloud device minutes on Developer Device Platform | N04, N05 | Monthly from month 1 (usage) | $1,152 | $1,152 | $1,152 | $1,152 | (b) published price, assumed quantity | All |
-| #49 evaluation study runs | N06 | 4 times a year, months 3, 6, 9 and 12 (usage) | $93 | $93 | $93 | $93 | (b) published price, assumed quantity | All |
-| #61 empirical GPU measurement campaigns | N06 | Yearly, month 8 (usage) | $54 | $54 | $54 | $54 | (b) published price, assumed quantity | All |
-| Paid source or evidence licensing | N07 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Independent security review | N08 | Yearly, month 10 | $3,629 | $3,629 | $3,629 | $3,629 | (b) published benchmark, assumed quantity | All |
-| Bookkeeping software | N09 | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
-| Bookkeeping hours | N09 | Monthly from month 1 | $1,463 | $1,463 | $1,463 | $1,463 | (b) published benchmark, assumed quantity | Community, Own (OH), Own (NV) |
-| Payroll service for our own employees | N09 | Monthly while paid roles are active | $550 | $660 | $660 | $660 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Contractor payment service without a host | N09 | Monthly while paid roles are active | $410 | $492 | $492 | $492 | (b) published price, assumed quantity | Community |
-| Ohio nonprofit articles of incorporation | N09 | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Nevada annual list of officers | N09 | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
-| Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Legal review of articles, bylaws, policies and the exemption application | N09 | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
-| Legal review of the host or sponsor agreement | N09 | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
-| General liability insurance | N09, N13 | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
-| Directors and officers (D&O) insurance | N09 | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
-| Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
-| Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
-| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
-| Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
-| Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
-| Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Education pilot preparation and delivery | N12 | Yearly, month 9 | $1,862 | $1,862 | $1,862 | $1,862 | (b) published benchmark, assumed quantity | All |
-| Live captioning (CART) for education sessions | N12, N08 | Yearly, month 9 | $1,088 | $1,088 | $1,088 | $1,088 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | Yearly, month 12 (range) | $9,430 | $9,430 | $9,430 | $9,430 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | Yearly, month 11 | $291 | $291 | $291 | $291 | (b) published price, assumed quantity | All |
-| Communications kit beyond apparel | N14 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Program coordinator (charter role) | N09, N15 | Monthly from month 3 | $53,317 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
-| Contributor stipends | N15 | Yearly, months 7 and 9 | $12,000 | $12,000 | $12,000 | $12,000 | (b) published benchmark, assumed quantity | All |
-| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
-| Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $470 | $470 | $470 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
-| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+| Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
+| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| pickyour.ai domain renewal | N02 | $159.99 a year | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
+| CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
+| Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
+| Cloud device minutes on Developer Device Platform | N04, N05 | 300 physical min × $0.20 + 600 emulator min × $0.06 = $96 a month (itemized below) (Year 1: lean $576, stress $2,304) | Monthly from month 1 (usage) | $1,152 | $1,152 | $1,152 | $1,152 | (b) published price, assumed quantity | All |
+| #49 evaluation study runs | N06 | $23.33 a study; 4 a year = $93.32 (itemized below) (Year 1: lean $47, stress $187) | 4 times a year, months 3, 6, 9 and 12 (usage) | $93 | $93 | $93 | $93 | (b) published price, assumed quantity | All |
+| #61 empirical GPU measurement campaigns | N06 | $53.66 a campaign, once a year (itemized below) (Year 1: lean $27, stress $107) | Yearly, month 8 (usage) | $54 | $54 | $54 | $54 | (b) published price, assumed quantity | All |
+| Paid source or evidence licensing | N07 | No paid source has been admitted, so there is nothing to price; #20 keeps it Unknown. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Independent security review | N08 | 40 h × $90.72 an hour = $3,628.80 a year | Yearly, month 10 | $3,629 | $3,629 | $3,629 | $3,629 | (b) published benchmark, assumed quantity | All |
+| Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
+| Bookkeeping hours | N09 | 4 h × $30.47 an hour = $121.88 a month | Monthly from month 1 | $1,463 | $1,463 | $1,463 | $1,463 | (b) published benchmark, assumed quantity | Community, Own (OH), Own (NV) |
+| Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 1 person, $55 a month | Monthly while paid roles are active | $550 | $660 | $660 | $660 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 1 person, $41 a month | Monthly while paid roles are active | $410 | $492 | $492 | $492 | (b) published price, assumed quantity | Community |
+| Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
+| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
+| Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Legal review of articles, bylaws, policies and the exemption application | N09 | 10 h × $112.12 an hour = $1,121.20, once | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
+| Legal review of the host or sponsor agreement | N09 | 4 h × $112.12 an hour = $448.48, once | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
+| General liability insurance | N09, N13 | $500 a year | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
+| Directors and officers (D&O) insurance | N09 | $801 a year | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
+| Insurance for project activities and events without our own entity | N09, N13 | Whether a host's policy covers our activities and meetups, or what a personal or event policy would cost, is unconfirmed. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
+| Host payout and outgoing transaction costs | N09 | Paying contractors through a host carries per-payment costs that vary by method, currency and country. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
+| Shared planner API and database on Render | N10 | $100 to $200 a month; expected uses the midpoint, $150 (Year 1: lean $1,200, stress $2,400) | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
+| Catalog pipeline worker and artifact storage | N11 | $7 + $5 = $12 a month (itemized below) | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
+| Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 a year | Yearly, month 9 | $1,862 | $1,862 | $1,862 | $1,862 | (b) published benchmark, assumed quantity | All |
+| Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 a year | Yearly, month 9 | $1,088 | $1,088 | $1,088 | $1,088 | (b) published price, assumed quantity | All |
+| Yearly in-person meetup | N13 | 6 attendees × $549 airfare = $3,294, plus group costs of $5,459.89 to $6,811.45 (expected uses the midpoint, $6,135.67) = $9,429.67 (itemized below) (Year 1: lean $8,754, stress $10,105) | Yearly, month 12 (range) | $9,430 | $9,430 | $9,430 | $9,430 | (b) repository estimate, assumed quantity | All |
+| Project T-shirts for meetups and contributors | N14 | 25 × $11.65 = $291.25 a year | Yearly, month 11 | $291 | $291 | $291 | $291 | (b) published price, assumed quantity | All |
+| Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 3 | $53,317 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
+| Contributor stipends | N15 | 4 × $3,000 = $12,000 a year, paid 45% in month 7 and 55% in month 9 | Yearly, months 7 and 9 | $12,000 | $12,000 | $12,000 | $12,000 | (b) published benchmark, assumed quantity | All |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023 fee, $600; the cheaper 1023-EZ needs receipts at or under USD 50,000 in each year | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
+| Annual IRS return preparation (Ohio values shown) | N09 | Form 990-EZ: 8 h × $58.76 an hour = $470.08 a year | Yearly from Year 2, month 5 | $0 | $470 | $470 | $470 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
+| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $200 a year at this tier | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+
+#### Inside the bundled lines
+
+Each bundled line above, item by item, in the expected scenario. Usage lines show the base amount; lean halves it and stress doubles it.
+
+| Line | Item | Unit price | Quantity | Amount |
+| --- | --- | ---: | --- | ---: |
+| Leaderboard hosting, staging and production | Virtual machines | $48 | 1 a month | $48 |
+| Leaderboard hosting, staging and production | Managed databases | $30.30 | 1 a month | $30.30 |
+| Leaderboard hosting, staging and production | Backups | $14.40 | 1 a month | $14.40 |
+| Leaderboard hosting, staging and production | Data exports | $20 | 1 a month | $20 |
+| Leaderboard hosting, staging and production | **Planned total a month** |  |  | **$112.70** |
+| Leaderboard hosting, staging and production | Stress: #20's all-in ceiling replaces the four | $200 | 1 a month | $200 |
+| Cloud device minutes on Developer Device Platform | Physical device minutes | $0.20 | 300 a month | $60 |
+| Cloud device minutes on Developer Device Platform | Emulator minutes | $0.06 | 600 a month | $36 |
+| Cloud device minutes on Developer Device Platform | **Total a month, before the scenario multiplier** |  |  | **$96** |
+| #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
+| #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
+| #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
+| #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
+| #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
+| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
+| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
+| Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
+| Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
+| Yearly in-person meetup | Round-trip airfare, average fare | $549 | 6 attendees | $3,294 |
+| Yearly in-person meetup | Group costs from the CES sheet: three nights, badges, meals and shared costs ($5,459.89 to $6,811.45; expected uses the midpoint, $6,135.67) | $6,135.67 | 1 group | $6,135.67 |
+| Yearly in-person meetup | **Total per meetup** |  |  | **$9,429.67** |
 
 #### Year 1 by month
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same): every line item with Year 1 cash on this route, then the totals. Blank cells are months with no payment. Cells are rounded to whole dollars; totals use exact cents. Unknown lines are listed under (c).
 
 | Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leaderboard hosting, staging and production | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $1,352 |
+| pickyour.ai domain renewal | $160 |  |  |  |  |  |  |  |  |  |  |  | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Apple Developer Program membership | $99 |  |  |  |  |  |  |  |  |  |  |  | $99 |
+| Google Play developer registration | $25 |  |  |  |  |  |  |  |  |  |  |  | $25 |
+| Cloud device minutes on Developer Device Platform | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $96 | $1,152 |
+| #49 evaluation study runs |  |  | $23 |  |  | $23 |  |  | $23 |  |  | $23 | $93 |
+| #61 empirical GPU measurement campaigns |  |  |  |  |  |  |  | $54 |  |  |  |  | $54 |
+| Independent security review |  |  |  |  |  |  |  |  |  | $3,629 |  |  | $3,629 |
+| Legal review of the host or sponsor agreement | $448 |  |  |  |  |  |  |  |  |  |  |  | $448 |
+| Shared planner API and database on Render | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $1,800 |
+| Catalog pipeline worker and artifact storage | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Education pilot preparation and delivery |  |  |  |  |  |  |  |  | $1,862 |  |  |  | $1,862 |
+| Live captioning (CART) for education sessions |  |  |  |  |  |  |  |  | $1,088 |  |  |  | $1,088 |
+| Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $9,430 | $9,430 |
+| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $291 |  | $291 |
+| Program coordinator (charter role) |  |  | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $53,317 |
+| Contributor stipends |  |  |  |  |  |  | $5,400 |  | $6,600 |  |  |  | $12,000 |
 | Recurring (b) | $642 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $86,616 |
 | One-time (b) | $473 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $473 |
 | **Total (b)** | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $87,089 |
@@ -491,64 +656,125 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 <!-- generated:tier:substantial:start -->
 #### Cost lines
 
-Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says which legal routes carry a line.
+Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact cents). "How it's built" shows the arithmetic, with Year 1 under lean and stress where they differ. The Routes column says which legal routes carry a line.
 
-| Line | Need | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| Leaderboard hosting, staging and production | N01 | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
-| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal | N02 | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
-| Existing GoDaddy cPanel shared hosting for the static site | N02 | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
-| CI on GitHub's standard runners in public repositories | N03 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Apple Developer Program membership | N04 | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
-| Google Play developer registration | N05 | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
-| Cloud device minutes on Developer Device Platform | N04, N05 | Monthly from month 1 (usage) | $2,304 | $2,304 | $2,304 | $2,304 | (b) published price, assumed quantity | All |
-| Shared device lab: two Android and two Apple test devices plus a Mac build host | N04, N05 | One time, Year 1 month 2 | $2,845 | $0 | $0 | $0 | (b) published price, assumed quantity | All |
-| #49 evaluation study runs | N06 | 6 times a year, months 2, 4, 6, 8, 10 and 12 (usage) | $140 | $140 | $140 | $140 | (b) published price, assumed quantity | All |
-| #61 empirical GPU measurement campaigns | N06 | Twice a year, months 4 and 10 (usage) | $107 | $107 | $107 | $107 | (b) published price, assumed quantity | All |
-| Paid source or evidence licensing | N07 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Independent security review | N08 | Yearly, month 4 | $5,443 | $5,443 | $5,443 | $5,443 | (b) published benchmark, assumed quantity | All |
-| Independent accessibility review | N08 | Yearly, month 10 | $5,730 | $5,730 | $5,730 | $5,730 | (b) published benchmark, assumed quantity | All |
-| Bookkeeping software | N09 | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
-| Bookkeeping hours | N09 | Monthly from month 1 | $2,925 | $2,925 | $2,925 | $2,925 | (b) published benchmark, assumed quantity | Community, Own (OH), Own (NV) |
-| Payroll service for our own employees | N09 | Monthly while paid roles are active | $827 | $948 | $948 | $948 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Contractor payment service without a host | N09 | Monthly while paid roles are active | $673 | $780 | $780 | $780 | (b) published price, assumed quantity | Community |
-| Ohio nonprofit articles of incorporation | N09 | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Nevada annual list of officers | N09 | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
-| Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Legal review of articles, bylaws, policies and the exemption application | N09 | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
-| Legal review of the host or sponsor agreement | N09 | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
-| General liability insurance | N09, N13 | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
-| Directors and officers (D&O) insurance | N09 | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
-| Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
-| Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
-| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
-| Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
-| Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
-| Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Education pilot preparation and delivery | N12 | 3 times a year, months 3, 6 and 9 | $5,587 | $5,587 | $5,587 | $5,587 | (b) published benchmark, assumed quantity | All |
-| Live captioning (CART) for education sessions | N12, N08 | 3 times a year, months 3, 6 and 9 | $3,264 | $3,264 | $3,264 | $3,264 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | Yearly, month 12 (range) | $16,050 | $16,050 | $16,050 | $16,050 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | Yearly, month 11 | $583 | $583 | $583 | $583 | (b) published price, assumed quantity | All |
-| Communications kit beyond apparel | N14 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Program coordinator (charter role) | N09, N15 | Monthly from month 2 | $58,649 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
-| Part-time core maintainers | N15 | Monthly from month 4 | $143,506 | $191,342 | $191,342 | $191,342 | (b) published benchmark, assumed quantity | All |
-| Contributor stipends | N15 | Yearly, months 7 and 9 | $24,000 | $24,000 | $24,000 | $24,000 | (b) published benchmark, assumed quantity | All |
-| Fundraising and grant writing | N16, N15 | Monthly from month 3 | $28,353 | $34,024 | $34,024 | $34,024 | (b) published benchmark, assumed quantity | All |
-| AI-assisted development seats for paid developers | N17 | Monthly from month 4 | $900 | $1,200 | $1,200 | $1,200 | (b) published price, assumed quantity | All |
-| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
-| Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $1,175 | $1,175 | $1,175 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
-| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+| Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
+| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| pickyour.ai domain renewal | N02 | $159.99 a year | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
+| CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
+| Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
+| Cloud device minutes on Developer Device Platform | N04, N05 | 600 physical min × $0.20 + 1,200 emulator min × $0.06 = $192 a month (itemized below) (Year 1: lean $1,152, stress $4,608) | Monthly from month 1 (usage) | $2,304 | $2,304 | $2,304 | $2,304 | (b) published price, assumed quantity | All |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | N04, N05 | 5 items totalling $2,845, once (itemized below) | One time, Year 1 month 2 | $2,845 | $0 | $0 | $0 | (b) published price, assumed quantity | All |
+| #49 evaluation study runs | N06 | $23.33 a study; 6 a year = $139.98 (itemized below) (Year 1: lean $70, stress $280) | 6 times a year, months 2, 4, 6, 8, 10 and 12 (usage) | $140 | $140 | $140 | $140 | (b) published price, assumed quantity | All |
+| #61 empirical GPU measurement campaigns | N06 | $53.66 a campaign; 2 a year = $107.32 (itemized below) (Year 1: lean $54, stress $215) | Twice a year, months 4 and 10 (usage) | $107 | $107 | $107 | $107 | (b) published price, assumed quantity | All |
+| Paid source or evidence licensing | N07 | No paid source has been admitted, so there is nothing to price; #20 keeps it Unknown. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Independent security review | N08 | 60 h × $90.72 an hour = $5,443.20 a year | Yearly, month 4 | $5,443 | $5,443 | $5,443 | $5,443 | (b) published benchmark, assumed quantity | All |
+| Independent accessibility review | N08 | 60 h × $95.50 an hour = $5,730 a year | Yearly, month 10 | $5,730 | $5,730 | $5,730 | $5,730 | (b) published benchmark, assumed quantity | All |
+| Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
+| Bookkeeping hours | N09 | 8 h × $30.47 an hour = $243.76 a month | Monthly from month 1 | $2,925 | $2,925 | $2,925 | $2,925 | (b) published benchmark, assumed quantity | Community, Own (OH), Own (NV) |
+| Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 5 people, $79 a month | Monthly while paid roles are active | $827 | $948 | $948 | $948 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 5 people, $65 a month | Monthly while paid roles are active | $673 | $780 | $780 | $780 | (b) published price, assumed quantity | Community |
+| Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
+| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
+| Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Legal review of articles, bylaws, policies and the exemption application | N09 | 10 h × $112.12 an hour = $1,121.20, once | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
+| Legal review of the host or sponsor agreement | N09 | 4 h × $112.12 an hour = $448.48, once | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
+| General liability insurance | N09, N13 | $500 a year | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
+| Directors and officers (D&O) insurance | N09 | $801 a year | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
+| Insurance for project activities and events without our own entity | N09, N13 | Whether a host's policy covers our activities and meetups, or what a personal or event policy would cost, is unconfirmed. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
+| Host payout and outgoing transaction costs | N09 | Paying contractors through a host carries per-payment costs that vary by method, currency and country. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
+| Shared planner API and database on Render | N10 | $100 to $200 a month; expected uses the midpoint, $150 (Year 1: lean $1,200, stress $2,400) | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
+| Catalog pipeline worker and artifact storage | N11 | $7 + $5 = $12 a month (itemized below) | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
+| Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 each time, 3 times a year = $5,587.20 | 3 times a year, months 3, 6 and 9 | $5,587 | $5,587 | $5,587 | $5,587 | (b) published benchmark, assumed quantity | All |
+| Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 3 times a year = $3,264 | 3 times a year, months 3, 6 and 9 | $3,264 | $3,264 | $3,264 | $3,264 | (b) published price, assumed quantity | All |
+| Yearly in-person meetup | N13 | 10 attendees × $549 airfare = $5,490, plus group costs of $9,274.57 to $11,844.57 (expected uses the midpoint, $10,559.57) = $16,049.57 (itemized below) (Year 1: lean $14,765, stress $17,335) | Yearly, month 12 (range) | $16,050 | $16,050 | $16,050 | $16,050 | (b) repository estimate, assumed quantity | All |
+| Project T-shirts for meetups and contributors | N14 | 50 × $11.65 = $582.50 a year | Yearly, month 11 | $583 | $583 | $583 | $583 | (b) published price, assumed quantity | All |
+| Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 2 | $58,649 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
+| Part-time core maintainers | N15 | 3 × 15 h a week × 52 weeks ÷ 12 months × $81.77 an hour = $15,945.15 a month | Monthly from month 4 | $143,506 | $191,342 | $191,342 | $191,342 | (b) published benchmark, assumed quantity | All |
+| Contributor stipends | N15 | 8 × $3,000 = $24,000 a year, paid 45% in month 7 and 55% in month 9 | Yearly, months 7 and 9 | $24,000 | $24,000 | $24,000 | $24,000 | (b) published benchmark, assumed quantity | All |
+| Fundraising and grant writing | N16, N15 | 1 × 15 h a week × 52 weeks ÷ 12 months × $43.62 an hour = $2,835.30 a month | Monthly from month 3 | $28,353 | $34,024 | $34,024 | $34,024 | (b) published benchmark, assumed quantity | All |
+| AI-assisted development seats for paid developers | N17 | 4 × $25 = $100 a month | Monthly from month 4 | $900 | $1,200 | $1,200 | $1,200 | (b) published price, assumed quantity | All |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023 fee, $600; the cheaper 1023-EZ needs receipts at or under USD 50,000 in each year | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
+| Annual IRS return preparation (Ohio values shown) | N09 | Form 990: 20 h × $58.76 an hour = $1,175.20 a year | Yearly from Year 2, month 5 | $0 | $1,175 | $1,175 | $1,175 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
+| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $200 a year at this tier | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+
+#### Inside the bundled lines
+
+Each bundled line above, item by item, in the expected scenario. Usage lines show the base amount; lean halves it and stress doubles it.
+
+| Line | Item | Unit price | Quantity | Amount |
+| --- | --- | ---: | --- | ---: |
+| Leaderboard hosting, staging and production | Virtual machines | $48 | 1 a month | $48 |
+| Leaderboard hosting, staging and production | Managed databases | $30.30 | 1 a month | $30.30 |
+| Leaderboard hosting, staging and production | Backups | $14.40 | 1 a month | $14.40 |
+| Leaderboard hosting, staging and production | Data exports | $20 | 1 a month | $20 |
+| Leaderboard hosting, staging and production | **Planned total a month** |  |  | **$112.70** |
+| Leaderboard hosting, staging and production | Stress: #20's all-in ceiling replaces the four | $200 | 1 a month | $200 |
+| Cloud device minutes on Developer Device Platform | Physical device minutes | $0.20 | 600 a month | $120 |
+| Cloud device minutes on Developer Device Platform | Emulator minutes | $0.06 | 1,200 a month | $72 |
+| Cloud device minutes on Developer Device Platform | **Total a month, before the scenario multiplier** |  |  | **$192** |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Pixel 10a | $599 | 1 | $599 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Pixel Tablet, 128 GB, tablet only | $399 | 1 | $399 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | iPhone 17e | $599 | 1 | $599 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | iPad (A16) | $449 | 1 | $449 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Mac mini (M4) build host | $799 | 1 | $799 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | **Total** |  |  | **$2,845** |
+| #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
+| #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
+| #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
+| #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
+| #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
+| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
+| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
+| Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
+| Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
+| Yearly in-person meetup | Round-trip airfare, average fare | $549 | 10 attendees | $5,490 |
+| Yearly in-person meetup | Group costs from the CES sheet: three nights, badges, meals and shared costs ($9,274.57 to $11,844.57; expected uses the midpoint, $10,559.57) | $10,559.57 | 1 group | $10,559.57 |
+| Yearly in-person meetup | **Total per meetup** |  |  | **$16,049.57** |
 
 #### Year 1 by month
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same): every line item with Year 1 cash on this route, then the totals. Blank cells are months with no payment. Cells are rounded to whole dollars; totals use exact cents. Unknown lines are listed under (c).
 
 | Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leaderboard hosting, staging and production | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $1,352 |
+| pickyour.ai domain renewal | $160 |  |  |  |  |  |  |  |  |  |  |  | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Apple Developer Program membership | $99 |  |  |  |  |  |  |  |  |  |  |  | $99 |
+| Google Play developer registration | $25 |  |  |  |  |  |  |  |  |  |  |  | $25 |
+| Cloud device minutes on Developer Device Platform | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $192 | $2,304 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host |  | $2,845 |  |  |  |  |  |  |  |  |  |  | $2,845 |
+| #49 evaluation study runs |  | $23 |  | $23 |  | $23 |  | $23 |  | $23 |  | $23 | $140 |
+| #61 empirical GPU measurement campaigns |  |  |  | $54 |  |  |  |  |  | $54 |  |  | $107 |
+| Independent security review |  |  |  | $5,443 |  |  |  |  |  |  |  |  | $5,443 |
+| Independent accessibility review |  |  |  |  |  |  |  |  |  | $5,730 |  |  | $5,730 |
+| Legal review of the host or sponsor agreement | $448 |  |  |  |  |  |  |  |  |  |  |  | $448 |
+| Shared planner API and database on Render | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $1,800 |
+| Catalog pipeline worker and artifact storage | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Education pilot preparation and delivery |  |  | $1,862 |  |  | $1,862 |  |  | $1,862 |  |  |  | $5,587 |
+| Live captioning (CART) for education sessions |  |  | $1,088 |  |  | $1,088 |  |  | $1,088 |  |  |  | $3,264 |
+| Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $16,050 | $16,050 |
+| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $583 |  | $583 |
+| Program coordinator (charter role) |  | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $58,649 |
+| Part-time core maintainers |  |  |  | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $143,506 |
+| Contributor stipends |  |  |  |  |  |  | $10,800 |  | $13,200 |  |  |  | $24,000 |
+| Fundraising and grant writing |  |  | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $28,353 |
+| AI-assisted development seats for paid developers |  |  |  | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $900 |
 | Recurring (b) | $738 | $5,834 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $298,315 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
 | **Total (b)** | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $301,634 |
@@ -672,68 +898,134 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 <!-- generated:tier:full:start -->
 #### Cost lines
 
-Expected scenario, whole US dollars (the JSON keeps exact cents). The Routes column says which legal routes carry a line.
+Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact cents). "How it's built" shows the arithmetic, with Year 1 under lean and stress where they differ. The Routes column says which legal routes carry a line.
 
-| Line | Need | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| Leaderboard hosting, staging and production | N01 | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
-| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal | N02 | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
-| Existing GoDaddy cPanel shared hosting for the static site | N02 | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
-| CI on GitHub's standard runners in public repositories | N03 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
-| Apple Developer Program membership | N04 | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
-| Google Play developer registration | N05 | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
-| Cloud device minutes on Developer Device Platform | N04, N05 | Monthly from month 1 (usage) | $4,608 | $4,608 | $4,608 | $4,608 | (b) published price, assumed quantity | All |
-| Shared device lab: two Android and two Apple test devices plus a Mac build host | N04, N05 | One time, Year 1 month 2 | $2,845 | $0 | $0 | $0 | (b) published price, assumed quantity | All |
-| #49 evaluation study runs | N06 | Every month (usage) | $280 | $280 | $280 | $280 | (b) published price, assumed quantity | All |
-| #61 empirical GPU measurement campaigns | N06 | 4 times a year, months 3, 6, 9 and 12 (usage) | $215 | $215 | $215 | $215 | (b) published price, assumed quantity | All |
-| Paid source or evidence licensing | N07 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Independent security review | N08 | Yearly, month 4 | $7,258 | $7,258 | $7,258 | $7,258 | (b) published benchmark, assumed quantity | All |
-| Independent accessibility review | N08 | Yearly, month 10 | $7,640 | $7,640 | $7,640 | $7,640 | (b) published benchmark, assumed quantity | All |
-| Bookkeeping software | N09 | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
-| Payroll service for our own employees | N09 | Monthly while paid roles are active | $1,355 | $1,524 | $1,524 | $1,524 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Contractor payment service without a host | N09 | Monthly while paid roles are active | $1,201 | $1,356 | $1,356 | $1,356 | (b) published price, assumed quantity | Community |
-| Ohio nonprofit articles of incorporation | N09 | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
-| Nevada articles, initial list and first-year business license | N09 | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Nevada annual list of officers | N09 | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
-| Nevada charitable solicitation registration | N09 | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
-| Registered (statutory) agent service | N09 | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Legal review of articles, bylaws, policies and the exemption application | N09 | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
-| Legal review of the host or sponsor agreement | N09 | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
-| General liability insurance | N09, N13 | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
-| Directors and officers (D&O) insurance | N09 | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
-| Insurance for project activities and events without our own entity | N09, N13 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
-| Host payout and outgoing transaction costs | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
-| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Income and self-employment tax on money received personally | N09 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
-| Shared planner API and database on Render | N10 | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
-| Catalog pipeline worker and artifact storage | N11 | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
-| Catalog release signing | N11 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Live captioning (CART) for education sessions | N12, N08 | 6 times a year, months 2, 4, 6, 8, 10 and 12 | $6,528 | $6,528 | $6,528 | $6,528 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | Yearly, month 12 (range) | $21,895 | $21,895 | $21,895 | $21,895 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | Yearly, month 11 | $874 | $874 | $874 | $874 | (b) published price, assumed quantity | All |
-| Communications kit beyond apparel | N14 | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| Program coordinator (charter role) | N09, N15 | Monthly from month 2 | $136,994 | $149,448 | $149,448 | $149,448 | (b) published benchmark, assumed quantity | All |
-| Part-time core maintainers | N15 | Monthly from month 3 | $354,337 | $425,204 | $425,204 | $425,204 | (b) published benchmark, assumed quantity | All |
-| Contributor stipends | N15 | Yearly, months 7 and 9 | $36,000 | $36,000 | $36,000 | $36,000 | (b) published benchmark, assumed quantity | All |
-| Financial authority (charter role) | N09, N15 | Monthly from month 2 | $23,981 | $26,161 | $26,161 | $26,161 | (b) published benchmark, assumed quantity | All |
-| Legal reviewer (charter role) | N09, N15 | Monthly from month 2 | $18,304 | $19,968 | $19,968 | $19,968 | (b) published benchmark, assumed quantity | All |
-| Independent research reviewer (charter role) | N06, N15 | Monthly from month 2 | $32,165 | $35,090 | $35,090 | $35,090 | (b) published benchmark, assumed quantity | All |
-| Operating owner (charter role) | N01, N10, N15 | Monthly from month 2 | $56,819 | $61,984 | $61,984 | $61,984 | (b) published benchmark, assumed quantity | All |
-| Research engineer | N06, N15 | Monthly from month 3 | $62,651 | $75,182 | $75,182 | $75,182 | (b) published benchmark, assumed quantity | All |
-| Education program lead | N12, N15 | Monthly from month 3 | $20,176 | $24,211 | $24,211 | $24,211 | (b) published benchmark, assumed quantity | All |
-| Fundraising and grant writing | N16, N15 | Monthly from month 2 | $41,584 | $45,365 | $45,365 | $45,365 | (b) published benchmark, assumed quantity | All |
-| AI-assisted development seats for paid developers | N17 | Monthly from month 3 | $1,750 | $2,100 | $2,100 | $2,100 | (b) published price, assumed quantity | All |
-| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
-| Annual IRS return preparation (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $1,175 | $1,175 | $1,175 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
-| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+| Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
+| Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| pickyour.ai domain renewal | N02 | $159.99 a year | Yearly, month 1 | $160 | $160 | $160 | $160 | (a) published price | All |
+| Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
+| CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
+| Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
+| Google Play developer registration | N05 | $25 once | One time, Year 1 month 1 | $25 | $0 | $0 | $0 | (a) published price | All |
+| Cloud device minutes on Developer Device Platform | N04, N05 | 1,200 physical min × $0.20 + 2,400 emulator min × $0.06 = $384 a month (itemized below) (Year 1: lean $2,304, stress $9,216) | Monthly from month 1 (usage) | $4,608 | $4,608 | $4,608 | $4,608 | (b) published price, assumed quantity | All |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | N04, N05 | 5 items totalling $2,845, once (itemized below) | One time, Year 1 month 2 | $2,845 | $0 | $0 | $0 | (b) published price, assumed quantity | All |
+| #49 evaluation study runs | N06 | $23.33 a study; 12 a year = $279.96 (itemized below) (Year 1: lean $140, stress $560) | Every month (usage) | $280 | $280 | $280 | $280 | (b) published price, assumed quantity | All |
+| #61 empirical GPU measurement campaigns | N06 | $53.66 a campaign; 4 a year = $214.64 (itemized below) (Year 1: lean $107, stress $429) | 4 times a year, months 3, 6, 9 and 12 (usage) | $215 | $215 | $215 | $215 | (b) published price, assumed quantity | All |
+| Paid source or evidence licensing | N07 | No paid source has been admitted, so there is nothing to price; #20 keeps it Unknown. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Independent security review | N08 | 80 h × $90.72 an hour = $7,257.60 a year | Yearly, month 4 | $7,258 | $7,258 | $7,258 | $7,258 | (b) published benchmark, assumed quantity | All |
+| Independent accessibility review | N08 | 80 h × $95.50 an hour = $7,640 a year | Yearly, month 10 | $7,640 | $7,640 | $7,640 | $7,640 | (b) published benchmark, assumed quantity | All |
+| Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
+| Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 13 people, $127 a month | Monthly while paid roles are active | $1,355 | $1,524 | $1,524 | $1,524 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 13 people, $113 a month | Monthly while paid roles are active | $1,201 | $1,356 | $1,356 | $1,356 | (b) published price, assumed quantity | Community |
+| Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
+| Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
+| Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
+| Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Legal review of articles, bylaws, policies and the exemption application | N09 | 10 h × $112.12 an hour = $1,121.20, once | One time, Year 1 month 1 | $1,121 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | Own (OH), Own (NV) |
+| Legal review of the host or sponsor agreement | N09 | 4 h × $112.12 an hour = $448.48, once | One time, Year 1 month 1 | $448 | $0 | $0 | $0 | (b) published benchmark, assumed quantity | OSC, SFC, SPI |
+| General liability insurance | N09, N13 | $500 a year | Yearly, month 1 | $500 | $500 | $500 | $500 | (b) published benchmark | Own (OH), Own (NV) |
+| Directors and officers (D&O) insurance | N09 | $801 a year | Yearly, month 1 | $801 | $801 | $801 | $801 | (b) published benchmark | Own (OH), Own (NV) |
+| Insurance for project activities and events without our own entity | N09, N13 | Whether a host's policy covers our activities and meetups, or what a personal or event policy would cost, is unconfirmed. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community, OSC, SFC, SPI |
+| Host payout and outgoing transaction costs | N09 | Paying contractors through a host carries per-payment costs that vary by method, currency and country. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
+| Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
+| Shared planner API and database on Render | N10 | $100 to $200 a month; expected uses the midpoint, $150 (Year 1: lean $1,200, stress $2,400) | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
+| Catalog pipeline worker and artifact storage | N11 | $7 + $5 = $12 a month (itemized below) | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
+| Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 6 times a year = $6,528 | 6 times a year, months 2, 4, 6, 8, 10 and 12 | $6,528 | $6,528 | $6,528 | $6,528 | (b) published price, assumed quantity | All |
+| Yearly in-person meetup | N13 | 14 attendees × $549 airfare = $7,686, plus group costs of $12,878.41 to $15,540.09 (expected uses the midpoint, $14,209.25) = $21,895.25 (itemized below) (Year 1: lean $20,564, stress $23,226) | Yearly, month 12 (range) | $21,895 | $21,895 | $21,895 | $21,895 | (b) repository estimate, assumed quantity | All |
+| Project T-shirts for meetups and contributors | N14 | 75 × $11.65 = $873.75 a year | Yearly, month 11 | $874 | $874 | $874 | $874 | (b) published price, assumed quantity | All |
+| Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
+| Program coordinator (charter role) | N09, N15 | 1 × 40 h a week × 52 weeks ÷ 12 months × $71.85 an hour = $12,454 a month | Monthly from month 2 | $136,994 | $149,448 | $149,448 | $149,448 | (b) published benchmark, assumed quantity | All |
+| Part-time core maintainers | N15 | 5 × 20 h a week × 52 weeks ÷ 12 months × $81.77 an hour = $35,433.67 a month | Monthly from month 3 | $354,337 | $425,204 | $425,204 | $425,204 | (b) published benchmark, assumed quantity | All |
+| Contributor stipends | N15 | 12 × $3,000 = $36,000 a year, paid 45% in month 7 and 55% in month 9 | Yearly, months 7 and 9 | $36,000 | $36,000 | $36,000 | $36,000 | (b) published benchmark, assumed quantity | All |
+| Financial authority (charter role) | N09, N15 | 1 × 10 h a week × 52 weeks ÷ 12 months × $50.31 an hour = $2,180.10 a month | Monthly from month 2 | $23,981 | $26,161 | $26,161 | $26,161 | (b) published benchmark, assumed quantity | All |
+| Legal reviewer (charter role) | N09, N15 | 1 × 4 h a week × 52 weeks ÷ 12 months × $96 an hour = $1,664 a month | Monthly from month 2 | $18,304 | $19,968 | $19,968 | $19,968 | (b) published benchmark, assumed quantity | All |
+| Independent research reviewer (charter role) | N06, N15 | 1 × 8 h a week × 52 weeks ÷ 12 months × $84.35 an hour = $2,924.13 a month | Monthly from month 2 | $32,165 | $35,090 | $35,090 | $35,090 | (b) published benchmark, assumed quantity | All |
+| Operating owner (charter role) | N01, N10, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $59.60 an hour = $5,165.33 a month | Monthly from month 2 | $56,819 | $61,984 | $61,984 | $61,984 | (b) published benchmark, assumed quantity | All |
+| Research engineer | N06, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $72.29 an hour = $6,265.13 a month | Monthly from month 3 | $62,651 | $75,182 | $75,182 | $75,182 | (b) published benchmark, assumed quantity | All |
+| Education program lead | N12, N15 | 1 × 10 h a week × 52 weeks ÷ 12 months × $46.56 an hour = $2,017.60 a month | Monthly from month 3 | $20,176 | $24,211 | $24,211 | $24,211 | (b) published benchmark, assumed quantity | All |
+| Fundraising and grant writing | N16, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $43.62 an hour = $3,780.40 a month | Monthly from month 2 | $41,584 | $45,365 | $45,365 | $45,365 | (b) published benchmark, assumed quantity | All |
+| AI-assisted development seats for paid developers | N17 | 7 × $25 = $175 a month | Monthly from month 3 | $1,750 | $2,100 | $2,100 | $2,100 | (b) published price, assumed quantity | All |
+| IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023 fee, $600; the cheaper 1023-EZ needs receipts at or under USD 50,000 in each year | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
+| Annual IRS return preparation (Ohio values shown) | N09 | Form 990: 20 h × $58.76 an hour = $1,175.20 a year | Yearly from Year 2, month 5 | $0 | $1,175 | $1,175 | $1,175 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
+| Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $200 a year at this tier | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
+
+#### Inside the bundled lines
+
+Each bundled line above, item by item, in the expected scenario. Usage lines show the base amount; lean halves it and stress doubles it.
+
+| Line | Item | Unit price | Quantity | Amount |
+| --- | --- | ---: | --- | ---: |
+| Leaderboard hosting, staging and production | Virtual machines | $48 | 1 a month | $48 |
+| Leaderboard hosting, staging and production | Managed databases | $30.30 | 1 a month | $30.30 |
+| Leaderboard hosting, staging and production | Backups | $14.40 | 1 a month | $14.40 |
+| Leaderboard hosting, staging and production | Data exports | $20 | 1 a month | $20 |
+| Leaderboard hosting, staging and production | **Planned total a month** |  |  | **$112.70** |
+| Leaderboard hosting, staging and production | Stress: #20's all-in ceiling replaces the four | $200 | 1 a month | $200 |
+| Cloud device minutes on Developer Device Platform | Physical device minutes | $0.20 | 1,200 a month | $240 |
+| Cloud device minutes on Developer Device Platform | Emulator minutes | $0.06 | 2,400 a month | $144 |
+| Cloud device minutes on Developer Device Platform | **Total a month, before the scenario multiplier** |  |  | **$384** |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Pixel 10a | $599 | 1 | $599 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Pixel Tablet, 128 GB, tablet only | $399 | 1 | $399 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | iPhone 17e | $599 | 1 | $599 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | iPad (A16) | $449 | 1 | $449 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | Mac mini (M4) build host | $799 | 1 | $799 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host | **Total** |  |  | **$2,845** |
+| #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
+| #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
+| #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 24 h | $50.16 |
+| #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
+| #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$53.66** |
+| Nevada articles, initial list and first-year business license | Articles of incorporation | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | Initial list of officers | $50 | 1 | $50 |
+| Nevada articles, initial list and first-year business license | State business license, first year | $200 | 1 | $200 |
+| Nevada articles, initial list and first-year business license | **Total** |  |  | **$300** |
+| Catalog pipeline worker and artifact storage | Small worker, 0.5 CPU / 512 MB | $7 | 1 | $7 |
+| Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
+| Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
+| Yearly in-person meetup | Round-trip airfare, average fare | $549 | 14 attendees | $7,686 |
+| Yearly in-person meetup | Group costs from the CES sheet: three nights, badges, meals and shared costs ($12,878.41 to $15,540.09; expected uses the midpoint, $14,209.25) | $14,209.25 | 1 group | $14,209.25 |
+| Yearly in-person meetup | **Total per meetup** |  |  | **$21,895.25** |
 
 #### Year 1 by month
 
-Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same).
+Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is the same): every line item with Year 1 cash on this route, then the totals. Blank cells are months with no payment. Cells are rounded to whole dollars; totals use exact cents. Unknown lines are listed under (c).
 
 | Net cash, SPI | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Leaderboard hosting, staging and production | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $113 | $1,352 |
+| pickyour.ai domain renewal | $160 |  |  |  |  |  |  |  |  |  |  |  | $160 |
+| Existing GoDaddy cPanel shared hosting for the static site | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Apple Developer Program membership | $99 |  |  |  |  |  |  |  |  |  |  |  | $99 |
+| Google Play developer registration | $25 |  |  |  |  |  |  |  |  |  |  |  | $25 |
+| Cloud device minutes on Developer Device Platform | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $384 | $4,608 |
+| Shared device lab: two Android and two Apple test devices plus a Mac build host |  | $2,845 |  |  |  |  |  |  |  |  |  |  | $2,845 |
+| #49 evaluation study runs | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $23 | $280 |
+| #61 empirical GPU measurement campaigns |  |  | $54 |  |  | $54 |  |  | $54 |  |  | $54 | $215 |
+| Independent security review |  |  |  | $7,258 |  |  |  |  |  |  |  |  | $7,258 |
+| Independent accessibility review |  |  |  |  |  |  |  |  |  | $7,640 |  |  | $7,640 |
+| Legal review of the host or sponsor agreement | $448 |  |  |  |  |  |  |  |  |  |  |  | $448 |
+| Shared planner API and database on Render | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $150 | $1,800 |
+| Catalog pipeline worker and artifact storage | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
+| Live captioning (CART) for education sessions |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 | $6,528 |
+| Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $21,895 | $21,895 |
+| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $874 |  | $874 |
+| Program coordinator (charter role) |  | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $136,994 |
+| Part-time core maintainers |  |  | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $354,337 |
+| Contributor stipends |  |  |  |  |  |  | $16,200 |  | $19,800 |  |  |  | $36,000 |
+| Financial authority (charter role) |  | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $23,981 |
+| Legal reviewer (charter role) |  | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $18,304 |
+| Independent research reviewer (charter role) |  | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $2,924 | $32,165 |
+| Operating owner (charter role) |  | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $5,165 | $56,819 |
+| Research engineer |  |  | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $62,651 |
+| Education program lead |  |  | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $20,176 |
+| Fundraising and grant writing |  | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $41,584 |
+| AI-assisted development seats for paid developers |  |  | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $1,750 |
 | Recurring (b) | $953 | $29,950 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $837,758 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
 | **Total (b)** | $1,426 | $32,795 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $841,077 |
@@ -934,7 +1226,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 
 **Reserve and contingency.** Following #20, contingency is an allowance on the net need, excluding the stress ceiling, which carries its own. A reserve is a cash stock equal to three or six months of ongoing recurring cost, built once and never added to the yearly totals. Both are options for the team, not adopted policy.
 
-**Reproducing the numbers.** `python scripts/tiered_funding_plan.py --check` verifies the JSON, the CSV and every generated table here. `--write` renders and checks all three outputs before replacing any file, refuses to write over its inputs, the opportunity register or the accepted #20 files, and replaces each file atomically. The three files are not replaced as one transaction: if a write is interrupted, the error names the files already replaced, and rerunning `--write` fixes them.
+**Reproducing the numbers.** `python scripts/tiered_funding_plan.py --check` verifies the JSON, both CSVs and every generated table here. `--write` renders and checks all four outputs before replacing any file, refuses to write over its inputs, the opportunity register or the accepted #20 files, and replaces each file atomically. The four files are not replaced as one transaction: if a write is interrupted, the error names the files already replaced, and rerunning `--write` fixes them.
 
 **Double counting.** The needs ledger's rules hold: the N01 ceiling replaces its allocation; CI is counted once, at zero; hosting backups and exports stay inside N01 while catalog storage is a separate scope; credits, waivers and donated tools are listed but never subtracted; the device lab appears once for both platforms; and Research #39 user-build costs stay out. Host-included accounting is never charged again.
 

@@ -727,6 +727,20 @@ class TieredFundingPlanTests(unittest.TestCase):
                          "program 50%; management 50%")
         self.assertEqual(rows[("full", "expected", "n16_fundraising_grant_writing", "all")]["category"], "staff")
 
+    def test_reviews_and_research_runs_follow_the_posted_definitions(self):
+        self.assertEqual(self.line("n06_eval_49_studies")["tiers"]["light"]["months"], [4])
+        yearly = self.line("n08_yearly_review")
+        self.assertEqual(set(yearly["tiers"]), {"light", "moderate"})
+        self.assertIn("alternating", yearly["title"])
+        for tier in ("light", "moderate"):
+            self.assertEqual(yearly["tiers"][tier]["hours"], 40)
+        security, accessibility = self.line("n08_security_review"), self.line("n08_accessibility_review")
+        self.assertEqual(set(security["tiers"]), set(accessibility["tiers"]))
+        self.assertEqual(set(security["tiers"]), {"substantial", "full"})
+        rates = self.result["loaded_hourly_rates_cents"]
+        extra = (rates["software_developers"]["full_time"] - rates["information_security_analysts"]["full_time"]) * 40
+        self.assertIn(f"about USD {round(extra / 100)} more", yearly["note"])
+
     def test_provenance_dates_must_be_real_calendar_dates(self):
         for value in ("2026-00-00", "2026-19-39", "2026-02-30", "2026-12-01\n", "20261201", "2026-12-1", None):
             plan = copy.deepcopy(self.plan)

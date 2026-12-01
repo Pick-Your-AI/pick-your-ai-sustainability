@@ -184,6 +184,41 @@ class TieredFundingPlanTests(unittest.TestCase):
             self.assertEqual(self.snapshot(temp), before)
             self.assertFalse([path for path in temp.iterdir() if path.name.endswith(".tmp")])
 
+    def test_marker_inventory_rejects_stray_unknown_nested_and_repeated_markers(self):
+        document = DOC_PATH.read_text(encoding="utf-8")
+        blocks = PLAN.doc_blocks(self.plan, self.result)
+        self.assertEqual(PLAN.apply_blocks(document, blocks), document)
+        summary = document[document.index("<!-- generated:summary:start -->"):
+                           document.index("<!-- generated:summary:end -->") + len("<!-- generated:summary:end -->")]
+        broken = {
+            "stray start": document + "\n<!-- generated:summary:start -->\n",
+            "stray end": document + "\n<!-- generated:summary:end -->\n",
+            "unknown block": document + "\n<!-- generated:other:start -->\n",
+            "repeated block": document + "\n" + summary + "\n",
+            "malformed marker": document + "\n<!-- generated:summary:begin -->\n",
+            "missing end": document.replace("<!-- generated:sources:end -->", "", 1),
+        }
+        for name, text in broken.items():
+            with self.assertRaises(ValueError, msg=name) as caught:
+                PLAN.apply_blocks(text, blocks)
+            self.assertIn("documentation markers", str(caught.exception), name)
+        nested = ("<!-- generated:a:start -->\n<!-- generated:b:start -->\nold\n<!-- generated:b:end -->\n"
+                  "<!-- generated:a:end -->\n")
+        with self.assertRaises(ValueError) as caught:
+            PLAN.apply_blocks(nested, {"a": "x", "b": "y"})
+        self.assertIn("starts inside a", str(caught.exception))
+        self.assertEqual(PLAN.apply_blocks("A\n<!-- generated:a:start -->\nold\n<!-- generated:a:end -->\nB\n", {"a": "new"}),
+                         "A\n<!-- generated:a:start -->\nnew\n<!-- generated:a:end -->\nB\n")
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            paths = self.write_fixture(temp)
+            paths["doc"].write_text(document + "\n<!-- generated:summary:start -->\n", encoding="utf-8")
+            before = self.snapshot(temp)
+            status, stderr = self.run_write(paths)
+            self.assertEqual(status, 1)
+            self.assertIn("documentation markers", stderr)
+            self.assertEqual(self.snapshot(temp), before)
+
     def test_check_mode_rejects_stale_outputs(self):
         with tempfile.TemporaryDirectory() as temp:
             temp = Path(temp)

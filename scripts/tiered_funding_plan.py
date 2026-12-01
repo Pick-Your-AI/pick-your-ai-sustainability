@@ -116,8 +116,8 @@ LINE_CSV_COLUMNS = (
 ) + tuple(f"y1_m{month}_cents" for month in range(1, 13)) + (
     "year1_cents", "year2_cents", "year3_cents", "ongoing_cents", "source_refs",
 )
-BLOCK = re.compile(r"<!-- generated:([a-z0-9:_-]+):start -->\n(.*?)<!-- generated:\1:end -->",
-                   re.DOTALL)
+MARKER_PREFIX = "<!-- generated:"
+MARKER = re.compile(r"<!-- generated:([^>]*?):(start|end) -->")
 
 
 def require(condition, message):
@@ -1914,12 +1914,41 @@ def doc_blocks(plan, calculated):
     return blocks
 
 
+def marker_spans(document_text, names):
+    """Check every generated marker and return each block's span, from its start marker to its end marker.
+
+    Every marker must be well formed and name an expected block; each block starts once, then ends, with no
+    block inside another and no stray start or end anywhere.
+    """
+    markers = list(MARKER.finditer(document_text))
+    require(document_text.count(MARKER_PREFIX) == len(markers),
+            "documentation markers: a generated marker is malformed")
+    expected, spans, open_block = set(names), {}, None
+    for match in markers:
+        name, edge = match.group(1), match.group(2)
+        require(name in expected, f"documentation markers: unknown block {name!r}")
+        if edge == "start":
+            require(open_block is None, f"documentation markers: {name} starts inside {open_block and open_block[0]}")
+            require(name not in spans, f"documentation markers: {name} appears more than once")
+            open_block = (name, match.start())
+        else:
+            require(open_block is not None and open_block[0] == name, f"documentation markers: stray end of {name}")
+            spans[name] = (open_block[1], match.end())
+            open_block = None
+    require(open_block is None, f"documentation markers: {open_block and open_block[0]} never ends")
+    require(set(spans) == expected, f"documentation markers must be exactly {sorted(expected)}")
+    return spans
+
+
 def apply_blocks(document_text, blocks):
-    found = [match.group(1) for match in BLOCK.finditer(document_text)]
-    require(sorted(found) == sorted(blocks), f"documentation markers must be exactly {sorted(blocks)}")
-    return BLOCK.sub(lambda match: (f"<!-- generated:{match.group(1)}:start -->\n"
-                                    f"{blocks[match.group(1)]}\n"
-                                    f"<!-- generated:{match.group(1)}:end -->"), document_text)
+    spans = marker_spans(document_text, blocks)
+    out, position = [], 0
+    for name, (begin, end) in sorted(spans.items(), key=lambda item: item[1][0]):
+        out.append(document_text[position:begin])
+        out.append(f"<!-- generated:{name}:start -->\n{blocks[name]}\n<!-- generated:{name}:end -->")
+        position = end
+    out.append(document_text[position:])
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- output

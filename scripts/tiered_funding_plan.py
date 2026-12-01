@@ -235,6 +235,35 @@ def shared_inputs(shared):
     }
 
 
+DEVELOPER_WAGES = ("software_developers", "data_scientists")
+
+
+def validate_headcounts(plan, refs):
+    """Headcounts that must agree with each other, so one can't drift from the number it was sized from."""
+    team = plan["team"]
+    integer(team["github_people"], "team.github_people", minimum=1)
+    calendar_date(team["counted_on"], "team.counted_on")
+    refs([team["source_ref"]], "team")
+    text(team["note"], "team.note")
+    lines = {line["id"]: line for line in plan["lines"]}
+    roles = [line for line in plan["lines"] if line["formula"] == "role"]
+    # Fully funded hires every current contributor: it pays as many people as the GitHub organization has.
+    paid = sum(line["tiers"]["full"]["people"] for line in roles if "full" in line["tiers"])
+    require(paid == team["github_people"],
+            f"Fully funded pays {paid} people, but team.github_people is {team['github_people']}")
+    # The meetup's attendees are the CES housing cases; each gets one shirt.
+    meetup, shirts = lines["n13_meetup"], lines["n14_apparel"]
+    require(set(shirts["tiers"]) == set(meetup["tiers"]) and
+            all(shirts["tiers"][tier]["quantity"] == meetup["tiers"][tier]["attendees"] for tier in meetup["tiers"]),
+            "n14_apparel: one shirt per meetup attendee, in every tier with a meetup")
+    # AI seats go to the coordinator and every paid developer.
+    for tier, spec in lines["n17_ai_development_seats"]["tiers"].items():
+        users = sum(line["tiers"][tier]["people"] for line in roles if tier in line["tiers"]
+                    and (line["id"] == "n15_program_coordinator" or line["tiers"][tier]["wage"] in DEVELOPER_WAGES))
+        require(spec["quantity"] == users,
+                f"n17_ai_development_seats[{tier}]: {spec['quantity']} seats for {users} coordinator and developers")
+
+
 def validate(plan, source_ids=None):
     require(isinstance(plan, dict) and plan.get("schema_version") == SCHEMA,
             f"expected schema_version {SCHEMA}")
@@ -456,6 +485,7 @@ def validate(plan, source_ids=None):
                 require(spec["low_cents"] <= spec["high_cents"], f"{where}: low end above high end")
             if formula == "meetup":
                 require(spec["group_low_cents"] <= spec["group_high_cents"], f"{where}: low above high")
+    validate_headcounts(plan, refs)
     route_lines = plan["route_cost_lines"]
     require([line["id"] for line in route_lines] == list(ROUTE_COST_LINES), "route cost lines changed")
     for line in route_lines:
@@ -1107,6 +1137,7 @@ def business_measures(plan, calculated, tier_id):
         "gifts_a_month": funding["gifts_a_month"], "grants": funding["periods"]["ongoing"]["grants"],
         "cost_of_funds": cost_of_funds, "cost_of_funds_share": percent_text(cost_of_funds, gross["ongoing"]["gross"]),
         "fte": fte_hundredths(1, sum(spec["people"] * spec["weekly_hours"] for _, spec in roles)),
+        "people": sum(spec["people"] for _, spec in roles),
         "role_share": percent_text(role_cost, ongoing), "program_share": percent_text(functions["program"]["ongoing"], ongoing),
         "start_cash": -flow["low"], "low_month": flow["low_month"], "reserve_3": item["reserve"]["3"]["net"],
         "y3_grown": grown["net"]["y3_grown"], "y3_gross_grown": grown["gross"]["y3_grown"],
@@ -1895,6 +1926,8 @@ def business_summary_block(plan, calculated):
         row(f"Small online gifts a month, at {average} each", lambda m: f"{m['gifts_a_month']:,}"),
         row("Grants and large gifts a year", lambda m: usd(m["grants"])),
         row("Host fee and card processing, share of gross", lambda m: f"{m['cost_of_funds_share']} ({usd(m['cost_of_funds'])})"),
+        row(f"Paid people (the GitHub organization has {plan['team']['github_people']} today)",
+            lambda m: f"{m['people']:,}"),
         row("Paid staff, full-time equivalents", lambda m: fte_text(m["fte"])),
         row("Paid roles, share of operating cost", lambda m: m["role_share"]),
         row("Program share of operating cost", lambda m: m["program_share"]),

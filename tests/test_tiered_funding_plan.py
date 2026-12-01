@@ -744,7 +744,8 @@ class TieredFundingPlanTests(unittest.TestCase):
         for tier in PLAN.TIERS:
             self.assertEqual(measures[tier]["fte"], rounded(hours[tier] * 100, 40))
         self.assertEqual(PLAN.fte_text(measures["substantial"]["fte"]), "2.00")
-        self.assertEqual(PLAN.fte_text(measures["full"]["fte"]), "5.80")
+        self.assertEqual(PLAN.fte_text(measures["full"]["fte"]), "13.30")
+        self.assertEqual(measures["full"]["people"], self.plan["team"]["github_people"])
         self.assertEqual(measures["moderate"]["burn"], rounded(measures["moderate"]["ongoing"], 12))
         self.assertEqual(measures["bootstrap"]["start_cash"],
                          -PLAN.cash_flow(self.result, "bootstrap", "expected", "community")["low"])
@@ -910,6 +911,42 @@ class TieredFundingPlanTests(unittest.TestCase):
         next(tier for tier in plan["tiers"] if tier["id"] == "light")["online_gift_share_bps"] = 5000
         section = PLAN.business_sections(plan, self.calculate(plan), "light")
         self.assertIn("before any reserve, or a grant paid up front.", section)
+
+    def test_headcounts_follow_the_meetup_and_todays_contributors(self):
+        meetup, shirts = self.line("n13_meetup"), self.line("n14_apparel")
+        self.assertEqual({tier: spec["attendees"] for tier, spec in meetup["tiers"].items()},
+                         {"moderate": 6, "substantial": 10, "full": 14})
+        self.assertEqual({tier: spec["quantity"] for tier, spec in shirts["tiers"].items()},
+                         {tier: spec["attendees"] for tier, spec in meetup["tiers"].items()})
+        roles = [line for line in self.plan["lines"] if line["formula"] == "role"]
+        paid = {tier: sum(line["tiers"][tier]["people"] for line in roles if tier in line["tiers"]) for tier in PLAN.TIERS}
+        self.assertEqual(paid, {"bootstrap": 0, "light": 0, "moderate": 1, "substantial": 5,
+                                "full": self.plan["team"]["github_people"]})
+        positions = self.line("n15_contributor_positions")
+        self.assertEqual(set(positions["tiers"]), {"full"})
+        maintainers = self.line("n15_core_maintainers")["tiers"]["full"]
+        for key in ("wage", "ratio", "weekly_hours", "start_month"):
+            self.assertEqual(positions["tiers"]["full"][key], maintainers[key], key)
+        self.assertIn("no names", positions["note"])
+        self.assertEqual(self.line("n17_ai_development_seats")["tiers"], {
+            "substantial": {"unit_cents": 2500, "quantity": 4, "start_month": 4},
+            "full": {"unit_cents": 2500, "quantity": 7 + positions["tiers"]["full"]["people"], "start_month": 3}})
+        block = PLAN.business_summary_block(self.plan, self.result)
+        self.assertIn("| Paid people (the GitHub organization has 28 today) | 0 | 0 | 1 | 5 | 28 |", block)
+        cases = [
+            (lambda plan: self.line("n14_apparel", plan)["tiers"]["full"].update(quantity=75),
+             "one shirt per meetup attendee"),
+            (lambda plan: plan["team"].update(github_people=30), "Fully funded pays 28 people"),
+            (lambda plan: self.line("n15_contributor_positions", plan)["tiers"]["full"].update(people=14),
+             "but team.github_people is 28"),
+            (lambda plan: self.line("n17_ai_development_seats", plan)["tiers"]["full"].update(quantity=7),
+             "7 seats for 22 coordinator and developers"),
+            (lambda plan: plan["team"].update(counted_on="2026-12-32"), "not a real calendar date"),
+        ]
+        for mutate, fragment in cases:
+            plan = copy.deepcopy(self.plan)
+            mutate(plan)
+            self.assertRejected(plan, fragment)
 
     def run_check(self, paths):
         arguments = ["--check"]

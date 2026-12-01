@@ -11,9 +11,9 @@ This plan prices Pick Your AI over three years at five levels, from keeping the 
 | --- | --- | ---: | ---: | --- | --- |
 | **Bootstrap** | Domain, existing static hosting and app-store memberships only. Volunteers, free CI and free device checks; leaderboard and planner API stay paused. | $428 (community) | $403 | Community (before income tax) $443 · OSC $495 · SFC $495 · SPI $468 · Own (OH) $960 · Own (NV) $1,169 | What we actually pay today for the domain and hosting; purchase taxes. |
 | **Light** | Bootstrap plus the leaderboard, the shared planner API, a small catalog runtime, paid device minutes, a small research allowance, bookkeeping where a host doesn't include it, host fees and one review a year. | $8,528 (any fiscal host) | $8,503 | Community (before income tax) $9,310 · OSC $9,859 · SFC $9,859 · SPI $9,321 · Own (OH) $9,827 · Own (NV) $10,036 | Leaderboard usage and monitoring extras; catalog release signing; purchase taxes. |
-| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $87,089 (a 501(c)(3) sponsor) | $97,279 | Community (before income tax) $90,554 · OSC $98,685 · SFC $98,685 · SPI $93,393 · Own (OH) $94,000 · Own (NV) $94,205 | Insurance cover under a host; evidence licensing; communications kit scope. |
-| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,634 (a 501(c)(3) sponsor) | $357,453 | Community (before income tax) $308,479 · OSC $339,105 · SFC $339,105 · SPI $321,058 · Own (OH) $311,915 · Own (NV) $312,118 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
-| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, monthly research runs, a 14-person meetup, plus reserve and contingency options. | $841,077 (a 501(c)(3) sponsor) | $953,709 | Community (before income tax) $848,223 · OSC $941,855 · SFC $941,855 · SPI $891,916 · Own (OH) $851,647 · Own (NV) $851,849 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
+| **Moderate** | Light plus a part-time coordinator, contributor stipends, formation (own nonprofit or full sponsor), insurance, accounting and returns, a yearly meetup, an education pilot and #61 GPU work. | $86,868 (a 501(c)(3) sponsor) | $97,058 | Community (before income tax) $90,329 · OSC $98,434 · SFC $98,434 · SPI $93,156 · Own (OH) $93,775 · Own (NV) $93,980 | Insurance cover under a host; evidence licensing; communications kit scope. |
+| **Substantial** | Moderate plus part-time maintainers, fundraising capacity, two reviews a year, a device lab, AI development seats and larger research and education programs. | $301,168 (a 501(c)(3) sponsor) | $356,987 | Community (before income tax) $308,008 · OSC $338,581 · SFC $338,581 · SPI $320,562 · Own (OH) $311,444 · Own (NV) $311,647 | Insurance cover under a host; outgoing payment costs; evidence licensing. |
+| **Fully funded** | Every charter role paid, five maintainers, research engineering, an education lead, a paid position for every other current contributor (28 people in all), monthly research runs, a 14-person meetup, plus reserve and contingency options. | $1,907,126 (a 501(c)(3) sponsor) | $2,233,110 | Community (before income tax) $1,922,693 · OSC $2,135,639 · SFC $2,135,639 · SPI $2,022,403 · Own (OH) $1,926,117 · Own (NV) $1,926,320 | Insurance cover under a host; outgoing payment costs; evidence licensing; purchase taxes. |
 <!-- generated:summary:end -->
 
 How to read it:
@@ -33,23 +33,24 @@ The plan is budgeted the way a business would budget, nonprofit or not. For each
 | Measure | Bootstrap | Light | Moderate | Substantial | Fully funded |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Assumed legal route | community | any fiscal host | a 501(c)(3) sponsor | a 501(c)(3) sponsor | a 501(c)(3) sponsor |
-| Year 1 cash need (net) | $428 | $8,528 | $87,089 | $301,634 | $841,077 |
+| Year 1 cash need (net) | $428 | $8,528 | $86,868 | $301,168 | $1,907,126 |
 | of which one-time startup costs | $25 | $25 | $473 | $3,318 | $3,318 |
-| Full-year operating cost (net) | $403 | $8,503 | $97,279 | $357,453 | $953,709 |
-| Monthly burn, full year | $34 | $709 | $8,107 | $29,788 | $79,476 |
+| Full-year operating cost (net) | $403 | $8,503 | $97,058 | $356,987 | $2,233,110 |
+| Monthly burn, full year | $34 | $709 | $8,088 | $29,749 | $186,093 |
 | Host and fee behind the gross figures | Community, no host fee | OSC or SFC, 10% host fee | SPI, 5% host fee | SPI, 5% host fee | SPI, 5% host fee |
-| Full-year funding to raise (gross) | $417 | $9,831 | $104,321 | $380,472 | $1,011,356 |
-| Full-year funding to raise (gross), other host named | — | $9,293 at SPI, 5% host fee | $110,231 at SFC, 10% host fee | $401,859 at SFC, 10% host fee | $1,067,983 at SFC, 10% host fee |
-| Small online gifts a month, at $50 each | 1 | 17 | 87 | 191 | 338 |
-| Grants and large gifts a year | $0 | $0 | $52,160 | $266,330 | $809,085 |
-| Host fee and card processing, share of gross | 3.5% ($15) | 13.5% ($1,327) | 6.7% ($7,042) | 6.0% ($23,019) | 5.7% ($57,647) |
-| Paid staff, full-time equivalents | 0.00 | 0.00 | 0.50 | 2.00 | 5.80 |
-| Paid roles, share of operating cost | 0.0% | 0.0% | 65.8% | 80.9% | 90.4% |
-| Program share of operating cost | 100.0% | 100.0% | 67.1% | 81.5% | 82.6% |
+| Full-year funding to raise (gross) | $417 | $9,831 | $104,083 | $379,976 | $2,368,091 |
+| Full-year funding to raise (gross), other host named | — | $9,293 at SPI, 5% host fee | $109,980 at SFC, 10% host fee | $401,335 at SFC, 10% host fee | $2,500,683 at SFC, 10% host fee |
+| Small online gifts a month, at $50 each | 1 | 17 | 87 | 190 | 790 |
+| Grants and large gifts a year | $0 | $0 | $52,042 | $265,983 | $1,894,473 |
+| Host fee and card processing, share of gross | 3.5% ($15) | 13.5% ($1,327) | 6.7% ($7,026) | 6.1% ($22,989) | 5.7% ($134,981) |
+| Paid people (the GitHub organization has 28 today) | 0 | 0 | 1 | 5 | 28 |
+| Paid staff, full-time equivalents | 0.00 | 0.00 | 0.50 | 2.00 | 13.30 |
+| Paid roles, share of operating cost | 0.0% | 0.0% | 65.9% | 81.1% | 95.8% |
+| Program share of operating cost | 100.0% | 100.0% | 67.0% | 81.5% | 92.6% |
 | Cash to hold at the start of Year 1 | $260 (low in month 1) | $656 (low in month 10) | $0 | $0 | $0 |
-| Three-month operating reserve, cash on hand | $101 | $2,126 | $24,320 | $89,363 | $238,427 |
-| Year 3 operating cost with raises and inflation | $433 | $9,122 | $103,268 | $380,663 | $1,017,383 |
-| Year 3 funding to raise with raises and inflation | $449 | $10,545 | $110,743 | $405,176 | $1,078,879 |
+| Three-month operating reserve, cash on hand | $101 | $2,126 | $24,264 | $89,247 | $558,278 |
+| Year 3 operating cost with raises and inflation | $433 | $9,122 | $103,030 | $380,162 | $2,385,286 |
+| Year 3 funding to raise with raises and inflation | $449 | $10,545 | $110,488 | $404,643 | $2,529,466 |
 <!-- generated:business:end -->
 
 ### Line items by tier
@@ -77,8 +78,8 @@ Year 1 cash for each line item in the expected scenario, whole US dollars. Where
 | Independent accessibility review | N08 | All | — | — | — | $5,730 | $7,640 |
 | Bookkeeping software | N09 | Community, Own (OH), Own (NV) | — | $456 | $456 | $456 | $456 |
 | Bookkeeping hours | N09 | Community, Own (OH), Own (NV) | — | — | $1,463 | $2,925 | — |
-| Payroll service for our own employees | N09 | Own (OH), Own (NV) | — | — | $550 (then $660 a year) | $827 (then $948 a year) | $1,355 (then $1,524 a year) |
-| Contractor payment service without a host | N09 | Community | — | — | $410 (then $492 a year) | $673 (then $780 a year) | $1,201 (then $1,356 a year) |
+| Payroll service for our own employees | N09 | Own (OH), Own (NV) | — | — | $550 (then $660 a year) | $827 (then $948 a year) | $2,255 (then $2,604 a year) |
+| Contractor payment service without a host | N09 | Community | — | — | $410 (then $492 a year) | $673 (then $780 a year) | $2,101 (then $2,436 a year) |
 | Ohio nonprofit articles of incorporation | N09 | Own (OH) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) | $99 (one-time) |
 | Nevada articles, initial list and first-year business license | N09 | Own (NV) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) | $300 (one-time) |
 | Nevada annual list of officers | N09 | Own (NV) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) | $0 (then $50 a year) |
@@ -98,10 +99,11 @@ Year 1 cash for each line item in the expected scenario, whole US dollars. Where
 | Education pilot preparation and delivery | N12 | All | — | — | $1,862 | $5,587 | — |
 | Live captioning (CART) for education sessions | N12, N08 | All | — | — | $1,088 | $3,264 | $6,528 |
 | Yearly in-person meetup | N13 | All | — | — | $9,430 | $16,050 | $21,895 |
-| Project T-shirts for meetups and contributors | N14 | All | — | — | $291 | $583 | $874 |
+| Project T-shirts, one per meetup attendee | N14 | All | — | — | $70 | $117 | $163 |
 | Communications kit beyond apparel | N14 | All | — | — | Unknown | Unknown | Unknown |
 | Program coordinator (charter role) | N09, N15 | All | — | — | $53,317 (then $63,981 a year) | $58,649 (then $63,981 a year) | $136,994 (then $149,448 a year) |
 | Part-time core maintainers | N15 | All | — | — | — | $143,506 (then $191,342 a year) | $354,337 (then $425,204 a year) |
+| Paid positions for every other current contributor | N15 | All | — | — | — | — | $1,063,010 (then $1,275,612 a year) |
 | Contributor stipends | N15 | All | — | — | $12,000 | $24,000 | $36,000 |
 | Financial authority (charter role) | N09, N15 | All | — | — | — | — | $23,981 (then $26,161 a year) |
 | Legal reviewer (charter role) | N09, N15 | All | — | — | — | — | $18,304 (then $19,968 a year) |
@@ -110,7 +112,7 @@ Year 1 cash for each line item in the expected scenario, whole US dollars. Where
 | Research engineer | N06, N15 | All | — | — | — | — | $62,651 (then $75,182 a year) |
 | Education program lead | N12, N15 | All | — | — | — | — | $20,176 (then $24,211 a year) |
 | Fundraising and grant writing | N16, N15 | All | — | — | — | $28,353 (then $34,024 a year) | $41,584 (then $45,365 a year) |
-| AI-assisted development seats for paid developers | N17 | All | — | — | — | $900 (then $1,200 a year) | $1,750 (then $2,100 a year) |
+| AI-assisted development seats for paid developers | N17 | All | — | — | — | $900 (then $1,200 a year) | $5,500 (then $6,600 a year) |
 | IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values) | N09 | Own (OH), Own (NV) | $275 (one-time) | $275 (one-time) | $600 (one-time) | $600 (one-time) | $600 (one-time) |
 | Annual IRS return preparation (Ohio values) | N09 | Own (OH), Own (NV) | $0 | $0 | $0 (then $470 a year) | $0 (then $1,175 a year) | $0 (then $1,175 a year) |
 | Ohio Attorney General charitable registration (Ohio values) | N09 | Own (OH) | $0 | $0 (then $50 a year) | $0 (then $200 a year) | $0 (then $200 a year) | $0 (then $200 a year) |
@@ -151,7 +153,7 @@ I started from the five draft definitions in the issue and changed them where th
 | N12 | Education programs | [Education #2](https://github.com/Pick-Your-AI/pick-your-ai-education/issues/2) (not readable in this session) |
 | N13 | In-person meetups | The CES 2027 cost sheet (aggregates only) and [#185](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/185)-[#190](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/190) |
 | N14 | Communications kit and apparel | [.github #35](https://github.com/Pick-Your-AI/.github/issues/35) (not readable in this session) |
-| N15 | Paid people and contributor stipends | The [charter](../charter.md)'s required roles |
+| N15 | Paid people and contributor stipends | The [charter](../charter.md)'s required roles; Fully funded also pays as many people as the GitHub organization has today |
 | N16 | Fundraising and grant-writing capacity | The Substantial tier definition |
 | N17 | Development tooling for paid developers | The Substantial tier definition |
 
@@ -575,7 +577,7 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 ## Moderate
 
-**Pays for:** Light plus a 20-hour-a-week program coordinator, four contributor stipends a year, formation (our own nonprofit or a full sponsor), insurance on the own-nonprofit routes, bookkeeping hours and annual returns where a host doesn't do them, a six-person yearly meetup, one education pilot with live captioning, quarterly #49 runs, one #61 GPU campaign, apparel and a legal review of the host agreement.
+**Pays for:** Light plus a 20-hour-a-week program coordinator, four contributor stipends a year, formation (our own nonprofit or a full sponsor), insurance on the own-nonprofit routes, bookkeeping hours and annual returns where a host doesn't do them, a six-person yearly meetup with a T-shirt for each person, one education pilot with live captioning, quarterly #49 runs, one #61 GPU campaign and a legal review of the host agreement.
 
 **Leaves out:** paid maintainers, fundraising staff, a device lab, a second yearly review and every charter role except the coordinator.
 
@@ -625,7 +627,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 a year | Yearly, month 9 | $1,862 | $1,862 | $1,862 | $1,862 | (b) published benchmark, assumed quantity | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 a year | Yearly, month 9 | $1,088 | $1,088 | $1,088 | $1,088 | (b) published price, assumed quantity | All |
 | Yearly in-person meetup | N13 | 6 attendees × $549 airfare = $3,294, plus group costs of $5,459.89 to $6,811.45 (expected uses the midpoint, $6,135.67) = $9,429.67 (itemized below) (Year 1: lean $8,754, stress $10,105) | Yearly, month 12 (range) | $9,430 | $9,430 | $9,430 | $9,430 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | 25 × $11.65 = $291.25 a year | Yearly, month 11 | $291 | $291 | $291 | $291 | (b) published price, assumed quantity | All |
+| Project T-shirts, one per meetup attendee | N14 | 6 × $11.65 = $69.90 a year | Yearly, month 11 | $70 | $70 | $70 | $70 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 3 | $53,317 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
 | Contributor stipends | N15 | 4 × $3,000 = $12,000 a year, paid 45% in month 7 and 55% in month 9 | Yearly, months 7 and 9 | $12,000 | $12,000 | $12,000 | $12,000 | (b) published benchmark, assumed quantity | All |
@@ -686,12 +688,12 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Education pilot preparation and delivery |  |  |  |  |  |  |  |  | $1,862 |  |  |  | $1,862 |
 | Live captioning (CART) for education sessions |  |  |  |  |  |  |  |  | $1,088 |  |  |  | $1,088 |
 | Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $9,430 | $9,430 |
-| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $291 |  | $291 |
+| Project T-shirts, one per meetup attendee |  |  |  |  |  |  |  |  |  |  | $70 |  | $70 |
 | Program coordinator (charter role) |  |  | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $53,317 |
 | Contributor stipends |  |  |  |  |  |  | $5,400 |  | $6,600 |  |  |  | $12,000 |
-| Recurring (b) | $642 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $86,616 |
+| Recurring (b) | $642 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $5,784 | $15,167 | $86,394 |
 | One-time (b) | $473 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $473 |
-| **Total (b)** | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $87,089 |
+| **Total (b)** | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $5,784 | $15,167 | $86,868 |
 | Of which (a) | $559 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $3,580 |
 
 #### Totals (a), (b) and (c)
@@ -700,9 +702,9 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean | $2,980 | $85,164 | $473 | $95,354 | $95,354 | $95,354 |
-| Expected | $3,580 | $87,089 | $473 | $97,279 | $97,279 | $97,279 |
-| Stress | $5,228 | $90,712 | $473 | $100,901 | $100,901 | $100,901 |
+| Lean | $2,980 | $84,943 | $473 | $95,133 | $95,133 | $95,133 |
+| Expected | $3,580 | $86,868 | $473 | $97,058 | $97,058 | $97,058 |
+| Stress | $5,228 | $90,490 | $473 | $100,680 | $100,680 | $100,680 |
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
@@ -712,24 +714,24 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paid roles | $53,317 | $63,981 | $63,981 | $63,981 | 65.8% |  |
-| Contributor stipends | $12,000 | $12,000 | $12,000 | $12,000 | 12.3% |  |
+| Paid roles | $53,317 | $63,981 | $63,981 | $63,981 | 65.9% |  |
+| Contributor stipends | $12,000 | $12,000 | $12,000 | $12,000 | 12.4% |  |
 | Professional services by the hour | $7,028 | $6,579 | $6,579 | $6,579 | 6.8% |  |
 | Hosting, software and cloud services | $3,440 | $3,440 | $3,440 | $3,440 | 3.5% | 2 |
 | Device testing | $1,152 | $1,152 | $1,152 | $1,152 | 1.2% |  |
 | Research compute | $147 | $147 | $147 | $147 | 0.2% |  |
 | Domain and developer memberships | $284 | $259 | $259 | $259 | 0.3% |  |
 | Meetups and travel | $9,430 | $9,430 | $9,430 | $9,430 | 9.7% |  |
-| Communications and apparel | $291 | $291 | $291 | $291 | 0.3% | 1 |
+| Communications and apparel | $70 | $70 | $70 | $70 | 0.1% | 1 |
 | Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
-| **Operating cost (net)** | **$87,089** | **$97,279** | **$97,279** | **$97,279** | 100.0% | 7 |
-| Host fee, SPI (5%) | $4,670 | $5,216 | $5,216 | $5,216 |  |  |
-| Card processing, SPI | $1,634 | $1,826 | $1,826 | $1,826 |  |  |
-| **Funding to raise (gross), SPI** | **$93,393** | **$104,321** | **$104,321** | **$104,321** |  |  |
-| Funding to raise (gross), SFC (10%) | $98,685 | $110,231 | $110,231 | $110,231 |  |  |
+| **Operating cost (net)** | **$86,868** | **$97,058** | **$97,058** | **$97,058** | 100.0% | 7 |
+| Host fee, SPI (5%) | $4,658 | $5,204 | $5,204 | $5,204 |  |  |
+| Card processing, SPI | $1,630 | $1,821 | $1,821 | $1,821 |  |  |
+| **Funding to raise (gross), SPI** | **$93,156** | **$104,083** | **$104,083** | **$104,083** |  |  |
+| Funding to raise (gross), SFC (10%) | $98,434 | $109,980 | $109,980 | $109,980 |  |  |
 
 #### Budget by function
 
@@ -737,22 +739,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
-| Program | $59,982 | $65,289 | 67.1% |
-| Management and general | $27,107 | $31,990 | 32.9% |
+| Program | $59,761 | $65,067 | 67.0% |
+| Management and general | $27,107 | $31,990 | 33.0% |
 | Fundraising | $0 | $0 | 0.0% |
-| **Operating cost (net)** | **$87,089** | **$97,279** | 100.0% |
-| Host fee and card processing, on top, SPI (5%) | $6,304 | $7,042 | 6.7% of gross |
-| The same at SFC (10%), instead | $11,595 | $12,952 | 11.8% of gross |
+| **Operating cost (net)** | **$86,868** | **$97,058** | 100.0% |
+| Host fee and card processing, on top, SPI (5%) | $6,288 | $7,026 | 6.7% of gross |
+| The same at SFC (10%), instead | $11,566 | $12,923 | 11.8% of gross |
 
 #### Funding plan
 
-Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $110,231 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 87 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $109,980 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 87 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Small online gifts (50% of receipts) | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
-| Grants and large gifts | $46,697 | $52,160 | $52,160 | $52,160 | $4,347 |
-| **Total to raise (gross), SPI** | **$93,393** | **$104,321** | **$104,321** | **$104,321** | **$8,693** |
+| Small online gifts (50% of receipts) | $46,578 | $52,042 | $52,042 | $52,042 | $4,337 |
+| Grants and large gifts | $46,578 | $52,042 | $52,042 | $52,042 | $4,337 |
+| **Total to raise (gross), SPI** | **$93,156** | **$104,083** | **$104,083** | **$104,083** | **$8,674** |
 
 #### Cash flow, Year 1
 
@@ -760,10 +762,10 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Money in, after fees | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $7,257 | $87,089 |
-| Money out | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $6,006 | $15,167 | $87,089 |
-| Net for the month | $6,142 | $6,875 | $1,520 | $1,543 | $1,543 | $1,520 | −$3,857 | $1,489 | −$8,031 | −$2,086 | $1,252 | −$7,910 | $0 |
-| **Cash position** | **$6,142** | **$13,017** | **$14,537** | **$16,080** | **$17,623** | **$19,142** | **$15,285** | **$16,775** | **$8,744** | **$6,658** | **$7,910** | **$0** | **$0** |
+| Money in, after fees | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $7,239 | $86,868 |
+| Money out | $1,115 | $383 | $5,738 | $5,714 | $5,714 | $5,738 | $11,114 | $5,768 | $15,288 | $9,343 | $5,784 | $15,167 | $86,868 |
+| Net for the month | $6,124 | $6,856 | $1,501 | $1,525 | $1,525 | $1,501 | −$3,875 | $1,471 | −$8,049 | −$2,104 | $1,455 | −$7,928 | $0 |
+| **Cash position** | **$6,124** | **$12,980** | **$14,481** | **$16,006** | **$17,530** | **$19,032** | **$15,156** | **$16,627** | **$8,578** | **$6,474** | **$7,928** | **$0** | **$0** |
 
 #### Years 2 and 3 with raises and inflation
 
@@ -772,11 +774,11 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
 | Paid roles and hourly services (+3.4% a year) | $70,560 | $72,959 | $70,560 | $75,440 |
-| Other purchases (+3.7% a year) | $14,719 | $15,264 | $14,719 | $15,829 |
+| Other purchases (+3.7% a year) | $14,498 | $15,034 | $14,498 | $15,590 |
 | Stipends and government fees (unchanged) | $12,000 | $12,000 | $12,000 | $12,000 |
-| **Operating cost (net)** | **$97,279** | **$100,223** | **$97,279** | **$103,268** |
-| Funding to raise (gross), SPI | $104,321 | $107,478 | $104,321 | $110,743 |
-| Funding to raise (gross), SFC (10%) | $110,231 | $113,567 | $110,231 | $117,018 |
+| **Operating cost (net)** | **$97,058** | **$99,993** | **$97,058** | **$103,030** |
+| Funding to raise (gross), SPI | $104,083 | $107,231 | $104,083 | $110,488 |
+| Funding to raise (gross), SFC (10%) | $109,980 | $113,307 | $109,980 | $116,748 |
 
 #### Gross funding needed by route
 
@@ -784,12 +786,12 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $88,969 | $0 | $1,585 | **$90,554** | $101,465 | $101,465 | $101,465 | 7 |
-| OSC | $87,089 | $9,868 | $1,727 | **$98,685** | $110,231 | $110,231 | $110,231 | 7 |
-| SFC | $87,089 | $9,868 | $1,727 | **$98,685** | $110,231 | $110,231 | $110,231 | 7 |
-| SPI | $87,089 | $4,670 | $1,634 | **$93,393** | $104,321 | $104,321 | $104,321 | 7 |
-| Own (OH) | $92,355 | $0 | $1,645 | **$94,000** | $103,770 | $103,770 | $103,770 | 5 |
-| Own (NV) | $92,556 | $0 | $1,649 | **$94,205** | $103,617 | $103,617 | $103,617 | 5 |
+| Community (before income tax) | $88,748 | $0 | $1,581 | **$90,329** | $101,240 | $101,240 | $101,240 | 7 |
+| OSC | $86,868 | $9,843 | $1,723 | **$98,434** | $109,980 | $109,980 | $109,980 | 7 |
+| SFC | $86,868 | $9,843 | $1,723 | **$98,434** | $109,980 | $109,980 | $109,980 | 7 |
+| SPI | $86,868 | $4,658 | $1,630 | **$93,156** | $104,083 | $104,083 | $104,083 | 7 |
+| Own (OH) | $92,134 | $0 | $1,641 | **$93,775** | $103,544 | $103,544 | $103,544 | 5 |
+| Own (NV) | $92,335 | $0 | $1,645 | **$93,980** | $103,392 | $103,392 | $103,392 | 5 |
 
 #### IRS thresholds
 
@@ -797,8 +799,8 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
-| Own (OH) | Form 1023 ($600) | $94,000 / $103,770 / $103,770 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
-| Own (NV) | Form 1023 ($600) | $94,205 / $103,617 / $103,617 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
+| Own (OH) | Form 1023 ($600) | $93,775 / $103,544 / $103,544 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
+| Own (NV) | Form 1023 ($600) | $93,980 / $103,392 / $103,392 | 990-EZ | 990-EZ | 990-EZ | 990-EZ |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit.
 
@@ -818,12 +820,12 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $4,448 ($4,528 gross) | $8,897 ($9,055 gross) | $24,922 ($25,366 gross) | $49,845 ($50,733 gross) |
-| OSC | $4,354 ($4,934 gross) | $8,709 ($9,868 gross) | $24,320 ($27,558 gross) | $48,640 ($55,116 gross) |
-| SFC | $4,354 ($4,934 gross) | $8,709 ($9,868 gross) | $24,320 ($27,558 gross) | $48,640 ($55,116 gross) |
-| SPI | $4,354 ($4,670 gross) | $8,709 ($9,339 gross) | $24,320 ($26,080 gross) | $48,640 ($52,160 gross) |
-| Own (OH) | $4,618 ($4,700 gross) | $9,236 ($9,400 gross) | $25,488 ($25,942 gross) | $50,977 ($51,885 gross) |
-| Own (NV) | $4,628 ($4,710 gross) | $9,256 ($9,421 gross) | $25,451 ($25,904 gross) | $50,902 ($51,809 gross) |
+| Community (before income tax) | $4,437 ($4,516 gross) | $8,875 ($9,033 gross) | $24,867 ($25,310 gross) | $49,734 ($50,620 gross) |
+| OSC | $4,343 ($4,922 gross) | $8,687 ($9,843 gross) | $24,264 ($27,495 gross) | $48,529 ($54,990 gross) |
+| SFC | $4,343 ($4,922 gross) | $8,687 ($9,843 gross) | $24,264 ($27,495 gross) | $48,529 ($54,990 gross) |
+| SPI | $4,343 ($4,658 gross) | $8,687 ($9,316 gross) | $24,264 ($26,021 gross) | $48,529 ($52,042 gross) |
+| Own (OH) | $4,607 ($4,689 gross) | $9,213 ($9,378 gross) | $25,433 ($25,886 gross) | $50,866 ($51,772 gross) |
+| Own (NV) | $4,617 ($4,699 gross) | $9,234 ($9,398 gross) | $25,396 ($25,848 gross) | $50,791 ($51,696 gross) |
 
 #### Candidate funding sources
 
@@ -868,7 +870,7 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 ## Substantial
 
-**Pays for:** Moderate plus three part-time core maintainers (15 hours a week each), a part-time fundraiser and grant writer, two independent reviews a year (security and accessibility), a shared device lab, AI-assisted development seats, eight stipends, three education pilots, bimonthly #49 runs, two #61 campaigns and a ten-person meetup.
+**Pays for:** Moderate plus three part-time core maintainers (15 hours a week each), a part-time fundraiser and grant writer, two independent reviews a year (security and accessibility), a shared device lab, AI-assisted development seats, eight stipends, three education pilots, bimonthly #49 runs, two #61 campaigns and a ten-person meetup with a T-shirt each.
 
 **Leaves out:** the remaining charter roles (financial authority, legal reviewer, independent research reviewer and operating owner) as paid positions, full-time staff and reserves beyond the team's choice.
 
@@ -920,7 +922,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 each time, 3 times a year = $5,587.20 | 3 times a year, months 3, 6 and 9 | $5,587 | $5,587 | $5,587 | $5,587 | (b) published benchmark, assumed quantity | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 3 times a year = $3,264 | 3 times a year, months 3, 6 and 9 | $3,264 | $3,264 | $3,264 | $3,264 | (b) published price, assumed quantity | All |
 | Yearly in-person meetup | N13 | 10 attendees × $549 airfare = $5,490, plus group costs of $9,274.57 to $11,844.57 (expected uses the midpoint, $10,559.57) = $16,049.57 (itemized below) (Year 1: lean $14,765, stress $17,335) | Yearly, month 12 (range) | $16,050 | $16,050 | $16,050 | $16,050 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | 50 × $11.65 = $582.50 a year | Yearly, month 11 | $583 | $583 | $583 | $583 | (b) published price, assumed quantity | All |
+| Project T-shirts, one per meetup attendee | N14 | 10 × $11.65 = $116.50 a year | Yearly, month 11 | $117 | $117 | $117 | $117 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 2 | $58,649 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
 | Part-time core maintainers | N15 | 3 × 15 h a week × 52 weeks ÷ 12 months × $81.77 an hour = $15,945.15 a month | Monthly from month 4 | $143,506 | $191,342 | $191,342 | $191,342 | (b) published benchmark, assumed quantity | All |
@@ -992,15 +994,15 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Education pilot preparation and delivery |  |  | $1,862 |  |  | $1,862 |  |  | $1,862 |  |  |  | $5,587 |
 | Live captioning (CART) for education sessions |  |  | $1,088 |  |  | $1,088 |  |  | $1,088 |  |  |  | $3,264 |
 | Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $16,050 | $16,050 |
-| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $583 |  | $583 |
+| Project T-shirts, one per meetup attendee |  |  |  |  |  |  |  |  |  |  | $117 |  | $117 |
 | Program coordinator (charter role) |  | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $5,332 | $58,649 |
 | Part-time core maintainers |  |  |  | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $15,945 | $143,506 |
 | Contributor stipends |  |  |  |  |  |  | $10,800 |  | $13,200 |  |  |  | $24,000 |
 | Fundraising and grant writing |  |  | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $2,835 | $28,353 |
 | AI-assisted development seats for paid developers |  |  |  | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $100 | $900 |
-| Recurring (b) | $738 | $5,834 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $298,315 |
+| Recurring (b) | $738 | $5,834 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $24,807 | $40,764 | $297,849 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
-| **Total (b)** | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $301,634 |
+| **Total (b)** | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $24,807 | $40,764 | $301,168 |
 | Of which (a) | $559 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $3,580 |
 
 #### Totals (a), (b) and (c)
@@ -1009,9 +1011,9 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean | $2,980 | $298,473 | $3,318 | $354,293 | $354,293 | $354,293 |
-| Expected | $3,580 | $301,634 | $3,318 | $357,453 | $357,453 | $357,453 |
-| Stress | $5,228 | $307,118 | $3,318 | $362,937 | $362,937 | $362,937 |
+| Lean | $2,980 | $298,007 | $3,318 | $353,827 | $353,827 | $353,827 |
+| Expected | $3,580 | $301,168 | $3,318 | $356,987 | $356,987 | $356,987 |
+| Stress | $5,228 | $306,652 | $3,318 | $362,471 | $362,471 | $362,471 |
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
@@ -1021,7 +1023,7 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paid roles | $230,508 | $289,346 | $289,346 | $289,346 | 80.9% |  |
+| Paid roles | $230,508 | $289,346 | $289,346 | $289,346 | 81.1% |  |
 | Contributor stipends | $24,000 | $24,000 | $24,000 | $24,000 | 6.7% |  |
 | Professional services by the hour | $20,473 | $20,024 | $20,024 | $20,024 | 5.6% |  |
 | Hosting, software and cloud services | $4,340 | $4,640 | $4,640 | $4,640 | 1.3% | 2 |
@@ -1030,16 +1032,16 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Equipment | $2,845 | $0 | $0 | $0 | 0.0% |  |
 | Domain and developer memberships | $284 | $259 | $259 | $259 | 0.1% |  |
 | Meetups and travel | $16,050 | $16,050 | $16,050 | $16,050 | 4.5% |  |
-| Communications and apparel | $583 | $583 | $583 | $583 | 0.2% | 1 |
+| Communications and apparel | $117 | $117 | $117 | $117 | 0.0% | 1 |
 | Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
-| **Operating cost (net)** | **$301,634** | **$357,453** | **$357,453** | **$357,453** | 100.0% | 7 |
-| Host fee, SPI (5%) | $16,053 | $19,024 | $19,024 | $19,024 |  |  |
-| Card processing, SPI | $3,371 | $3,995 | $3,995 | $3,995 |  |  |
-| **Funding to raise (gross), SPI** | **$321,058** | **$380,472** | **$380,472** | **$380,472** |  |  |
-| Funding to raise (gross), SFC (10%) | $339,105 | $401,859 | $401,859 | $401,859 |  |  |
+| **Operating cost (net)** | **$301,168** | **$356,987** | **$356,987** | **$356,987** | 100.0% | 7 |
+| Host fee, SPI (5%) | $16,028 | $18,999 | $18,999 | $18,999 |  |  |
+| Card processing, SPI | $3,366 | $3,990 | $3,990 | $3,990 |  |  |
+| **Funding to raise (gross), SPI** | **$320,562** | **$379,976** | **$379,976** | **$379,976** |  |  |
+| Funding to raise (gross), SFC (10%) | $338,581 | $401,335 | $401,335 | $401,335 |  |  |
 
 #### Budget by function
 
@@ -1047,22 +1049,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
-| Program | $243,508 | $291,439 | 81.5% |
-| Management and general | $29,773 | $31,990 | 8.9% |
+| Program | $243,042 | $290,973 | 81.5% |
+| Management and general | $29,773 | $31,990 | 9.0% |
 | Fundraising | $28,353 | $34,024 | 9.5% |
-| **Operating cost (net)** | **$301,634** | **$357,453** | 100.0% |
-| Host fee and card processing, on top, SPI (5%) | $19,424 | $23,019 | 6.0% of gross |
-| The same at SFC (10%), instead | $37,471 | $44,405 | 11.0% of gross |
+| **Operating cost (net)** | **$301,168** | **$356,987** | 100.0% |
+| Host fee and card processing, on top, SPI (5%) | $19,394 | $22,989 | 6.1% of gross |
+| The same at SFC (10%), instead | $37,413 | $44,347 | 11.0% of gross |
 
 #### Funding plan
 
-Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $401,859 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 191 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $401,335 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 190 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Small online gifts (30% of receipts) | $96,317 | $114,142 | $114,142 | $114,142 | $9,512 |
-| Grants and large gifts | $224,741 | $266,330 | $266,330 | $266,330 | $22,194 |
-| **Total to raise (gross), SPI** | **$321,058** | **$380,472** | **$380,472** | **$380,472** | **$31,706** |
+| Small online gifts (30% of receipts) | $96,169 | $113,993 | $113,993 | $113,993 | $9,499 |
+| Grants and large gifts | $224,393 | $265,983 | $265,983 | $265,983 | $22,165 |
+| **Total to raise (gross), SPI** | **$320,562** | **$379,976** | **$379,976** | **$379,976** | **$31,665** |
 
 #### Cash flow, Year 1
 
@@ -1070,10 +1072,10 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Money in, after fees | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $25,136 | $301,634 |
-| Money out | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $25,273 | $40,764 | $301,634 |
-| Net for the month | $23,925 | $16,457 | $13,540 | −$5,075 | $445 | −$2,528 | −$10,355 | $422 | −$15,705 | −$5,362 | −$137 | −$15,628 | $0 |
-| **Cash position** | **$23,925** | **$40,382** | **$53,922** | **$48,848** | **$49,293** | **$46,764** | **$36,410** | **$36,832** | **$21,127** | **$15,765** | **$15,628** | **$0** | **$0** |
+| Money in, after fees | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $25,097 | $301,168 |
+| Money out | $1,211 | $8,679 | $11,596 | $30,211 | $24,691 | $27,665 | $35,491 | $24,714 | $40,841 | $30,498 | $24,807 | $40,764 | $301,168 |
+| Net for the month | $23,886 | $16,419 | $13,501 | −$5,114 | $406 | −$2,567 | −$10,394 | $383 | −$15,744 | −$5,401 | $290 | −$15,666 | $0 |
+| **Cash position** | **$23,886** | **$40,305** | **$53,806** | **$48,692** | **$49,099** | **$46,531** | **$36,138** | **$36,521** | **$20,777** | **$15,376** | **$15,666** | **$0** | **$0** |
 
 #### Years 2 and 3 with raises and inflation
 
@@ -1082,11 +1084,11 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
 | Paid roles and hourly services (+3.4% a year) | $309,371 | $319,889 | $309,371 | $330,765 |
-| Other purchases (+3.7% a year) | $24,083 | $24,974 | $24,083 | $25,898 |
+| Other purchases (+3.7% a year) | $23,617 | $24,490 | $23,617 | $25,397 |
 | Stipends and government fees (unchanged) | $24,000 | $24,000 | $24,000 | $24,000 |
-| **Operating cost (net)** | **$357,453** | **$368,863** | **$357,453** | **$380,663** |
-| Funding to raise (gross), SPI | $380,472 | $392,616 | $380,472 | $405,176 |
-| Funding to raise (gross), SFC (10%) | $401,859 | $414,686 | $401,859 | $427,952 |
+| **Operating cost (net)** | **$356,987** | **$368,380** | **$356,987** | **$380,162** |
+| Funding to raise (gross), SPI | $379,976 | $392,102 | $379,976 | $404,643 |
+| Funding to raise (gross), SFC (10%) | $401,335 | $414,142 | $401,335 | $427,388 |
 
 #### Gross funding needed by route
 
@@ -1094,12 +1096,12 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $305,240 | $0 | $3,239 | **$308,479** | $365,452 | $365,452 | $365,452 | 7 |
-| OSC | $301,634 | $33,911 | $3,561 | **$339,105** | $401,859 | $401,859 | $401,859 | 7 |
-| SFC | $301,634 | $33,911 | $3,561 | **$339,105** | $401,859 | $401,859 | $401,859 | 7 |
-| SPI | $301,634 | $16,053 | $3,371 | **$321,058** | $380,472 | $380,472 | $380,472 | 7 |
-| Own (OH) | $308,640 | $0 | $3,275 | **$311,915** | $368,452 | $368,452 | $368,452 | 5 |
-| Own (NV) | $308,841 | $0 | $3,277 | **$312,118** | $368,301 | $368,301 | $368,301 | 5 |
+| Community (before income tax) | $304,774 | $0 | $3,234 | **$308,008** | $364,981 | $364,981 | $364,981 | 7 |
+| OSC | $301,168 | $33,858 | $3,555 | **$338,581** | $401,335 | $401,335 | $401,335 | 7 |
+| SFC | $301,168 | $33,858 | $3,555 | **$338,581** | $401,335 | $401,335 | $401,335 | 7 |
+| SPI | $301,168 | $16,028 | $3,366 | **$320,562** | $379,976 | $379,976 | $379,976 | 7 |
+| Own (OH) | $308,174 | $0 | $3,270 | **$311,444** | $367,981 | $367,981 | $367,981 | 5 |
+| Own (NV) | $308,375 | $0 | $3,272 | **$311,647** | $367,830 | $367,830 | $367,830 | 5 |
 
 #### IRS thresholds
 
@@ -1107,8 +1109,8 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
-| Own (OH) | Form 1023 ($600) | $311,915 / $368,452 / $368,452 | 990 | 990 | 990 | 990 |
-| Own (NV) | Form 1023 ($600) | $312,118 / $368,301 / $368,301 | 990 | 990 | 990 | 990 |
+| Own (OH) | Form 1023 ($600) | $311,444 / $367,981 / $367,981 | 990 | 990 | 990 | 990 |
+| Own (NV) | Form 1023 ($600) | $311,647 / $367,830 / $367,830 | 990 | 990 | 990 | 990 |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit and the USD 200,000 line that requires the full Form 990.
 
@@ -1130,12 +1132,12 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $15,262 ($15,424 gross) | $30,524 ($30,848 gross) | $90,404 ($91,363 gross) | $180,807 ($182,726 gross) |
-| OSC | $15,082 ($16,955 gross) | $30,163 ($33,911 gross) | $89,363 ($100,465 gross) | $178,727 ($200,929 gross) |
-| SFC | $15,082 ($16,955 gross) | $30,163 ($33,911 gross) | $89,363 ($100,465 gross) | $178,727 ($200,929 gross) |
-| SPI | $15,082 ($16,053 gross) | $30,163 ($32,106 gross) | $89,363 ($95,118 gross) | $178,727 ($190,236 gross) |
-| Own (OH) | $15,432 ($15,596 gross) | $30,864 ($31,191 gross) | $91,146 ($92,113 gross) | $182,292 ($184,226 gross) |
-| Own (NV) | $15,442 ($15,606 gross) | $30,884 ($31,212 gross) | $91,108 ($92,075 gross) | $182,217 ($184,150 gross) |
+| Community (before income tax) | $15,239 ($15,400 gross) | $30,477 ($30,801 gross) | $90,287 ($91,245 gross) | $180,574 ($182,490 gross) |
+| OSC | $15,058 ($16,929 gross) | $30,117 ($33,858 gross) | $89,247 ($100,334 gross) | $178,494 ($200,667 gross) |
+| SFC | $15,058 ($16,929 gross) | $30,117 ($33,858 gross) | $89,247 ($100,334 gross) | $178,494 ($200,667 gross) |
+| SPI | $15,058 ($16,028 gross) | $30,117 ($32,056 gross) | $89,247 ($94,994 gross) | $178,494 ($189,988 gross) |
+| Own (OH) | $15,409 ($15,572 gross) | $30,817 ($31,144 gross) | $91,029 ($91,995 gross) | $182,059 ($183,991 gross) |
+| Own (NV) | $15,419 ($15,582 gross) | $30,837 ($31,165 gross) | $90,992 ($91,957 gross) | $181,984 ($183,915 gross) |
 
 #### Candidate funding sources
 
@@ -1184,13 +1186,13 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 ## Fully funded
 
-**Pays for:** every charter role (a full-time program coordinator, plus a part-time financial authority, legal reviewer, independent research reviewer and operating owner), five part-time maintainers, a research engineer, an education lead, a fundraiser, twelve stipends, monthly #49 runs, four #61 campaigns, six captioned education pilots, two longer reviews a year, a fourteen-person meetup and the device lab. Reserve and contingency are shown as options.
+**Pays for:** every charter role (a full-time program coordinator, plus a part-time financial authority, legal reviewer, independent research reviewer and operating owner), five part-time maintainers, a research engineer, an education lead, a fundraiser, a 20-hour-a-week paid position for every other current contributor (so it pays 28 people, as many as the GitHub organization has today), twelve stipends, monthly #49 runs, four #61 campaigns, six captioned education pilots, two longer reviews a year, a fourteen-person meetup with a T-shirt each and the device lab. Reserve and contingency are shown as options.
 
 **Leaves out:** nothing the current repositories, roadmaps and charter ask for. New scope would need its own need ID.
 
-**What it means:** about six full-time equivalents run the project with clear separation between operating, finance, legal and research review. Once it is running, host fees alone are about USD 107,000 a year at OSC or SFC against about USD 51,000 at SPI, so the route decision is worth more than USD 50,000 a year at this size.
+**What it means:** 28 paid people, about 13 full-time equivalents, run the project with clear separation between operating, finance, legal and research review, and every current contributor could be paid. Once it is running, host fees alone are about USD 250,000 a year at OSC or SFC against about USD 118,000 at SPI, so the route decision is worth more than USD 130,000 a year at this size.
 
-**Risks** (qualitative): *cash concentration* and *restricted-fund exposure* are the main threats to a payroll this size; a six-month reserve is close to USD 480,000; *ownership continuity* is finally covered by named roles, though they are still unfilled; *sponsor influence* needs active review because larger funders bring larger asks.
+**Risks** (qualitative): *cash concentration* and *restricted-fund exposure* are the main threats to a payroll this size; a six-month reserve is about USD 1.1 million; *ownership continuity* is finally covered by named roles, though they are still unfilled; *sponsor influence* needs active review because larger funders bring larger asks.
 
 <!-- generated:tier:full:start -->
 #### Cost lines
@@ -1214,8 +1216,8 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Independent security review | N08 | 80 h × $90.72 an hour = $7,257.60 a year | Yearly, month 4 | $7,258 | $7,258 | $7,258 | $7,258 | (b) published benchmark, assumed quantity | All |
 | Independent accessibility review | N08 | 80 h × $95.50 an hour = $7,640 a year | Yearly, month 10 | $7,640 | $7,640 | $7,640 | $7,640 | (b) published benchmark, assumed quantity | All |
 | Bookkeeping software | N09 | $38 a month | Monthly from month 1 | $456 | $456 | $456 | $456 | (a) published price | Community, Own (OH), Own (NV) |
-| Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 13 people, $127 a month | Monthly while paid roles are active | $1,355 | $1,524 | $1,524 | $1,524 | (b) published price, assumed quantity | Own (OH), Own (NV) |
-| Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 13 people, $113 a month | Monthly while paid roles are active | $1,201 | $1,356 | $1,356 | $1,356 | (b) published price, assumed quantity | Community |
+| Payroll service for our own employees | N09 | $49 a month + $6 for each paid person that month; at 28 people, $217 a month | Monthly while paid roles are active | $2,255 | $2,604 | $2,604 | $2,604 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Contractor payment service without a host | N09 | $35 a month + $6 for each paid person that month; at 28 people, $203 a month | Monthly while paid roles are active | $2,101 | $2,436 | $2,436 | $2,436 | (b) published price, assumed quantity | Community |
 | Ohio nonprofit articles of incorporation | N09 | $99 once | One time, Year 1 month 1 | $99 | $0 | $0 | $0 | (a) published price | Own (OH) |
 | Nevada articles, initial list and first-year business license | N09 | 3 items totalling $300, once (itemized below) | One time, Year 1 month 1 | $300 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
@@ -1234,10 +1236,11 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 6 times a year = $6,528 | 6 times a year, months 2, 4, 6, 8, 10 and 12 | $6,528 | $6,528 | $6,528 | $6,528 | (b) published price, assumed quantity | All |
 | Yearly in-person meetup | N13 | 14 attendees × $549 airfare = $7,686, plus group costs of $12,878.41 to $15,540.09 (expected uses the midpoint, $14,209.25) = $21,895.25 (itemized below) (Year 1: lean $20,564, stress $23,226) | Yearly, month 12 (range) | $21,895 | $21,895 | $21,895 | $21,895 | (b) repository estimate, assumed quantity | All |
-| Project T-shirts for meetups and contributors | N14 | 75 × $11.65 = $873.75 a year | Yearly, month 11 | $874 | $874 | $874 | $874 | (b) published price, assumed quantity | All |
+| Project T-shirts, one per meetup attendee | N14 | 14 × $11.65 = $163.10 a year | Yearly, month 11 | $163 | $163 | $163 | $163 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 40 h a week × 52 weeks ÷ 12 months × $71.85 an hour = $12,454 a month | Monthly from month 2 | $136,994 | $149,448 | $149,448 | $149,448 | (b) published benchmark, assumed quantity | All |
 | Part-time core maintainers | N15 | 5 × 20 h a week × 52 weeks ÷ 12 months × $81.77 an hour = $35,433.67 a month | Monthly from month 3 | $354,337 | $425,204 | $425,204 | $425,204 | (b) published benchmark, assumed quantity | All |
+| Paid positions for every other current contributor | N15 | 15 × 20 h a week × 52 weeks ÷ 12 months × $81.77 an hour = $106,301 a month | Monthly from month 3 | $1,063,010 | $1,275,612 | $1,275,612 | $1,275,612 | (b) published benchmark, assumed quantity | All |
 | Contributor stipends | N15 | 12 × $3,000 = $36,000 a year, paid 45% in month 7 and 55% in month 9 | Yearly, months 7 and 9 | $36,000 | $36,000 | $36,000 | $36,000 | (b) published benchmark, assumed quantity | All |
 | Financial authority (charter role) | N09, N15 | 1 × 10 h a week × 52 weeks ÷ 12 months × $50.31 an hour = $2,180.10 a month | Monthly from month 2 | $23,981 | $26,161 | $26,161 | $26,161 | (b) published benchmark, assumed quantity | All |
 | Legal reviewer (charter role) | N09, N15 | 1 × 4 h a week × 52 weeks ÷ 12 months × $96 an hour = $1,664 a month | Monthly from month 2 | $18,304 | $19,968 | $19,968 | $19,968 | (b) published benchmark, assumed quantity | All |
@@ -1246,7 +1249,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Research engineer | N06, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $72.29 an hour = $6,265.13 a month | Monthly from month 3 | $62,651 | $75,182 | $75,182 | $75,182 | (b) published benchmark, assumed quantity | All |
 | Education program lead | N12, N15 | 1 × 10 h a week × 52 weeks ÷ 12 months × $46.56 an hour = $2,017.60 a month | Monthly from month 3 | $20,176 | $24,211 | $24,211 | $24,211 | (b) published benchmark, assumed quantity | All |
 | Fundraising and grant writing | N16, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $43.62 an hour = $3,780.40 a month | Monthly from month 2 | $41,584 | $45,365 | $45,365 | $45,365 | (b) published benchmark, assumed quantity | All |
-| AI-assisted development seats for paid developers | N17 | 7 × $25 = $175 a month | Monthly from month 3 | $1,750 | $2,100 | $2,100 | $2,100 | (b) published price, assumed quantity | All |
+| AI-assisted development seats for paid developers | N17 | 22 × $25 = $550 a month | Monthly from month 3 | $5,500 | $6,600 | $6,600 | $6,600 | (b) published price, assumed quantity | All |
 | IRS exemption application fee (Form 1023 or 1023-EZ) (Ohio values shown) | N09 | Form 1023 fee, $600; the cheaper 1023-EZ needs receipts at or under USD 50,000 in each year | One time, Year 1 month 3 | $600 | $0 | $0 | $0 | (a) published fee; form follows receipts | Own (OH), Own (NV) |
 | Annual IRS return preparation (Ohio values shown) | N09 | Form 990: 20 h × $58.76 an hour = $1,175.20 a year | Yearly from Year 2, month 5 | $0 | $1,175 | $1,175 | $1,175 | (b) published benchmark; form follows receipts | Own (OH), Own (NV) |
 | Ohio Attorney General charitable registration (Ohio values shown) | N09 | Fee follows the prior year's contributions (under $5,000 $0; under $25,000 $50; under $50,000 $100; above that $200): $200 a year at this tier | Yearly from Year 2, month 5 | $0 | $200 | $200 | $200 | (b) published fee; bracket follows receipts | Own (OH) |
@@ -1311,9 +1314,10 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Catalog pipeline worker and artifact storage | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $12 | $144 |
 | Live captioning (CART) for education sessions |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 |  | $1,088 | $6,528 |
 | Yearly in-person meetup |  |  |  |  |  |  |  |  |  |  |  | $21,895 | $21,895 |
-| Project T-shirts for meetups and contributors |  |  |  |  |  |  |  |  |  |  | $874 |  | $874 |
+| Project T-shirts, one per meetup attendee |  |  |  |  |  |  |  |  |  |  | $163 |  | $163 |
 | Program coordinator (charter role) |  | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $12,454 | $136,994 |
 | Part-time core maintainers |  |  | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $35,434 | $354,337 |
+| Paid positions for every other current contributor |  |  | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $106,301 | $1,063,010 |
 | Contributor stipends |  |  |  |  |  |  | $16,200 |  | $19,800 |  |  |  | $36,000 |
 | Financial authority (charter role) |  | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $2,180 | $23,981 |
 | Legal reviewer (charter role) |  | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $1,664 | $18,304 |
@@ -1322,10 +1326,10 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 | Research engineer |  |  | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $6,265 | $62,651 |
 | Education program lead |  |  | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $2,018 | $20,176 |
 | Fundraising and grant writing |  | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $3,780 | $41,584 |
-| AI-assisted development seats for paid developers |  |  | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $175 | $1,750 |
-| Recurring (b) | $953 | $29,950 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $837,758 |
+| AI-assisted development seats for paid developers |  |  | $550 | $550 | $550 | $550 | $550 | $550 | $550 | $550 | $550 | $550 | $5,500 |
+| Recurring (b) | $953 | $29,950 | $179,483 | $187,775 | $179,429 | $180,571 | $195,629 | $180,517 | $199,283 | $188,157 | $179,592 | $202,466 | $1,903,807 |
 | One-time (b) | $473 | $2,845 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $3,318 |
-| **Total (b)** | $1,426 | $32,795 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $841,077 |
+| **Total (b)** | $1,426 | $32,795 | $179,483 | $187,775 | $179,429 | $180,571 | $195,629 | $180,517 | $199,283 | $188,157 | $179,592 | $202,466 | $1,907,126 |
 | Of which (a) | $559 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $275 | $3,580 |
 
 #### Totals (a), (b) and (c)
@@ -1334,9 +1338,9 @@ Net cash under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; the net is
 
 | Scenario | (a) Year 1 | (b) Year 1 | of which one-time | (b) Year 2 | (b) Year 3 | (b) Ongoing/yr |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean | $2,980 | $836,594 | $3,318 | $949,227 | $949,227 | $949,227 |
-| Expected | $3,580 | $841,077 | $3,318 | $953,709 | $953,709 | $953,709 |
-| Stress | $5,228 | $849,158 | $3,318 | $961,790 | $961,790 | $961,790 |
+| Lean | $2,980 | $1,902,644 | $3,318 | $2,228,628 | $2,228,628 | $2,228,628 |
+| Expected | $3,580 | $1,907,126 | $3,318 | $2,233,110 | $2,233,110 | $2,233,110 |
+| Stress | $5,228 | $1,915,207 | $3,318 | $2,241,191 | $2,241,191 | $2,241,191 |
 
 **(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Paid source or evidence licensing; Insurance for project activities and events without our own entity (Community, OSC, SFC, SPI only); Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing; Communications kit beyond apparel.
 
@@ -1346,25 +1350,25 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Category | Year 1 | Year 2 | Year 3 | Full year | Share of full year | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paid roles | $747,012 | $862,612 | $862,612 | $862,612 | 90.4% |  |
-| Contributor stipends | $36,000 | $36,000 | $36,000 | $36,000 | 3.8% |  |
-| Professional services by the hour | $21,874 | $21,426 | $21,426 | $21,426 | 2.2% |  |
-| Hosting, software and cloud services | $5,190 | $5,540 | $5,540 | $5,540 | 0.6% | 2 |
-| Device testing | $4,608 | $4,608 | $4,608 | $4,608 | 0.5% |  |
-| Research compute | $495 | $495 | $495 | $495 | 0.1% |  |
+| Paid roles | $1,810,022 | $2,138,224 | $2,138,224 | $2,138,224 | 95.8% |  |
+| Contributor stipends | $36,000 | $36,000 | $36,000 | $36,000 | 1.6% |  |
+| Professional services by the hour | $21,874 | $21,426 | $21,426 | $21,426 | 1.0% |  |
+| Hosting, software and cloud services | $8,940 | $10,040 | $10,040 | $10,040 | 0.4% | 2 |
+| Device testing | $4,608 | $4,608 | $4,608 | $4,608 | 0.2% |  |
+| Research compute | $495 | $495 | $495 | $495 | 0.0% |  |
 | Equipment | $2,845 | $0 | $0 | $0 | 0.0% |  |
 | Domain and developer memberships | $284 | $259 | $259 | $259 | 0.0% |  |
-| Meetups and travel | $21,895 | $21,895 | $21,895 | $21,895 | 2.3% |  |
-| Communications and apparel | $874 | $874 | $874 | $874 | 0.1% | 1 |
+| Meetups and travel | $21,895 | $21,895 | $21,895 | $21,895 | 1.0% |  |
+| Communications and apparel | $163 | $163 | $163 | $163 | 0.0% | 1 |
 | Insurance | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Data and evidence licensing | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
-| **Operating cost (net)** | **$841,077** | **$953,709** | **$953,709** | **$953,709** | 100.0% | 7 |
-| Host fee, SPI (5%) | $44,596 | $50,568 | $50,568 | $50,568 |  |  |
-| Card processing, SPI | $6,243 | $7,079 | $7,079 | $7,079 |  |  |
-| **Funding to raise (gross), SPI** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** |  |  |
-| Funding to raise (gross), SFC (10%) | $941,855 | $1,067,983 | $1,067,983 | $1,067,983 |  |  |
+| **Operating cost (net)** | **$1,907,126** | **$2,233,110** | **$2,233,110** | **$2,233,110** | 100.0% | 7 |
+| Host fee, SPI (5%) | $101,120 | $118,405 | $118,405 | $118,405 |  |  |
+| Card processing, SPI | $14,157 | $16,577 | $16,577 | $16,577 |  |  |
+| **Funding to raise (gross), SPI** | **$2,022,403** | **$2,368,091** | **$2,368,091** | **$2,368,091** |  |  |
+| Funding to raise (gross), SFC (10%) | $2,135,639 | $2,500,683 | $2,500,683 | $2,500,683 |  |  |
 
 #### Budget by function
 
@@ -1372,22 +1376,22 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Function | Year 1 | Full year | Share of full year |
 | --- | ---: | ---: | ---: |
-| Program | $688,262 | $787,491 | 82.6% |
-| Management and general | $111,231 | $120,853 | 12.7% |
-| Fundraising | $41,584 | $45,365 | 4.8% |
-| **Operating cost (net)** | **$841,077** | **$953,709** | 100.0% |
-| Host fee and card processing, on top, SPI (5%) | $50,839 | $57,647 | 5.7% of gross |
-| The same at SFC (10%), instead | $100,778 | $114,274 | 10.7% of gross |
+| Program | $1,754,311 | $2,066,892 | 92.6% |
+| Management and general | $111,231 | $120,853 | 5.4% |
+| Fundraising | $41,584 | $45,365 | 2.0% |
+| **Operating cost (net)** | **$1,907,126** | **$2,233,110** | 100.0% |
+| Host fee and card processing, on top, SPI (5%) | $115,277 | $134,981 | 5.7% of gross |
+| The same at SFC (10%), instead | $228,513 | $267,573 | 10.7% of gross |
 
 #### Funding plan
 
-Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $1,067,983 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 338 small gifts a month. The candidates below say who might give.
+Expected scenario, raised through SPI (5% host fee). Through SFC (10% host fee), a full year needs $2,500,683 instead. Small gifts pay card fees and grants arrive by bank transfer, as the gross-up assumes. At a $50 average gift, a full year takes about 790 small gifts a month. The candidates below say who might give.
 
 | Source | Year 1 | Year 2 | Year 3 | Full year | A month, full year |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Small online gifts (20% of receipts) | $178,383 | $202,271 | $202,271 | $202,271 | $16,856 |
-| Grants and large gifts | $713,533 | $809,085 | $809,085 | $809,085 | $67,424 |
-| **Total to raise (gross), SPI** | **$891,916** | **$1,011,356** | **$1,011,356** | **$1,011,356** | **$84,280** |
+| Small online gifts (20% of receipts) | $404,481 | $473,618 | $473,618 | $473,618 | $39,468 |
+| Grants and large gifts | $1,617,922 | $1,894,473 | $1,894,473 | $1,894,473 | $157,873 |
+| **Total to raise (gross), SPI** | **$2,022,403** | **$2,368,091** | **$2,368,091** | **$2,368,091** | **$197,341** |
 
 #### Cash flow, Year 1
 
@@ -1395,10 +1399,10 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 | Year 1 cash | M1 | M2 | M3 | M4 | M5 | M6 | M7 | M8 | M9 | M10 | M11 | M12 | Year 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Money in, after fees | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $70,090 | $841,077 |
-| Money out | $1,426 | $32,795 | $72,807 | $81,099 | $72,753 | $73,895 | $88,953 | $73,841 | $92,607 | $81,481 | $73,627 | $95,790 | $841,077 |
-| Net for the month | $68,663 | $37,295 | −$2,717 | −$11,009 | −$2,664 | −$3,805 | −$18,864 | −$3,752 | −$22,517 | −$11,392 | −$3,537 | −$25,701 | $0 |
-| **Cash position** | **$68,663** | **$105,958** | **$103,241** | **$92,231** | **$89,568** | **$85,762** | **$66,899** | **$63,147** | **$40,630** | **$29,238** | **$25,701** | **$0** | **$0** |
+| Money in, after fees | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $158,927 | $1,907,126 |
+| Money out | $1,426 | $32,795 | $179,483 | $187,775 | $179,429 | $180,571 | $195,629 | $180,517 | $199,283 | $188,157 | $179,592 | $202,466 | $1,907,126 |
+| Net for the month | $157,501 | $126,132 | −$20,556 | −$28,848 | −$20,502 | −$21,644 | −$36,702 | −$21,590 | −$40,356 | −$29,230 | −$20,665 | −$43,539 | $0 |
+| **Cash position** | **$157,501** | **$283,633** | **$263,077** | **$234,229** | **$213,727** | **$192,083** | **$155,381** | **$133,791** | **$93,435** | **$64,204** | **$43,539** | **$0** | **$0** |
 
 #### Years 2 and 3 with raises and inflation
 
@@ -1406,12 +1410,12 @@ Expected scenario under a 501(c)(3) fiscal sponsor (SPI, or SFC once eligible; t
 
 |  | Year 2, today's prices | Year 2, with raises and inflation | Year 3, today's prices | Year 3, with raises and inflation |
 | --- | ---: | ---: | ---: | ---: |
-| Paid roles and hourly services (+3.4% a year) | $884,038 | $914,095 | $884,038 | $945,174 |
-| Other purchases (+3.7% a year) | $33,671 | $34,917 | $33,671 | $36,209 |
+| Paid roles and hourly services (+3.4% a year) | $2,159,650 | $2,233,078 | $2,159,650 | $2,309,003 |
+| Other purchases (+3.7% a year) | $37,460 | $38,846 | $37,460 | $40,284 |
 | Stipends and government fees (unchanged) | $36,000 | $36,000 | $36,000 | $36,000 |
-| **Operating cost (net)** | **$953,709** | **$985,012** | **$953,709** | **$1,017,383** |
-| Funding to raise (gross), SPI | $1,011,356 | $1,044,551 | $1,011,356 | $1,078,879 |
-| Funding to raise (gross), SFC (10%) | $1,067,983 | $1,103,037 | $1,067,983 | $1,139,287 |
+| **Operating cost (net)** | **$2,233,110** | **$2,307,924** | **$2,233,110** | **$2,385,286** |
+| Funding to raise (gross), SPI | $2,368,091 | $2,447,428 | $2,368,091 | $2,529,466 |
+| Funding to raise (gross), SFC (10%) | $2,500,683 | $2,584,462 | $2,500,683 | $2,671,093 |
 
 #### Gross funding needed by route
 
@@ -1419,12 +1423,12 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $842,285 | $0 | $5,938 | **$848,223** | $962,257 | $962,257 | $962,257 | 7 |
-| OSC | $841,077 | $94,186 | $6,593 | **$941,855** | $1,067,983 | $1,067,983 | $1,067,983 | 7 |
-| SFC | $841,077 | $94,186 | $6,593 | **$941,855** | $1,067,983 | $1,067,983 | $1,067,983 | 7 |
-| SPI | $841,077 | $44,596 | $6,243 | **$891,916** | $1,011,356 | $1,011,356 | $1,011,356 | 7 |
-| Own (OH) | $845,685 | $0 | $5,962 | **$851,647** | $965,247 | $965,247 | $965,247 | 5 |
-| Own (NV) | $845,886 | $0 | $5,963 | **$851,849** | $965,096 | $965,096 | $965,096 | 5 |
+| Community (before income tax) | $1,909,234 | $0 | $13,459 | **$1,922,693** | $2,251,764 | $2,251,764 | $2,251,764 | 7 |
+| OSC | $1,907,126 | $213,564 | $14,949 | **$2,135,639** | $2,500,683 | $2,500,683 | $2,500,683 | 7 |
+| SFC | $1,907,126 | $213,564 | $14,949 | **$2,135,639** | $2,500,683 | $2,500,683 | $2,500,683 | 7 |
+| SPI | $1,907,126 | $101,120 | $14,157 | **$2,022,403** | $2,368,091 | $2,368,091 | $2,368,091 | 7 |
+| Own (OH) | $1,912,635 | $0 | $13,483 | **$1,926,117** | $2,254,755 | $2,254,755 | $2,254,755 | 5 |
+| Own (NV) | $1,912,836 | $0 | $13,484 | **$1,926,320** | $2,254,604 | $2,254,604 | $2,254,604 | 5 |
 
 #### IRS thresholds
 
@@ -1432,8 +1436,8 @@ These bind only if we form our own nonprofit; under a host, the host files and o
 
 | Route | Exemption application | Gross receipts Y1 / Y2 / Y3 | Return for Y1 | Return for Y2 | Return for Y3 | Ongoing return |
 | --- | --- | --- | --- | --- | --- | --- |
-| Own (OH) | Form 1023 ($600) | $851,647 / $965,247 / $965,247 | 990 | 990 | 990 | 990 |
-| Own (NV) | Form 1023 ($600) | $851,849 / $965,096 / $965,096 | 990 | 990 | 990 | 990 |
+| Own (OH) | Form 1023 ($600) | $1,926,117 / $2,254,755 / $2,254,755 | 990 | 990 | 990 | 990 |
+| Own (NV) | Form 1023 ($600) | $1,926,320 / $2,254,604 / $2,254,604 | 990 | 990 | 990 | 990 |
 
 If the headline route's gross were our own nonprofit's receipts, they would cross the Form 1023-EZ USD 50,000 receipts limit and the USD 200,000 line that requires the full Form 990.
 
@@ -1445,6 +1449,7 @@ Roles only: every role is unfilled, with no names and no commitments. The loaded
 | --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |
 | Program coordinator (charter role) | N09, N15 | 1 × 40 h/week from month 2 | 1.00 | Project Management Specialists (13-1082): $49.19 | full-time | $71.85 | $136,994 | $149,448 |
 | Part-time core maintainers | N15 | 5 × 20 h/week from month 3 | 2.50 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $354,337 | $425,204 |
+| Paid positions for every other current contributor | N15 | 15 × 20 h/week from month 3 | 7.50 | Software Developers (15-1252): $65.38 | part-time | $81.77 | $1,063,010 | $1,275,612 |
 | Contributor stipends | N15 | 12 stipends a year |  | GSoC medium base $3,000 | not wages | fixed amount | $36,000 | $36,000 |
 | Financial authority (charter role) | N09, N15 | 1 × 10 h/week from month 2 | 0.25 | Accountants and Auditors (13-2011): $40.23 | part-time | $50.31 | $23,981 | $26,161 |
 | Legal reviewer (charter role) | N09, N15 | 1 × 4 h/week from month 2 | 0.10 | Lawyers (23-1011): $76.76 | part-time | $96.00 | $18,304 | $19,968 |
@@ -1453,7 +1458,7 @@ Roles only: every role is unfilled, with no names and no commitments. The loaded
 | Research engineer | N06, N15 | 1 × 20 h/week from month 3 | 0.50 | Data Scientists (15-2051): $57.80 | part-time | $72.29 | $62,651 | $75,182 |
 | Education program lead | N12, N15 | 1 × 10 h/week from month 3 | 0.25 | Instructional Coordinators (25-9031): $37.23 | part-time | $46.56 | $20,176 | $24,211 |
 | Fundraising and grant writing | N16, N15 | 1 × 20 h/week from month 2 | 0.50 | Fundraisers (13-1131): $34.88 | part-time | $43.62 | $41,584 | $45,365 |
-| **Total** |  |  | **5.80** |  |  |  | **$783,012** | **$898,612** |
+| **Total** |  |  | **13.30** |  |  |  | **$1,846,022** | **$2,174,224** |
 
 #### Reserve and contingency options
 
@@ -1461,12 +1466,12 @@ Choices for the team, not adopted. Each cell shows the amount and, in brackets, 
 
 | Route | 5% contingency, Year 1 | 10% contingency, Year 1 | 3-month reserve, cash on hand | 6-month reserve, cash on hand |
 | --- | ---: | ---: | ---: | ---: |
-| Community (before income tax) | $42,114 ($42,411 gross) | $84,229 ($84,822 gross) | $238,880 ($240,564 gross) | $477,760 ($481,128 gross) |
-| OSC | $42,054 ($47,093 gross) | $84,108 ($94,186 gross) | $238,427 ($266,996 gross) | $476,854 ($533,991 gross) |
-| SFC | $42,054 ($47,093 gross) | $84,108 ($94,186 gross) | $238,427 ($266,996 gross) | $476,854 ($533,991 gross) |
-| SPI | $42,054 ($44,596 gross) | $84,108 ($89,192 gross) | $238,427 ($252,839 gross) | $476,854 ($505,678 gross) |
-| Own (OH) | $42,284 ($42,582 gross) | $84,569 ($85,165 gross) | $239,623 ($241,312 gross) | $479,245 ($482,623 gross) |
-| Own (NV) | $42,294 ($42,592 gross) | $84,589 ($85,185 gross) | $239,585 ($241,274 gross) | $479,170 ($482,548 gross) |
+| Community (before income tax) | $95,462 ($96,135 gross) | $190,923 ($192,269 gross) | $559,001 ($562,941 gross) | $1,118,001 ($1,125,882 gross) |
+| OSC | $95,356 ($106,782 gross) | $190,713 ($213,564 gross) | $558,278 ($625,171 gross) | $1,116,555 ($1,250,342 gross) |
+| SFC | $95,356 ($106,782 gross) | $190,713 ($213,564 gross) | $558,278 ($625,171 gross) | $1,116,555 ($1,250,342 gross) |
+| SPI | $95,356 ($101,120 gross) | $190,713 ($202,240 gross) | $558,278 ($592,023 gross) | $1,116,555 ($1,184,046 gross) |
+| Own (OH) | $95,632 ($96,306 gross) | $191,263 ($192,612 gross) | $559,743 ($563,689 gross) | $1,119,486 ($1,127,377 gross) |
+| Own (NV) | $95,642 ($96,316 gross) | $191,284 ($192,632 gross) | $559,705 ($563,651 gross) | $1,119,411 ($1,127,302 gross) |
 
 #### Candidate funding sources
 
@@ -1537,8 +1542,8 @@ The method keeps known subtotals beside an Unknown result. These come from the p
 | --- | --- | --- | --- | --- | --- |
 | Essential-resource dependence: hosting and device-testing services, by the provider they're priced on | GoDaddy (2) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) | DigitalOcean (2), GoDaddy (2), Render (2), Google (1) |
 | Expiring support: listed benefits with an end date | Test Lab no-cost testing allowance, ends 2027-09-30 | Test Lab no-cost testing allowance, ends 2027-09-30 | None | None | None |
-| Overage and renewal: the stress scenario's increase in ongoing cost | None | 33.2% ($2,823 a year) | 3.7% ($3,622 a year) | 1.5% ($5,484 a year) | 0.8% ($8,081 a year) |
-| Ownership continuity: paid positions funded and filled | None | None | 1 funded, 0 filled | 5 funded, 0 filled | 13 funded, 0 filled |
+| Overage and renewal: the stress scenario's increase in ongoing cost | None | 33.2% ($2,823 a year) | 3.7% ($3,622 a year) | 1.5% ($5,484 a year) | 0.4% ($8,081 a year) |
+| Ownership continuity: paid positions funded and filled | None | None | 1 funded, 0 filled | 5 funded, 0 filled | 28 funded, 0 filled |
 | Ownership continuity: the charter's five required roles with funding | 0 of 5 | 0 of 5 | 1 of 5 | 1 of 5 | 5 of 5 |
 <!-- generated:risk-subtotals:end -->
 
@@ -1618,7 +1623,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 - What we actually pay for the domain and GoDaddy hosting, and any other project costs paid personally.
 - Which legal route and, for an own nonprofit, which state.
 - Whether and when we release the apps (Apple's USD 99 a year and Google Play's USD 25).
-- The hours, headcount and stipend sizes for paid roles, and the share of money expected from grants versus small gifts.
+- The hours, headcount and stipend sizes for paid roles, including whether Fully funded should pay every current contributor and for how many hours a week, and the share of money expected from grants versus small gifts.
 - Meetup size and venue, and the reserve and contingency the team wants.
 - How each line splits across program, management and fundraising, when grant money would actually arrive, and whether to plan Years 2 and 3 with the BLS raise and inflation rates or others.
 
@@ -1693,4 +1698,5 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 | SFC-RECHECK | Software Freedom Conservancy | [link](https://sfconservancy.org/projects/apply/) | 2026-12-01 | current published terms | 10% of revenue processed unchanged; maturity expectations unchanged. |
 | SPI-RECHECK | Software in the Public Interest | [link](https://www.spi-inc.org/projects/associated-project-howto/) | 2026-12-01 | current published terms | 5% of donated amounts plus attributable transaction costs, unchanged. |
 | OPPORTUNITIES | Pick Your AI | [link](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/data/opportunities.json) | 2026-12-01 | repository register, read at run time | Candidate support types, currencies, deadlines and dispositions are read from the register; none is counted as income. |
+| GITHUB-PEOPLE | GitHub | [link](https://api.github.com/repos/Pick-Your-AI/pick-your-ai-sustainability/assignees) | 2026-12-01 | repository evidence | 28 people can be assigned issues in pick-your-ai-sustainability on 2026-12-01: the organization's members plus any collaborators with write access. Used as the count of today's contributors; no names carried over. |
 <!-- generated:sources:end -->

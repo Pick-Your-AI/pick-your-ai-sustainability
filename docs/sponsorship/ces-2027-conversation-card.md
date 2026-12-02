@@ -51,7 +51,7 @@ Use it when a prospect proposes terms, at the show or afterwards. "Decline" mean
 | Exclusivity: excluding competitors from comparisons or coverage | Decline | "We compare every product on the same evidence, so we can't exclude anyone." |
 | Category or placement exclusivity with no effect on comparisons (for example, the only sponsor named on a meetup page) | Review | "I'll note it; the team reviews any exclusivity term." |
 | Catalog inclusion, ranking, default recommendation or score changes | Decline | "Support can't affect what's in the catalog or how anything ranks." |
-| Seeing or approving results before publication; any veto | Decline. A bounded factual or security check with a fixed end date is Review | "Results aren't shared for approval. A factual error report is always welcome after publication." |
+| Seeing or approving results before publication; any veto | Decline. A bounded factual or security check with a fixed end date is Review | Decline: "Results aren't shared for approval. A factual error report is always welcome after publication." Review: "I'll note it; the team reviews any request for a factual or security check." |
 | Rights to recordings, data, prompts or user information | Review; access to private user data is Decline | "We don't share user data. Anything about recordings goes to the team." |
 | Benefits to an individual (personal gifts, paid travel or fees for one person) | Review for private benefit and conflicts | "Anything for an individual has to go through the team's conflict review." |
 | A volunteer's employer, client or investment is involved | Disclose and recuse | The volunteer steps back; another person follows up. |

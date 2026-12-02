@@ -41,7 +41,7 @@ Board (oversight; fiduciary)
 | Creating or transferring accounts, domains or assets | Operating owner | Financial authority (if paid) | Board for ownership changes | Account holder of record | Asset register (private evidence) |
 | Conflicts of interest | Anyone, by disclosure | Chair or secretary | Board, without the conflicted person | Not applicable | Conflict log (private) |
 
-GitHub roles route reviews but grant no legal or financial authority; CODEOWNERS says so itself. Until an entity or host exists, nobody can approve spending or sign for the project, and the [authorization workflow](../workflow-and-authorization.md) controls each action.
+GitHub roles route reviews but grant no legal or financial authority; CODEOWNERS says so itself. Today no one's authority to approve spending or sign for the project is verified. Authority is action-specific: each action needs the actual party, controls and mandate the [authorization workflow](../workflow-and-authorization.md) requires, and an entity or host wouldn't establish that mandate by itself.
 
 ## 3. Asset-control checklist
 
@@ -49,7 +49,7 @@ Administrative access is not ownership, and neither is transfer authority. For e
 
 | Asset | Shows administrative access | Shows legal ownership | Shows transfer authority | Verified |
 | --- | --- | --- | --- | --- |
-| GitHub organization and its six repositories | Organization owner list | The account terms the organization operates under, and who holds the owner accounts | An owner's ability to transfer the organization or repositories, plus a written decision | Unknown |
+| GitHub organization and its six repositories | Organization owner list | The account terms the organization operates under, and who holds the owner accounts | Evidence of the rightsholding or contracting party and its written transfer mandate; an owner's technical ability to transfer isn't enough | Unknown |
 | Domains (the website names `pickyour.ai`) | Registrar and DNS account access | Registrant of record at the registrar | Registrant authorization and registrar account control | Unknown |
 | Name and brand ("Pick Your AI", logos) | Who controls the files and accounts that use them | No trademark registration has been verified; any common-law rights follow use | A written assignment once an owner exists | Unknown |
 | Code and documentation | Repository write access | Contributor copyright under the MIT notices; the Sustainability repository has no license file; assignment chains Unknown ([#17](ip-stewardship-register.md)) | Contributor agreements or assignments, where needed | Unknown |

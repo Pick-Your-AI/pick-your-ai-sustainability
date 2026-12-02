@@ -10,7 +10,7 @@ Issue [#190](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/
 
 - Pick Your AI is a volunteer-run open-source project building publicly inspectable AI-selection software, reusable evidence and compatibility data, and native apps.
 - Public services such as the leaderboard and the planner API are planned, not running. Previews use synthetic data.
-- The project has **no legal entity, no fiscal host and no charitable status**. Nobody can receive money, give a tax receipt or sign anything for it today.
+- The project has **no verified legal entity, fiscal host or charitable status** (the [entity baseline](../nonprofit/entity-baseline.md) records all three as Unknown). So nobody can receive money, give a tax receipt or sign anything for it today.
 - Its research and decisions are public on GitHub.
 
 ### What volunteers can talk about
@@ -28,10 +28,10 @@ Issue [#190](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/
 
 ### Suggested words
 
-- **Opening:** "Pick Your AI is a volunteer open-source project that helps people choose AI tools using public, checkable evidence. We're not incorporated and don't have a fiscal host yet, so we can't take money or sign anything here. I'd be glad to note what you have in mind and bring it back to the team."
+- **Opening:** "Pick Your AI is a volunteer open-source project that helps people choose AI tools using public, checkable evidence. We don't have a verified legal entity or fiscal host yet, so we can't take money or sign anything here. I'd be glad to note what you have in mind and bring it back to the team."
 - **Asked about rankings or reviews:** "Support can't buy placement, rankings or a look at results before they're published. Our evaluations stay independent, and we publish what we find either way."
 - **Asked for a tax receipt:** "We can't offer a tax-deductible receipt; we don't have charitable status or a host."
-- **Asked who decides:** "The project's joint lead maintainers, through a written approval process. I'll pass on what you've told me."
+- **Asked who decides:** "An authorized approver, through our written approval process. I'll pass on what you've told me."
 
 ### Acknowledgment, disclosure and decision roles
 
@@ -66,8 +66,8 @@ These are invented cases for a volunteer reviewer to check. The checklist has be
 **Offer A, acknowledgment.** A hardware maker offers USD 2,000 toward the yearly meetup and asks for its name and logo on the meetup page with a thank-you.
 
 - Class: commercial sponsorship (or an unrestricted contribution if no benefit is returned). No ranking, catalog or review term.
-- Review items: who would receive the money (no entity or host exists, so nobody can accept it now); acknowledgment wording and logo rights; whether the acknowledgment is a qualified sponsorship payment or advertising ([#187 adviser questions](../nonprofit/ces-2027-fiscal-host-fit.md#unsent-question-list-for-a-prospective-adviser)).
-- Result: **can proceed to the authorization workflow once a recipient exists.** At CES, record the interest only.
+- Review items: who would receive the money (no entity or host is verified, so nobody can accept it now); acknowledgment wording and logo rights; whether the acknowledgment is a qualified sponsorship payment or advertising ([#187 adviser questions](../nonprofit/ces-2027-fiscal-host-fit.md#unsent-question-list-for-a-prospective-adviser)).
+- Result: **can proceed to the authorization workflow once a verified recipient exists.** At CES, record the interest only.
 
 **Offer B, editorial influence.** A model vendor offers API credits if its model becomes a default recommendation in the planner and it can review benchmark results before they're published.
 

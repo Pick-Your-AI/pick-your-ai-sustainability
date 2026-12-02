@@ -8,12 +8,12 @@ Issue [#187](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/
 
 A fiscal host is worth pursuing only for a need the present community can't meet itself: holding money, contracting or reporting on someone else's behalf. The tiered plan has two such needs.
 
-1. **Public donations from Light up.** GitHub Sponsors for organizations pays out through a fiscal host, and GitHub lists SPI and OSC as the supported hosts ([G1](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/using-a-fiscal-host-to-receive-github-sponsors-payouts)).
+1. **Public donations from Light up.** GitHub Sponsors for organizations can pay out to a verified direct recipient or through a supported fiscal host, and GitHub lists SPI and OSC as the supported hosts ([G1](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/using-a-fiscal-host-to-receive-github-sponsors-payouts); [readiness assessment](../sponsorship/github-sponsors-readiness.md)). With no verified recipient today, a host is the route this brief proposes, and either route still needs its verification gates.
 2. **Charitable grants and deductible gifts from Moderate up.** Those need a 501(c)(3) home. SPI is one; SFC is one but generally excludes projects under a year old, and our repositories date from October 2026. OSC is a 501(c)(6), so gifts through it aren't charitable deductions.
 
 The recommendation for the decision role is to prepare, but not send, an **SPI association inquiry packet first**, with OSC kept as the comparison for public donations only, and to revisit SFC once the project can show a year of history. SPI covers both needs at the lower published rate (5% against OSC's 10%) and keeps the project's own legal identity. This is a recommendation for review, not a selection; the accepted comparison keeps SPI and OSC as conditional candidates and SFC as a longer-term one.
 
-At CES, no host relationship exists. Volunteers must not describe the project as hosted, sponsored by a host or able to give tax-deductible receipts.
+At CES, no host relationship is verified. Volunteers must not describe the project as hosted, sponsored by a host or able to give tax-deductible receipts.
 
 ## Three needs a CES conversation could raise
 
@@ -57,17 +57,17 @@ The register's pro bono routes don't cover these yet: [Taproot](../../data/oppor
 
 Prepared for review. Sending it needs the outreach permission in the [authorization workflow](../workflow-and-authorization.md).
 
-1. With no entity and no host, who can lawfully receive money or sign a sponsorship agreement for a volunteer open-source project, and what must be true first?
+1. With no verified entity or host, who can lawfully receive money or sign a sponsorship agreement for a volunteer open-source project, and what must be true first?
 2. If we associate with SPI, can SPI pay contributor stipends and part-time contractors for us, and who carries worker classification and reporting?
 3. Is a company paying toward a meetup in return for a logo and thank-you a qualified sponsorship payment or advertising, and what acknowledgment language keeps it the former?
 4. What event insurance does a hosted project need for an in-person meetup, and does a host's policy cover project volunteers?
 5. What license and IP inventory does a host need before association, given that some repositories lack a license file?
 6. How should restricted grant money and its unspent balance be tracked and reported under a host?
-7. If a volunteer receives money personally before a host exists, what tax and reporting follows, and how do we avoid it?
+7. If a volunteer receives money personally before a verified host or entity exists, what tax and reporting follows, and how do we avoid it?
 8. For our own nonprofit later, which facts decide between Nevada and Ohio (with [#185](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/185))?
 
 ## Decision, limits and when to follow through
 
 - **Follow through when** a specific offer or grant needs a charitable recipient, or the team adopts Light's public donation route, and an authorization record names the requester, an independent reviewer and the approver.
-- **Decision role:** the joint lead maintainers through the [authorization workflow](../workflow-and-authorization.md). No volunteer at CES can select a host, apply or sign.
+- **Decision role:** an approver with the action-specific capacity and mandate the [authorization workflow](../workflow-and-authorization.md) requires; that role is unresolved until verified. Repository leadership isn't that authority on its own, and no volunteer at CES can select a host, apply or sign.
 - **Limits:** host terms are as inspected on 2026-10-19 and may have changed; plan costs are expected-scenario figures from a draft under review. Only public-safe facts are used here; no admission, engagement or deductibility is claimed.

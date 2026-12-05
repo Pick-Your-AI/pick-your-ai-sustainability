@@ -81,6 +81,7 @@ These artifacts are drafts for review. Their existence does not close the owning
 - [Dependency register](docs/dependency-register.md)
 - [Budget assumption data](data/budget-assumptions.json)
 - [Twelve-month operating budget](docs/funding/operating-budget.md) and [scenario data](data/budget/operating-budget.json)
+- [Three-year tiered funding plan](docs/funding/tiered-funding-plan.md), [tier data](data/budget/tiered-funding-plan.json), [summary CSV](data/budget/tiered-funding-plan-summary.csv) and [line-item CSV](data/budget/tiered-funding-plan-lines.csv) — draft proposal; no tier, route, state or role is adopted
 - [Research freshness register](docs/research-freshness-register.md)
 - [GitHub developer and security baseline](research/tooling/github-baseline.md)
 - [OpenAI Researcher Access qualification and proposed study](research/compute/openai-researcher-access.md)

@@ -1,6 +1,6 @@
 # Mozilla Foundation Fellowships (2027–2028) — Program Qualification & LOI Research Brief
 
-- **Related issues:** [EPIC 03 / #4](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4) · [E03-03 / #27](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27) · [E03-04 / #28](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · [CES 2027 / #188](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/188)
+- **Related issues:** [EPIC 03 / #4](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4) · [E02-05 / #23](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) · [CES 2027 / #188](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/188)
 - **Source review date:** `2026-12-08 UTC` (verified via official call page, FAQ page, LOI form intro page, and full 16-page RFP PDF `[M1–M4]`)
 - **Research status:** Prepared for independent review. This brief is a program assessment and evidence manifest — **not** an external submission, award, applicant eligibility determination, or legal opinion.
 - **Drafting provenance:** AI-assisted primary-source retrieval, RFP breakdown, and repository cross-checking on `2026-12-08 UTC` (aligned with [grant-application-kit.md § AI provenance](../../docs/funding/grant-application-kit.md#ai-provenance-and-responsible-authorship)). No external application submission, portal input, or human applicant authorization was performed.
@@ -30,7 +30,7 @@ Because Mozilla Fellowships are awarded **strictly to individuals** (`Track I` E
 | **Track II: Independent** | `USD 125,000` (`USD 100,000` stipend + `USD 25,000` project budget), senior builders pursuing an independent project in one of the 8 focus areas | `[M1]`, `[M2]` pp. 8 |
 | **Schedule & Cohort** | `12 months` starting **June 1, 2027**; part-time outside work allowed alongside completing deliverables and ~5–10 hrs/month cohort engagement + mandatory funded **July 2027 Kick-Off** and **October 2027 MozFest** | `[M2]` pp. 1, 9–10 |
 | **LOI Deadline** | **December 17, 2026 at 11:59 PM PST (UTC-8)** via FormAssembly portal `[M4]` | `[M1]`, `[M2]` p. 11 |
-| **Review Schedule** | Shortlist invites: **Feb 16, 2027** · Full app due: **Mar 12, 2027 (11:59 PM PST)** · Notifications: **Apr 30, 2027** | `[M2]` p. 11 |
+| **Review Schedule** | Shortlist invites: **Feb 16, 2027** · Full app due: **Mar 12, 2027 (11:59 PM PT)** · Notifications: **Apr 30, 2027** | `[M2]` p. 11 |
 | **IP & Open Source** | Fellow **retains copyright, patent, and proprietary interests** in materials produced, and agrees to release code and non-confidential content under open licenses determined in consultation with Mozilla | `[M2]` p. 9 |
 | **Evaluative Lens** | Three pillars — **Agency** (people in control), **Commons** (open infrastructure), **Economic conditions** (changing markets) — plus 6 selection questions and *"Show us the thing"* open artifact rule | `[M2]` pp. 2, 11 |
 
@@ -73,16 +73,16 @@ Following [docs/funding/grant-application-kit.md](../../docs/funding/grant-appli
 
 To avoid merge conflicts with the active stacked register reconciliation PRs (`#165`–`#183`) touching [data/opportunities.json](../../data/opportunities.json), [data/funding-pipeline.json](../../data/funding-pipeline.json), and [data/research-freshness.json](../../data/research-freshness.json), this research brief leaves those shared JSON registries unmodified.
 
-When integrating after the open stack lands, a draft `MOZILLA-FOUNDATION-FELLOWSHIP-2027` entry aligned with [data/opportunities.schema.json](../../data/opportunities.schema.json) and [data/funding-pipeline.json](../../data/funding-pipeline.json) should use string-typed schema values (re-checked at integration time):
+When integrating after the open stack lands, treat the list below strictly as a **partial `data/opportunities.schema.json`-typed field subset** (re-checked at integration time). A full [data/opportunities.json](../../data/opportunities.json) record must also supply the remaining schema-required fields (`provider`, `program_name`, `official_program_url`, `official_application_url`, `last_verified`, `application_gate`, `source_review_status`, `scoring`, `priority`), and [data/funding-pipeline.json](../../data/funding-pipeline.json) projects those canonical values into its own keys (`owning_research_issue` from `linked_github_research_issue`; `eligibility` from `eligibility_status`):
 - `opportunity_id`: `"MOZILLA-FOUNDATION-FELLOWSHIP-2027"`
-- `owning_research_key`: `"E03-03"`
-- `linked_github_research_issue` / `owning_research_issue`: `"https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27"`
+- `owning_research_key` *(schema)*: `"E03-TBD"` *(assign when creating a dedicated Mozilla research issue under [EPIC 03 / #4](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4))*
+- `linked_github_research_issue` *(schema; projected as `owning_research_issue` in pipeline)*: `"https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4"` *(temporary EPIC parent until a leaf issue is assigned)*
 - `available_before_incorporation`: `"Conditionally available applicant type: Open to individual builders globally across Track I and Track II provided the project serves a charitable purpose and public benefit; actual individual applicant identity, legal grant-receipt eligibility, and USD banking remain Unknown."`
 - `available_through_fiscal_sponsorship`: `"Not applicable as primary applicant: Fellowship awards are strictly for individuals, not fiscal-sponsored organizations; Track I partners individuals with five Mozilla-selected host organizations."`
 - `available_after_501c3_recognition`: `"Not required for eligibility (individuals only); institutional recognition does not apply to individual Fellowship awards."`
-- `eligibility_status`: `"Unknown"`
-- `verified_deadline`: `"2026-12-17"` (pipeline projection), `deadline_timezone`: `"PST (UTC-08:00)"`
-- `source_urls`: `[M1]`–`[M4]` below.
+- `eligibility_status` *(schema; projected as `eligibility` in pipeline)*: `"Unknown"`
+- `verified_deadline`: `"2026-12-17"`, `deadline_timezone`: `"PT (UTC-08:00)"`
+- `source_urls` *(schema)*: `[M1]`–`[M4]` below.
 
 ---
 

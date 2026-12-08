@@ -1,6 +1,6 @@
 # Mozilla Foundation Fellowships 2027–2028 — Evidence-Verified LOI Prep Workbook
 
-> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Prepared **2026-12-08 UTC**
+> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23), [`#27`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27), [`#28`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · Prepared **2026-12-08 UTC**
 >
 > **Deadline (`Observed`):** **December 17, 2026 at 11:59 PM PT (UTC-8)**
 >
@@ -46,7 +46,7 @@ Every LOI is reviewed against **three core pillars** (`Observed`, RFP pp. 2 & 11
 1. *Is it early?* (`Proposed`: independent local-vs-cloud AI stack compatibility and passive asset discovery still lack open, verifiable public standards.)
 2. *Who is it for?* (`Proposed`: small organizations, independent developers, educators, researchers, and community technologists deciding between existing hardware and rented GPU/API stacks.)
 3. *Can you build it in 12 months?* (`Proposed`: anchor Q1–Q4 on hardening existing open prototypes into signed releases and rights-cleared compatibility datasets.)
-4. *Who holds the power?* (`Observed` / `Proposed`: architecture separates private tenant `user_data` from shared public `hardware_catalog` and `software_catalog` collections.)
+4. *Who holds the power?* (`Proposed` cross-repo architecture in [`Pick-Your-AI/universal-asset-discovery`](https://github.com/Pick-Your-AI/universal-asset-discovery) and [`Pick-Your-AI/pick-your-ai-schema`](https://github.com/Pick-Your-AI/pick-your-ai-schema)): design separates private tenant `user_data` from shared public `hardware_catalog` and `software_catalog` collections.
 5. *What do you bring to and gain from the cohort?* (`Proposed`: bringing open schema/security engineering while seeking physical multi-OS host pilot feedback, MozFest visibility, and open-governance peer rigor.)
 6. *Could you become a defining voice?* (`Proposed`: helping establish auditable, vendor-neutral AI stack selection practices.)
 

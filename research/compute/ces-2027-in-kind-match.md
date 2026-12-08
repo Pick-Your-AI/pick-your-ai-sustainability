@@ -19,11 +19,11 @@ The pinned workload is small. One #49 study costs about USD 23 at published list
 | Dataset | The original synthetic corpus (12 families × 2 wordings) and two fixed instruction packages. The exact corpus bytes, output schema and balanced schedule aren't frozen yet | Protocol sections 3.1 to 3.3 |
 | Hardware | None on the project's side; hosted APIs only. A self-hosted route would need its own hardware, runtime, precision, license and hour-cost evidence | Protocol section 7.3 |
 | Comparison criteria | The protocol's prespecified scoring and descriptive analysis. Support options are compared on terms and useful coverage, never on model quality | Protocol section 5; #50 method |
-| Cadence | 1 study a year at Light, 4 at Moderate, 6 at Substantial, 12 at Full | Draft plan |
+| Cadence | 1 study a year at Light, 4 at Moderate, 6 at Substantial, 12 at Fully funded | Draft plan |
 
-**Cash baseline.** At the plan's two published rate points (USD 2 and 10, and USD 5 and 30, per million input and output tokens), one route costs USD 6.05 at the mid rate and USD 17.28 at the higher rate. A study with one route at each costs USD 23.33, so a year costs USD 23.33 at Light, 93.32 at Moderate, 139.98 at Substantial and 279.96 at Full. The rate points size the cost; they don't choose models.
+**Cash baseline.** At the plan's two published rate points (USD 2 and 10, and USD 5 and 30, per million input and output tokens), one route costs USD 6.05 at the mid rate and USD 17.28 at the higher rate. A study with one route at each costs USD 23.33, so a year costs USD 23.33 at Light, 93.32 at Moderate, 139.98 at Substantial and 279.96 at Fully funded. The rate points size the cost; they don't choose models.
 
-**GPU comparison workload.** The remaining #61 measurement cells (OLMoE-1B-7B M1 to M4, the 8,192-position boundary, multi-GPU G1 and matched estimator pairs, three fresh-process runs each) are the only GPU work the plan sizes: about 27 A100-80GB GPU-hours (seven single-GPU cells and the two-GPU G1 cell, three runs each) and a month of 50 GB storage, or USD 59.93 a campaign at a published rental rate. The plan runs one campaign a year at Moderate, two at Substantial and four at Full (USD 59.93 to 239.72). This document uses it only to judge GPU credits and hardware loans, since the #49 workload needs no hardware.
+**GPU comparison workload.** The remaining #61 measurement cells (OLMoE-1B-7B M1 to M4, the 8,192-position boundary, multi-GPU G1 and matched estimator pairs, three fresh-process runs each) are the only GPU work the plan sizes: about 27 A100-80GB GPU-hours (seven single-GPU cells and the two-GPU G1 cell, three runs each) and a month of 50 GB storage, or USD 59.93 a campaign at a published rental rate. The plan runs one campaign a year at Moderate, two at Substantial and four at Fully funded (USD 59.93 to 239.72). This document uses it only to judge GPU credits and hardware loans, since the #49 workload needs no hardware.
 
 ## 2. Options checked against the workload
 
@@ -52,17 +52,17 @@ The accepted #50 method keeps face value, useful coverage and avoided cash apart
 | Light | 1 | 6.05 to 17.28 | 23.33 | 0 | 23.33 |
 | Moderate | 4 | 24.20 to 69.12 | 93.32 | 59.93 | 153.25 |
 | Substantial | 6 | 36.30 to 103.68 | 139.98 | 119.86 | 259.84 |
-| Full | 12 | 72.60 to 207.36 | 279.96 | 239.72 | 519.68 |
+| Fully funded | 12 | 72.60 to 207.36 | 279.96 | 239.72 | 519.68 |
 
-- **Face value against use.** A USD 1,000 one-year credit would cover at most USD 207.36 of planned spend even at Full, so at least USD 792.64 of it would expire unused. Running extra studies to use it up wouldn't be avoided spend.
+- **Face value against use.** A USD 1,000 one-year credit would cover at most USD 207.36 of planned spend even at Fully funded, so at least USD 792.64 of it would expire unused. Running extra studies to use it up wouldn't be avoided spend.
 - **Incremental cash (I).** Under the #50 method, I is the incremental cash that taking the support causes. None is known for these credits, so it stays Unknown, and net avoided cash is at most the coverage above. Effort and risk are reported separately, not converted to dollars: application and reporting time, account custody and monitoring, acknowledgment obligations, and the risk of paid overage when a payment method is on file. Whether that effort is worth USD 6 to 17 a year of coverage per route at Light is a judgment for the team.
-- **Scale.** In-kind compute can avoid at most USD 519.68 a year at Full, about 0.02% of that tier's full-year operating cost (USD 2,233,080), and at most USD 153.25 at Moderate, about 0.16% of its USD 97,009. It doesn't change which tier the project can reach.
+- **Scale.** In-kind compute can avoid at most USD 519.68 a year at Fully funded, about 0.02% of that tier's full-year operating cost (USD 2,233,080), and at most USD 153.25 at Moderate, about 0.16% of its USD 97,009. It doesn't change which tier the project can reach.
 
 ## 4. Ranked options for volunteer review
 
 Criteria, in order: the terms must allow a published benchmark of this workload; the applicant gate must be clearable before a planned study; then the largest useful coverage. Headline credit is never a criterion.
 
-1. **The researcher-access program of the provider that serves the higher-priced route** (OpenAI Researcher Access or Anthropic External Researcher Access, whichever the route admission selects). Covers up to USD 17.28 a study, USD 207.36 a year at Full. Gates: a real investigator and applicant, research fit (Anthropic's program needs a safety or alignment framing), and award terms that allow publication.
+1. **The researcher-access program of the provider that serves the higher-priced route** (OpenAI Researcher Access or Anthropic External Researcher Access, whichever the route admission selects). Covers up to USD 17.28 a study, USD 207.36 a year at Fully funded. Gates: a real investigator and applicant, research fit (Anthropic's program needs a safety or alignment framing), and award terms that allow publication.
 2. **The other provider's researcher-access program, for the second route.** Covers USD 6.05 to 17.28 a study, with the same gates.
 3. **Groq's free plan for a GPT-OSS route**, only if the study admits such a route and section 6.3(e) is resolved for evaluation use. No application and no cash, but a route takes about seven days at the daily token limit.
 

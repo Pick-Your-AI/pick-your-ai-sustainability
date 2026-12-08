@@ -22,7 +22,7 @@ How to read it:
 - **Ongoing yearly cost** is the tier's recurring cost for a full year once everything in it is running, without one-time costs.
 - **Gross funding** is what we would need to raise so that, after the host fee and card processing, the net cash need is covered. Own-nonprofit routes include formation, insurance and filing costs that the hosts would otherwise carry. Community figures are before any income or self-employment tax on money received personally, which is Unknown.
 - **(a)** counts lines with a real price or existing estimate and a fixed quantity. **(b)** adds lines that rest on a planning assumption, such as hours, minutes or headcount. **(c)** lists Unknown lines. Unknown is never counted as zero, so every gross figure is a floor.
-- Year 1 is shown by relative month. No calendar start date is chosen; "month 1" is whenever a tier starts.
+- Year 1 is shown by relative month. No calendar start date is chosen; "month 1" is whenever a tier starts. The one line tied to a calendar date is the domain renewal, which states the month 1 it assumes (December 2026); see Bootstrap.
 - **Line items.** The table below lists every line item in every tier. Each tier's section then shows how each line is built (unit price × quantity), what's inside the bundled lines, and every line's Year 1 cash month by month. The [line-item CSV](../../data/budget/tiered-funding-plan-lines.csv) has every line for every tier and scenario, by month and year, in exact cents, with its sources.
 
 ### Business view
@@ -160,11 +160,11 @@ I started from the five draft definitions in the issue and changed them where th
 
 ## Bootstrap
 
-**Pays for:** the `pickyour.ai` domain (prepaid through 2028-10-16, so its next two-year term falls in Year 2), the existing GoDaddy static hosting and, only if we release apps, Apple's yearly membership and Google Play's one-time fee. Volunteers do all the work, CI runs free and device checks happen on volunteers' devices. On the own-nonprofit routes it also pays the state filing, a registered agent and the IRS application fee, with volunteers preparing the filings.
+**Pays for:** the `pickyour.ai` domain (prepaid through 2028-10-16, so if month 1 is December 2026 its next two-year term falls in Year 2), the existing GoDaddy static hosting and, only if we release apps, Apple's yearly membership and Google Play's one-time fee. Volunteers do all the work, CI runs free and device checks happen on volunteers' devices. On the own-nonprofit routes it also pays the state filing, a registered agent and the IRS application fee, with volunteers preparing the filings.
 
 **Leaves out:** the leaderboard, the planner API, the catalog runtime, paid device testing, research compute, reviews, insurance, meetups and every paid role. These stay paused, not cancelled.
 
-**What it means:** the project stays visible and its code keeps moving, but nothing public that needs a server runs, and no published result depends on paid compute. Someone has to pay a few hundred dollars a year, almost certainly out of pocket, so on the community route all of the cash comes from one person. The domain is prepaid through 2028-10-16 and .ai renews two years at a time, so Year 1 carries no domain cash, Year 2 carries one USD 209.98 term and Year 3 none; that is why Bootstrap's Year 2 is higher than its Year 1 and Year 3.
+**What it means:** the project stays visible and its code keeps moving, but nothing public that needs a server runs, and no published result depends on paid compute. Someone has to pay a few hundred dollars a year, almost certainly out of pocket, so on the community route all of the cash comes from one person. The domain is prepaid through 2028-10-16 and .ai renews two years at a time, so Year 1 carries no domain cash, Year 2 carries one USD 209.98 term and Year 3 none; that is why Bootstrap's Year 2 is higher than its Year 1 and Year 3. That timing assumes month 1 is December 2026. The calculator derives it from the domain's paid-through date, so the line moves when that assumption changes: a March 2027 start puts the renewal in Year 2 month 8, and a start after October 2027 puts one term in Year 1 (raising Bootstrap's Year 1 net by USD 209.98) and the next in Year 3.
 
 **Risks** (qualitative; the method's results are under [Risk indicators](#risk-indicators)): *cash concentration* would be total if one person pays; *ownership continuity* rests entirely on volunteers; *expiring support* applies to Test Lab's quota, which ends 2027-09-30; *essential-resource dependence* is one registrar and one host for the public site.
 
@@ -175,7 +175,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 
 | Line | Need | How it's built | When | Year 1 | Year 2 | Year 3 | Ongoing/yr | Basis | Routes |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
+| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 month 11, if month 1 is December 2026 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
 | Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
 | CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
@@ -365,7 +365,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
 | Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
+| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 month 11, if month 1 is December 2026 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
 | Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
 | CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
@@ -597,7 +597,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
 | Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
+| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 month 11, if month 1 is December 2026 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
 | Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
 | CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
@@ -891,7 +891,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
 | Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
+| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 month 11, if month 1 is December 2026 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
 | Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
 | CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
@@ -1206,7 +1206,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | Leaderboard hosting, staging and production | N01 | #20's four planned components = $112.70 a month; stress uses #20's $200 ceiling instead (itemized below) (Year 1: lean $1,352, stress $2,400) | Monthly from month 1 | $1,352 | $1,352 | $1,352 | $1,352 | (a) repository estimate | All |
 | Leaderboard usage, monitoring, taxes and restore overlap | N01 | Not priced in the hosting plan; #20 keeps it Unknown. The USD 200 stress ceiling already includes it, so it is zero only in stress. (Year 1: lean Unknown, stress $0) | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
-| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
+| pickyour.ai domain renewal (two-year term) | N02 | $209.98 for a two-year term, paid in Year 2; ongoing shows $104.99 a year | Every two years; next in Year 2 month 11, if month 1 is December 2026 | $0 | $210 | $0 | $105 | (a) repository estimate | All |
 | Existing GoDaddy cPanel shared hosting for the static site | N02 | $11.99 a month | Monthly from month 1 | $144 | $144 | $144 | $144 | (a) published price | All |
 | CI on GitHub's standard runners in public repositories | N03 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | All |
 | Apple Developer Program membership | N04 | $99 a year | Yearly, month 1 | $99 | $99 | $99 | $99 | (a) published price | All |
@@ -1623,6 +1623,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 ## Decisions this plan leaves open
 
 - What we actually pay for GoDaddy hosting, the registrar and price for the domain's next two-year term, and any other project costs paid personally.
+- When each tier actually starts. Only the domain renewal depends on it, and the plan assumes month 1 is December 2026 until a start date is chosen.
 - Which legal route and, for an own nonprofit, which state.
 - Whether and when we release the apps (Apple's USD 99 a year and Google Play's USD 25).
 - The hours, headcount and stipend sizes for paid roles, including whether Fully funded should fund a position for each of today's 28 assignable accounts and for how many hours a week, and the share of money expected from grants versus small gifts.

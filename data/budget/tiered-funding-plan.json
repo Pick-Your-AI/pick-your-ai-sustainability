@@ -372,13 +372,13 @@
       "quantity_basis": "structural",
       "routes": "all",
       "source_refs": ["DOMAIN-PREPAID", "DOMAIN-AI", "WEBSITE-ARCH"],
-      "note": "Prepaid through 2028-10-16 at USD 209.98 for two years, so Year 1 carries no domain cash. The .ai registry bills two years at a time. The plan uses relative months; for any start from December 2026 the next renewal falls before Year 3, so the plan pays one two-year term in Year 2, nothing in Year 3, and shows the annualized half as ongoing.",
+      "note": "Prepaid through 2028-10-16 at USD 209.98 for two years, so Year 1 carries no domain cash. The .ai registry bills two years at a time. The plan has no calendar start, so this line states the month 1 it assumes (December 2026), and the calculator derives the payment from the two dates: Year 2 month 11. A March 2027 start would move it to Year 2 month 8, and a start after October 2027 would put one term in Year 1 and another in Year 3. Ongoing shows half the term.",
       "tiers": {
-        "bootstrap": {"unit_cents": 20998, "quantity": 1, "year": 2, "month": 11},
-        "light": {"unit_cents": 20998, "quantity": 1, "year": 2, "month": 11},
-        "moderate": {"unit_cents": 20998, "quantity": 1, "year": 2, "month": 11},
-        "substantial": {"unit_cents": 20998, "quantity": 1, "year": 2, "month": 11},
-        "full": {"unit_cents": 20998, "quantity": 1, "year": 2, "month": 11}
+        "bootstrap": {"unit_cents": 20998, "quantity": 1, "renews_by": "2028-10-16", "assumes_month_one": "2026-12"},
+        "light": {"unit_cents": 20998, "quantity": 1, "renews_by": "2028-10-16", "assumes_month_one": "2026-12"},
+        "moderate": {"unit_cents": 20998, "quantity": 1, "renews_by": "2028-10-16", "assumes_month_one": "2026-12"},
+        "substantial": {"unit_cents": 20998, "quantity": 1, "renews_by": "2028-10-16", "assumes_month_one": "2026-12"},
+        "full": {"unit_cents": 20998, "quantity": 1, "renews_by": "2028-10-16", "assumes_month_one": "2026-12"}
       }
     },
     {

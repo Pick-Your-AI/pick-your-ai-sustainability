@@ -305,6 +305,47 @@ class TieredFundingPlanTests(unittest.TestCase):
             self.assertEqual((entry["y1"], entry["y2"], entry["y3"], entry["ongoing"]), (0, 20998, 0, 10499), tier)
             self.assertEqual(entry["kind"], "recurring")
         self.assertIn("DOMAIN-PREPAID", self.line("n02_domain_renewal")["source_refs"])
+        line = self.line("n02_domain_renewal")
+        for spec in line["tiers"].values():
+            self.assertEqual((spec["renews_by"], spec["assumes_month_one"]), ("2028-10-16", "2026-12"))
+            self.assertEqual(PLAN.timing(line, spec),
+                             "Every two years; next in Year 2 month 11, if month 1 is December 2026")
+
+    def test_domain_renewal_moves_with_the_assumed_month_one(self):
+        # The plan has no calendar start, so the domain line states the month 1 it assumes and its payments are
+        # derived from that and the paid-through date (review of #194 at 978f3dd).
+        line = self.line("n02_domain_renewal")
+        spec = dict(line["tiers"]["bootstrap"])
+        for month_one, first, paid in (("2026-12", (2, 11), [22]), ("2027-03", (2, 8), [19]),
+                                       ("2027-10", (2, 1), [12]), ("2027-11", (1, 12), [11, 35]),
+                                       ("2028-10", (1, 1), [0, 24])):
+            spec["assumes_month_one"] = month_one
+            self.assertEqual((PLAN.first_renewal(spec), PLAN.renewal_months(spec)), (first, paid), month_one)
+        spec["assumes_month_one"] = "2027-11"
+        self.assertEqual(PLAN.build_up(self.plan, self.result, "bootstrap", line, spec, "expected"),
+                         "$209.98 for a two-year term, paid in Years 1 and 3; ongoing shows $104.99 a year")
+        self.assertEqual(PLAN.timing(line, spec),
+                         "Every two years; next in Year 1 month 12, if month 1 is November 2027")
+        # A start after October 2027 puts a term in Year 1, so Bootstrap's Year 1 net rises by the whole term.
+        plan = copy.deepcopy(self.plan)
+        for tier_spec in self.line("n02_domain_renewal", plan)["tiers"].values():
+            tier_spec["assumes_month_one"] = "2027-11"
+        result = self.calculate(plan)
+        entry = self.entry(result, "bootstrap", "expected", "n02_domain_renewal")
+        self.assertEqual((entry["y1"], entry["y2"], entry["y3"], entry["ongoing"]), (20998, 0, 20998, 10499))
+        self.assertEqual(entry["y1_months"][11], 20998)
+        before = PLAN.find(self.result, "bootstrap", "expected", "community")
+        after = PLAN.find(result, "bootstrap", "expected", "community")
+        self.assertEqual(after["net"]["b"]["y1"] - before["net"]["b"]["y1"], 20998)
+        for mutate, fragment in (
+            (lambda tier_spec: tier_spec.update(assumes_month_one="2028-11"), "after the paid term ends"),
+            (lambda tier_spec: tier_spec.update(assumes_month_one="2027-13"), "must be YYYY-MM"),
+            (lambda tier_spec: tier_spec.update(renews_by="2028-02-30"), "not a real calendar date"),
+            (lambda tier_spec: tier_spec.update(year=2), "expected keys"),
+        ):
+            plan = copy.deepcopy(self.plan)
+            mutate(self.line("n02_domain_renewal", plan)["tiers"]["light"])
+            self.assertRejected(plan, fragment)
 
     def test_migration_and_exit_stay_an_unknown_line_in_every_tier(self):
         line = self.line("n01_migration_exit")

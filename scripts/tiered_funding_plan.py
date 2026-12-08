@@ -88,8 +88,10 @@ FORMULA_KEYS = {
     "fixed_monthly": {"unit_cents", "quantity", "start_month"},
     "fixed_annual": {"unit_cents", "quantity", "months", "years"},
     "fixed_one_time": {"unit_cents", "quantity", "year", "month"},
-    # A cost billed for a two-year term: the whole term is paid once in `year`, and ongoing shows half of it.
-    "biennial_renewal": {"unit_cents", "quantity", "year", "month"},
+    # A cost billed for a two-year term that is paid up to `renews_by`. The plan has no calendar start, so the line
+    # states the calendar month it assumes is month 1, and the payments' years and months are derived from the two
+    # dates (see renewal_months). Each payment is the whole term; ongoing shows half of it.
+    "biennial_renewal": {"unit_cents", "quantity", "renews_by", "assumes_month_one"},
     "bundle_one_time": {"year", "month"},
     "envelope_monthly": {"low_cents", "high_cents", "start_month"},
     "meetup": {"attendees", "group_low_cents", "group_high_cents", "month"},
@@ -146,6 +148,35 @@ def integer(value, location, *, minimum=0, maximum=None, nullable=False):
 
 def text(value, location):
     require(isinstance(value, str) and value.strip(), f"{location}: expected nonblank text")
+
+
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December")
+
+
+def renewal_months(spec):
+    """0-based months, counted from the line's assumed month 1, in which a two-year term is paid.
+
+    The current term ends on `renews_by`; the next one is paid in that calendar month and every 24 months after it.
+    Only months inside Years 1 to 3 are returned, so the list can be empty.
+    """
+    ends = date.fromisoformat(spec["renews_by"])
+    first_year, first_month = (int(part) for part in spec["assumes_month_one"].split("-"))
+    first = (ends.year - first_year) * 12 + ends.month - first_month
+    return list(range(first, len(YEARS) * MONTHS, 24))
+
+
+def first_renewal(spec):
+    """Year and month of the next payment, counted from the assumed month 1; the year can be past Year 3."""
+    ends = date.fromisoformat(spec["renews_by"])
+    first_year, first_month = (int(part) for part in spec["assumes_month_one"].split("-"))
+    first = (ends.year - first_year) * 12 + ends.month - first_month
+    return first // MONTHS + 1, first % MONTHS + 1
+
+
+def month_one_text(spec):
+    year, month = (int(part) for part in spec["assumes_month_one"].split("-"))
+    return f"{MONTH_NAMES[month - 1]} {year}"
 
 
 def calendar_date(value, location):
@@ -493,6 +524,11 @@ def validate(plan, source_ids=None):
                             value == sorted(set(value)), f"{where}: recurring years must include year 3")
                 elif key in ("start_month", "month"):
                     integer(value, f"{where}.{key}", minimum=1, maximum=MONTHS)
+                elif key == "renews_by":
+                    calendar_date(value, f"{where}.renews_by")
+                elif key == "assumes_month_one":
+                    require(isinstance(value, str) and re.fullmatch(r"20[0-9]{2}-(0[1-9]|1[0-2])", value),
+                            f"{where}.assumes_month_one: must be YYYY-MM")
                 elif key == "year":
                     integer(value, f"{where}.year", minimum=1, maximum=3)
                 elif key == "wage":
@@ -512,6 +548,10 @@ def validate(plan, source_ids=None):
                 expected_ratio = "full_time" if spec["weekly_hours"] >= PART_TIME_LIMIT_HOURS else "part_time"
                 require(spec["ratio"] == expected_ratio,
                         f"{where}: {spec['weekly_hours']} hours/week uses the {expected_ratio} cost ratio")
+            if formula == "biennial_renewal":
+                require(first_renewal(spec) >= (1, 1),
+                        f"{where}: assumed month 1 ({spec['assumes_month_one']}) is after the paid term ends "
+                        f"({spec['renews_by']}); set renews_by to the end of the term in force at month 1")
             if formula == "envelope_monthly":
                 require(spec["low_cents"] <= spec["high_cents"], f"{where}: low end above high end")
             if formula == "meetup":
@@ -652,13 +692,13 @@ def month_function(line, spec, context, scenario):
         return once(spec["unit_cents"] * spec["quantity"], spec["year"], spec["month"])
     if formula == "biennial_renewal":
         term = spec["unit_cents"] * spec["quantity"]
+        paid = set(renewal_months(spec))
+        due_month = first_renewal(spec)[1]
 
         def biennial(year, month):
-            if month != spec["month"]:
-                return 0
             if year == ONGOING:
-                return rounded(term, 2)  # the two-year term, annualized
-            return term if year == spec["year"] else 0
+                return rounded(term, 2) if month == due_month else 0  # the two-year term, annualized
+            return term if (year - 1) * MONTHS + month - 1 in paid else 0
         return biennial
     if formula == "bundle_one_time":
         return once(components_total(line), spec["year"], spec["month"])
@@ -1280,8 +1320,11 @@ def build_up(plan, calculated, tier_id, line, spec, scenario):
         return prefix + f"{price(unit * quantity)} once"
     if formula == "biennial_renewal":
         term = spec["unit_cents"] * spec["quantity"]
-        return (f"{price(term)} for a two-year term, paid in Year {spec['year']}; "
-                f"ongoing shows {price(rounded(term, 2))} a year")
+        years = [index // MONTHS + 1 for index in renewal_months(spec)]
+        paid = ("in none of Years 1 to 3" if not years else
+                f"in Year {years[0]}" if len(years) == 1 else
+                "in Years " + " and ".join(str(year) for year in years))
+        return f"{price(term)} for a two-year term, paid {paid}; ongoing shows {price(rounded(term, 2))} a year"
     if formula == "bundle_one_time":
         return f"{len(line['components'])} items totalling {price(components_total(line))}, once"
     if formula == "envelope_monthly":
@@ -1527,7 +1570,9 @@ def timing(line, spec):
     if formula in ONE_TIME_FORMULAS:
         return f"One time, Year {spec['year']} month {spec['month']}"
     if formula == "biennial_renewal":
-        return f"Every two years; next in Year {spec['year']}"
+        year, month = first_renewal(spec)
+        due = f"next in Year {year} month {month}" if year <= len(YEARS) else "none due in Years 1 to 3"
+        return f"Every two years; {due}, if month 1 is {month_one_text(spec)}"
     if formula == "known_zero":
         return "No cash cost"
     return "Unpriced"

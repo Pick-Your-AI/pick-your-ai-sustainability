@@ -1,6 +1,6 @@
 # Mozilla Foundation Fellowships 2027–2028 — Evidence-Verified LOI Prep Workbook
 
-> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23), [`#27`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27), [`#28`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · Prepared **2026-12-08 UTC**
+> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#4`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4), [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) · Prepared **2026-12-08 UTC**
 >
 > **Deadline (`Observed`):** **December 17, 2026 at 11:59 PM PT (UTC-8)**
 >
@@ -15,7 +15,7 @@
 
 > **Mozilla AI-Use Policy (`Observed`, RFP pp. 12 & 16):** Mozilla states that AI tools may support brainstorming, clarity, translation, and evidence lookup, but must **never** replace an applicant's own voice or generate full application responses. All LOI answers submitted to Mozilla must be authored by the human applicant and accompanied by a transparent Section 6 AI disclosure matching actual supportive use.
 
-- **AI Drafting Provenance (matching [Grant Application Kit](grant-application-kit.md#ai-provenance-and-responsible-authorship)):** This workbook was compiled with AI assistance on **2026-12-08** to extract requirements and word/character limits from the official RFP PDF, cross-check live public Pick Your AI URLs and repository baselines, and organize prompt guidance for human authors. **It is not a pre-written or authorized LOI submission**, carries zero external portal entries, and assumes no institutional or individual endorsement without team and applicant review.
+- **AI Drafting Provenance (following the repository format in [Grant Application Kit](grant-application-kit.md#ai-provenance-and-responsible-authorship)):** This workbook was compiled with AI assistance on **2026-12-08** to extract word limits and requirements from Mozilla's official 16-page [RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) (pp. 12 & 16) and live [LOI portal](https://mzl.la/fellowshipsLOI), cross-check live public Pick Your AI URLs and repository baselines, and organize prompt guidance for human authors. **It is not a pre-written or authorized LOI submission**, carries zero external portal entries, and assumes no institutional or individual endorsement without team and applicant review. (The kit provenance section cited above covers NLnet separately and is linked here strictly for local repository formatting.)
 - **Evidence Discipline:** Every claim distinguishes **`Observed`** (verified public repositories, live web pages, or published RFP terms), **`Proposed`** (intended 12-month fellowship milestones or framing options), and **`Unknown`** (unresolved human applicant identity, legal eligibility, or unmeasured user adoption). Refer to the [Grant Application Kit](grant-application-kit.md), [Needs Assessment](needs-assessment.md), [Public-Benefit Measurement Plan](public-benefit-measurement-plan.md), [Entity Baseline](../nonprofit/entity-baseline.md), and [Program Boundaries](../../README.md#current-boundaries) for canonical baselines.
 
 ---
@@ -56,8 +56,8 @@ Every LOI is reviewed against **three core pillars** (`Observed`, RFP pp. 2 & 11
 
 ### Section 1 — Applicant Information & Eligibility (`Unknown` Personal Fields + `Observed` Public Links)
 
-- **Human Applicant Fields (`Unknown` — must be completed and verified by the individual applicant):**
-  - Full Name (`<= 100 chars`), Preferred Name (`<= 100 chars`), Email (`<= 100 chars`), Primary City/Country, Other Work Permissions (`<= 100 chars`), Current Role/Affiliation (`<= 150 chars`), LinkedIn URL, GitHub URL, Portfolio URL, Experience bracket, 12-month availability from `2027-06-01` (`Yes/No`), Legal eligibility to receive USD grant funds from Mozilla Foundation (`Yes/No`).
+- **Human Applicant Fields (`Unknown` — must be completed and verified by the individual applicant; check exact portal widgets live on `mzl.la/fellowshipsLOI`, which exposes no per-field character caps):**
+  - Full Name, Preferred Name, Pronouns, Email, Primary City/Country, Other Work Permissions, Current Role/Affiliation, LinkedIn URL, GitHub URL, Portfolio URL, Experience bracket, 12-month availability from `2027-06-01` (`Yes/No`), Legal eligibility to receive USD grant funds from Mozilla Foundation (`Yes/No`).
 - **Builder Profile — *"Show us the thing"* (`<= 200 words`, `Observed` public artifacts):**
   - [PickYour.AI Live Interactive Stack Builder](https://pickyour.ai/) — Interactive 7-layer (`T0`–`T6`) AI stack builder with 4 starter templates in transparent Demo Mode ([methodology & data disclosures](https://pickyour.ai/methodology#data)).
   - [`Pick-Your-AI/universal-asset-discovery`](https://github.com/Pick-Your-AI/universal-asset-discovery) — Cross-platform passive hardware, software, and compute discovery (`packages/uad_runtime` Python 3.12+, Go 1.22 zero-dependency stdlib daemon, PostgreSQL 16 RLS-isolated 3-collection storage, Compose Live-Lab E2E, CI-verified 3-OS native matrix).
@@ -103,4 +103,4 @@ Every row below lists verified RFP caps (`Observed`), factual anchors, and promp
 - **Fellowship Motivation (`select up to 3`):** Suggested `Proposed` candidates: `Funding to focus on my work`, `Peer learning with a cohort` (or `Access to Mozilla's network of partners and collaborators`), `Help with strategy, sustainability, or a path to scale` (or `Visibility and platforms to share my work`).
 - **External Support (`<= 100 words`):** Disclose accurately (`Unknown` unless applicant submitted elsewhere; Pick Your AI sustainability research lists candidate programs in research/screening status without active grants awarded).
 - **AI & Translation Disclosure (Section 6):** Select **`Yes`** and provide an accurate 1–2 sentence human statement describing AI support used during preparation (for example, RFP requirement extraction, repository link/evidence verification, and word-limit checking) while confirming all final answers are human-authored.
-- **Peer-Funder Sharing & Privacy Notice (Section 7):** Human decision (`Yes` enables Mozilla to share the LOI with aligned public-interest tech funders).
+- **Prior Mozilla Engagement, Peer-Funder Sharing & Privacy Notice (Section 7):** Answer prior engagement with Mozilla Foundation, MozFest, or anyone across the pan-Mozilla community (`Observed` live portal field), and confirm Peer-Funder Sharing (`Yes` enables Mozilla to share the LOI with aligned public-interest tech funders) plus Privacy Notice agreement.

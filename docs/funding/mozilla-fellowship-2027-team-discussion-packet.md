@@ -1,6 +1,6 @@
 # Mozilla Foundation Fellowships 2027–2028 — Evidence Pack & Team Discussion Packet
 
-> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23), [`#27`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27), [`#28`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · Prepared **2026-12-08 UTC**
+> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#4`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4), [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) · Prepared **2026-12-08 UTC**
 >
 > **Pre-Submission Guardrail:** **0** external portal edits or submissions have been performed. Nothing will be entered into [`https://mzl.la/fellowshipsLOI`](https://mzl.la/fellowshipsLOI) until the team reviews these materials and the human applicant authors and approves final responses.
 >

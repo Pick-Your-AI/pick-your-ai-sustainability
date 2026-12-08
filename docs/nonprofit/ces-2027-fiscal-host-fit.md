@@ -31,7 +31,7 @@ Fees, uses, custody and exit as the accepted comparison recorded them; costs per
 | --- | --- | --- |
 | Legal status for gifts | 501(c)(3); its charitable status applies to activities through SPI | 501(c)(6); gifts aren't charitable deductions |
 | Published fee | 5% of donated amounts plus attributable transaction costs; no charge to join or stay | 10% of external incoming funds in the operating guide; the linked agreement applies 10% to all deposits. Needs reconciling in writing |
-| Host fee in the tiered plan, a year | Light $462, Moderate $5,202, Fully funded $118,403 | Light $977, Moderate $10,993, Fully funded $250,065 |
+| Host fee in the tiered plan, a full year once running (Year 1 is lower) | Light $462, Moderate $5,202, Fully funded $118,403 | Light $977, Moderate $10,993, Fully funded $250,065 |
 | Permitted uses | Holds earmarked donations, pays documented approved expenses, handles eligible contracts; fundraising isn't a promised service | Receipts, disbursements, accounting and contract review; expenses need itemized evidence of completed work or paid purchases, and pre-hosting expenses are excluded |
 | Fund and asset control | Hosted money and transferred assets keep their charitable restrictions; substantial SPI-funded assets over USD 300 belong to SPI | OSC controls held funds; project IP stays with the project unless separately transferred |
 | Contracts | SPI's authorized officers ordinarily sign; a liaison approves requests but can't bind SPI | Host approval is separate from project approval; prior written consent for third-party agreements |

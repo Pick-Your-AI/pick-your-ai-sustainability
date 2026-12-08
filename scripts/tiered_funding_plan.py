@@ -73,12 +73,23 @@ PART_TIME_LIMIT_HOURS = 30
 HOST_INCLUDED_LINES = ("n09_bookkeeping_software", "n09_bookkeeping_labor")
 ROUTE_COST_LINES = ("n09_federal_application_fee", "n09_irs_return_preparation",
                     "n09_ohio_charitable_registration")
+# Which own-nonprofit routes each generated cost applies to, and its kind. evaluate_route prices them this way,
+# so the input definitions must say exactly the same.
+ROUTE_COST_SCOPE = {
+    "n09_federal_application_fee": (INDEPENDENT_ROUTES, "one_time"),
+    "n09_irs_return_preparation": (INDEPENDENT_ROUTES, "recurring"),
+    "n09_ohio_charitable_registration": (("independent_oh",), "recurring"),
+}
+# The state each own-nonprofit route forms in; every other route has none.
+ROUTE_STATES = {"independent_oh": "OH", "independent_nv": "NV"}
 FORMULA_KEYS = {
     "n01_hosting": {"start_month"},
     "n01_extras": set(),
     "fixed_monthly": {"unit_cents", "quantity", "start_month"},
     "fixed_annual": {"unit_cents", "quantity", "months", "years"},
     "fixed_one_time": {"unit_cents", "quantity", "year", "month"},
+    # A cost billed for a two-year term: the whole term is paid once in `year`, and ongoing shows half of it.
+    "biennial_renewal": {"unit_cents", "quantity", "year", "month"},
     "bundle_one_time": {"year", "month"},
     "envelope_monthly": {"low_cents", "high_cents", "start_month"},
     "meetup": {"attendees", "group_low_cents", "group_high_cents", "month"},
@@ -247,7 +258,8 @@ def validate_headcounts(plan, refs):
     text(team["note"], "team.note")
     lines = {line["id"]: line for line in plan["lines"]}
     roles = [line for line in plan["lines"] if line["formula"] == "role"]
-    # Fully funded hires every current contributor: it pays as many people as the GitHub organization has.
+    # Fully funded sizes its positions from a dated count of accounts that could be assigned work in this
+    # repository: a planning proxy, not a contributor roster. Every position stays unfilled.
     paid = sum(line["tiers"]["full"]["people"] for line in roles if "full" in line["tiers"])
     require(paid == team["github_people"],
             f"Fully funded pays {paid} people, but team.github_people is {team['github_people']}")
@@ -296,14 +308,18 @@ def validate(plan, source_ids=None):
     require(parameters["start_month"] is None, "relative months only; no calendar start date")
     require(parameters["selected_tier"] is None and parameters["selected_route"] is None,
             "this plan proposes; it doesn't select a tier or route")
-    require(parameters["headline_scenario"] in SCENARIOS, "unknown headline scenario")
+    # The documentation labels every headline "Expected scenario", so this version renders no other.
+    require(parameters["headline_scenario"] == "expected",
+            "headline_scenario must be expected: the summary tables label their figures as the expected scenario")
     require(parameters["contingency_options_bps"] == [500, 1000],
             "contingency options are the 5% and 10% choices")
     require(parameters["reserve_options_months"] == [3, 6], "reserve options are 3 and 6 months")
 
     tiers = plan["tiers"]
     require([tier["id"] for tier in tiers] == list(TIERS), "tiers must be the five ordered tiers")
-    for tier in tiers:
+    for position, tier in enumerate(tiers, start=1):
+        # The charitable-route checks below read `order`, so it must be the tier's real place in the list.
+        require(tier["order"] == position, f"{tier['id']}: order must be {position}, its place in the tier list")
         require(tier["headline_route"] in ROUTES, f"{tier['id']}: unknown headline route")
         integer(tier["online_gift_share_bps"], f"{tier['id']}.online_gift_share_bps", maximum=10000)
         for key in ("title", "covers", "biggest_unknowns", "headline_short", "headline_label"):
@@ -328,6 +344,8 @@ def validate(plan, source_ids=None):
         require(route["kind"] == expected_kind, f"{route['id']}: wrong route kind")
         require(route["fee_legal_path"] == (None if expected_kind == "independent" else route["id"]),
                 f"{route['id']}: fee path must map to the #20 legal path")
+        require(route.get("state") == ROUTE_STATES.get(route["id"]),
+                f"{route['id']}: state must be {ROUTE_STATES.get(route['id'])}, fixed by the route ID")
         text(route["gate"], f"{route['id']}.gate")
         text(route["short_label"], f"{route['id']}.short_label")
         if "gross_label" in route:
@@ -360,7 +378,11 @@ def validate(plan, source_ids=None):
     for key in ("attempts_per_route", "input_tokens_per_attempt", "output_tokens_per_attempt"):
         integer(evaluation[key], f"eval_49.{key}", minimum=1)
     require(evaluation["rate_points"], "eval_49 needs at least one published rate point")
+    point_ids = [point["id"] for point in evaluation["rate_points"]]
+    require(len(point_ids) == len(set(point_ids)),
+            "duplicate eval_49 rate point ID: each point's study cost is keyed by its ID")
     for point in evaluation["rate_points"]:
+        text(point["id"], "rate point id")
         integer(point["input_cents_per_million_tokens"], "rate point input")
         integer(point["output_cents_per_million_tokens"], "rate point output")
         refs([point["source_ref"]], f"rate point {point['id']}")
@@ -405,6 +427,8 @@ def validate(plan, source_ids=None):
     lines = plan["lines"]
     line_ids = [line["id"] for line in lines]
     require(len(line_ids) == len(set(line_ids)), "duplicate line ID: a cost must appear once")
+    clash = sorted(set(line_ids) & set(ROUTE_COST_LINES))
+    require(not clash, "line IDs reuse generated route-cost IDs, which would charge them twice: " + ", ".join(clash))
     require(sum(line["formula"] == "n01_hosting" for line in lines) == 1,
             "N01 hosting is priced exactly once; the ceiling replaces it, never adds to it")
     require(sum(line["formula"] == "n01_extras" for line in lines) == 1, "one N01 extras line")
@@ -497,8 +521,10 @@ def validate(plan, source_ids=None):
     require([line["id"] for line in route_lines] == list(ROUTE_COST_LINES), "route cost lines changed")
     for line in route_lines:
         refs(line["source_refs"], line["id"])
-        require(set(line["routes"]) <= set(INDEPENDENT_ROUTES), f"{line['id']}: own-nonprofit routes only")
-        require(line["kind"] in {"one_time", "recurring"}, f"{line['id']}: unknown kind")
+        routes_expected, kind_expected = ROUTE_COST_SCOPE[line["id"]]
+        require(line["routes"] == list(routes_expected),
+                f"{line['id']}: routes must be exactly {', '.join(routes_expected)}, as the calculation prices it")
+        require(line["kind"] == kind_expected, f"{line['id']}: kind must be {kind_expected}")
     candidates = plan["funding_candidates"]
     seen = set()
     for candidate in candidates:
@@ -624,6 +650,16 @@ def month_function(line, spec, context, scenario):
         return annual(spec["unit_cents"] * spec["quantity"], spec["months"], tuple(spec["years"]))
     if formula == "fixed_one_time":
         return once(spec["unit_cents"] * spec["quantity"], spec["year"], spec["month"])
+    if formula == "biennial_renewal":
+        term = spec["unit_cents"] * spec["quantity"]
+
+        def biennial(year, month):
+            if month != spec["month"]:
+                return 0
+            if year == ONGOING:
+                return rounded(term, 2)  # the two-year term, annualized
+            return term if year == spec["year"] else 0
+        return biennial
     if formula == "bundle_one_time":
         return once(components_total(line), spec["year"], spec["month"])
     if formula == "envelope_monthly":
@@ -650,10 +686,15 @@ def month_function(line, spec, context, scenario):
     if formula == "labor_one_time":
         return once(rates[spec["wage"]][spec["ratio"]] * spec["hours"], spec["year"], spec["month"])
     if formula == "stipends":
+        # Cumulative rounding: each installment is the rounded running total minus what was already scheduled,
+        # so the installments always add up to count × amount, whatever the split.
         total = spec["count"] * spec["amount_cents"]
-        by_month = {}
+        by_month, running_bps, scheduled = {}, 0, 0
         for item in spec["installments"]:
-            by_month[item["month"]] = by_month.get(item["month"], 0) + rounded(total * item["share_bps"])
+            running_bps += item["share_bps"]
+            upto = rounded(total * running_bps)
+            by_month[item["month"]] = by_month.get(item["month"], 0) + upto - scheduled
+            scheduled = upto
         return lambda year, month: by_month.get(month, 0)
     if formula == "payroll":
         people = context["role_people"]
@@ -820,6 +861,7 @@ def evaluate_route(plan, context, tier, scenario, route, entries):
             "federal_application_form": "1023-EZ" if path == EZ_PATH else "1023",
             "federal_application_fee_cents": fee,
             "form_1023_ez_eligible_by_receipts": ez_eligible,
+            "form_choice_basis": "receipts only; assets and the 1023-EZ eligibility worksheet are Unknown",
             "annual_return_forms": {"y1": form1, "y2": form2, "y3": form3, "ongoing": steady_form},
             "return_preparation_cents": {"y2": prep2, "y3": prep3, "ongoing": prep_ongoing},
         }
@@ -1236,6 +1278,10 @@ def build_up(plan, calculated, tier_id, line, spec, scenario):
         unit, quantity = spec["unit_cents"], spec["quantity"]
         prefix = "" if quantity == 1 else f"{quantity} × {price(unit)} = "
         return prefix + f"{price(unit * quantity)} once"
+    if formula == "biennial_renewal":
+        term = spec["unit_cents"] * spec["quantity"]
+        return (f"{price(term)} for a two-year term, paid in Year {spec['year']}; "
+                f"ongoing shows {price(rounded(term, 2))} a year")
     if formula == "bundle_one_time":
         return f"{len(line['components'])} items totalling {price(components_total(line))}, once"
     if formula == "envelope_monthly":
@@ -1296,6 +1342,9 @@ def route_build_up(plan, calculated, entry, route_result):
         text_value = f"Form {form} fee, {price(irs['federal_application_fee_cents'])}"
         if form != "1023-EZ":
             text_value += "; the cheaper 1023-EZ needs receipts at or under USD 50,000 in each year"
+        else:
+            text_value += ("; assumes the other 1023-EZ gates clear (assets and the eligibility worksheet are "
+                           "Unknown), and Form 1023 would cost USD 325 more")
         return text_value
     if entry["id"] == "n09_irs_return_preparation":
         preparation = plan["irs"]["return_preparation"]
@@ -1304,7 +1353,12 @@ def route_build_up(plan, calculated, entry, route_result):
         hours = preparation["hours_by_form"][form]
         if not hours:
             return f"Form {form}: an e-notice we file ourselves, no cost"
-        return f"Form {form}: {hours} h × {price(hourly)} an hour = {price(hours * hourly)} a year"
+        condition = ""
+        if form == "990-EZ":
+            full = preparation["hours_by_form"]["990"]
+            condition = (f" (990-EZ also needs year-end assets under USD 500,000, which are Unknown; "
+                         f"Form 990 would take {full} h)")
+        return f"Form {form}: {hours} h × {price(hourly)} an hour = {price(hours * hourly)} a year{condition}"
     brackets = plan["ohio_charitable_registration"]["brackets"]
     parts = []
     for bracket in brackets:
@@ -1472,6 +1526,8 @@ def timing(line, spec):
         return "Yearly, months " + months_text([item["month"] for item in spec["installments"]])
     if formula in ONE_TIME_FORMULAS:
         return f"One time, Year {spec['year']} month {spec['month']}"
+    if formula == "biennial_renewal":
+        return f"Every two years; next in Year {spec['year']}"
     if formula == "known_zero":
         return "No cash cost"
     return "Unpriced"
@@ -1694,6 +1750,10 @@ def tier_block(plan, calculated, tier_id):
                "files and our receipts count toward its totals.\n")
     out.append(table(["Route", "Exemption application", "Gross receipts Y1 / Y2 / Y3",
                       "Return for Y1", "Return for Y2", "Return for Y3", "Ongoing return"], irs_rows))
+    out.append("\nForms are chosen from receipts alone, so the cheaper ones are assumptions. Form 1023-EZ also "
+               "needs assets of USD 250,000 or less and a clean eligibility worksheet, and Form 990-EZ needs "
+               "year-end assets under USD 500,000. Assets and the worksheet are Unknown: Form 1023 would cost "
+               "USD 325 more, and a full Form 990 takes longer to prepare.")
     flags = find(calculated, tier_id, scenario, headline_route)["irs_thresholds"]
     crossed = []
     if flags["over_1023_ez_receipts_limit_in_any_year"]:
@@ -1933,7 +1993,8 @@ def business_summary_block(plan, calculated):
         row(f"Small online gifts a month, at {average} each", lambda m: f"{m['gifts_a_month']:,}"),
         row("Grants and large gifts a year", lambda m: usd(m["grants"])),
         row("Host fee and card processing, share of gross", lambda m: f"{m['cost_of_funds_share']} ({usd(m['cost_of_funds'])})"),
-        row(f"Paid people (the GitHub organization has {plan['team']['github_people']} today)",
+        row(f"Paid positions (sized from {plan['team']['github_people']} assignable accounts on "
+            f"{plan['team']['counted_on']})",
             lambda m: f"{m['people']:,}"),
         row("Paid staff, full-time equivalents", lambda m: fte_text(m["fte"])),
         row("Paid roles, share of operating cost", lambda m: m["role_share"]),

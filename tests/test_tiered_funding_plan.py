@@ -293,8 +293,96 @@ class TieredFundingPlanTests(unittest.TestCase):
         before = PLAN.find(self.result, "bootstrap", "expected", "community")
         after = PLAN.find(result, "bootstrap", "expected", "community")
         self.assertIn("n02_domain_renewal", after["unknown_line_ids"])
-        self.assertEqual(before["net"]["b"]["y1"] - after["net"]["b"]["y1"], 15999)
-        self.assertIsNone(self.entry(result, "bootstrap", "expected", "n02_domain_renewal")["y1"])
+        # The domain is prepaid in Year 1; its two-year term lands in Year 2 and leaves the total when Unknown.
+        self.assertEqual(before["net"]["b"]["y1"] - after["net"]["b"]["y1"], 0)
+        self.assertEqual(before["net"]["b"]["y2"] - after["net"]["b"]["y2"], 20998)
+        self.assertIsNone(self.entry(result, "bootstrap", "expected", "n02_domain_renewal")["y2"])
+
+    def test_domain_is_prepaid_and_renews_every_two_years(self):
+        # pickyour.ai is prepaid through 2028-10-16: no cash in Year 1, one two-year term in Year 2, none in Year 3.
+        for tier in PLAN.TIERS:
+            entry = self.entry(self.result, tier, "expected", "n02_domain_renewal")
+            self.assertEqual((entry["y1"], entry["y2"], entry["y3"], entry["ongoing"]), (0, 20998, 0, 10499), tier)
+            self.assertEqual(entry["kind"], "recurring")
+        self.assertIn("DOMAIN-PREPAID", self.line("n02_domain_renewal")["source_refs"])
+
+    def test_migration_and_exit_stay_an_unknown_line_in_every_tier(self):
+        line = self.line("n01_migration_exit")
+        self.assertEqual((line["formula"], line["price_basis"]), ("unknown", "unknown"))
+        self.assertEqual(set(line["tiers"]), set(PLAN.TIERS))
+        for tier, scenario, route_id, route in self.routes():
+            self.assertIn("n01_migration_exit", route["unknown_line_ids"], (tier, scenario, route_id))
+
+    def test_headlines_render_only_the_expected_scenario(self):
+        self.plan["parameters"]["headline_scenario"] = "lean"
+        self.assertRejected(self.plan, "headline_scenario must be expected")
+
+    def test_tier_order_is_its_place_in_the_list(self):
+        # Moderate at order 2 would let a non-charitable host pass as its headline route.
+        self.plan["tiers"][2]["order"] = 2
+        self.assertRejected(self.plan, "moderate: order must be 3")
+
+    def test_rate_point_ids_must_be_unique(self):
+        points = self.plan["compute"]["eval_49"]["rate_points"]
+        points[1]["id"] = points[0]["id"]
+        self.assertRejected(self.plan, "duplicate eval_49 rate point ID")
+
+    def test_line_ids_cannot_reuse_generated_route_cost_ids(self):
+        clone = copy.deepcopy(self.line("n09_bookkeeping_software"))
+        clone["id"] = "n09_federal_application_fee"
+        self.plan["lines"].append(clone)
+        self.assertRejected(self.plan, "reuse generated route-cost IDs")
+
+    def test_generated_route_costs_keep_exactly_their_routes_and_kind(self):
+        cases = [("n09_federal_application_fee", "kind", "recurring", "kind must be one_time"),
+                 ("n09_irs_return_preparation", "routes", [], "routes must be exactly"),
+                 ("n09_federal_application_fee", "routes", ["independent_oh"], "routes must be exactly"),
+                 ("n09_ohio_charitable_registration", "routes", ["independent_oh", "independent_nv"],
+                  "routes must be exactly"),
+                 ("n09_ohio_charitable_registration", "kind", "one_time", "kind must be recurring")]
+        for line_id, key, value, message in cases:
+            with self.subTest(line_id=line_id, key=key, value=value):
+                plan = copy.deepcopy(self.committed)
+                definition = next(item for item in plan["route_cost_lines"] if item["id"] == line_id)
+                definition[key] = value
+                self.assertRejected(plan, message)
+
+    def test_independent_routes_are_bound_to_their_state(self):
+        cases = [("independent_nv", "OH"), ("independent_oh", "NV"), ("independent_oh", None), ("spi", "OH")]
+        for route_id, state in cases:
+            with self.subTest(route=route_id, state=state):
+                plan = copy.deepcopy(self.committed)
+                next(route for route in plan["routes"] if route["id"] == route_id)["state"] = state
+                self.assertRejected(plan, f"{route_id}: state must be")
+
+    def test_stipend_installments_conserve_every_cent(self):
+        line = next(line for line in self.plan["lines"] if line["formula"] == "stipends")
+        tier = next(iter(line["tiers"]))
+        spec = line["tiers"][tier]
+        context = {"shared": {"scenarios": {"expected": {"workload_multiplier_bps": 10000,
+                                                          "hosting_profile": "planned"}}},
+                   "loaded_rates": {}, "units": {}}
+        cases = [(1, 100010, [(1, 4500), (7, 5500)]), (1, 10001, [(1, 3333), (4, 3333), (7, 3334)]),
+                 (3, 333, [(2, 5000), (2, 2500), (9, 2500)]), (1, 10000, [(1, 3333), (2, 3333), (3, 3334)])]
+        for count, amount, installments in cases:
+            with self.subTest(count=count, amount=amount, installments=installments):
+                spec = dict(spec, count=count, amount_cents=amount,
+                            installments=[{"month": month, "share_bps": share} for month, share in installments])
+                function = PLAN.month_function(line, spec, context, "expected")
+                self.assertEqual(sum(function(1, month) for month in range(1, 13)), count * amount)
+        broken = copy.deepcopy(self.committed)
+        stipends = next(item for item in broken["lines"] if item["formula"] == "stipends")
+        stipends["tiers"][tier]["installments"][0]["share_bps"] -= 1
+        self.assertRejected(broken, "shares must total 100%")
+
+    def test_cheaper_irs_forms_are_labelled_as_assumptions(self):
+        text = DOC_PATH.read_text(encoding="utf-8")
+        self.assertIn("Forms are chosen from receipts alone, so the cheaper ones are assumptions.", text)
+        route = PLAN.find(self.result, "light", "expected", "independent_oh")
+        self.assertEqual(route["irs"]["form_choice_basis"],
+                         "receipts only; assets and the 1023-EZ eligibility worksheet are Unknown")
+        if route["irs"]["federal_application_form"] == "1023-EZ":
+            self.assertIn("Form 1023 would cost USD 325 more", text)
 
     def test_host_included_accounting_is_never_charged_twice(self):
         for tier in ("light", "moderate", "substantial", "full"):
@@ -454,7 +542,8 @@ class TieredFundingPlanTests(unittest.TestCase):
         units = self.result["unit_costs"]
         self.assertEqual(units["eval_49_per_rate_point_cents"], {"rate_point_mid": 605, "rate_point_high": 1728})
         self.assertEqual(units["eval_49_study_cents"], 2333)
-        self.assertEqual(units["gpu_61_campaign_cents"], 24 * 209 + 50 * 7)
+        # Seven single-GPU cells and the two-GPU G1 cell, three runs each: 27 GPU-hours, plus storage.
+        self.assertEqual(units["gpu_61_campaign_cents"], (7 * 3 * 1 + 1 * 3 * 2) * 209 + 50 * 7)
         for value in (units["eval_49_study_cents"], units["gpu_61_campaign_cents"]):
             self.assertNotIn(value, {470, 940, 1880})
         self.assertEqual(self.plan["compute"]["eval_49"]["attempts_per_route"], 288)
@@ -543,7 +632,7 @@ class TieredFundingPlanTests(unittest.TestCase):
         rows = {row.split(" | ")[0].lstrip("| "): row.split(" | ")[1:] for row in subtotals.splitlines()[2:]}
         self.assertTrue(all(len(cells) == 5 for cells in rows.values()))
         providers, ending, stress, positions, charter = rows.values()
-        self.assertEqual(providers[0], "GoDaddy (2)")
+        self.assertEqual(providers[0], "GoDaddy (1)")
         expected = PLAN.find(self.result, "light", "expected", "osc")["net"]["b"]["ongoing"]
         uplift = PLAN.find(self.result, "light", "stress", "osc")["net"]["b"]["ongoing"] - expected
         self.assertTrue(stress[1].startswith(f"{PLAN.percent_text(uplift, expected)} ({PLAN.usd(uplift)} a year)"))
@@ -677,7 +766,7 @@ class TieredFundingPlanTests(unittest.TestCase):
             temp = Path(temp)
             paths = self.write_fixture(temp)
             content = paths["lines_csv"].read_text(encoding="utf-8")
-            paths["lines_csv"].write_text(content.replace("15999", "16099", 1), encoding="utf-8")
+            paths["lines_csv"].write_text(content.replace("20998", "21098", 1), encoding="utf-8")
             arguments = ["--check"]
             for key in ("input", "shared", "register", "csv", "lines_csv", "doc"):
                 arguments += [f"--{key.replace('_', '-')}", str(paths[key])]
@@ -734,7 +823,14 @@ class TieredFundingPlanTests(unittest.TestCase):
                 grown = PLAN.escalated(self.plan, self.result, tier["id"], "expected", route_id)
                 self.assertEqual((grown["net"]["y2"], grown["net"]["y3"]), (route["net"]["b"]["y2"], route["net"]["b"]["y3"]))
                 self.assertEqual(grown["gross"]["y2"], route["gross"]["y2"]["gross"], (tier["id"], route_id))
-                self.assertGreaterEqual(grown["net"]["y3_grown"], grown["net"]["y2_grown"])
+                # Costs don't fall from Year 2 to Year 3, except a two-year term paid in Year 2 (the domain).
+                biennial = sum(
+                    rounded(self.entry(self.result, tier["id"], "expected", line["id"])["y2"] *
+                            (10000 + self.plan["budget"]["escalation_bps"][PLAN.escalation_class(self.plan, line)]))
+                    for line in self.plan["lines"]
+                    if line["formula"] == "biennial_renewal" and tier["id"] in line["tiers"]
+                    and (line["routes"] == "all" or route_id in line["routes"]))
+                self.assertGreaterEqual(grown["net"]["y3_grown"], grown["net"]["y2_grown"] - biennial)
         bootstrap = PLAN.cash_flow(self.result, "bootstrap", "expected", "community")
         self.assertEqual(bootstrap["low_month"], 1)
         self.assertEqual(bootstrap["low"], bootstrap["in"][0] - bootstrap["out"][0])
@@ -941,7 +1037,7 @@ class TieredFundingPlanTests(unittest.TestCase):
             "substantial": {"unit_cents": 2500, "quantity": 4, "start_month": 4},
             "full": {"unit_cents": 2500, "quantity": 7 + positions["tiers"]["full"]["people"], "start_month": 3}})
         block = PLAN.business_summary_block(self.plan, self.result)
-        self.assertIn("| Paid people (the GitHub organization has 28 today) | 0 | 0 | 1 | 5 | 28 |", block)
+        self.assertIn("| Paid positions (sized from 28 assignable accounts on 2026-12-01) | 0 | 0 | 1 | 5 | 28 |", block)
         cases = [
             (lambda plan: self.line("n14_apparel", plan)["tiers"]["full"].update(quantity=75),
              "one shirt per meetup attendee"),

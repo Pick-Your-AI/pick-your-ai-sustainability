@@ -3,6 +3,7 @@
 - **Related issues:** [EPIC 03 / #4](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/4) · [E03-03 / #27](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27) · [E03-04 / #28](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · [CES 2027 / #188](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/188)
 - **Source review date:** `2026-12-08 UTC` (verified via official call page, FAQ page, LOI form intro page, and full 16-page RFP PDF `[M1–M4]`)
 - **Research status:** Prepared for independent review. This brief is a program assessment and evidence manifest — **not** an external submission, award, applicant eligibility determination, or legal opinion.
+- **Drafting provenance:** AI-assisted primary-source retrieval, RFP breakdown, and repository cross-checking on `2026-12-08 UTC` (aligned with [grant-application-kit.md § AI provenance](../../docs/funding/grant-application-kit.md#ai-provenance-and-responsible-authorship)). No external application submission, portal input, or human applicant authorization was performed.
 
 ---
 
@@ -41,7 +42,7 @@ Per the [entity baseline ledger](../../docs/nonprofit/entity-baseline.md), Pick 
 
 | Route | Program Compatibility | Current Verified State / Missing Evidence |
 |---|---|---|
-| **Present individual / pre-incorporation** | **Compatible in structure:** Track II explicitly funds **individuals** rather than corporate entities or registered nonprofits (`available_before_incorporation: true` conceptually) | Applicant individual identity, legal capacity to contract/receive USD grants from Mozilla Foundation, Tax/sanctions screening, and personal commitment for June 2027–May 2028 remain **Unknown** until confirmed by the human applicant |
+| **Present individual / pre-incorporation** | **Compatible in structure:** Track II explicitly funds **individuals** rather than corporate entities or registered nonprofits | Applicant individual identity, legal capacity to contract/receive USD grants from Mozilla Foundation, tax/sanctions screening, and personal commitment for June 2027–May 2028 remain **Unknown** until confirmed by the human applicant |
 | **Fiscal-sponsored project** | Not applicable as primary applicant (`[M2]` restricts Fellowship awards to individuals) | Track I instead embeds individuals with 5 Mozilla-selected civil-society host orgs |
 | **Recognized 501(c)(3)** | Not required by `[M2]` p. 10 (individual fellowship award, though project must serve a charitable purpose) | Pick Your AI has no established 501(c)(3) recognition; Fellowship would run as an individual award producing open-source public commons |
 
@@ -53,7 +54,7 @@ Following [docs/funding/grant-application-kit.md](../../docs/funding/grant-appli
 
 | Area | Status / Grade | Factual Basis & Claim Boundary |
 |---|---|---|
-| **Open technical prototypes (*"Show us the thing"*)** | **Observed** | Public MIT/open repositories exist under `https://github.com/Pick-Your-AI`, including [`universal-asset-discovery`](https://github.com/Pick-Your-AI/universal-asset-discovery) (passive Python 3.12+ runtime contracts, Go 1.22 zero-dependency stdlib collector daemon, PostgreSQL 16 row-level-security 3-collection isolation, Compose Live-Lab E2E, and 3-OS CI matrix), [`pick-your-ai-website`](https://github.com/Pick-Your-AI/pick-your-ai-website) (PCPartPicker-style AI stack builder UI using synthetic data), [`pick-your-ai-research`](https://github.com/Pick-Your-AI/pick-your-ai-research), [`pick-your-ai-hardware`](https://github.com/Pick-Your-AI/pick-your-ai-hardware), [`pick-your-ai-datasets`](https://github.com/Pick-Your-AI/pick-your-ai-datasets), and [`pick-your-ai-sustainability`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability). |
+| **Open technical prototypes (*"Show us the thing"*)** | **Observed** | Live interactive Demo Mode stack builder at [`https://pickyour.ai/`](https://pickyour.ai/) (`T0`–`T6` layers, 4 starter builds, explicit Demo Mode disclosure linking `/methodology#data`), backed by public MIT-licensed repositories under `https://github.com/Pick-Your-AI`: [`universal-asset-discovery`](https://github.com/Pick-Your-AI/universal-asset-discovery) (passive Python 3.12+ runtime contracts, Go 1.22 zero-dependency stdlib collector daemon, PostgreSQL 16 row-level-security 3-collection isolation, Compose Live-Lab E2E, and 3-OS CI matrix), [`pick-your-ai-website`](https://github.com/Pick-Your-AI/pick-your-ai-website), [`pick-your-ai-research`](https://github.com/Pick-Your-AI/pick-your-ai-research), [`pick-your-ai-hardware`](https://github.com/Pick-Your-AI/pick-your-ai-hardware), [`pick-your-ai-datasets`](https://github.com/Pick-Your-AI/pick-your-ai-datasets), and [`pick-your-ai-sustainability`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability). |
 | **Agency & Commons alignment** | **Observed (Design) / Proposed (Impact)** | Architecture enforces strict separation between private device/user observations (`user_data`), hardware catalogs (`hardware_catalog`), and software catalogs (`software_catalog`), blocking compute-hijacking/mutating RPCs pre-wire. Real-world user benefit beyond synthetic/lab environments remains **Proposed** until external pilot deployment. |
 | **12-Month Fellowship Deliverables (Jun 2027 – May 2028)** | **Proposed** | Completing isolated F3 native Linux/macOS/Windows host validation, upstream per-build license clearance, rights-cleared hardware/software/benchmark dataset curation, public beta launch of the vendor-neutral AI stack builder, and open governance/stewardship documentation as outlined in [docs/funding/needs-assessment.md](../../docs/funding/needs-assessment.md). |
 | **Adoption, User Metrics & Entity Status** | **Unknown / Pre-launch** | External end-user counts, institutional host partnerships, and post-Fellowship incorporated/fiscal-host structure are **Unknown** / pre-launch and must be disclosed honestly under `"Traction to Date"` and `"Working prototype"` stage selection (RFP p. 14). |
@@ -72,12 +73,15 @@ Following [docs/funding/grant-application-kit.md](../../docs/funding/grant-appli
 
 To avoid merge conflicts with the active stacked register reconciliation PRs (`#165`–`#183`) touching [data/opportunities.json](../../data/opportunities.json), [data/funding-pipeline.json](../../data/funding-pipeline.json), and [data/research-freshness.json](../../data/research-freshness.json), this research brief leaves those shared JSON registries unmodified.
 
-When integrating after the open stack lands, a matching `opportunity_id` entry (`MOZILLA-FOUNDATION-FELLOWSHIP-2027`, owning research key `E03-03`) should carry:
-- `available_before_incorporation: true` (individual fellowship track, charitable-purpose requirement on project scope)
-- `available_through_fiscal_sponsorship: false` (individual award only; Track I uses Mozilla-selected hosts)
-- `available_after_501c3_recognition: false` (individual award only)
-- `eligibility_status: "unknown"` (pending individual applicant verification)
-- `verified_deadline: "2026-12-17"`, `deadline_timezone: "America/Los_Angeles"`
+When integrating after the open stack lands, a draft `MOZILLA-FOUNDATION-FELLOWSHIP-2027` entry aligned with [data/opportunities.schema.json](../../data/opportunities.schema.json) and [data/funding-pipeline.json](../../data/funding-pipeline.json) should use string-typed schema values (re-checked at integration time):
+- `opportunity_id`: `"MOZILLA-FOUNDATION-FELLOWSHIP-2027"`
+- `owning_research_key`: `"E03-03"`
+- `linked_github_research_issue` / `owning_research_issue`: `"https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27"`
+- `available_before_incorporation`: `"Conditionally available applicant type: Open to individual builders globally across Track I and Track II provided the project serves a charitable purpose and public benefit; actual individual applicant identity, legal grant-receipt eligibility, and USD banking remain Unknown."`
+- `available_through_fiscal_sponsorship`: `"Not applicable as primary applicant: Fellowship awards are strictly for individuals, not fiscal-sponsored organizations; Track I partners individuals with five Mozilla-selected host organizations."`
+- `available_after_501c3_recognition`: `"Not required for eligibility (individuals only); institutional recognition does not apply to individual Fellowship awards."`
+- `eligibility_status`: `"Unknown"`
+- `verified_deadline`: `"2026-12-17"` (pipeline projection), `deadline_timezone`: `"PST (UTC-08:00)"`
 - `source_urls`: `[M1]`–`[M4]` below.
 
 ---

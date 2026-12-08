@@ -1,6 +1,6 @@
 # Mozilla Foundation Fellowships 2027–2028 — Evidence Pack & Team Discussion Packet
 
-> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Prepared **2026-12-08 UTC**
+> **Status:** `DRAFT FOR TEAM DISCUSSION — NO EXTERNAL SUBMISSION AUTHORIZED` · Tracking issues [`#23`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23), [`#27`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/27), [`#28`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/28) · Prepared **2026-12-08 UTC**
 >
 > **Pre-Submission Guardrail:** **0** external portal edits or submissions have been performed. Nothing will be entered into [`https://mzl.la/fellowshipsLOI`](https://mzl.la/fellowshipsLOI) until the team reviews these materials and the human applicant authors and approves final responses.
 >
@@ -10,14 +10,15 @@
 
 ## AI Drafting Provenance & Evidence Boundaries
 
-- **AI Drafting Provenance (matching [Grant Application Kit](grant-application-kit.md#ai-provenance-and-responsible-authorship)):** This discussion packet was assembled with AI assistance on **2026-12-08** to verify live GitHub repository metadata, count words in the factual "Show us the thing" link block against the Mozilla RFP cap (`<= 200 words`), and collect unresolved applicant and strategic decisions into one team agenda. It contains zero pre-generated applicant prose for submission fields. Under Mozilla RFP pp. 12 & 16 ([Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf)), AI tools may support preparation, but the human applicant must write final answers in their own voice and disclose supportive AI usage in Section 6.
+- **AI Drafting Provenance (following the repository format in [Grant Application Kit](grant-application-kit.md)):** This discussion packet was assembled with AI assistance on **2026-12-08** to verify live GitHub repository metadata, count tokens in the factual "Show us the thing" link block against Mozilla's `200 words` cap, and collect unresolved applicant and strategic decisions into one team agenda. It contains zero pre-generated applicant prose for submission fields.
+- **Mozilla AI-Use Primary Source (`Observed` 2026-12-08 UTC):** Mozilla's official 16-page [Fellowship 2027–2028 RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) (pp. 12 & 16) and Section 6 on the live [LOI portal (`mzl.la/fellowshipsLOI`)](https://mzl.la/fellowshipsLOI) instruct that AI tools may assist preparation and clarity but must not replace the applicant's own voice or generate full application answers, and require explicit AI disclosure on the submitted form. The kit's [AI provenance section](grant-application-kit.md#ai-provenance-and-responsible-authorship) documents NLnet separately and is linked here strictly for local provenance formatting.
 - **Evidence Discipline:** Public repository metadata, CI results, and live web pages cited below are **`Observed`** as of **2026-12-08 UTC**; open choices for team discussion remain **`Unknown`** or **`Proposed`** per the [Grant Application Kit](grant-application-kit.md).
 
 ---
 
-## 1. Verified `"Show Us the Thing"` Link Block (`Observed`, `112 words`, `<= 200 words` cap)
+## 1. Verified `"Show Us the Thing"` Link Block (`Observed`, `112` whitespace-split tokens, `<= 200 words` RFP cap)
 
-Verified live on `2026-12-08` for Section 1 (`Builder Profile`, `200 words max` RFP cap) using strictly factual descriptions and working public URLs:
+Verified live on `2026-12-08 UTC` for Section 1 (`Builder Profile`, `200 words max` in [Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf)) using strictly factual descriptions and working public URLs (`str.split()` token count: `112`; excluding bare URL tokens: `111`):
 
 ```text
 Live Interactive Prototype:
@@ -44,16 +45,16 @@ Open-Source Repositories (https://github.com/Pick-Your-AI):
 
 ---
 
-## 3. Human-Authoring LOI Scratchpad (`Observed` Exact RFP Caps)
+## 3. Human-Authoring LOI Scratchpad (`Observed` RFP Word Limits & Live Portal Checklist)
 
-Fill in using the human applicant's own voice, then verify exact word/character counts locally before pasting anything into [`https://mzl.la/fellowshipsLOI`](https://mzl.la/fellowshipsLOI):
+Fill in using the human applicant's own voice, then verify exact word/character counts locally before pasting anything into [`https://mzl.la/fellowshipsLOI`](https://mzl.la/fellowshipsLOI). **Important:** Verify exact portal widget constraints live before final paste — the [Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) specifies prose word caps (`10w`–`200w`) while the live form (`mzl.la/fellowshipsLOI`) does not expose per-field HTML `maxlength` caps on all short inputs and includes additional questions (`Pronouns`; Section 7 prior pan-Mozilla engagement):
 
 - **Section 1 — Personal & Eligibility (`Unknown`):**
-  - Full Name (`100 chars`), Preferred Name (`100 chars`), Email (`100 chars`), Primary City/Country, Other Work Permissions (`100 chars`), Current Role/Affiliation (`150 chars`), LinkedIn URL, GitHub URL, Portfolio URL, Experience bracket, 12-month availability starting `2027-06-01` (`Yes/No`), Legal eligibility to receive USD grant funds (`Yes/No`).
+  - Full Name, Preferred Name, Pronouns, Email, Primary City/Country, Other Work Permissions, Current Role/Affiliation, LinkedIn URL, GitHub URL, Portfolio URL, Experience bracket, 12-month availability starting `2027-06-01` (`Yes/No`), Legal eligibility to receive USD grant funds (`Yes/No`).
 - **Section 2 — Track & Focus (`Proposed`):**
   - Track: `[ ] Track II: Independent Fellow` *(or `Track I: Embedded`)*
   - Primary Issue Area: `[ ] Sovereign AI, public infrastructure, and maintenance` *(alternative: `Raising p(bloom)`)*
-- **Section 3 — Proposal Prompts:**
+- **Section 3 — Proposal Prompts (`Observed` RFP word caps):**
   - Proposed Project Title (`<= 10 words`):
   - Your One-Liner (`<= 30 words`):
   - Project Summary (`<= 200 words`):
@@ -65,7 +66,7 @@ Fill in using the human applicant's own voice, then verify exact word/character 
   - Project Milestones Q1–Q4 (`<= 150 words`):
   - Charitable Purpose (`Yes`) + Public Benefit (`<= 150 words`):
   - Work in the Open (checkboxes):
-- **Section 4 — Background:**
+- **Section 4 — Background (`Observed` RFP word caps):**
   - Most Relevant Professional Experience (`<= 150 words`):
   - Technical Expertise (`<= 100 words`):
   - Your Role in the Field by May 2028 (`<= 150 words`):
@@ -73,18 +74,31 @@ Fill in using the human applicant's own voice, then verify exact word/character 
 - **Sections 5–7 — Motivations, Support, AI Disclosure & Terms:**
   - Top 3 Motivations (select up to 3)
   - External Support (`<= 100 words`)
-  - How did you hear + Referral (`<= 50 chars`)
+  - How did you hear + Referral
   - AI Disclosure (`Yes` / `No` + explanation matching actual supportive usage)
+  - Prior engagement with Mozilla Foundation / MozFest / pan-Mozilla community (`Section 7` live portal question)
   - Peer-Funder Sharing (`Yes` / `No`) + Privacy Notice agreement
 
 ```bash
-# Quick local word-count check for any human-authored paragraph:
-python3 -c 'import sys; text = sys.stdin.read().strip(); print(len(text.split()), "words |", len(text), "chars")'
+# Quick local token/character count helper using whitespace-split (`str.split()`):
+python3 -c 'import sys; text = sys.stdin.read().strip(); print(len(text.split()), "whitespace-split words |", len(text), "chars")'
 ```
 
 ---
 
-## 4. Five Team Decisions Required Before Any Submission (Deadline: `2026-12-17 23:59 PT`)
+## 4. Dated Source-Observation Log (`Observed` 2026-12-08 UTC)
+
+| ID | Source Observed | Inspection Scope & Method (`2026-12-08 UTC`) | Limits / Unverified Areas |
+| --- | --- | --- | --- |
+| **M1** | [Mozilla 2027–2028 Fellowship Call Page](https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/) | Live page check: program announcement, Track I/II overview, LOI deadline `2026-12-17 23:59 PT` | Applicant individual eligibility depends on human applicant (`Unknown`) |
+| **M2** | [Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) | Full PDF review: `$125,000` Track II breakdown, schedule dates, pillars, prose word caps, AI rules (pp. 12, 16) | Narrative quality & reviewer scoring remain subject to Mozilla selection |
+| **M3** | [LOI Portal (`mzl.la/fellowshipsLOI`)](https://mzl.la/fellowshipsLOI) | Read-only form inspection across sections (`0` fields entered or submitted) | No HTML character limits exposed on several short inputs |
+| **M4** | [`api.github.com/orgs/Pick-Your-AI/repos`](https://github.com/Pick-Your-AI) & REST `/license` | Verified `23` public repos, `22/23` `spdx_id: MIT`, open [`pick-your-ai-volunteers#14`](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/14) | `pick-your-ai-volunteers#14` remains unmerged on PR branch |
+| **M5** | [`pickyour.ai`](https://pickyour.ai/) & [`/methodology#data`](https://pickyour.ai/methodology#data) | Live UI observation confirming interactive 7-layer preview in Demo Mode | Preview uses synthetic/demo baseline data |
+
+---
+
+## 5. Five Team Decisions Required Before Any Submission (Deadline: `2026-12-17 23:59 PT`)
 
 1. **Applicant Identity & Eligibility (Section 1 — `Unknown`):** Confirm who will apply as the individual applicant (Track II fellowships are awarded to individuals, not unincorporated groups), legal capacity to receive USD grant funds from Mozilla Foundation, and 12-month commitment starting **June 1, 2027** (including July 2027 Kick-Off and October 2027 MozFest).
 2. **Focus Area Positioning (Section 2 — `Proposed`):** Lock **`Sovereign AI, public infrastructure, and maintenance`** vs. **`Raising p(bloom)`** as the single Track II Primary Issue Area.

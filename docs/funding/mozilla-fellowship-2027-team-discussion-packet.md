@@ -10,27 +10,26 @@
 
 ## AI Drafting Provenance & Evidence Boundaries
 
-- **AI Drafting Provenance (following the repository format in [Grant Application Kit](grant-application-kit.md)):** This discussion packet was assembled with AI assistance on **2026-12-08** to verify live GitHub repository metadata, count tokens in the factual "Show us the thing" link block against Mozilla's `200 words` cap, and collect unresolved applicant and strategic decisions into one team agenda. It contains zero pre-generated applicant prose for submission fields.
-- **Mozilla AI-Use Primary Source (`Observed` 2026-12-08 UTC):** Mozilla's official 16-page [Fellowship 2027–2028 RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) (pp. 12 & 16) and Section 6 on the live [LOI portal (`mzl.la/fellowshipsLOI`)](https://mzl.la/fellowshipsLOI) instruct that AI tools may assist preparation and clarity but must not replace the applicant's own voice or generate full application answers, and require explicit AI disclosure on the submitted form. The kit's [AI provenance section](grant-application-kit.md#ai-provenance-and-responsible-authorship) documents NLnet separately and is linked here strictly for local provenance formatting.
+- **AI Drafting Provenance (following the repository format in [Grant Application Kit](grant-application-kit.md)):** This discussion packet was assembled with AI assistance on **2026-12-08** to verify live GitHub repository metadata, assemble bare verified public links and factual anchors for Section 1 (`Builder Profile`, `200 words max`), and collect unresolved applicant and strategic decisions into one team agenda. It contains zero pre-generated applicant prose for submission fields.
+- **Mozilla AI-Use Primary Source (`Observed` 2026-12-08 UTC):** Mozilla's official 16-page [Fellowship 2027–2028 RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf) (pp. 12 & 16) and Section 6 on the live [LOI portal (`mzl.la/fellowshipsLOI`)](https://mzl.la/fellowshipsLOI) instruct that AI tools may assist supportive preparation (**brainstorming, clarifying language, and translation**) but must not replace the applicant's own voice or generate full application answers, and require explicit AI disclosure on the submitted form. The kit's [AI provenance section](grant-application-kit.md#ai-provenance-and-responsible-authorship) documents NLnet separately and is linked here strictly for local provenance formatting.
 - **Evidence Discipline:** Public repository metadata, CI results, and live web pages cited below are **`Observed`** as of **2026-12-08 UTC**; open choices for team discussion remain **`Unknown`** or **`Proposed`** per the [Grant Application Kit](grant-application-kit.md).
 
 ---
 
-## 1. Verified `"Show Us the Thing"` Link Block (`Observed`, `112` whitespace-split tokens, `<= 200 words` RFP cap)
+## 1. Verified Public Repository & Evidence Links (`Observed` 2026-12-08 UTC)
 
-Verified live on `2026-12-08 UTC` for Section 1 (`Builder Profile`, `200 words max` in [Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf)) using strictly factual descriptions and working public URLs (`str.split()` token count: `112`; excluding bare URL tokens: `111`):
+Bare verified public links and factual anchors (`Observed` live on `2026-12-08 UTC`) for the human applicant to select from and describe in their own voice within Mozilla's `200 words max` `Builder Profile` (*"Show us the thing"*) cap in the [Full 16-Page RFP PDF](https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-3.pdf). **Zero pre-generated submission prose is included here.**
 
-```text
-Live Interactive Prototype:
-- PickYour.AI Stack Builder (https://pickyour.ai/) — Interactive 7-layer (T0–T6) AI stack comparison tool and starter templates (transparent Demo Mode with methodology notes at https://pickyour.ai/methodology#data).
-
-Open-Source Repositories (https://github.com/Pick-Your-AI):
-- universal-asset-discovery (https://github.com/Pick-Your-AI/universal-asset-discovery) — Cross-platform passive hardware, software, and compute discovery (Go 1.22 zero-dependency stdlib daemon, Python 3.12+ contracts, PostgreSQL 16 row-level-security 3-collection isolation, Compose Live-Lab E2E, CI-verified 3-OS matrix).
-- pick-your-ai-website (https://github.com/Pick-Your-AI/pick-your-ai-website) — Source code for PickYour.AI web builder preview.
-- pick-your-ai-research (https://github.com/Pick-Your-AI/pick-your-ai-research) & pick-your-ai-schema (https://github.com/Pick-Your-AI/pick-your-ai-schema) — Shared component compatibility rules, IDs, and PostgreSQL schema contracts.
-- pick-your-ai-hardware (https://github.com/Pick-Your-AI/pick-your-ai-hardware) & pick-your-ai-datasets (https://github.com/Pick-Your-AI/pick-your-ai-datasets) — Hardware/accelerator and dataset provenance & rights catalogs.
-- pick-your-ai-sustainability (https://github.com/Pick-Your-AI/pick-your-ai-sustainability) — Open funding, ethics, and governance transparency ledger.
-```
+- **Live interactive demo:** [`https://pickyour.ai/`](https://pickyour.ai/) · [methodology & data disclosures](https://pickyour.ai/methodology#data) *(Demo Mode preview; 7 layers `T0`–`T6`, 4 templates)*
+- **GitHub organization:** [`https://github.com/Pick-Your-AI`](https://github.com/Pick-Your-AI)
+- **Public repositories (`MIT`):**
+  - [`https://github.com/Pick-Your-AI/universal-asset-discovery`](https://github.com/Pick-Your-AI/universal-asset-discovery) *(Go 1.22, Python 3.12+, PostgreSQL 16 RLS, Compose Live-Lab E2E, 3-OS CI matrix)*
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-website`](https://github.com/Pick-Your-AI/pick-your-ai-website)
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-research`](https://github.com/Pick-Your-AI/pick-your-ai-research)
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-schema`](https://github.com/Pick-Your-AI/pick-your-ai-schema)
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-hardware`](https://github.com/Pick-Your-AI/pick-your-ai-hardware)
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-datasets`](https://github.com/Pick-Your-AI/pick-your-ai-datasets)
+  - [`https://github.com/Pick-Your-AI/pick-your-ai-sustainability`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability)
 
 ---
 
@@ -100,7 +99,7 @@ python3 -c 'import sys; text = sys.stdin.read().strip(); print(len(text.split())
 
 ## 5. Five Team Decisions Required Before Any Submission (Deadline: `2026-12-17 23:59 PT`)
 
-1. **Applicant Identity & Eligibility (Section 1 — `Unknown`):** Confirm who will apply as the individual applicant (Track II fellowships are awarded to individuals, not unincorporated groups), legal capacity to receive USD grant funds from Mozilla Foundation, and 12-month commitment starting **June 1, 2027** (including July 2027 Kick-Off and October 2027 MozFest).
+1. **Applicant Identity, Track II Bar & Eligibility (Section 1 — `Unknown`):** Confirm who will apply as the individual applicant (Track II fellowships are awarded to individuals, not unincorporated groups), assess individual fit against Track II's *"senior, recognized innovators with a record of independent leadership"* bar (`Observed`, RFP; applicant fit currently **`Unknown`**), verify legal capacity to receive grant funds from Mozilla Foundation, and confirm 12-month commitment starting **June 1, 2027** (including July 2027 Kick-Off and October 2027 MozFest).
 2. **Focus Area Positioning (Section 2 — `Proposed`):** Lock **`Sovereign AI, public infrastructure, and maintenance`** vs. **`Raising p(bloom)`** as the single Track II Primary Issue Area.
 3. **Optional Volunteers License PR Cleanup (`Observed`):** Flagship repositories already display `MIT License` (`22/23` public repos verified). Decide whether to review and merge existing open PR [`Pick-Your-AI/pick-your-ai-volunteers#14`](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/14) (`Add MIT license`) for `23/23` public org-wide MIT coverage.
 4. **Human-Authored Drafts (Sections 3 & 4 — `Unknown`):** Coordinate author drafting in the applicant's own voice, verifying factual consistency with `Observed / Unknown` evidence boundaries and word caps without violating Mozilla's anti-AI-generation policy.

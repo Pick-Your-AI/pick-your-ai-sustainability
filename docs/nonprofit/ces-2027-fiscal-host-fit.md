@@ -61,7 +61,7 @@ Prepared for review. Sending it needs the outreach permission in the [authorizat
 2. If we associate with SPI, can SPI pay contributor stipends and part-time contractors for us, and who carries worker classification and reporting?
 3. Is a company paying toward a meetup in return for a logo and thank-you a qualified sponsorship payment or advertising, and what acknowledgment language keeps it the former?
 4. What event insurance does a hosted project need for an in-person meetup, and does a host's policy cover project volunteers?
-5. What license and IP inventory does a host need before association, given that some repositories lack a license file?
+5. What license and IP inventory does a host need before association? The #17 register checked six of the organization's repositories and found one without a license file (Sustainability, which has had an MIT license since [#198](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/198)); the rest still need checking.
 6. How should restricted grant money and its unspent balance be tracked and reported under a host?
 7. If a volunteer receives money personally before a verified host or entity exists, what tax and reporting follows, and how do we avoid it?
 8. For our own nonprofit later, which facts decide between Nevada and Ohio (with [#185](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/185))?

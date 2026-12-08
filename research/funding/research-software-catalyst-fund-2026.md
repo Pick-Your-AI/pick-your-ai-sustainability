@@ -29,7 +29,7 @@
 | **Unincorporated Payout Channel** | Fiscally sponsored by **The Hack Foundation**; hosted via **Hack Club Bank**, which can pay individuals and unincorporated groups directly |
 | **Proposal Format & Budget Rules** | **Five pages maximum**, plain language (what will be done and produced, who is involved and what they bring, simple budget, 3–6 month schedule); indirect costs/overheads allowed up to **10%** of the budget |
 | **Open-Licensing Rule** | Concrete reusable public output released under an open license: **OSI-approved** for software (`MIT` already used across public flagship repos), **CC BY** or **CC0** for all other materials |
-| **Program Leadership & Contact Policy** | Chaired by **Karthik Ram** (UC Berkeley); program does not review project ideas or pre-screen scope before submission |
+| **Program Leadership & Contact Policy** | Chaired by **Karthik Ram** (UC Berkeley); welcomes eligibility and process questions by email, but cannot review project ideas or say whether a proposal is in scope before submission |
 
 ---
 

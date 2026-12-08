@@ -31,7 +31,7 @@ Only whether a state deserves qualified review, and what has to be known first. 
 | Charitable trust registration | None identified in this check (**Unknown**) | A separate regime (ORC 109.26), with asset-based fees (OAC 109:1-1-04) |
 | State costs in the draft plan, three years | USD 100 in Year 1 (articles and initial list), USD 50 a year after; paid agent USD 125 a year | USD 99 in Year 1; paid agent USD 125 a year; Attorney General charitable registration from Year 2, with the fee set by the prior year's contributions (none under USD 5,000, then USD 50, 100 or 200): USD 50 a year at Light and USD 200 at Moderate and above. Whether registration applies to the project is still **Unknown** |
 
-A statute check on 2026-12-01 found that earlier drafts of the plan in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194) charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, and the plan revision these briefs pin (72e34c6) removes it. No tier's headline figures change.
+A statute check on 2026-12-01 found that earlier drafts of the plan in [PR #194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194) charged a USD 200 Nevada business license on the Nevada route. It doesn't apply to a chapter 82 corporation, and later revisions (72e34c6 on, including the 978f3dd these briefs pin) remove it. That change moved no tier's headline figures.
 
 The Nevada citations above were read through secondary hosts or search results on 2026-12-01; recheck each against the current NRS, NAC and Secretary of State pages before anyone relies on them.
 
@@ -41,7 +41,7 @@ The state fees are small either way. The cost that could matter is registering i
 
 Incorporating doesn't make the organization tax-exempt. Recognition under 501(c)(3) is its own application, made after formation, on Form 1023 (USD 600) or Form 1023-EZ (USD 275), per the [#16 assessment](exemption-compliance-assessment.md); recheck the fees before filing.
 
-The accepted assessment went through all 34 Form 1023-EZ eligibility questions and left eligibility **Unknown**, because it needs the actual entity's facts. The plan's tiers bear on one of them, projected gross receipts above USD 50,000 a year. Moderate's Year 1 spending alone is about USD 87,000, so at Moderate or above the full Form 1023 is the likely route. At Light (about USD 8,500), the shorter form might be open if every other answer clears. The state choice changes which state's purpose and dissolution clauses the articles must carry, not federal eligibility; both need coordinated review.
+The accepted assessment went through all 34 Form 1023-EZ eligibility questions and left eligibility **Unknown**, because it needs the actual entity's facts. The plan's tiers bear on one of them, projected gross receipts above USD 50,000 a year. Moderate's Year 1 spending alone is about USD 87,000, so at Moderate or above the full Form 1023 is the likely route. At Light (about USD 8,400), the shorter form might be open if every other answer clears. The state choice changes which state's purpose and dissolution clauses the articles must carry, not federal eligibility; both need coordinated review.
 
 ## Questions for qualified review
 

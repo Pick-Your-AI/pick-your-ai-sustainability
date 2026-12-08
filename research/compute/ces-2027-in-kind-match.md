@@ -1,12 +1,12 @@
 # CES 2027: in-kind compute matched to one pinned workload
 
-Issue [#189](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/189) (CES 2027 topic 14). Prepared 2026-12-01 from the [#49 evaluation protocol](evaluation-proposal.md), the accepted #21 compute demand model, the [compute support method](usable-support-ranking.md) (#50, partial), the [provider coverage index](provider-coverage.md), the [opportunity register](../../data/opportunities.json) (records last verified 2026-10-19) and the draft [three-year tiered funding plan](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/72e34c61ed511f640af16974c774bb3f8be9ab4b/docs/funding/tiered-funding-plan.md) ([#192](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/192), under review in [#194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194)).
+Issue [#189](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/189) (CES 2027 topic 14). Prepared 2026-12-01 from the [#49 evaluation protocol](evaluation-proposal.md), the accepted #21 compute demand model, the [compute support method](usable-support-ranking.md) (#50, partial), the [provider coverage index](provider-coverage.md), the [opportunity register](../../data/opportunities.json) (records last verified 2026-10-19) and the draft [three-year tiered funding plan](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/978f3dd0e7c413ed296373e37e871ea62f593647/docs/funding/tiered-funding-plan.md) ([#192](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/192), under review in [#194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194)).
 
 **Status: research draft for review.** Nothing was applied for, accepted, activated or bought, and no one was contacted. Every figure is a list-price planning estimate, not a quote or a measurement.
 
 ## Bottom line
 
-The pinned workload is small. One #49 study costs about USD 23 at published list prices, and the plan's whole research-compute line, #61 GPU campaigns included, comes to USD 23 to 495 a year depending on the tier. That is the most cash in-kind compute can save. Credits are worth taking only where the terms allow a published benchmark and the applicant gate is cheap to clear. The cash fallback is small enough that no study should wait on a credit program or change its design to fit one.
+The pinned workload is small. One #49 study costs about USD 23 at published list prices, and the plan's whole research-compute line, #61 GPU campaigns included, comes to USD 23 to 520 a year depending on the tier. That is the most cash in-kind compute can save. Credits are worth taking only where the terms allow a published benchmark and the applicant gate is cheap to clear. The cash fallback is small enough that no study should wait on a credit program or change its design to fit one.
 
 ## 1. The pinned workload
 
@@ -23,7 +23,7 @@ The pinned workload is small. One #49 study costs about USD 23 at published list
 
 **Cash baseline.** At the plan's two published rate points (USD 2 and 10, and USD 5 and 30, per million input and output tokens), one route costs USD 6.05 at the mid rate and USD 17.28 at the higher rate. A study with one route at each costs USD 23.33, so a year costs USD 23.33 at Light, 93.32 at Moderate, 139.98 at Substantial and 279.96 at Full. The rate points size the cost; they don't choose models.
 
-**GPU comparison workload.** The remaining #61 measurement cells (OLMoE-1B-7B M1 to M4, the 8,192-position boundary, multi-GPU G1 and matched estimator pairs, three fresh-process runs each) are the only GPU work the plan sizes: about 24 A100-80GB hours and a month of 50 GB storage, or USD 53.66 a campaign at a published rental rate. The plan runs one campaign a year at Moderate, two at Substantial and four at Full (USD 53.66 to 214.64). This document uses it only to judge GPU credits and hardware loans, since the #49 workload needs no hardware.
+**GPU comparison workload.** The remaining #61 measurement cells (OLMoE-1B-7B M1 to M4, the 8,192-position boundary, multi-GPU G1 and matched estimator pairs, three fresh-process runs each) are the only GPU work the plan sizes: about 27 A100-80GB GPU-hours (seven single-GPU cells and the two-GPU G1 cell, three runs each) and a month of 50 GB storage, or USD 59.93 a campaign at a published rental rate. The plan runs one campaign a year at Moderate, two at Substantial and four at Full (USD 59.93 to 239.72). This document uses it only to judge GPU credits and hardware loans, since the #49 workload needs no hardware.
 
 ## 2. Options checked against the workload
 
@@ -41,7 +41,7 @@ Register records were verified on 2026-10-19; recheck each before any action. "C
 | NVIDIA Academic Grant ([#48](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/48)) | Future calls only | A faculty PI at a PhD-granting institution; intake closed | Not applicable now | Not applicable now | Nothing now |
 | [Cerebras trial](cerebras-support.md), [Together research credits](together-research-credits.md), [Fireworks for Startups](fireworks-support.md) ([#44](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/44) to [#46](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/46)) | USD 5 one-time trial; a few hundred dollars, not guaranteed; unspecified | Fireworks requires a venture-funded for-profit | Trial or one-year credits | Cerebras and Together terms restrict benchmarking | Excluded for this workload |
 
-**Hardware loans.** No loan program or offer is on record, and the pinned workload has nothing to run on a loaned machine. For #61, a loan saves money only if shipping, insurance, power and operator time cost less than the USD 53.66 a campaign costs to rent. It would also need a willing operator, a configuration that matches the #61 cells, availability dates, support terms, and loss and return terms in writing. None of these is established, so loans stay out of the ranking.
+**Hardware loans.** No loan program or offer is on record, and the pinned workload has nothing to run on a loaned machine. For #61, a loan saves money only if shipping, insurance, power and operator time cost less than the USD 59.93 a campaign costs to rent. It would also need a willing operator, a configuration that matches the #61 cells, availability dates, support terms, and loss and return terms in writing. None of these is established, so loans stay out of the ranking.
 
 ## 3. Net avoidable spend
 
@@ -50,13 +50,13 @@ The accepted #50 method keeps face value, useful coverage and avoided cash apart
 | Tier | Studies a year | One route covered (USD, mid to higher rate) | Whole #49 line (USD) | #61 campaigns (USD) | Most cash in-kind support could avoid (USD) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Light | 1 | 6.05 to 17.28 | 23.33 | 0 | 23.33 |
-| Moderate | 4 | 24.20 to 69.12 | 93.32 | 53.66 | 146.98 |
-| Substantial | 6 | 36.30 to 103.68 | 139.98 | 107.32 | 247.30 |
-| Full | 12 | 72.60 to 207.36 | 279.96 | 214.64 | 494.60 |
+| Moderate | 4 | 24.20 to 69.12 | 93.32 | 59.93 | 153.25 |
+| Substantial | 6 | 36.30 to 103.68 | 139.98 | 119.86 | 259.84 |
+| Full | 12 | 72.60 to 207.36 | 279.96 | 239.72 | 519.68 |
 
 - **Face value against use.** A USD 1,000 one-year credit would cover at most USD 207.36 of planned spend even at Full, so at least USD 792.64 of it would expire unused. Running extra studies to use it up wouldn't be avoided spend.
 - **Incremental cash (I).** Under the #50 method, I is the incremental cash that taking the support causes. None is known for these credits, so it stays Unknown, and net avoided cash is at most the coverage above. Effort and risk are reported separately, not converted to dollars: application and reporting time, account custody and monitoring, acknowledgment obligations, and the risk of paid overage when a payment method is on file. Whether that effort is worth USD 6 to 17 a year of coverage per route at Light is a judgment for the team.
-- **Scale.** In-kind compute can avoid at most USD 494.60 a year at Full, about 0.03% of that tier's Year 1 net budget (USD 1,907,126), and at most USD 146.98 at Moderate, about 0.17% of its USD 86,868. It doesn't change which tier the project can reach.
+- **Scale.** In-kind compute can avoid at most USD 519.68 a year at Full, about 0.03% of that tier's Year 1 net budget (USD 1,906,991), and at most USD 153.25 at Moderate, about 0.18% of its USD 86,714. It doesn't change which tier the project can reach.
 
 ## 4. Ranked options for volunteer review
 
@@ -88,6 +88,6 @@ Vendor conversations are general introductions; volunteers use the [conversation
 
 - Token counts per attempt are a planning assumption, since #49 leaves them null. The rate points are published list prices recorded in the draft plan and only size the cost.
 - Exact models, runtime settings and corpus bytes aren't pinned until route admission. The run counts are author-selected study bounds, not measurements.
-- The #61 GPU-hour figure is a planning assumption, and the multi-GPU G1 cell needs more than one GPU at a time, so its hours may be undercounted. A source review of this brief ([review 6141113797](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/195#pullrequestreview-6141113797)) found Research #61 still open, with its empirical peak-memory and error-bound criteria outstanding and paid compute needing coordinator approval; nothing here admits hardware or spending.
+- The #61 GPU-hour figure is a planning assumption; it counts the multi-GPU G1 cell on two GPUs. Research #61 is still open: its empirical peak-memory and error-bound criteria are outstanding, and paid compute there needs coordinator approval. Nothing here admits hardware or spending.
 - Register records were verified on 2026-10-19, and several are being refreshed in open PRs ([#158](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/158), [#162](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/162), [#165](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/165), [#183](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/183)).
 - This proposes an ordering for review against one pinned workload. It doesn't change the accepted #50 finding that headline credits don't rank programs, and it doesn't select a route, apply for anything or assign anyone.

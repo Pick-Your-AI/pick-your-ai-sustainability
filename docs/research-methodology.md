@@ -1,5 +1,7 @@
 # Research methodology
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/sustainability-method)
+
 Status: initial program method for independent review. This extends the research repository's [method](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_METHOD.md), [workflow](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md) and [source policy](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/research/T0-configuration/catalog-data-sources.md), read on 2026-10-19. It does not change their schemas, owners or evidence labels.
 
 ## One record per program

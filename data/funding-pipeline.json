@@ -2,7 +2,7 @@
   "schema_version": "sustainability-pipeline/v1",
   "status": "Draft evidence snapshot; no application or award claim",
   "prepared_on": "2026-10-19",
-  "record_count": 50,
+  "record_count": 51,
   "known_execution_activity": {
     "applications_submitted": 0,
     "provider_accounts_activated": 0,
@@ -1015,6 +1015,26 @@
       "priority": "P2",
       "score": null,
       "next_action": "Prepare a rights-cleared audience/concept/capacity docket; no inquiry until actual applicant facts and appropriate authorization exist."
+    },
+    {
+      "opportunity_id": "CATALYST-EXPLORATORY-FUND",
+      "program_name": "Catalyst Exploratory Fund (Track 01)",
+      "source_review_status": "Source facts checked",
+      "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23",
+      "research_status": "Done",
+      "opportunity_stage": "Discovered",
+      "disposition": null,
+      "eligibility": "Unknown",
+      "application_gate": "Not authorized; source review does not establish applicant eligibility, capacity or permission to apply.",
+      "application_outcome": "No submission in this execution; historical state Unknown",
+      "award_status": "Unknown; no award evidence established",
+      "activation_status": "No activation in this execution; prior account state Unknown",
+      "reporting_status": "Not yet established; review the actual award paperwork before acceptance because obligations may precede activation.",
+      "verified_deadline": "2026-12-31",
+      "deadline_timezone": "Not stated on the official pages; exact time and zone Unknown",
+      "priority": "P2",
+      "score": null,
+      "next_action": "Resolve the five team questions in the merged brief (applicant and team, one scope, proposal writers, budget, payout and tax) before any decision to apply; no submission is authorized."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Opportunity evidence register
 
-This register contains **50 distinct program/channel records**: the 49 accepted-main identities plus the distinct Sloan New Media education/accessibility record. The records distinguish seed evidence from individually accepted research findings. Records carry dated source observations and explicit access limits; no record is asserted to be a qualified or authorized application.
+This register contains **51 distinct program/channel records**: the 49 accepted-main identities, the distinct Sloan New Media education/accessibility record and the Research Software Catalyst Fund exploratory record. The records distinguish seed evidence from individually accepted research findings. Records carry dated source observations and explicit access limits; no record is asserted to be a qualified or authorized application.
 
 The canonical data is [opportunities.json](opportunities.json), with [schema](opportunities.schema.json). Stable `owning_research_key` values connect records to GitHub research work; the 39 owning issue URLs have been matched to the independent live 72-issue snapshot. The native workflow has read back the declared 71 parent and 43 blocker relationships, and the persisted Project field audit has passed for all 72 issues. Independent relationship verification and saved view checks are reported in the [execution report](../docs/execution-report.md).
 
@@ -30,6 +30,7 @@ A shared owning key means one comparative research package evaluates different p
 | GoFundMe personal/business fundraiser | E04-02 | P2 conditional lead; recipient/country/authority and exact permitted-use terms remain Unknown |
 | GoFundMe certified nonprofit fundraiser | E04-02 | P2 conditional lead; recognized beneficiary/host, certification and agreement remain Unknown |
 | Kickstarter creative-project crowdfunding | E04-02 | P3 not selected for the current maintenance scope; a new admissible creative proposal would need reassessment |
+| [Catalyst Exploratory Fund](../research/funding/research-software-catalyst-fund-2026.md) | E02-05 | P2 research lead; applications open until 2026-12-31; applicant, scope and budget Unknown; no submission authorized |
 
 ## How to interpret fields
 
@@ -85,3 +86,7 @@ This composition receives signed main 6b292c6d1fc42975e639f1241d01a0cdcdafa78f a
 ## Accepted fiscal-host comparison
 
 The three existing `SFC-MEMBERSHIP`, `SPI-ASSOCIATED-PROJECT` and `OSC-FISCAL-HOST` records now include the independently accepted [host comparison](../docs/nonprofit/fiscal-sponsorship-comparison.md). The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. The register still contains 50 records: 32 `Discovered` and 18 `Verified`. Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
+
+## Research Software Catalyst Fund record
+
+The `CATALYST-EXPLORATORY-FUND` record adds the program from the merged [Catalyst Fund brief](../research/funding/research-software-catalyst-fund-2026.md) ([#210](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/210)). Its owning key is E02-05, the brief's [#23](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) lineage. The official program, apply and FAQ pages were read on 2026-12-11. The record is `Discovered` and P2. It has no independent findings acceptance. Applicant, team, scope, budget, payout, tax and usable value remain Unknown. The deadline time zone is not stated on the official pages. The register now contains 51 records: 33 `Discovered` and 18 `Verified`. All 50 earlier records are unchanged.

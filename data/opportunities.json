@@ -1,7 +1,7 @@
 {
   "schema_version": "sustainability-opportunity-register/v1",
   "last_verified": "2026-10-19",
-  "records_count": 50,
+  "records_count": 51,
   "records": [
     {
       "schema_version": "sustainability-opportunity/v1",
@@ -12343,10 +12343,203 @@
       }
         }
       }
+    },
+    {
+      "schema_version": "sustainability-opportunity/v1",
+      "opportunity_id": "CATALYST-EXPLORATORY-FUND",
+      "provider": "Research Software Catalyst Fund",
+      "program_name": "Catalyst Exploratory Fund (Track 01)",
+      "program_aliases": [
+        "Catalyst Fund",
+        "Research Software Catalyst Fund",
+        "Exploratory grants"
+      ],
+      "round": "Exploratory grants: applications opened 2026-10-30; deadline 2026-12-31",
+      "category": "funding",
+      "support_type": "cash_grant",
+      "official_program_url": "https://researchsoftwarecatalyst.fund/",
+      "official_application_url": "https://web.miniextensions.com/RcEBnv1WK6uoKvruuid0",
+      "eligibility_jurisdiction": "Anywhere in the world, unless US sanctions law prevents payment",
+      "legal_entity_requirements": "Individuals, informal teams, institutions and non-profits may apply. Not LLCs, companies or other for-profit organisations. No institutional affiliation is required.",
+      "available_before_incorporation": "Conditionally Eligible; the fund can pay individuals and unincorporated groups through Hack Club Bank. Actual applicant and team Unknown.",
+      "available_through_fiscal_sponsorship": "Unknown; the published terms name institutions and non-profits as eligible but do not address an application through a project's fiscal sponsor.",
+      "available_after_501c3_recognition": "Conditionally Eligible; non-profits may apply, and all other published criteria still apply.",
+      "eligibility_status": "Unknown",
+      "eligibility_conditions": [
+        "Applicant is an individual, informal team, institution or non-profit; not an LLC, company or other for-profit organisation",
+        "Payment is not prevented by US sanctions law",
+        "Work can start now and finish inside six months"
+      ],
+      "application_gate": "Not authorized; source review does not establish applicant eligibility, capacity or permission to apply.",
+      "application_status": "Applications open on the official page (read 2026-12-11); no Pick Your AI submission",
+      "opportunity_stage": "Discovered",
+      "work_status": "Done",
+      "verified_deadline": "2026-12-31",
+      "deadline_timezone": "Not stated on the official pages; exact time and zone Unknown",
+      "deadline_source_url": "https://researchsoftwarecatalyst.fund/apply/",
+      "benefit_amount_or_capacity": "Up to $50,000 per exploratory grant, including any indirect costs; 3 to 6 months. Total available is to be confirmed. No requested amount is inferred.",
+      "currency": null,
+      "estimated_usable_value": null,
+      "valuation_method": "Pending an actual applicant, scope, budget, payout route, tax treatment and delivery cost. Headline support is not realized value.",
+      "restrictions_and_obligations": [
+        "Outputs must be openly licensed: OSI-approved license for software; CC BY or CC0 for other outputs.",
+        "Outputs should be publicly accessible: code on a platform such as GitHub or GitLab; documents, data and other files archived on a service such as Zenodo.",
+        "At the end of a grant: a public output and a short note on what was learned.",
+        "Indirect costs up to 10% of the total budget; the $50,000 maximum includes them.",
+        "The fund cannot support policy or advocacy work; other exclusions are on the official what-we-cannot-fund list, not reviewed here.",
+        "Funds are paid through Hack Club Bank once the paperwork is complete; the paperwork terms are not reviewed here."
+      ],
+      "program_objectives": "Supporting the practices that make AI-assisted research software trustworthy: tools, methods, norms and training for using generative AI well in research software.",
+      "fit_with_pick_your_ai": "Proposed only (merged brief): an AI-assisted verification and provenance scope based on the public MIT-licensed universal-asset-discovery repository may fit; the compatibility catalog alone is a weak fit. Reviewer fit Unknown. A for-profit LLC applicant is ineligible.",
+      "required_application_evidence": [
+        "Proposal of five pages maximum, in plain language",
+        "What will be done, and what exists at the end",
+        "Who is involved and what they bring",
+        "A simple budget and a schedule of three to six months; indirect costs (overheads) up to 10% of the budget",
+        "How the work connects to the priorities the community has already identified, and why it matters if it does not"
+      ],
+      "required_contacts_or_decisions": [
+        "Lead applicant and named team members who commit to the April to September 2027 project period",
+        "One concrete 3 to 6 month open deliverable",
+        "Human writers and internal reviewers for the five-page proposal",
+        "A proportionate budget within the 10% indirect-cost limit",
+        "Payout route through Hack Club Bank and local tax obligations"
+      ],
+      "native_dependency_issue_urls": [],
+      "confidence": "Published facts source-checked on 2026-12-11; complete form contents, applicant qualification and usable value remain unverified.",
+      "sources": [
+        {
+          "url": "https://researchsoftwarecatalyst.fund/",
+          "source_kind": "official",
+          "last_verified": "2026-12-11",
+          "review_scope": "Published program facts, not applicant qualification"
+        },
+        {
+          "url": "https://researchsoftwarecatalyst.fund/apply/",
+          "source_kind": "official",
+          "last_verified": "2026-12-11",
+          "review_scope": "Published eligibility, proposal, review and date facts, not applicant qualification"
+        },
+        {
+          "url": "https://researchsoftwarecatalyst.fund/faq/",
+          "source_kind": "official",
+          "last_verified": "2026-12-11",
+          "review_scope": "Published answers on eligibility, budget, outputs and licensing, not applicant qualification"
+        }
+      ],
+      "scoring": {
+        "mission_fit": null,
+        "eligibility": null,
+        "net_usable_value": null,
+        "likelihood_evidence": null,
+        "timing": null,
+        "effort": null,
+        "independence_risk": null,
+        "strategic_value": null,
+        "total": null,
+        "justification": "The P2 research priority reflects a promising but incompletely qualified route. Eligibility remains a hard gate; this is not a Qualified or authorized application. Applicant, team, scope and budget remain Unknown; proposed fit in the merged brief is not reviewer fit. Numeric score remains null until eligibility and usable-value evidence exist."
+      },
+      "priority": "P2",
+      "assigned_owner": null,
+      "independent_reviewer": null,
+      "next_action": "Resolve the five team questions in the merged brief (applicant and team, one scope, proposal writers, budget, payout and tax) before any decision to apply; no submission is authorized.",
+      "next_action_date": null,
+      "last_verified": "2026-12-11",
+      "next_verification_date": null,
+      "next_verification_trigger": "Before any application decision or submission, and upon changed terms, deadline, closure or the Track 02 opening; dates only from verified terms",
+      "linked_github_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23",
+      "application_outcome": "No submission in this execution; historical state Unknown",
+      "award_evidence": null,
+      "activation_status": "No activation in this execution; prior account state Unknown",
+      "activation_evidence": null,
+      "reporting_status": "Not yet established; review the actual award paperwork before acceptance because obligations may precede activation.",
+      "reporting_obligations": [],
+      "duplicate_search": {
+        "searched_at": "2026-12-11",
+        "aliases_checked": [
+          "Research Software Catalyst Fund",
+          "Catalyst Fund",
+          "Catalyst Exploratory Fund",
+          "researchsoftwarecatalyst.fund"
+        ],
+        "canonical_match": "CATALYST-EXPLORATORY-FUND",
+        "scope": "No existing record on main at c9d7fc5ec05b388c76fe7b2d4965a8c7aea562b4 or in the 20 open pull requests read on 2026-12-11; this is a new distinct record."
+      },
+      "review": {
+        "reviewer": null,
+        "reviewed_revision": null,
+        "review_url": null,
+        "decision": "Not reviewed",
+        "limitations": [
+          "This record is source evidence for a merged research brief. It is not independent findings acceptance, GitHub approval or applicant qualification."
+        ]
+      },
+      "owning_research_key": "E02-05",
+      "source_urls": [
+        "https://researchsoftwarecatalyst.fund/",
+        "https://researchsoftwarecatalyst.fund/apply/",
+        "https://researchsoftwarecatalyst.fund/faq/"
+      ],
+      "source_evidence": [
+        "Track 01 Catalyst Exploratory Fund: up to $50,000, 3 to 6 months, deadline December 31, 2026; Track 02 Catalyst Impact Fund (up to $200k, 9 to 12 months) is planned to open in 2027.",
+        "Who can apply: individuals, informal teams, institutions and non-profits, anywhere in the world, unless US sanctions law prevents payment. Not LLCs, companies or other for-profit organisations.",
+        "The fund is fiscally hosted at Hack Club Bank and can pay individuals and unincorporated groups; fiscally sponsored by The Hack Foundation.",
+        "Key dates: applications open October 30, 2026; deadline December 31, 2026; review January to March 2027; applicants notified by mid-March 2027; anticipated project period April to September 2027.",
+        "Review by a panel of five to seven community reviewers; no individual feedback; no review of ideas before submission.",
+        "Most exploratory grants are expected to land between $15,000 and $50,000."
+      ],
+      "benefit": "Up to $50,000 per exploratory grant, including any indirect costs; 3 to 6 months.",
+      "required_application_evidence_status": "Complete current form fields and attachments not yet verified; the list records only the proposal contents stated on the official apply page.",
+      "published_qualification_requirements": [
+        "Applicant is an individual, informal team, institution or non-profit; not an LLC, company or other for-profit organisation",
+        "Payment is not prevented by US sanctions law",
+        "Work can start now and finish inside six months"
+      ],
+      "internal_application_review_controls": [
+        "Verify applicant facts and authority",
+        "Evidence a scoped need and realistic delivery capacity",
+        "Review rights and open-license fit for the selected outputs",
+        "Review payout, tax and agreement terms before acceptance"
+      ],
+      "internal_application_review_controls_note": "Internal readiness controls; not universal provider requirements.",
+      "priority_recommendation": "P2",
+      "score": null,
+      "scoring_justification": "The P2 research priority reflects a promising but incompletely qualified route. Eligibility remains a hard gate; this is not a Qualified or authorized application. Applicant, team, scope and budget remain Unknown; proposed fit in the merged brief is not reviewer fit.",
+      "source_freshness": "Official pages retrieved 2026-12-11 (pages say last updated October 2026); recheck before an application decision or acceptance",
+      "next_verification_rule": "Before any application decision or submission, and upon changed terms, deadline, closure or the Track 02 opening; dates only from verified terms",
+      "application_route_description": "The official pages link an online application form; its fields were not opened or verified.",
+      "deadline_local_time": null,
+      "related_research_keys": [],
+      "source_review_status": "Source facts checked",
+      "applicant_qualification_status": "Unknown",
+      "estimated_usable_value_method": "Pending an actual applicant, scope, budget, payout route, tax treatment and delivery cost. Headline support is not realized value.",
+      "score_reason": "The P2 research priority reflects a promising but incompletely qualified route. Eligibility remains a hard gate; this is not a Qualified or authorized application. Applicant, team, scope and budget remain Unknown; proposed fit in the merged brief is not reviewer fit.",
+      "award_status": "Unknown; no award evidence established",
+      "currency_status": "The official pages state dollar amounts without a currency code; the merged brief records USD. Confirm currency in the actual offer before valuation.",
+      "current_disposition": null,
+      "deadline_utc": null,
+      "gate": null,
+      "jurisdiction": null,
+      "priority_scope_note": null,
+      "recommended_disposition": null,
+      "source_refs": [
+        "https://researchsoftwarecatalyst.fund/",
+        "https://researchsoftwarecatalyst.fund/apply/",
+        "https://researchsoftwarecatalyst.fund/faq/"
+      ],
+      "application_url": "https://web.miniextensions.com/RcEBnv1WK6uoKvruuid0",
+      "research_deliverable_path": "research/funding/research-software-catalyst-fund-2026.md",
+      "related_research_issue_urls": [],
+      "github_link_verification": {
+        "source": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-sustainability/issues/23",
+        "read_at": "2026-12-11T17:52:22Z",
+        "issue_number": 23,
+        "method": "Key E02-05, number, title and URL matched against a direct GitHub issue read; issue 23 is the lineage named in the merged brief"
+      }
     }
   ],
   "important_limitations": [
-    "Published source facts and explicit access/history limitations are recorded for all 50 distinct programs/channels. Source review never establishes Pick Your AI applicant qualification, an application, an award or an activated benefit.",
+    "Published source facts and explicit access/history limitations are recorded for all 51 distinct programs/channels. Source review never establishes Pick Your AI applicant qualification, an application, an award or an activated benefit.",
     "The 47 existing program/channel identities, including the distinct E03-05 Sloan New Media identity, and three distinct crowdfunding identities share the same schema and stable owning research keys. E06-04 retains two physical-equipment program identities under its existing comparative issue. E04-02 distinguishes crowdfunding intake and fund control; all accepted current infrastructure, mechanism-screen, host, Sponsors and other program records remain unchanged by this addition.",
     "Numeric scores, usable values, owner assignments and internal action dates remain null pending evidence or an actual responsible-person decision. Actual independent reviewer identities, review dates and accepted scopes are recorded only where the linked review occurred; the accepted Fireworks exclusion and JetBrains assessment retain their own linked scopes and do not accept the remaining program assessments. Published external deadlines are recorded separately with exact source/timezone.",
     "Eligibility is tested separately before incorporation, via fiscal sponsorship and after recognition. Closed, excluded, unknown and conditional opportunities are not immediately actionable.",

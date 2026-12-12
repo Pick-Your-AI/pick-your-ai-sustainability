@@ -69,6 +69,23 @@ thirteen cost scopes exactly once and refuses duplicate IDs/scopes or a second
 N01 hosting envelope. A reviewer must still detect semantic overlap in a quote;
 a program cannot prove that two differently described services are distinct.
 
+Cost inputs and the host fee base use the same evidence classes. Each source
+reference must be nonblank and match a source ID. Reviewers check the source
+and its applicability before accepting any value.
+
+| Class | Basis |
+| --- | --- |
+| `published_price` | Public list price. Record the link and date checked. A list price does not establish an offer to this project. |
+| `quote` | A supplier's price for a specified scope and terms. |
+| `planning_assumption` | A quantity or rate chosen for planning. Document why it was chosen. |
+| `engineering_estimate` | An estimate derived from a technical workload and documented method. |
+| `unmeasured` | The value is unknown. Leave it null, including when zero seems likely. |
+| `synthetic` | A test value used to exercise the calculation. |
+
+These classes describe planning inputs. None establishes an actual expense.
+The method change requires independent review before using either
+`published_price` or `planning_assumption` in the accepted budget.
+
 | Cost input | Accepted need | Required evidence before a non-synthetic value |
 | --- | --- | --- |
 | Planned-hosting extras | N01 only | Usage, monitoring, taxes and temporary restore overlap excluded from the four planned components; already included in the all-in ceiling |

@@ -286,10 +286,20 @@ class OperatingBudgetTests(unittest.TestCase):
     def test_unknown_evidence_class_is_rejected_for_cost_and_host(self):
         for row in (self.cost("website_domain"), self.document["host_fee_inputs"]):
             original = row["evidence_class"]
-            row["evidence_class"] = "unsupported"
-            with self.assertRaisesRegex(ValueError, "evidence class"):
-                BUDGET.validate(self.document)
+            for bad in ("unsupported", ["quote"], None):
+                with self.subTest(evidence_class=bad):
+                    row["evidence_class"] = bad
+                    with self.assertRaisesRegex(ValueError, "unknown evidence class"):
+                        BUDGET.validate(self.document)
             row["evidence_class"] = original
+
+    def test_non_string_source_ref_is_rejected(self):
+        for row in (self.cost("website_domain"), self.document["host_fee_inputs"]):
+            original = row["source_refs"]
+            row["source_refs"] = [5]
+            with self.assertRaisesRegex(ValueError, "source provenance"):
+                BUDGET.validate(self.document)
+            row["source_refs"] = original
 
     def test_planning_classes_do_not_bypass_compute_revision(self):
         for kind in ("published_price", "planning_assumption"):

@@ -627,6 +627,18 @@ class TieredFundingPlanTests(unittest.TestCase):
         plan["funding_candidates"][0]["opportunity_id"] = "NOT-A-RECORD"
         self.assertRejected(plan, "not in data/opportunities.json")
 
+    def test_candidates_refuse_records_the_register_does_not_pursue(self):
+        identity = self.plan["funding_candidates"][0]["opportunity_id"]
+        for field in ("current_disposition", "recommended_disposition"):
+            register = copy.deepcopy(self.register)
+            record = next(item for item in register["records"] if item["opportunity_id"] == identity)
+            record["current_disposition"] = None
+            record["recommended_disposition"] = None
+            record[field] = "Not Pursuing: synthetic control"
+            with self.assertRaises(ValueError) as caught:
+                PLAN.calculate(copy.deepcopy(self.plan), self.shared, register)
+            self.assertIn(f"register says Not Pursuing ({field})", str(caught.exception))
+
     def test_community_route_flags_tax_on_money_received(self):
         line = self.line("n09_personal_income_tax")
         self.assertEqual((line["routes"], line["formula"]), (["community"], "unknown"))

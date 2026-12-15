@@ -294,7 +294,7 @@ def validate_headcounts(plan, refs):
     paid = sum(line["tiers"]["full"]["people"] for line in roles if "full" in line["tiers"])
     require(paid == team["github_people"],
             f"Fully funded pays {paid} people, but team.github_people is {team['github_people']}")
-    # The meetup's attendees are the CES housing cases; each gets one shirt.
+    # Each planned meetup attendee gets one shirt.
     meetup, shirts = lines["n13_meetup"], lines["n14_apparel"]
     require(set(shirts["tiers"]) == set(meetup["tiers"]) and
             all(shirts["tiers"][tier]["quantity"] == meetup["tiers"][tier]["attendees"] for tier in meetup["tiers"]),
@@ -973,8 +973,9 @@ def candidates(plan, register):
         identity = candidate["opportunity_id"]
         require(identity in records, f"{identity}: not in data/opportunities.json")
         record = records[identity]
-        disposition = record.get("current_disposition") or ""
-        require(not disposition.startswith("Not Pursuing"), f"{identity}: register says Not Pursuing")
+        for field in ("current_disposition", "recommended_disposition"):
+            disposition = record.get(field) or ""
+            require(not disposition.startswith("Not Pursuing"), f"{identity}: register says Not Pursuing ({field})")
         result.append({
             "opportunity_id": identity,
             "role": candidate["role"],
@@ -1442,7 +1443,7 @@ def bundle_rows(plan, calculated, tier_id, scenario):
             group = envelope(low, high, scenario)
             rows.append([title, "Round-trip airfare, average fare", price(airfare), f"{people} attendees",
                          price(airfare * people)])
-            rows.append([title, f"Group costs from the CES sheet: three nights, badges, meals and shared costs "
+            rows.append([title, f"Lodging and meals at the GSA FY2027 standard per diem, three to four nights "
                                 f"({price(low)} to {price(high)}; {scenario} uses {range_choice(low, high, scenario)})",
                          price(group), "1 group", price(group)])
             rows.append([title, "**Total per meetup**", "", "", f"**{price(airfare * people + group)}**"])
@@ -2143,7 +2144,7 @@ def rechecks_block(plan):
 
 
 def sources_block(plan):
-    rows = [[source["id"], source["publisher"], f"[link]({source['url']})", source["checked_on"],
+    rows = [[source["id"], source["publisher"], f"[{source['publisher']}, {source['id']}]({source['url']})", source["checked_on"],
              source["evidence_class"], source["finding"]] for source in plan["sources"]]
     return table(["ID", "Publisher", "Link", "Checked", "Evidence", "What it supports"], rows)
 

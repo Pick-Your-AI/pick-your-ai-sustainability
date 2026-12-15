@@ -3,7 +3,7 @@
   "research_key": "E03-01",
   "owning_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
   "prepared_on": "2026-10-19",
-  "status": "Done; independent findings accepted",
+  "status": "First-call research independently accepted. The second-call dates below were checked on 2026-12-14.",
   "authorship": "Prepared with ChatGPT GPT-6 Astra Pro in session c3fa0109d6ff. This is AI-assisted program research, not a human-authored grant application or a claim for payable grant work.",
   "decision": {
     "recommendation": "Retain Restack and Commons Fund as Not Pursuing; defer CodeSupply qualification until a genuine reusable software-metadata deliverable and actual applicant facts are evidenced.",
@@ -17,9 +17,9 @@
     {
       "opportunity_id": "NLNET-RESTACK",
       "program_name": "Restack",
-      "source_ids": ["N01", "N07", "N08", "N09"],
-      "round": "First call, opened 2026-09-03",
-      "intake": "Open as observed 2026-10-19",
+      "source_ids": ["N01", "N15", "N07", "N08", "N09"],
+      "round": "Second call, opened 2026-11-03",
+      "intake": "Open as observed 2026-12-14",
       "deadline_id": "D01",
       "benefit_type": "Prospective cash grant",
       "currency": "EUR",
@@ -39,9 +39,9 @@
     {
       "opportunity_id": "NLNET-CODESUPPLY",
       "program_name": "CodeSupply",
-      "source_ids": ["N02", "N10", "N11", "N12"],
-      "round": "First call, opened 2026-09-03",
-      "intake": "Open as observed 2026-10-19",
+      "source_ids": ["N02", "N16", "N10", "N11", "N12"],
+      "round": "Second call, opened 2026-11-03",
+      "intake": "Open as observed 2026-12-14",
       "deadline_id": "D01",
       "benefit_type": "Prospective cash grant",
       "currency": "EUR",
@@ -80,19 +80,20 @@
     }
   ],
   "current_intake": {
-    "source_ids": ["N01", "N02", "N04"],
+    "source_ids": ["N15", "N16"],
     "deadline": {
       "id": "D01",
       "applies_to": ["NLNET-RESTACK", "NLNET-CODESUPPLY"],
-      "local_date": "2026-11-03",
+      "local_date": "2027-01-03",
       "local_time": "12:00",
       "timezone": "CET (UTC+01:00)",
-      "utc": "2026-11-03T11:00:00Z",
+      "utc": "2027-01-03T11:00:00Z",
       "internal_submission_date": null,
       "readiness": "Unqualified; a published cutoff neither assigns a person nor authorizes an application"
     },
+    "previous_deadline": {"round": "First call", "local_date": "2026-11-03", "local_time": "12:00", "timezone": "CET (UTC+01:00)", "utc": "2026-11-03T11:00:00Z"},
     "application_url": "https://nlnet.nl/propose/",
-    "observed_process": "The actual public English proposal form was read without entering or submitting applicant data. Select the specific fund; provide applicant/contact/country details, project description, relevant experience, repository links, budget and task breakdown, comparison, challenges, ecosystem and other funding.",
+    "observed_process": "During the first-call assessment on 2026-10-19, the actual public English proposal form was read without entering or submitting applicant data. Select the specific fund; provide applicant/contact/country details, project description, relevant experience, repository links, budget and task breakdown, comparison, challenges, ecosystem and other funding.",
     "observed_limits": {
       "project_summary_characters": 1000,
       "relevant_experience_characters": 2000,
@@ -125,7 +126,9 @@
     },
     "generative_ai": {
       "source_ids": ["N04", "N06", "N09", "N12"],
-      "policy": "Effective 2025-12-08; inspected version 1.1 dated 2026-01-26",
+      "policy": "Historical October 19 assessment and conditions below concern version 1.1 dated 2026-01-26.",
+      "second_call_policy": "Version 2.0, dated 2026-10-20, governs the second call. Review the application accessibility exception and the disclosed read-only allowance for funded work before qualification.",
+      "second_call_policy_url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
       "requirements": [
         "Disclose application assistance, including drafting, translation and summarization. Preserve the model, interaction dates/times, prompts and unedited outputs required by the policy.",
         "Purely AI-generated outcomes are ineligible for payment. Humans must retain responsibility and be able to explain the work; no human-authorship claim is supplied by this assessment.",
@@ -243,11 +246,13 @@
     {"id": "N11", "url": "https://nlnet.nl/codesupply/eligibility/", "kind": "official eligibility conditions", "checked_on": "2026-10-19", "access": "Relevant clauses read", "scope": "Call-relevant costs, European dimension and exceptional-provider discretion"},
     {"id": "N12", "url": "https://nlnet.nl/codesupply/faq/", "kind": "official FAQ", "checked_on": "2026-10-19", "access": "Relevant clauses read", "scope": "Applicant types, financial/delivery conditions, licensing, continuation and AI/preselection payment limits"},
     {"id": "N13", "url": "https://nlnet.nl/foundation/request/sample_MoU.pdf", "kind": "official illustrative agreement", "checked_on": "2026-10-19", "access": "Four-page text read", "scope": "Example reporting, milestone, publication and payment clauses; not an actual PYA agreement"},
-    {"id": "N14", "url": "https://nlnet.nl/privacy/", "kind": "official privacy policy", "checked_on": "2026-10-19", "access": "Relevant clauses read", "scope": "Data handling, programme-label uncertainty and encryption/retention qualifications"}
+    {"id": "N14", "url": "https://nlnet.nl/privacy/", "kind": "official privacy policy", "checked_on": "2026-10-19", "access": "Relevant clauses read", "scope": "Data handling, programme-label uncertainty and encryption/retention qualifications"},
+    {"id": "N15", "url": "https://nlnet.nl/restack/", "kind": "official second call", "checked_on": "2026-12-14", "access": "Read", "scope": "Second-call opening, deadline and AI/stack scope"},
+    {"id": "N16", "url": "https://nlnet.nl/codesupply/", "kind": "official second call", "checked_on": "2026-12-14", "access": "Read", "scope": "Second-call opening, deadline and packaging-metadata scope"}
   ],
   "freshness": {
     "access_failures": [],
-    "limitations": "All fourteen listed official URLs yielded the relevant inspected text. No application submission or private agreement was verified. A source check date is not a guarantee of continued intake or applicant eligibility.",
+    "limitations": "Fourteen official URLs were checked in the first-call assessment. The December check revisited only the two program pages for the second-call dates and scope. October form and policy observations describe that first-call assessment. No application submission or private agreement was verified. A source check date is not a guarantee of continued intake or applicant eligibility.",
     "conflicts_reconciled": ["Closed Commons banner versus historical page body", "Short FAQ/form AI wording versus conditional detailed policy", "Broad eligible-person wording versus guide conflict exclusions", "Privacy-page PGP wording versus the current form caveat", "Older privacy programme labels versus current calls"],
     "next_verification_date": null,
     "triggers": ["Repository monthly program review", "Before reliance in qualification, application, agreement or a public eligibility claim", "Changed call, deadline, policy, source access or contributor facts"]

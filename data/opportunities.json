@@ -9,7 +9,7 @@
       "provider": "NLnet",
       "program_name": "Restack",
       "program_aliases": [],
-      "round": "First call, opened 2026-09-03",
+      "round": "Second call, opened 2026-11-03",
       "category": "funding",
       "support_type": "cash_grant",
       "official_program_url": "https://nlnet.nl/restack/",
@@ -28,7 +28,7 @@
       "application_status": "Call open; Pick Your AI scope excluded absent exception evidence",
       "opportunity_stage": "Discovered",
       "work_status": "Done",
-      "verified_deadline": "2026-11-03",
+      "verified_deadline": "2027-01-03",
       "deadline_timezone": "CET (UTC+01:00)",
       "deadline_source_url": "https://nlnet.nl/restack/",
       "benefit_amount_or_capacity": "Published proposal range €5,000–€50,000; no anticipated award to Pick Your AI.",
@@ -47,13 +47,13 @@
         "Resolve the canonical remaining_decisions before any qualification or application; no provider contact or sponsor arrangement was made."
       ],
       "native_dependency_issue_urls": [],
-      "confidence": "Complete current-call and intake research independently accepted at the linked exact revision. Actual applicant facts, future scope and payable work remain separately unqualified.",
+      "confidence": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "sources": [
         {
           "url": "https://nlnet.nl/restack/",
           "source_kind": "official",
-          "last_verified": "2026-10-19",
-          "review_scope": "First call, deadline, initial benefit and AI/stack scope gate"
+          "last_verified": "2026-12-14",
+          "review_scope": "Second-call opening, deadline and program scope"
         },
         {
           "url": "https://nlnet.nl/restack/guideforapplicants/",
@@ -127,7 +127,7 @@
       "independent_reviewer": "Apple engineering review lane, session c3fa0109d6ff",
       "next_action": "Retain the exclusion. Reopen only for a documented provider rule change or independently evidenced genuinely eligible scope and applicant; do not construct an exception to meet the deadline.",
       "next_action_date": null,
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-14",
       "next_verification_date": null,
       "next_verification_trigger": "Monthly program review and before an application, agreement or activation; dates only from verified terms",
       "linked_github_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
@@ -172,7 +172,7 @@
       ],
       "application_url": "https://nlnet.nl/propose/",
       "source_evidence": [
-        "Current first-call deadline and scope exclusion checked directly. The canonical assessment records the three applicant routes and preserves Not Pursuing."
+        "The first call closed on 2026-11-03 at noon CET. The program page now lists the second call, which closes on 2027-01-03 at noon CET (11:00 UTC)."
       ],
       "benefit": "Published proposal range €5,000–€50,000; no anticipated award to Pick Your AI.",
       "required_application_evidence_status": "Actual public form fields and limits checked; see current_intake in the canonical assessment. No submission, receipt or private follow-up was tested.",
@@ -189,7 +189,7 @@
       "priority_recommendation": "P3",
       "score": null,
       "scoring_justification": "P3 Not Pursuing for the present excluded scope. The current deadline does not supply eligible work or justify a numeric score.",
-      "source_freshness": "Actual relevant official text checked 2026-10-19; see canonical source IDs and conflict/access scope. Recheck before reliance; submission and private agreement were not exercised.",
+      "source_freshness": "The official program page was checked on 2026-12-14 for the second-call deadline and scope. Other October source observations keep their original dates.",
       "next_verification_rule": "Monthly program review and before an application, agreement or activation; dates only from verified terms",
       "independent_source_review": {
         "reviewed_on": "2026-10-19",
@@ -198,10 +198,10 @@
         "scope": "All actual program/intake findings and source preservation independently accepted; qualification, application, award and payable work remain separate."
       },
       "deadline_local_time": "12:00",
-      "deadline_utc": "2026-11-03T11:00:00Z",
+      "deadline_utc": "2027-01-03T11:00:00Z",
       "current_disposition": "Not Pursuing for ordinary AI-builder scope",
       "related_research_keys": [],
-      "source_review_status": "Independent findings accepted; applicant qualification remains separate",
+      "source_review_status": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "applicant_qualification_status": "Ineligible for the ordinary AI-builder scope; exception evidence absent",
       "estimated_usable_value_method": "Unknown. See data/opportunities/nlnet-programs.json#value_and_effort for future eligible human work, direct costs, cash-flow, deductions and separate cash/avoided-cost methods; no ceiling is a net-value estimate.",
       "score_reason": "P3 Not Pursuing for the present excluded scope. The current deadline does not supply eligible work or justify a numeric score.",
@@ -286,7 +286,7 @@
       "provider": "NLnet",
       "program_name": "CodeSupply",
       "program_aliases": [],
-      "round": "First call, opened 2026-09-03",
+      "round": "Second call, opened 2026-11-03",
       "category": "funding",
       "support_type": "cash_grant",
       "official_program_url": "https://nlnet.nl/codesupply/",
@@ -305,7 +305,7 @@
       "application_status": "Call open; applicant and proposed work not qualified",
       "opportunity_stage": "Verified",
       "work_status": "Done",
-      "verified_deadline": "2026-11-03",
+      "verified_deadline": "2027-01-03",
       "deadline_timezone": "CET (UTC+01:00)",
       "deadline_source_url": "https://nlnet.nl/codesupply/",
       "benefit_amount_or_capacity": "€5,000–€50,000 proposal range; net usable value and actual award Unknown.",
@@ -324,13 +324,13 @@
         "Resolve the canonical remaining_decisions before any qualification or application; no provider contact or sponsor arrangement was made."
       ],
       "native_dependency_issue_urls": [],
-      "confidence": "Complete current-call and intake research independently accepted at the linked exact revision. Actual applicant facts, future scope and payable work remain separately unqualified.",
+      "confidence": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "sources": [
         {
           "url": "https://nlnet.nl/codesupply/",
           "source_kind": "official",
-          "last_verified": "2026-10-19",
-          "review_scope": "First call, metadata objectives, initial benefit and deadline"
+          "last_verified": "2026-12-14",
+          "review_scope": "Second-call opening, deadline and program scope"
         },
         {
           "url": "https://nlnet.nl/codesupply/guideforapplicants/",
@@ -404,7 +404,7 @@
       "independent_reviewer": "Apple engineering review lane, session c3fa0109d6ff",
       "next_action": "Consume the existing #11/#17/#21 evidence, establish C01's reusable package-metadata scope and real contributor budget, then make a separate qualification decision. If those facts do not support the call, retain defer or Not Pursuing rather than submit an unrelated AI proposal.",
       "next_action_date": null,
-      "last_verified": "2026-10-19",
+      "last_verified": "2026-12-14",
       "next_verification_date": null,
       "next_verification_trigger": "Monthly program review and before an application, agreement or activation; dates only from verified terms",
       "linked_github_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
@@ -449,7 +449,7 @@
       ],
       "application_url": "https://nlnet.nl/propose/",
       "source_evidence": [
-        "Current call and public intake checked directly. The canonical assessment distinguishes the initial proposal range from the guide ceiling and records the concrete C01 investigation lead."
+        "The first call closed on 2026-11-03 at noon CET. The program page now lists the second call, which closes on 2027-01-03 at noon CET (11:00 UTC)."
       ],
       "benefit": "€5,000–€50,000 proposal range; net usable value and actual award Unknown.",
       "required_application_evidence_status": "Actual public form fields and limits checked; see current_intake in the canonical assessment. No submission, receipt or private follow-up was tested.",
@@ -466,7 +466,7 @@
       "priority_recommendation": "P2",
       "score": null,
       "scoring_justification": "P2 qualification research for a possible existing package-metadata need; scope, eligibility and net value are unresolved. Defer application and leave weighted scoring null.",
-      "source_freshness": "Actual relevant official text checked 2026-10-19; see canonical source IDs and conflict/access scope. Recheck before reliance; submission and private agreement were not exercised.",
+      "source_freshness": "The official program page was checked on 2026-12-14 for the second-call deadline and scope. Other October source observations keep their original dates.",
       "next_verification_rule": "Monthly program review and before an application, agreement or activation; dates only from verified terms",
       "independent_source_review": {
         "reviewed_on": "2026-10-19",
@@ -475,10 +475,10 @@
         "scope": "All actual program/intake findings and source preservation independently accepted; qualification, application, award and payable work remain separate."
       },
       "deadline_local_time": "12:00",
-      "deadline_utc": "2026-11-03T11:00:00Z",
+      "deadline_utc": "2027-01-03T11:00:00Z",
       "current_disposition": "Defer application; P2 qualification research only",
       "related_research_keys": [],
-      "source_review_status": "Independent findings accepted; applicant qualification remains separate",
+      "source_review_status": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "applicant_qualification_status": "Unknown",
       "estimated_usable_value_method": "Unknown. See data/opportunities/nlnet-programs.json#value_and_effort for future eligible human work, direct costs, cash-flow, deductions and separate cash/avoided-cost methods; no ceiling is a net-value estimate.",
       "score_reason": "P2 qualification research for a possible existing package-metadata need; scope, eligibility and net value are unresolved. Defer application and leave weighted scoring null.",

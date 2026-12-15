@@ -1,5 +1,7 @@
 # Individual and corporate support models — draft
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/ethical-sponsorship-models-draft)
+
 Date: 2026-10-19. Issue: [#35 / E04-03](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/35). Source basis: signed main [b7504597265146ba47d6c3ea99a9ce243a2b797b](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/commit/b7504597265146ba47d6c3ea99a9ce243a2b797b).
 
 ## 1. Outcome, recommendation and limits

@@ -1,5 +1,7 @@
 # GitHub Sponsors: channel readiness and profile draft
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/github-sponsors-readiness)
+
 Owning issue: [E04-01 / #33](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/33). Prepared **2026-10-19 UTC**. **Accepted readiness findings; unpublished profile draft.**
 
 The [canonical channel assessment](../../data/opportunities/github-sponsors.json) contains the actual source observations, all three applicant routes, host comparison boundary, monetary method and eleven acceptance criteria. The unique live register identity remains `GITHUB-SPONSORS-ORG`; this guide creates no second opportunity.

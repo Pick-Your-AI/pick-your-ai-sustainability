@@ -1,5 +1,7 @@
 # Grant application kit
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/grant-application-kit)
+
 Issue [#23 / E02-05](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) · Prepared **2026-10-19 UTC** · **Findings independently accepted; application kit remains a draft**.
 
 This is the canonical reusable application index and drafting pack. Its source baseline is accepted main [`bfa30ca5`](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/tree/bfa30ca5754e2068b06f7ff5fbf846cb39c6972b). It combines existing project material, a concrete proposed work package, provider adaptation instructions and the evidence still needed for an actual application. It is **P1 foundational work**, with numerical opportunity score, application intake and provider deadline **Not applicable to the kit itself**. It is not a new funding program or an application.

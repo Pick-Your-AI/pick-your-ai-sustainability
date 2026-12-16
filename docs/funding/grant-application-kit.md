@@ -96,7 +96,14 @@ The deadline observations are provider deadlines, not internal work reservations
 
 ### AI provenance and responsible authorship
 
-For the January intake, the call links the updated [NLnet generative-AI policy v2.0](https://nlnet.nl/foundation/policies/generativeAI/2.0/). It prohibits generative AI in proposal writing and answers during interactive evaluation, including generating ideas, restructuring, shortening and translation. The exception is AI needed for accessibility assistance, which must be disclosed. Funded artifacts of any kind, including code, design and documentation, must be human-produced. Disclosed read-only AI use is allowed; AI costs are not reimbursable. Separately, the application must disclose a significant amount of AI-generated code in an existing codebase or expected to enter it outside the grant. [G5]
+For the January intake, the call links the updated [NLnet generative-AI policy v2.0](https://nlnet.nl/foundation/policies/generativeAI/2.0/). It prohibits generative AI in proposal writing and answers during interactive evaluation, including generating ideas, restructuring, shortening and translation. The exception is AI needed for accessibility assistance, which must be disclosed in the application. The permission for read-only use described below applies to funded project work only; it does not permit GenAI use in proposal writing or evaluation responses. [G5]
+
+In funded project work, GenAI must not produce artifacts of any kind, including code, design and documentation. Read-only use is permitted, with transparency: for example, a tool may identify flaws, while contributors craft their own fixes and code. AI costs are not reimbursable. [G5]
+
+**NLnet application checklist:**
+
+- [ ] Verify the project provides at least a high-level description of all known past and present GenAI use, summarizing its project-level stance in the README, man/info pages and website. Per-commit disclosure is recommended best practice, not mandatory.
+- [ ] Separately verify application-specific disclosures: accessibility-related AI assistance, if used, and whether an existing codebase contains a significant amount of AI-generated code or is expected to gain a significant amount outside the grant. Follow the proposal form’s disclosure instructions. [G5]
 
 **Historical October observation:** On 2026-10-19 the form and then-displayed v1.1 policy were read together as permitting disclosed AI assistance for drafting, translation and summarization, with a provenance log of **model, prompt dates/times, prompts and unedited outputs**. That observation is not permission for the January intake. [G1, G2]
 

@@ -52,7 +52,7 @@ Administrative access is not ownership, and neither is transfer authority. For e
 | GitHub organization and all of its repositories, not only the six the [#17 register](ip-stewardship-register.md) reviewed | Organization owner list | The account terms the organization operates under, and who holds the owner accounts | Evidence of the rightsholding or contracting party and its written transfer mandate; an owner's technical ability to transfer isn't enough | Unknown |
 | Domains (the website names `pickyour.ai`) | Registrar and DNS account access | Registrant of record at the registrar | Registrant authorization and registrar account control | Unknown |
 | Name and brand ("Pick Your AI", logos) | Who controls the files and accounts that use them | No trademark registration has been verified; any common-law rights follow use | A written assignment once an owner exists | Unknown |
-| Code and documentation | Repository write access | Contributor copyright under the MIT notices; the Sustainability repository has had an MIT license since [#198](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/198), after the #17 register found none; assignment chains Unknown ([#17](ip-stewardship-register.md)) | Contributor agreements or assignments, where needed | Unknown |
+| Code and documentation | Repository write access | Contributor copyright under the MIT notices; the Sustainability repository has had an MIT license since [#198](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/198), after the [#17](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/17) register found none; assignment chains Unknown ([#17](ip-stewardship-register.md)) | Contributor agreements or assignments, where needed | Unknown |
 | Research data, catalogs and generated material | Repository and storage access | Source licenses and provenance per the research policies | The source terms themselves | Partly, per repository records |
 | Provider, cloud and API accounts; app-store accounts | Console access | The account holder named in the provider's records | The provider's transfer process | Unknown; none verified |
 | Devices and equipment | Physical possession | Title or loan documents | Owner's signature | None owned or loaned on record |
@@ -61,6 +61,6 @@ Before formation or hosting: list each asset's current holder privately, confirm
 
 ## 4. Review and routing
 
-- An independent volunteer reviewer still needs to review the decision table and this public-safe summary, as #186 asks. That review hasn't happened.
+- An independent volunteer reviewer still needs to review the decision table and this public-safe summary, as [#186](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/186) asks. As of 2026-12-16 that review hasn't happened.
 - Open formation steps go to [#15](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/15). Organizational handoffs go to the existing governance records, including [organization issue #13](https://github.com/Pick-Your-AI/.github/issues/13).
 - Thresholds, quorum, terms and officer duties are deliberately left blank. They belong in bylaws drafted with qualified review after the state and route are chosen.

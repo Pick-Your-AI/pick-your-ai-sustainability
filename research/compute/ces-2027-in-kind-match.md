@@ -2,7 +2,7 @@
 
 Issue [#189](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/189) (CES 2027 topic 14). Prepared 2026-12-01 from the [#49 evaluation protocol](evaluation-proposal.md), the accepted [#21](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/21) compute demand model, the [compute support method](usable-support-ranking.md) ([#50](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/50), partial), the [provider coverage index](provider-coverage.md), the [opportunity register](../../data/opportunities.json) (records last verified 2026-10-19) and the draft [three-year tiered funding plan](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/978f3dd0e7c413ed296373e37e871ea62f593647/docs/funding/tiered-funding-plan.md) ([#192](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/192), under review in [#194](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/194)).
 
-Updated 2026-12-16 after the [handoff review on #189](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/189#issuecomment-7718843478): section 1a lists every workload pin that is still open, section 1b says what a credit request must carry, section 2a sets what a hardware loan must have on record before it counts toward the CES target, and section 2b records a recheck of the ranked programs' own public pages.
+Updated 2026-12-16 after the [handoff review on #189](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/189#issuecomment-7718843478): section 1a lists every workload pin that is still open, section 1b says what a credit request must carry, section 2a sets what a hardware loan must have on record before it counts toward the CES target, and section 2b records a recheck of five programs' own public pages.
 
 **Status: research draft for review.** Nothing was applied for, accepted, activated or bought, and no one was contacted. Every figure is a list-price planning estimate, not a quote or a measurement.
 
@@ -41,7 +41,7 @@ The run count and token budget above are fixed planning bounds. The items below 
 | Output schema | Open; not frozen | [Protocol section 3.2](evaluation-proposal.md#32-fixed-prompt-packages-and-output-contract) | Scoring and the publication package |
 | Balanced schedule | Open; not frozen | Protocol section 3.3 | The attempt order and any retry budget |
 | Token and retry-billing bounds | Planning assumption (3,000 input and 1,500 output tokens an attempt) | Protocol section 7.2 | Turning the list-price estimate into a hard cash ceiling |
-| Publication terms of the selected program | Unknown for every ranked program (section 2b) | The program's award terms, read before applying | Counting any credit as usable for this workload |
+| Publication terms of the selected program | Unknown for every ranked program (section 2b) | The program's published policy before applying, then the award's own terms ([section 1b](#1b-what-a-credit-request-must-carry)) | Counting any credit as usable for this workload |
 
 ## 1b. What a credit request must carry
 
@@ -50,7 +50,7 @@ A request for any credit program in section 4 is ready only when it names all of
 1. **Selected route:** the provider and the exact returned model and version identifier from section 1a.
 2. **Version:** the API version, service class and region that the cost estimate was priced at.
 3. **Corpus revision:** the frozen corpus bytes and content hash, with the output schema and schedule revisions.
-4. **Allowed publication terms:** the award's own terms, quoted from the program, showing that a published benchmark of this workload is allowed.
+4. **Allowed publication terms:** before an award, the program's own published publication or sharing policy, quoted, showing that a published benchmark of this workload is allowed. Where the program publishes no such terms, the request says so and asks for them. If the award's own terms differ from what the request relied on, the study stops before any credit is used.
 
 On 2026-12-16 none of the four is filled for any program, so no credit request is ready. The USD 23.33 study figure is a list-price sizing of the workload. On its own it does not show usable credit or avoided spend: under the [#50](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/50) method, useful coverage `U` and net avoided cash stay Unknown until the pins above and an actual award's terms exist.
 
@@ -88,11 +88,11 @@ Until then, loans stay out of the ranking in section 4.
 
 ## 2b. Program pages rechecked on 2026-12-16
 
-Each program was reread on its own public page. These pages change; read them again before any action.
+These five programs were reread on their own public pages: the two ranked researcher-access programs, the conditional Groq option, and two GPU options. Gemini, Azure, Hugging Face, Cerebras, Together and Fireworks were not rechecked. These pages change; read them again before any action.
 
 | Program | What the program's page says now | Change for this document |
 | --- | --- | --- |
-| OpenAI Researcher Access | The [program page](https://openai.com/science/researcher-access/), the [application form page](https://openai.com/form/researcher-access-program/) and the [grants portal page](https://grants.openai.com/prog/openai_researcher_access_program/) say up to USD 1,000 in API credits for publicly available models, valid 12 months and not renewable, with reviews in March, June, September and December. The form page points to OpenAI's [sharing and publication policy](https://openai.com/policies/sharing-publication-policy/) and states no award-specific publication terms. A copy of the [FAQ](https://help.openai.com/en/articles/10139500-researcher-access-program-faq) read the same day showed up to USD 10,000 and reviews in April, August and December | Face value kept at USD 1,000. The FAQ disagreement is unresolved; recheck it before quoting a figure. Publication terms stay Unknown |
+| OpenAI Researcher Access | The [program page](https://openai.com/science/researcher-access/), the [application form page](https://openai.com/form/researcher-access-program/) and the [grants portal page](https://grants.openai.com/prog/openai_researcher_access_program/) say up to USD 1,000 in API credits for publicly available models, valid 12 months and not renewable, with reviews in March, June, September and December. The form page points to OpenAI's [sharing and publication policy](https://openai.com/policies/sharing-publication-policy/) and states no award-specific publication terms. | No change to the USD 1,000 face value. Award-specific publication terms stay Unknown |
 | Anthropic External Researcher Access | The [support article](https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program) (dated March 16, 2026) says USD 1,000 in API credits, more only in rare cases, for AI safety and alignment research only; applications are reviewed monthly and credits go to one Console organization. It states no expiry and no publication terms | Expiry and publication terms stay Unknown; the safety or alignment framing remains a gate |
 | Groq free plan | The [rate limits page](https://console.groq.com/docs/rate-limits) lists 10 requests a minute, 100 a day, 8,000 tokens a minute and 200,000 tokens a day for both GPT-OSS models, as base limits for the Free and Developer plans | Table updated. The token limit still sets the pace at about seven days a route |
 | AMD Developer Cloud | The [Developer Cloud page](https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html) offers USD 100 of credit on MI300X only, in 1-GPU (192 GB) or 8-GPU instances, expiring 30 days after deposit | Table updated. MI300X differs from the A100-80GB the [#61](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/61) cells were sized on |
@@ -129,9 +129,8 @@ Held: Gemini Academic (needs an academic affiliation, which the [#63](https://gi
 
 After the team accepts this research, and before any application:
 
-- Fill every pin in [section 1a](#1a-pins-still-open-at-handoff) and the four items in [section 1b](#1b-what-a-credit-request-must-carry) before any credit request is drafted.
 - Record all five loan requirements in [section 2a](#2a-before-a-hardware-loan-counts-toward-the-ces-target) before a loan offer is counted.
-- Pin both routes, freeze the corpus bytes, schema and schedule, and admit token and retry-billing bounds under [protocol section 7.2](evaluation-proposal.md#72-admission-and-stop-rules).
+- Pin both routes, freeze the corpus bytes, schema and schedule, and admit token and retry-billing bounds under [protocol section 7.2](evaluation-proposal.md#72-admission-and-stop-rules), filling every pin in [section 1a](#1a-pins-still-open-at-handoff); then fill the four items in [section 1b](#1b-what-a-credit-request-must-carry) before any credit request is drafted.
 - Decide the account custodian and executor through the [authorization workflow](../../docs/workflow-and-authorization.md). None is assigned, and no one is inferred from this issue.
 - Recheck the chosen program's current form, award terms, publication rights, region and expiry, and record them in the register.
 - Set the cash ceiling and stop rules on the paid fallback account first, so a study can run without any credit.
@@ -146,5 +145,6 @@ Vendor conversations are general introductions; volunteers use the [conversation
 - Token counts per attempt are a planning assumption, since [#49](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/49) leaves them null. The rate points are published list prices recorded in the draft plan and only size the cost.
 - Exact models, runtime settings and corpus bytes aren't pinned until route admission. The run counts are author-selected study bounds, not measurements.
 - The [#61](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/61) GPU-hour figure is a planning assumption; it counts the multi-GPU G1 cell on two GPUs. Research [#61](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/61) is still open: its empirical peak-memory and error-bound criteria are outstanding, and paid compute there needs coordinator approval. Nothing here admits hardware or spending.
+- Groq's free-plan request limits rechecked in section 2b supersede the 30 a minute and 1,000 a day still recorded in [groq-support.md](groq-support.md) and the Groq record in the [opportunity register](../../data/opportunities.json), which this change doesn't edit.
 - Register records were verified on 2026-10-19, and several are being refreshed in open PRs ([#158](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/158), [#162](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/162), [#165](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/165), [#183](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/183)).
 - This proposes an ordering for review against one pinned workload. It doesn't change the accepted [#50](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/50) finding that headline credits don't rank programs, and it doesn't select a route, apply for anything or assign anyone.

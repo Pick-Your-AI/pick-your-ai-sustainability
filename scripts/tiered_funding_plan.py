@@ -66,6 +66,8 @@ EZ_PATH, FULL_PATH = "independent_1023_ez", "independent_1023"
 RATIOS = ("full_time", "part_time")
 PRICE_BASES = ("repository_estimate", "published_price", "published_benchmark", "unknown")
 QUANTITY_BASES = ("structural", "planning_assumption")
+# research_61_cells: cells RESEARCH-61 names; planning_allowance: hours that no #61 cell specifies.
+GPU_HOUR_BASES = ("research_61_cells", "planning_allowance")
 PRICED_BASES = ("repository_estimate", "published_price")
 RETURN_FORMS = ("990-N", "990-EZ", "990")
 PART_TIME_LIMIT_HOURS = 30
@@ -419,6 +421,17 @@ def validate(plan, source_ids=None):
         refs([point["source_ref"]], f"rate point {point['id']}")
     for key in ("gpu_hours", "gpu_hour_cents", "storage_gb", "storage_gb_month_cents", "storage_months"):
         integer(compute["gpu_61"][key], f"gpu_61.{key}")
+    parts = compute["gpu_61"]["gpu_hour_parts"]
+    require(parts, "gpu_61 needs its GPU hours split into parts")
+    part_ids = [part["id"] for part in parts]
+    require(len(part_ids) == len(set(part_ids)), "duplicate gpu_61 GPU-hour part ID")
+    for part in parts:
+        text(part["id"], "gpu_61 part id")
+        text(part["label"], f"gpu_61 part {part['id']} label")
+        require(part["basis"] in GPU_HOUR_BASES, f"gpu_61 part {part['id']} has unknown basis {part['basis']!r}")
+        integer(part["gpu_hours"], f"gpu_61 part {part['id']} gpu_hours", minimum=1)
+    require(sum(part["gpu_hours"] for part in parts) == compute["gpu_61"]["gpu_hours"],
+            "gpu_61 GPU-hour parts must add up to gpu_hours")
     for key in ("physical_minute_cents", "emulator_minute_cents"):
         integer(compute["device_minutes"][key], f"device_minutes.{key}")
     for block in ("eval_49", "gpu_61", "device_minutes"):
@@ -633,6 +646,8 @@ def unit_costs(plan):
         "eval_49_study_cents": sum(per_point.values()),
         "gpu_61_campaign_cents": gpu["gpu_hours"] * gpu["gpu_hour_cents"] +
         gpu["storage_gb"] * gpu["storage_gb_month_cents"] * gpu["storage_months"],
+        "gpu_61_hours_by_basis": {basis: sum(part["gpu_hours"] for part in gpu["gpu_hour_parts"]
+                                             if part["basis"] == basis) for basis in GPU_HOUR_BASES},
         "physical_minute_cents": minutes["physical_minute_cents"],
         "emulator_minute_cents": minutes["emulator_minute_cents"],
     }
@@ -1465,8 +1480,9 @@ def bundle_rows(plan, calculated, tier_id, scenario):
                          f"**{price(units['eval_49_study_cents'])}**"])
         elif formula == "gpu_campaign":
             gpu = plan["compute"]["gpu_61"]
-            rows.append([title, "A100-80GB GPU hours", price(gpu["gpu_hour_cents"]), f"{gpu['gpu_hours']} h",
-                         price(gpu["gpu_hours"] * gpu["gpu_hour_cents"])])
+            for part in gpu["gpu_hour_parts"]:
+                rows.append([title, f"A100-80GB GPU hours: {part['label']}", price(gpu["gpu_hour_cents"]),
+                             f"{part['gpu_hours']} h", price(part["gpu_hours"] * gpu["gpu_hour_cents"])])
             storage = gpu["storage_gb"] * gpu["storage_gb_month_cents"] * gpu["storage_months"]
             rows.append([title, "Storage, per GB-month", price(gpu["storage_gb_month_cents"]),
                          f"{gpu['storage_gb']} GB × {gpu['storage_months']} month", price(storage)])

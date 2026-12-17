@@ -661,7 +661,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
 | #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
 | #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
-| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 27 h | $56.43 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Four named OLMoE-1B-7B MoE cases (M1-M4) and the 8,192-position boundary case: five single-GPU cells named in #61, three runs each at one modeled GPU-hour per run | $2.09 | 15 h | $31.35 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Multi-GPU G1 cell named in #61: three runs at two modeled GPU-hours per run (two GPUs assumed) | $2.09 | 6 h | $12.54 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Planning allowance for two assumed single-GPU cases, not cells specified by #61: three runs each at one modeled GPU-hour per run | $2.09 | 6 h | $12.54 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$59.93** |
 | Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
@@ -966,7 +968,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
 | #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
 | #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
-| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 27 h | $56.43 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Four named OLMoE-1B-7B MoE cases (M1-M4) and the 8,192-position boundary case: five single-GPU cells named in #61, three runs each at one modeled GPU-hour per run | $2.09 | 15 h | $31.35 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Multi-GPU G1 cell named in #61: three runs at two modeled GPU-hours per run (two GPUs assumed) | $2.09 | 6 h | $12.54 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Planning allowance for two assumed single-GPU cases, not cells specified by #61: three runs each at one modeled GPU-hour per run | $2.09 | 6 h | $12.54 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$59.93** |
 | Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
@@ -1286,7 +1290,9 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | #49 evaluation study runs | Mid rate point, one attempt: 3,000 input tokens at $2 per million + 1,500 output tokens at $10 per million | $0.021 | 288 attempts | $6.05 |
 | #49 evaluation study runs | High rate point, one attempt: 3,000 input tokens at $5 per million + 1,500 output tokens at $30 per million | $0.06 | 288 attempts | $17.28 |
 | #49 evaluation study runs | **Total per study, before the scenario multiplier** |  |  | **$23.33** |
-| #61 empirical GPU measurement campaigns | A100-80GB GPU hours | $2.09 | 27 h | $56.43 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Four named OLMoE-1B-7B MoE cases (M1-M4) and the 8,192-position boundary case: five single-GPU cells named in #61, three runs each at one modeled GPU-hour per run | $2.09 | 15 h | $31.35 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Multi-GPU G1 cell named in #61: three runs at two modeled GPU-hours per run (two GPUs assumed) | $2.09 | 6 h | $12.54 |
+| #61 empirical GPU measurement campaigns | A100-80GB GPU hours: Planning allowance for two assumed single-GPU cases, not cells specified by #61: three runs each at one modeled GPU-hour per run | $2.09 | 6 h | $12.54 |
 | #61 empirical GPU measurement campaigns | Storage, per GB-month | $0.07 | 50 GB × 1 month | $3.50 |
 | #61 empirical GPU measurement campaigns | **Total per campaign, before the scenario multiplier** |  |  | **$59.93** |
 | Nevada articles and initial list | Articles of incorporation | $50 | 1 | $50 |
@@ -1598,7 +1604,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 
 **People.** A role's loaded hourly rate is the May 2025 BLS median wage times the June 2026 BLS employer-cost ratio for private industry: 1.25 for roles under 30 hours a week and 1.46 for full-time roles and one-off professional services. Monthly cost is the loaded rate × people × weekly hours × 52 ÷ 12. Stipends follow Google Summer of Code's medium base amount.
 
-**Research compute.** The synthetic controls in the compute model (USD 4.70, 9.40 and 18.80) are not used. A #49 study is 288 attempts on each of two routes at an assumed 3,000 input and 1,500 output tokens per attempt, priced at a mid and a higher published per-token rate; those rate points are not route or model choices. A #61 campaign assumes about 27 A100-80GB GPU-hours: 21 for seven single-GPU cells and 6 modeled hours for the two-GPU G1 cell, three runs each (the cell list and run count come from #61's research notes; cell count, run length and G1's two GPUs are planning assumptions) and a month of 50 GB storage at published rates.
+**Research compute.** The synthetic controls in the compute model (USD 4.70, 9.40 and 18.80) are not used. A #49 study is 288 attempts on each of two routes at an assumed 3,000 input and 1,500 output tokens per attempt, priced at a mid and a higher published per-token rate; those rate points are not route or model choices. A #61 campaign assumes about 27 A100-80GB GPU-hours at three runs per cell: 15 modeled hours for the five single-GPU cells that #61's research notes name (the four OLMoE-1B-7B MoE cases M1-M4 and the 8,192-position boundary case), 6 modeled hours for the two-GPU G1 cell, and a 6-hour planning allowance for two assumed single-GPU cases that #61 does not specify (the named cells and the run count come from #61's research notes; run length, G1's two GPUs and the allowance are planning assumptions) and a month of 50 GB storage at published rates.
 
 **Gross-up.** For each route and year, gross funding is the smallest integer-cent amount G for which G − round(G × h) − round(G × s × (p + f ÷ a)) is at least the net cash need. Here h is the route's host fee from #20, s the share of receipts arriving as small online gifts (100% in Bootstrap and Light, 50% in Moderate, 30% in Substantial and 20% in Fully funded), p and f Stripe's 2.9% + 30 cents, and a an assumed USD 50 average gift. Grants are assumed to arrive by bank transfer with no fee. Gross is calculated per year, so monthly fee rounding could differ by a few cents.
 

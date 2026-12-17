@@ -246,7 +246,27 @@
       "storage_gb_month_cents": 7,
       "storage_months": 1,
       "source_refs": ["RESEARCH-61", "RUNPOD"],
-      "assumption": "The list of remaining #61 cells and the three fresh-process runs per cell come from RESEARCH-61; the rest is a planning assumption: about eight cells, about one hour per run, and two A100-80GB GPUs for the multi-GPU G1 cell. Seven single-GPU cells give 21 GPU-hours (7 × 3 × 1) and the G1 cell adds 6 modeled GPU-hours (1 × 3 × 2), so 27 GPU-hours in all, plus one month of 50 GB network storage for weights and outputs. Not a #61 measurement."
+      "gpu_hour_parts": [
+        {
+          "id": "research_61_single_gpu_cells",
+          "basis": "research_61_cells",
+          "gpu_hours": 15,
+          "label": "Four named OLMoE-1B-7B MoE cases (M1-M4) and the 8,192-position boundary case: five single-GPU cells named in #61, three runs each at one modeled GPU-hour per run"
+        },
+        {
+          "id": "research_61_g1_cell",
+          "basis": "research_61_cells",
+          "gpu_hours": 6,
+          "label": "Multi-GPU G1 cell named in #61: three runs at two modeled GPU-hours per run (two GPUs assumed)"
+        },
+        {
+          "id": "single_gpu_planning_allowance",
+          "basis": "planning_allowance",
+          "gpu_hours": 6,
+          "label": "Planning allowance for two assumed single-GPU cases, not cells specified by #61: three runs each at one modeled GPU-hour per run"
+        }
+      ],
+      "assumption": "RESEARCH-61 names the remaining #61 cells (the four OLMoE-1B-7B MoE cases M1-M4, the 8,192-position boundary case and the multi-GPU G1 cell) and three fresh-process runs per cell; run length and GPU count are planning assumptions: about one hour per run, one A100-80GB GPU for each single-GPU cell and two for G1. The five named single-GPU cells give 15 modeled GPU-hours (5 × 3 × 1) and G1 gives 6 (1 × 3 × 2), so the named cells account for 21. A further 6 GPU-hours (2 × 3 × 1) are a planning allowance for two assumed single-GPU cases, not cells specified by #61, which keeps the campaign at 27 GPU-hours, plus one month of 50 GB network storage for weights and outputs. Not a #61 measurement."
     },
     "device_minutes": {
       "physical_minute_cents": 20,
@@ -585,7 +605,7 @@
       "quantity_basis": "planning_assumption",
       "routes": "all",
       "source_refs": ["RESEARCH-61", "RUNPOD"],
-      "note": "About 27 A100-80GB hours and one month of 50 GB storage per campaign. Usage-driven.",
+      "note": "About 27 A100-80GB hours per campaign: 21 for the cells #61 names and a 6-hour planning allowance for two assumed single-GPU cases, plus one month of 50 GB storage. Usage-driven.",
       "tiers": {
         "moderate": {
           "months": [8]
@@ -2569,6 +2589,7 @@
       "eval_49_per_rate_point_cents": {"rate_point_mid": 605, "rate_point_high": 1728},
       "eval_49_study_cents": 2333,
       "gpu_61_campaign_cents": 5993,
+      "gpu_61_hours_by_basis": {"research_61_cells": 21, "planning_allowance": 6},
       "physical_minute_cents": 20,
       "emulator_minute_cents": 6
     },

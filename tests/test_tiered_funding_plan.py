@@ -583,11 +583,35 @@ class TieredFundingPlanTests(unittest.TestCase):
         units = self.result["unit_costs"]
         self.assertEqual(units["eval_49_per_rate_point_cents"], {"rate_point_mid": 605, "rate_point_high": 1728})
         self.assertEqual(units["eval_49_study_cents"], 2333)
-        # Seven single-GPU cells and the two-GPU G1 cell, three runs each: 27 GPU-hours, plus storage.
-        self.assertEqual(units["gpu_61_campaign_cents"], (7 * 3 * 1 + 1 * 3 * 2) * 209 + 50 * 7)
+        # Five single-GPU cells #61 names and the two-GPU G1 cell, three runs each (21 GPU-hours), plus a
+        # 6-hour planning allowance for two assumed single-GPU cases: 27 GPU-hours, plus storage.
+        self.assertEqual(units["gpu_61_campaign_cents"], (5 * 3 * 1 + 1 * 3 * 2 + 2 * 3 * 1) * 209 + 50 * 7)
+        self.assertEqual(units["gpu_61_hours_by_basis"], {"research_61_cells": 21, "planning_allowance": 6})
         for value in (units["eval_49_study_cents"], units["gpu_61_campaign_cents"]):
             self.assertNotIn(value, {470, 940, 1880})
         self.assertEqual(self.plan["compute"]["eval_49"]["attempts_per_route"], 288)
+
+    def test_gpu_hours_keep_the_planning_allowance_apart_from_research_61_cells(self):
+        gpu = self.plan["compute"]["gpu_61"]
+        parts = {part["id"]: part for part in gpu["gpu_hour_parts"]}
+        self.assertEqual(sum(part["gpu_hours"] for part in parts.values()), gpu["gpu_hours"])
+        self.assertEqual({part_id: (part["basis"], part["gpu_hours"]) for part_id, part in parts.items()},
+                         {"research_61_single_gpu_cells": ("research_61_cells", 15),
+                          "research_61_g1_cell": ("research_61_cells", 6),
+                          "single_gpu_planning_allowance": ("planning_allowance", 6)})
+        self.assertIn("not cells specified by #61", parts["single_gpu_planning_allowance"]["label"])
+        rows = PLAN.bundle_rows(self.plan, self.result, "moderate", "expected")
+        gpu_rows = [row for row in rows if row[1].startswith("A100-80GB GPU hours")]
+        self.assertEqual([row[3] for row in gpu_rows], ["15 h", "6 h", "6 h"])
+        self.assertIn("planning allowance", gpu_rows[2][1].lower())
+        broken = copy.deepcopy(self.plan)
+        broken["compute"]["gpu_61"]["gpu_hour_parts"][2]["gpu_hours"] = 5
+        with self.assertRaisesRegex(ValueError, "add up to gpu_hours"):
+            PLAN.validate(broken)
+        broken = copy.deepcopy(self.plan)
+        broken["compute"]["gpu_61"]["gpu_hour_parts"][2]["basis"] = "research_61"
+        with self.assertRaisesRegex(ValueError, "unknown basis"):
+            PLAN.validate(broken)
 
     def test_roles_use_published_rates_and_carry_no_names(self):
         employer = self.plan["rates"]["employer_cost"]

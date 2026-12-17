@@ -1,5 +1,7 @@
 # Sponsor benefits and renewal kit — proposed review drafts
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/sponsor-benefits-and-renewal-kit-draft)
+
 **Issue:** [#37 / E04-05](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/37). **Prepared:** 2026-10-19. **Priority:** P2 foundational method. **Status:** proposed internal kit; independent acceptance and canonical source delivery pending. **Every communication below is an UNSENT REVIEW DRAFT.**
 
 ## 1. Outcome and authority

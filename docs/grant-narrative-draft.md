@@ -1,5 +1,7 @@
 # Reusable public grant narrative — draft
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/grant-narrative-draft)
+
 Owner workstream: E02. This is editable preparation, not a submitted application. Replace bracketed fields only with reviewed facts before external use.
 
 ## Project summary

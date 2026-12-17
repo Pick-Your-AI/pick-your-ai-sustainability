@@ -1,5 +1,7 @@
 # Workflow and authorization
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/operations/sustainability-workflow-and-authorization)
+
 Owner: [E09-02 / #68](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/68). Prepared **2026-10-19 UTC** for independent acceptance. Actual organizational role holders remain **Unassigned** and their mandates **Unknown** until evidenced.
 
 **Recommendation:** accept this P1 foundational process after exact independent review, retaining the action-specific gaps below. Use the [approval record](../templates/application-approval.md) and [synthetic unapproved walkthrough](../templates/examples/application-approval-unapproved.md). Reviewing a process does not create an application, agreement, appointment or payment.

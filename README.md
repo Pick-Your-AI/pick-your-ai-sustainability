@@ -61,6 +61,8 @@ The required baseline is one program, nine epics and 54 independently reviewable
 
 Read the owning issue and existing record; search before opening new work. Use the [provider research template](templates/provider-research.md), retain unknowns, and link applicable technical work. Propose findings by pull request under the [organization contribution rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md). Independent research acceptance, externally authorized action and achieved support are separate records.
 
+**Branded copies of the templates:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/templates/sustainability)
+
 Navigation: [roadmap](docs/roadmap.md), [scoring](docs/scoring-and-qualification.md), [needs](docs/funding/needs-assessment.md), [public-benefit measurement](docs/funding/public-benefit-measurement-plan.md), [budget assumptions](docs/budget-assumptions.md), [authorization](docs/workflow-and-authorization.md), [activation and reporting](docs/operations-and-reporting.md), [freshness](docs/research-freshness.md), [risk indicators](docs/risk-indicators.md), [grant narrative draft](docs/grant-narrative-draft.md), [grant application kit](docs/funding/grant-application-kit.md), [sponsor ethics draft](docs/sponsorship-ethics-draft.md).
 
 These initial documents are reviewable program drafts. Publishing them does not complete their owning research issues, verify a legal status, approve an application, or establish an award.
@@ -76,6 +78,7 @@ These artifacts are drafts for review. Their existence does not close the owning
 - [Exemption filing and recurring compliance assessment](docs/nonprofit/exemption-compliance-assessment.md)
 - [Education/accessibility funding screen](docs/research/education-accessibility-funding-screen.md) — independently accepted public findings; applicant, PI, host, invitation and action limits remain unresolved
 - [Fiscal sponsorship and hosting comparison](docs/nonprofit/fiscal-sponsorship-comparison.md)
+- CES 2027 preparation: [Nevada and Ohio jurisdiction brief](docs/nonprofit/ces-2027-jurisdiction-brief.md), [founding board, decision rights and asset stewardship packet](docs/nonprofit/ces-2027-board-and-stewardship-packet.md), [fiscal hosting fit and adviser questions](docs/nonprofit/ces-2027-fiscal-host-fit.md), [funding prospects](docs/funding/ces-2027-funding-prospects.md), [conversation card and sponsor-term checklist](docs/sponsorship/ces-2027-conversation-card.md) and [in-kind compute matched to a pinned workload](research/compute/ces-2027-in-kind-match.md)
 - [Opportunity evidence register](data/README.md)
 - [Funding pipeline](docs/funding-pipeline.md)
 - [Dependency register](docs/dependency-register.md)

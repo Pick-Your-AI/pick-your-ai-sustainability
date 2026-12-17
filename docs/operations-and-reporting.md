@@ -1,5 +1,7 @@
 # Benefit activation, reporting and renewal
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/operations/sustainability-operations-and-reporting)
+
 Owner: [E09-03 / #69](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/69). Prepared **2026-10-19 UTC** for independent review against accepted main `6b292c6d1fc42975e639f1241d01a0cdcdafa78f`.
 
 **Recommendation: P2 / accept the bounded operating procedure after independent review of this revision and all four manual cases.** Actual operating role holders are **Unassigned**; actual applicant, agreement, account, award, receipt and activation facts remain **Unknown**. This procedure creates none of them. Use the [benefit and obligation record](../templates/benefit-obligation-record.md), [award report](../templates/award-report.md) and [four synthetic walkthroughs](../templates/examples/operations-reporting-walkthroughs.md).

@@ -1,5 +1,7 @@
 # Program roadmap
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/roadmaps/sustainability)
+
 Status: planning sequence. The 30/60/90-day horizons begin only from an explicitly accepted program kickoff; they create no issue deadlines, assignees or application commitments.
 
 | Horizon | Intended work | Exit evidence |

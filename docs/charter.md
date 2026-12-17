@@ -1,5 +1,7 @@
 # Program charter
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/charters-and-governance/sustainability-charter)
+
 Status: initial draft for independent review. Prepared 2026-10-19.
 
 ## Purpose

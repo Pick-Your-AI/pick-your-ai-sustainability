@@ -1,5 +1,7 @@
 # Formation and governance prerequisites
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/policies/nonprofit-formation-checklist)
+
 **Generic research checklist — jurisdiction Unknown.** Prepared on **2026-10-19 UTC** for [E01-05 / #15](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/15), under [E01 / #2](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/2). Independent findings acceptance and canonical delivery are pending. No jurisdiction, legal structure, director, officer, registered agent, governing document or filing is selected or adopted by this checklist.
 
 **Recommended disposition:** retain this as the requested generic formation checklist, complete its state worksheet only when the relevant jurisdiction facts are evidenced, and obtain independent acceptance of the actual research. The available evidence does not support a state-specific filing recommendation. Public research, source review and already authorized project engineering can continue while these organizational facts remain unresolved.
@@ -170,3 +172,7 @@ All successful source accesses below occurred on **2026-10-19 UTC**. These are p
 | 10. Linked independent acceptance of actual findings | Pending actual independent review of this full note, its received inputs and all ten criteria. A validator, initial source lead or draft alone does not meet it. |
 
 The independent reviewer should bind the exact revision, disclose material conflicts, inspect the actual sources and accepted inputs, and state whether the requested generic research is acceptable with the state-specific condition retained. Record that real review and eventual delivery in #15; do not predeclare them. Completing this research would not mean that a state has been selected, an entity formed, documents adopted, a signer appointed, exemption recognized, an application submitted or funding received.
+
+## 2026-10-23 conditional Ohio source addendum
+
+The user-requested Ohio/Hamilton County/Cincinnati planning scope is now supported by a [conditional Ohio and local applicability addendum](ohio-conditional-addendum.md). It separates source rules from actual applicant facts, the two Ohio charitable regimes, local nexus, and phased research/drafting/action costs. This proposed update does not resolve actual jurisdiction or select a legal structure. [#15 criterion 2](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/15) remains open pending documentary jurisdiction evidence and required independent acceptance. The prior generic checklist and its accepted scope remain canonical.

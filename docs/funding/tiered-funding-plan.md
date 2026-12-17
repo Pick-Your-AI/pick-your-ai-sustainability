@@ -91,7 +91,7 @@ Year 1 cash for each line item in the expected scenario, whole US dollars. Where
 | General liability insurance | N09, N13 | Own (OH), Own (NV) | — | — | $500 | $500 | $500 |
 | Directors and officers (D&O) insurance | N09 | Own (OH), Own (NV) | — | — | $801 | $801 | $801 |
 | Insurance for project activities and events without our own entity | N09, N13 | Community, OSC, SFC, SPI | — | — | Unknown | Unknown | Unknown |
-| Host payout and outgoing transaction costs | N09 | OSC, SFC, SPI | — | — | Unknown | Unknown | Unknown |
+| Host payout and outgoing transaction costs | N09 | OSC, SFC, SPI | — | Unknown | Unknown | Unknown | Unknown |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | All | Unknown | Unknown | Unknown | Unknown | Unknown |
 | Income and self-employment tax on money received personally | N09 | Community | Unknown | Unknown | Unknown | Unknown | Unknown |
 | Shared planner API and database on Render | N10 | All | — | $1,800 | $1,800 | $1,800 | $1,800 |
@@ -382,6 +382,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Nevada annual list of officers | N09 | $50 a year | Yearly, month 1, from Year 2 | $0 | $50 | $50 | $50 | (a) published price | Own (NV) |
 | Nevada charitable solicitation registration | N09 | No cash cost | No cash cost | $0 | $0 | $0 | $0 | (a) published price | Own (NV) |
 | Registered (statutory) agent service | N09 | $125 a year | Yearly, month 1 | $125 | $125 | $125 | $125 | (b) published price, assumed quantity | Own (OH), Own (NV) |
+| Host payout and outgoing transaction costs | N09 | Paying contractors through a host carries per-payment costs that vary by method, currency and country. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | OSC, SFC, SPI |
 | Sales and use taxes on purchases | N02, N04, N05, N06, N09, N10, N11, N14, N17 | Depends on jurisdiction, vendor and any exemption; #20 keeps non-N01 taxes Unknown. N01 taxes stay inside the N01 extras line. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Income and self-employment tax on money received personally | N09 | Without an entity, whoever receives the money reports it. Whether a payment is a gift or taxable income, and the tax due, depend on that person's situation; #20 leaves taxes on the community route unresolved. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | Community |
 | Shared planner API and database on Render | N10 | $100 to $200 a month; expected uses the midpoint, $150 (Year 1: lean $1,200, stress $2,400) | Monthly from month 1 (range) | $1,800 | $1,800 | $1,800 | $1,800 | (a) repository estimate | All |
@@ -446,7 +447,7 @@ Net cash under any fiscal host (OSC, SFC or SPI; the net is the same). (a) is li
 | Expected | $3,420 | $8,368 | $25 | $8,553 | $8,343 | $8,448 |
 | Stress | $5,068 | $11,191 | $25 | $11,376 | $11,166 | $11,271 |
 
-**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Migration, return or exit work; Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing.
+**(c) Unknown, never counted as zero:** Leaderboard usage, monitoring, taxes and restore overlap; Migration, return or exit work; Host payout and outgoing transaction costs (OSC, SFC, SPI only); Sales and use taxes on purchases; Income and self-employment tax on money received personally (Community only); Catalog release signing.
 
 #### Operating budget by category
 
@@ -459,8 +460,9 @@ Expected scenario under any fiscal host (OSC, SFC or SPI; the net is the same). 
 | Device testing | $1,152 | $1,152 | $1,152 | $1,152 | 13.6% |  |
 | Research compute | $23 | $23 | $23 | $23 | 0.3% |  |
 | Domain and developer memberships | $124 | $309 | $99 | $204 | 2.4% |  |
+| Bookkeeping, payroll and payment services | Unknown | Unknown | Unknown | Unknown | — | 1 |
 | Taxes | Unknown | Unknown | Unknown | Unknown | — | 1 |
-| **Operating cost (net)** | **$8,368** | **$8,553** | **$8,343** | **$8,448** | 100.0% | 4 |
+| **Operating cost (net)** | **$8,368** | **$8,553** | **$8,343** | **$8,448** | 100.0% | 5 |
 | Host fee, OSC or SFC (10%) | $967 | $989 | $965 | $977 |  |  |
 | Card processing, OSC or SFC | $339 | $346 | $338 | $342 |  |  |
 | **Funding to raise (gross), OSC or SFC** | **$9,674** | **$9,888** | **$9,646** | **$9,767** |  |  |
@@ -519,9 +521,9 @@ Expected scenario. Gross is the smallest amount that still covers net cash (b) a
 | Route | Net Year 1 (b) | Host fee | Processing | Gross Year 1 | Gross Year 2 | Gross Year 3 | Gross ongoing/yr | Unknown lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Community (before income tax) | $8,824 | $0 | $320 | **$9,144** | $9,336 | $9,119 | $9,227 | 5 |
-| OSC | $8,368 | $967 | $339 | **$9,674** | $9,888 | $9,646 | $9,767 | 4 |
-| SFC | $8,368 | $967 | $339 | **$9,674** | $9,888 | $9,646 | $9,767 | 4 |
-| SPI | $8,368 | $457 | $320 | **$9,146** | $9,348 | $9,118 | $9,233 | 4 |
+| OSC | $8,368 | $967 | $339 | **$9,674** | $9,888 | $9,646 | $9,767 | 5 |
+| SFC | $8,368 | $967 | $339 | **$9,674** | $9,888 | $9,646 | $9,767 | 5 |
+| SPI | $8,368 | $457 | $320 | **$9,146** | $9,348 | $9,118 | $9,233 | 5 |
 | Own (OH) | $9,323 | $0 | $338 | **$9,662** | $9,518 | $9,300 | $9,409 | 4 |
 | Own (NV) | $9,324 | $0 | $338 | **$9,663** | $9,518 | $9,300 | $9,409 | 4 |
 
@@ -1596,7 +1598,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 
 **People.** A role's loaded hourly rate is the May 2025 BLS median wage times the June 2026 BLS employer-cost ratio for private industry: 1.25 for roles under 30 hours a week and 1.46 for full-time roles and one-off professional services. Monthly cost is the loaded rate × people × weekly hours × 52 ÷ 12. Stipends follow Google Summer of Code's medium base amount.
 
-**Research compute.** The synthetic controls in the compute model (USD 4.70, 9.40 and 18.80) are not used. A #49 study is 288 attempts on each of two routes at an assumed 3,000 input and 1,500 output tokens per attempt, priced at a mid and a higher published per-token rate; those rate points are not route or model choices. A #61 campaign assumes about 27 A100-80GB GPU-hours (seven single-GPU cells and the two-GPU G1 cell, three runs each) and a month of 50 GB storage at published rates.
+**Research compute.** The synthetic controls in the compute model (USD 4.70, 9.40 and 18.80) are not used. A #49 study is 288 attempts on each of two routes at an assumed 3,000 input and 1,500 output tokens per attempt, priced at a mid and a higher published per-token rate; those rate points are not route or model choices. A #61 campaign assumes about 27 A100-80GB GPU-hours: 21 for seven single-GPU cells and 6 modeled hours for the two-GPU G1 cell, three runs each (the cell list and run count come from #61's research notes; cell count, run length and G1's two GPUs are planning assumptions) and a month of 50 GB storage at published rates.
 
 **Gross-up.** For each route and year, gross funding is the smallest integer-cent amount G for which G − round(G × h) − round(G × s × (p + f ÷ a)) is at least the net cash need. Here h is the route's host fee from #20, s the share of receipts arriving as small online gifts (100% in Bootstrap and Light, 50% in Moderate, 30% in Substantial and 20% in Fully funded), p and f Stripe's 2.9% + 30 cents, and a an assumed USD 50 average gift. Grants are assumed to arrive by bank transfer with no fee. Gross is calculated per year, so monthly fee rounding could differ by a few cents.
 

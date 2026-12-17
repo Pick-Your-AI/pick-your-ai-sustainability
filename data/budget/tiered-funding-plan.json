@@ -246,7 +246,7 @@
       "storage_gb_month_cents": 7,
       "storage_months": 1,
       "source_refs": ["RESEARCH-61", "RUNPOD"],
-      "assumption": "About eight remaining cell configurations, three fresh-process runs each, about one hour per run. Seven run on one A100-80GB GPU and the multi-GPU G1 cell on two, so 7 × 3 × 1 + 1 × 3 × 2 = 27 GPU-hours, plus one month of 50 GB network storage for weights and outputs. Planning assumption, not a #61 measurement."
+      "assumption": "The list of remaining #61 cells and the three fresh-process runs per cell come from RESEARCH-61; the rest is a planning assumption: about eight cells, about one hour per run, and two A100-80GB GPUs for the multi-GPU G1 cell. Seven single-GPU cells give 21 GPU-hours (7 × 3 × 1) and the G1 cell adds 6 modeled GPU-hours (1 × 3 × 2), so 27 GPU-hours in all, plus one month of 50 GB network storage for weights and outputs. Not a #61 measurement."
     },
     "device_minutes": {
       "physical_minute_cents": 20,
@@ -1076,6 +1076,7 @@
       "source_refs": ["SHARED-20"],
       "unknown_reason": "Paying contractors through a host carries per-payment costs that vary by method, currency and country.",
       "tiers": {
+        "light": {},
         "moderate": {},
         "substantial": {},
         "full": {}
@@ -1255,7 +1256,7 @@
       "quantity_basis": "planning_assumption",
       "routes": "all",
       "source_refs": ["GSA-PERDIEM", "BTS-AIRFARE"],
-      "note": "Lodging and meals at GSA's FY2027 standard per diem: three nights at USD 113 lodging plus USD 68 meals per person (low), up to four nights at USD 113 lodging plus the top USD 92 meals tier (high), plus one average round-trip fare per attendee. Event registration and venue costs are not included. Lean uses the low case, stress the high one.",
+      "note": "Lodging and meals at GSA's FY2027 standard per diem: three nights at USD 113 lodging plus USD 68 meals per person (low), up to four nights at USD 113 lodging plus USD 92 meals (high; a planning scenario at the top of GSA's USD 68 to 92 meals range, not the standard rate or a confirmed meetup cost), plus one average round-trip fare per attendee. Event registration and venue costs are not included. Lean uses the low case, stress the high one.",
       "tiers": {
         "moderate": {"attendees": 6, "group_low_cents": 325800, "group_high_cents": 492000, "month": 12},
         "substantial": {"attendees": 10, "group_low_cents": 543000, "group_high_cents": 820000, "month": 12},
@@ -4584,6 +4585,18 @@
                 "ongoing": 12500
               },
               {
+                "id": "n09_outgoing_payment_costs",
+                "need_ids": ["N09"],
+                "routes": ["osc", "sfc", "spi"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n09_purchase_taxes",
                 "need_ids": ["N02", "N04", "N05", "N06", "N09", "N10", "N11", "N14", "N17"],
                 "routes": "all",
@@ -4725,7 +4738,7 @@
                   "b_recurring": {"y1": 715575, "y2": 736573, "y3": 715575, "ongoing": 726074}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 830144, "host_fee": 83014, "processing": 29055},
@@ -4782,7 +4795,7 @@
                   "b_recurring": {"y1": 715575, "y2": 736573, "y3": 715575, "ongoing": 726074}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 830144, "host_fee": 83014, "processing": 29055},
@@ -4839,7 +4852,7 @@
                   "b_recurring": {"y1": 715575, "y2": 736573, "y3": 715575, "ongoing": 726074}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 784781, "host_fee": 39239, "processing": 27467},
@@ -5278,6 +5291,18 @@
                 "ongoing": 12500
               },
               {
+                "id": "n09_outgoing_payment_costs",
+                "need_ids": ["N09"],
+                "routes": ["osc", "sfc", "spi"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n09_purchase_taxes",
                 "need_ids": ["N02", "N04", "N05", "N06", "N09", "N10", "N11", "N14", "N17"],
                 "routes": "all",
@@ -5419,7 +5444,7 @@
                   "b_recurring": {"y1": 834341, "y2": 855339, "y3": 834341, "ongoing": 844840}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 967447, "host_fee": 96745, "processing": 33861},
@@ -5476,7 +5501,7 @@
                   "b_recurring": {"y1": 834341, "y2": 855339, "y3": 834341, "ongoing": 844840}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 967447, "host_fee": 96745, "processing": 33861},
@@ -5533,7 +5558,7 @@
                   "b_recurring": {"y1": 834341, "y2": 855339, "y3": 834341, "ongoing": 844840}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_hosting_extras", "n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 914580, "host_fee": 45729, "processing": 32010},
@@ -5972,6 +5997,18 @@
                 "ongoing": 12500
               },
               {
+                "id": "n09_outgoing_payment_costs",
+                "need_ids": ["N09"],
+                "routes": ["osc", "sfc", "spi"],
+                "class": "unknown",
+                "kind": "recurring",
+                "y1_months": [null, null, null, null, null, null, null, null, null, null, null, null],
+                "y1": null,
+                "y2": null,
+                "y3": null,
+                "ongoing": null
+              },
+              {
                 "id": "n09_purchase_taxes",
                 "need_ids": ["N02", "N04", "N05", "N06", "N09", "N10", "N11", "N14", "N17"],
                 "routes": "all",
@@ -6113,7 +6150,7 @@
                   "b_recurring": {"y1": 1116634, "y2": 1137632, "y3": 1116634, "ongoing": 1127133}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 1293797, "host_fee": 129380, "processing": 45283},
@@ -6170,7 +6207,7 @@
                   "b_recurring": {"y1": 1116634, "y2": 1137632, "y3": 1116634, "ongoing": 1127133}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 1293797, "host_fee": 129380, "processing": 45283},
@@ -6227,7 +6264,7 @@
                   "b_recurring": {"y1": 1116634, "y2": 1137632, "y3": 1116634, "ongoing": 1127133}
                 },
                 "complete_total": null,
-                "unknown_line_ids": ["n01_migration_exit", "n09_purchase_taxes", "n11_release_signing"],
+                "unknown_line_ids": ["n01_migration_exit", "n09_outgoing_payment_costs", "n09_purchase_taxes", "n11_release_signing"],
                 "route_lines": [],
                 "gross": {
                   "y1": {"gross": 1223097, "host_fee": 61155, "processing": 42808},

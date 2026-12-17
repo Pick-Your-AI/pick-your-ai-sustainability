@@ -671,7 +671,7 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
 | Yearly in-person meetup | Round-trip airfare, average fare | $549 | 6 attendees | $3,294 |
-| Yearly in-person meetup | Lodging and meals at the GSA FY2027 standard per diem, three to four nights ($3,258 to $4,920; expected uses the midpoint, $4,089) | $4,089 | 1 group | $4,089 |
+| Yearly in-person meetup | Lodging and meals: GSA FY2027 standard per diem for three nights (low) to a planning scenario of four nights at the top GSA meals rate (high), not a confirmed cost ($3,258 to $4,920; expected uses the midpoint, $4,089) | $4,089 | 1 group | $4,089 |
 | Yearly in-person meetup | **Total per meetup** |  |  | **$7,383** |
 
 #### Year 1 by month
@@ -976,7 +976,7 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
 | Yearly in-person meetup | Round-trip airfare, average fare | $549 | 10 attendees | $5,490 |
-| Yearly in-person meetup | Lodging and meals at the GSA FY2027 standard per diem, three to four nights ($5,430 to $8,200; expected uses the midpoint, $6,815) | $6,815 | 1 group | $6,815 |
+| Yearly in-person meetup | Lodging and meals: GSA FY2027 standard per diem for three nights (low) to a planning scenario of four nights at the top GSA meals rate (high), not a confirmed cost ($5,430 to $8,200; expected uses the midpoint, $6,815) | $6,815 | 1 group | $6,815 |
 | Yearly in-person meetup | **Total per meetup** |  |  | **$12,305** |
 
 #### Year 1 by month
@@ -1296,7 +1296,7 @@ Each bundled line above, item by item, in the expected scenario. Usage lines sho
 | Catalog pipeline worker and artifact storage | Object storage, 250 GiB with 1 TiB transfer | $5 | 1 | $5 |
 | Catalog pipeline worker and artifact storage | **Total a month** |  |  | **$12** |
 | Yearly in-person meetup | Round-trip airfare, average fare | $549 | 14 attendees | $7,686 |
-| Yearly in-person meetup | Lodging and meals at the GSA FY2027 standard per diem, three to four nights ($7,602 to $11,480; expected uses the midpoint, $9,541) | $9,541 | 1 group | $9,541 |
+| Yearly in-person meetup | Lodging and meals: GSA FY2027 standard per diem for three nights (low) to a planning scenario of four nights at the top GSA meals rate (high), not a confirmed cost ($7,602 to $11,480; expected uses the midpoint, $9,541) | $9,541 | 1 group | $9,541 |
 | Yearly in-person meetup | **Total per meetup** |  |  | **$17,227** |
 
 #### Year 1 by month

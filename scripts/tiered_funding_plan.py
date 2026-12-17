@@ -1443,7 +1443,8 @@ def bundle_rows(plan, calculated, tier_id, scenario):
             group = envelope(low, high, scenario)
             rows.append([title, "Round-trip airfare, average fare", price(airfare), f"{people} attendees",
                          price(airfare * people)])
-            rows.append([title, f"Lodging and meals at the GSA FY2027 standard per diem, three to four nights "
+            rows.append([title, f"Lodging and meals: GSA FY2027 standard per diem for three nights (low) to a "
+                                f"planning scenario of four nights at the top GSA meals rate (high), not a confirmed cost "
                                 f"({price(low)} to {price(high)}; {scenario} uses {range_choice(low, high, scenario)})",
                          price(group), "1 group", price(group)])
             rows.append([title, "**Total per meetup**", "", "", f"**{price(airfare * people + group)}**"])

@@ -560,7 +560,7 @@ Candidates from `data/opportunities.json`, not income.
 | Sponsors for organizations — GitHub | donation_channel | USD | N09 | Community, OSC, SFC, SPI, Own (OH), Own (NV) | Works for an individual or through a fiscal host; organization sponsors pay up to 6% in GitHub fees. Setup is on hold until the recipient, authority and payout route are settled. |
 | Personal/business donation fundraiser — GoFundMe | Donations to a verified personal/business/beneficiary recipient; no award or guaranteed net funds | not stated | N09 | Community | Conditional P2 lead for a personal or business recipient; permitted-use and AI terms unverified. |
 | Secure Open Source Fund — GitHub | cash_grant_and_security_support | USD | N08 | Community, OSC, SFC, SPI, Own (OH), Own (NV) | USD 10,000 per project in tranches to invited maintainers; maintainer and project fit unverified. Fits the review lines. |
-| CodeSupply — NLnet | cash_grant | EUR | N06, N08 | Community, Own (OH), Own (NV) | EUR range; individuals or organizations may apply. The 2026-11-03 round has passed; scope, European-dimension and conflict rules unverified. |
+| CodeSupply — NLnet | cash_grant | EUR | N06, N08 | Community, Own (OH), Own (NV) | EUR range; individuals or organizations may apply. The second call is open until 2027-01-03 at 12:00 CET (register date, checked 2026-12-14); scope, European-dimension and conflict rules unverified. |
 
 #### Could lower cash needs if awarded
 
@@ -632,7 +632,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 a year | Yearly, month 9 | $1,862 | $1,862 | $1,862 | $1,862 | (b) published benchmark, assumed quantity | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 a year | Yearly, month 9 | $1,088 | $1,088 | $1,088 | $1,088 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | 6 attendees × $549 airfare = $3,294, plus group costs of $3,258 to $4,920 (expected uses the midpoint, $4,089) = $7,383 (itemized below) (Year 1: lean $6,552, stress $8,214) | Yearly, month 12 (range) | $7,383 | $7,383 | $7,383 | $7,383 | (b) repository estimate, assumed quantity | All |
+| Yearly in-person meetup | N13 | 6 attendees × $549 airfare = $3,294, plus group costs of $3,258 to $4,920 (expected uses the midpoint, $4,089) = $7,383 (itemized below) (Year 1: lean $6,552, stress $8,214) | Yearly, month 12 (range) | $7,383 | $7,383 | $7,383 | $7,383 | (b) published benchmark, assumed quantity | All |
 | Project T-shirts, one per meetup attendee | N14 | 6 × $11.65 = $69.90 a year | Yearly, month 11 | $70 | $70 | $70 | $70 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 3 | $53,317 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
@@ -841,7 +841,7 @@ Candidates from `data/opportunities.json`, not income.
 | --- | --- | --- | --- | --- | --- |
 | Sponsors for organizations — GitHub | donation_channel | USD | N09 | Community, OSC, SFC, SPI, Own (OH), Own (NV) | Works for an individual or through a fiscal host; organization sponsors pay up to 6% in GitHub fees. Setup is on hold until the recipient, authority and payout route are settled. |
 | Secure Open Source Fund — GitHub | cash_grant_and_security_support | USD | N08 | Community, OSC, SFC, SPI, Own (OH), Own (NV) | USD 10,000 per project in tranches to invited maintainers; maintainer and project fit unverified. Fits the review lines. |
-| CodeSupply — NLnet | cash_grant | EUR | N06, N08 | Community, Own (OH), Own (NV) | EUR range; individuals or organizations may apply. The 2026-11-03 round has passed; scope, European-dimension and conflict rules unverified. |
+| CodeSupply — NLnet | cash_grant | EUR | N06, N08 | Community, Own (OH), Own (NV) | EUR range; individuals or organizations may apply. The second call is open until 2027-01-03 at 12:00 CET (register date, checked 2026-12-14); scope, European-dimension and conflict rules unverified. |
 | PESOSE (NSF 26-506) — National Science Foundation | cash_grant | not stated | N06, N15 | Own (OH), Own (NV) | Deadline 2027-03-02, 17:00 in the submitting organization's time zone. Needs an eligible institution or our own recognized nonprofit; an informal applicant is ineligible. |
 | Open Source in Science — Alfred P. Sloan Foundation | cash_grant | not stated | N06, N15 | SFC, SPI, Own (OH), Own (NV) | Discretionary, letter-of-inquiry route; amount, currency and applicant terms not established. |
 | New Media — Alfred P. Sloan Foundation | cash_grant | USD | N12 | SFC, SPI, Own (OH), Own (NV) | Restricted public-engagement grant; the form asks about a fiscal agent. Grantee and scope unverified. |
@@ -928,7 +928,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Education pilot preparation and delivery | N12 | 40 h × $46.56 an hour = $1,862.40 each time, 3 times a year = $5,587.20 | 3 times a year, months 3, 6 and 9 | $5,587 | $5,587 | $5,587 | $5,587 | (b) published benchmark, assumed quantity | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 3 times a year = $3,264 | 3 times a year, months 3, 6 and 9 | $3,264 | $3,264 | $3,264 | $3,264 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | 10 attendees × $549 airfare = $5,490, plus group costs of $5,430 to $8,200 (expected uses the midpoint, $6,815) = $12,305 (itemized below) (Year 1: lean $10,920, stress $13,690) | Yearly, month 12 (range) | $12,305 | $12,305 | $12,305 | $12,305 | (b) repository estimate, assumed quantity | All |
+| Yearly in-person meetup | N13 | 10 attendees × $549 airfare = $5,490, plus group costs of $5,430 to $8,200 (expected uses the midpoint, $6,815) = $12,305 (itemized below) (Year 1: lean $10,920, stress $13,690) | Yearly, month 12 (range) | $12,305 | $12,305 | $12,305 | $12,305 | (b) published benchmark, assumed quantity | All |
 | Project T-shirts, one per meetup attendee | N14 | 10 × $11.65 = $116.50 a year | Yearly, month 11 | $117 | $117 | $117 | $117 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 20 h a week × 52 weeks ÷ 12 months × $61.52 an hour = $5,331.73 a month | Monthly from month 2 | $58,649 | $63,981 | $63,981 | $63,981 | (b) published benchmark, assumed quantity | All |
@@ -1191,7 +1191,7 @@ Credits, waivers, donated tools and services. Never subtracted from any total.
 
 ## Fully funded
 
-**Pays for:** every charter role (a full-time program coordinator, plus a part-time financial authority, legal reviewer, independent research reviewer and operating owner), five part-time maintainers, a research engineer, an education lead, a fundraiser, a 20-hour-a-week paid position for every other current contributor (so it pays 28 people, as many as the GitHub organization has today), twelve stipends, monthly #49 runs, four #61 campaigns, six captioned education pilots, two longer reviews a year, a fourteen-person meetup with a T-shirt each and the device lab. Reserve and contingency are shown as options.
+**Pays for:** every charter role (a full-time program coordinator, plus a part-time financial authority, legal reviewer, independent research reviewer and operating owner), five part-time maintainers, a research engineer, an education lead, a fundraiser, a 20-hour-a-week paid position for each remaining account that could be assigned work in this repository on 2026-12-01 (28 paid positions in all; a planning proxy, not a roster), twelve stipends, monthly #49 runs, four #61 campaigns, six captioned education pilots, two longer reviews a year, a fourteen-person meetup with a T-shirt each and the device lab. Reserve and contingency are shown as options.
 
 **Leaves out:** nothing the current repositories, roadmaps and charter ask for. New scope would need its own need ID.
 
@@ -1241,7 +1241,7 @@ Expected scenario, whole US dollars (the JSON and the line-item CSV keep exact c
 | Catalog pipeline worker and artifact storage | N11 | $7 + $5 = $12 a month (itemized below) | Monthly from month 1 | $144 | $144 | $144 | $144 | (b) published price, assumed quantity | All |
 | Catalog release signing | N11 | The signing design (key custody, rotation, revocation) hasn't been chosen, so its cost can't be priced. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Live captioning (CART) for education sessions | N12, N08 | 8 × $136 = $1,088 each time, 6 times a year = $6,528 | 6 times a year, months 2, 4, 6, 8, 10 and 12 | $6,528 | $6,528 | $6,528 | $6,528 | (b) published price, assumed quantity | All |
-| Yearly in-person meetup | N13 | 14 attendees × $549 airfare = $7,686, plus group costs of $7,602 to $11,480 (expected uses the midpoint, $9,541) = $17,227 (itemized below) (Year 1: lean $15,288, stress $19,166) | Yearly, month 12 (range) | $17,227 | $17,227 | $17,227 | $17,227 | (b) repository estimate, assumed quantity | All |
+| Yearly in-person meetup | N13 | 14 attendees × $549 airfare = $7,686, plus group costs of $7,602 to $11,480 (expected uses the midpoint, $9,541) = $17,227 (itemized below) (Year 1: lean $15,288, stress $19,166) | Yearly, month 12 (range) | $17,227 | $17,227 | $17,227 | $17,227 | (b) published benchmark, assumed quantity | All |
 | Project T-shirts, one per meetup attendee | N14 | 14 × $11.65 = $163.10 a year | Yearly, month 11 | $163 | $163 | $163 | $163 | (b) published price, assumed quantity | All |
 | Communications kit beyond apparel | N14 | The kit's contents live in .github #35, which this session couldn't read. | Unpriced | Unknown | Unknown | Unknown | Unknown | Unknown | All |
 | Program coordinator (charter role) | N09, N15 | 1 × 40 h a week × 52 weeks ÷ 12 months × $71.85 an hour = $12,454 a month | Monthly from month 2 | $136,994 | $149,448 | $149,448 | $149,448 | (b) published benchmark, assumed quantity | All |
@@ -1563,7 +1563,7 @@ This is a proposal, not an adopted plan. Each step happens only when its trigger
 | Year 3, if triggered | Substantial | Moderate has run at least six months; at least two independent funders supply the cash, none more than half; twelve months of Substantial's ongoing gross and a three-month reserve are committed; and the device-lab need is evidenced by the Android and Apple device matrices. |
 | After Year 3 | Fully funded | Multi-year commitments cover twelve months of the full tier's ongoing gross plus a six-month reserve, and the charter roles have accepted mandates. |
 
-Candidate sources with near dates: NSF PESOSE's deadline is 2027-03-02 at 17:00 in the submitting organization's time zone and needs an eligible institution or our own recognized nonprofit. NLnet's 2026-11-03 round has passed.
+Candidate sources with near dates: NSF PESOSE's deadline is 2027-03-02 at 17:00 in the submitting organization's time zone and needs an eligible institution or our own recognized nonprofit. NLnet's second call is open until 2027-01-03 at 12:00 CET (11:00 UTC), per the NLNET-CODESUPPLY record in `data/opportunities.json` (checked 2026-12-14).
 
 ## Price rechecks
 
@@ -1615,7 +1615,7 @@ Prices recorded in the repositories in October, rechecked on 2026-12-01.
 ## Caveats
 
 - This is a planning model, not legal, tax or financial advice. It doesn't decide a route, state, tier or role.
-- Prices were checked on 2026-12-01 and will move. Several come from secondary sources (GoDaddy hosting, device prices, Nevada fees and the gift benchmark), the domain's prepaid term and last price come from a joint lead's statement in review, and two BTS pages disagree on the second-quarter 2026 fare.
+- Prices were checked on 2026-12-01 (GSA per diem on 2026-12-15 and the domain's prepaid term on 2026-12-08) and will move. Several come from secondary sources (GoDaddy hosting, device prices, Nevada fees and the gift benchmark), the domain's prepaid term and last price come from a joint lead's statement in review, and two BTS pages disagree on the second-quarter 2026 fare.
 - Wage-based rates are national medians. Firms usually quote more than a wage-equivalent rate, especially for security and legal work.
 - Unknown lines stay outside every total, so gross figures are floors. The largest Unknowns are leaderboard usage and monitoring, insurance off the own-nonprofit routes, purchase taxes and host payout costs.
 - I couldn't read Research #61, Education #2, Apple #107 or .github #35 in this session. The #61 campaign size, the education pilot's shape and the communications kit's contents are my assumptions or Unknown until those are read.

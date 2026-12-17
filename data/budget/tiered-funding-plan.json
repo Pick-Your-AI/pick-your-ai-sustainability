@@ -1251,7 +1251,7 @@
       "category": "events_travel",
       "function": "program",
       "formula": "meetup",
-      "price_basis": "repository_estimate",
+      "price_basis": "published_benchmark",
       "quantity_basis": "planning_assumption",
       "routes": "all",
       "source_refs": ["GSA-PERDIEM", "BTS-AIRFARE"],
@@ -1616,7 +1616,7 @@
       "tiers": ["light", "moderate"],
       "need_ids": ["N06", "N08"],
       "routes": ["community", "independent_oh", "independent_nv"],
-      "route_and_gates": "EUR range; individuals or organizations may apply. The 2026-11-03 round has passed; scope, European-dimension and conflict rules unverified."
+      "route_and_gates": "EUR range; individuals or organizations may apply. The second call is open until 2027-01-03 at 12:00 CET (register date, checked 2026-12-14); scope, European-dimension and conflict rules unverified."
     },
     {
       "opportunity_id": "NSF-PESOSE-26-506",
@@ -15256,7 +15256,7 @@
         "provider": "NLnet",
         "support_type": "cash_grant",
         "currency": "EUR",
-        "verified_deadline": "2026-11-03",
+        "verified_deadline": "2027-01-03",
         "tiers": ["light", "moderate"],
         "need_ids": ["N06", "N08"],
         "routes": ["community", "independent_oh", "independent_nv"],

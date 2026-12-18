@@ -2303,7 +2303,18 @@
             "program_endpoint"
           ]
         }
-      }
+      },
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "SPENCER-SMALL-EDUCATION"
+          ],
+          "last_verified": "2026-12-18",
+          "verification_scope": "Public program page strategic-refresh notice only: closed, no competitions January–June 2027, revised guidance expected June 2027. No new cutoff or private form read.",
+          "state": "Public text inspected; independent review of this scope pending; applicant eligibility remains Unknown",
+          "source_revision": "141415defa1f18ffcb3d09d382bc020e0fac3cc5"
+        }
+      ]
     },
     {
       "url": "https://www.spi-inc.org/projects/associated-project-howto/",

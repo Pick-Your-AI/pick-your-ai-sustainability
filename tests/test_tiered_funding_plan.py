@@ -250,6 +250,26 @@ class TieredFundingPlanTests(unittest.TestCase):
                          5000 + 3030 + 1500 + 2000)
         self.assertEqual(PLAN.find(result, "light", "expected", "osc")["host_fee_bps"], 1200)
 
+    def test_shared_budget_needs_usd_and_a_twelve_month_horizon(self):
+        for key, value in (("currency", "EUR"), ("months", 6), ("months", 12.0)):
+            with self.subTest(key=key, value=value):
+                shared = copy.deepcopy(self.shared)
+                shared["parameters"][key] = value
+                with self.assertRaisesRegex(ValueError, "operating-budget"):
+                    self.calculate(shared=shared)
+
+    def test_duplicate_shared_ids_cannot_override_fees_or_workload(self):
+        for rows, identity, field in (("legal_paths", "spi", "host_fee_bps"),
+                                      ("scenarios", "expected", "workload_multiplier_bps")):
+            for position in (0, len(self.shared[rows])):
+                with self.subTest(rows=rows, position=position):
+                    shared = copy.deepcopy(self.shared)
+                    duplicate = next(item.copy() for item in shared[rows] if item["id"] == identity)
+                    duplicate[field] = 0
+                    shared[rows].insert(position, duplicate)
+                    with self.assertRaisesRegex(ValueError, f"duplicate.*{identity}"):
+                        self.calculate(shared=shared)
+
     def test_ceiling_replaces_the_allocation_and_is_never_added(self):
         for tier in ("light", "moderate", "substantial", "full"):
             for scenario in ("lean", "expected"):

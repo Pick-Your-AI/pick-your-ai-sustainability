@@ -240,6 +240,11 @@ def shared_inputs(shared):
     """Read, never copy, the accepted #20 inputs this plan depends on."""
     require(isinstance(shared, dict) and shared.get("schema_version") == SHARED_SCHEMA,
             f"shared inputs must be {SHARED_SCHEMA}")
+    parameters = shared.get("parameters")
+    require(isinstance(parameters, dict) and parameters.get("currency") == "USD",
+            "operating-budget currency must be USD")
+    require(type(parameters.get("months")) is int and parameters["months"] == MONTHS,
+            "operating-budget horizon must be twelve months")
     hosting = shared["hosting"]
     for key in ("vm_count", "vm_unit_monthly_cents", "database_count", "database_unit_monthly_cents",
                 "backup_bps_of_vm_cost", "export_monthly_cents", "same_scope_ceiling_monthly_cents"):
@@ -254,6 +259,7 @@ def shared_inputs(shared):
     }
     paths = {}
     for path in shared["legal_paths"]:
+        require(path["id"] not in paths, f"duplicate operating-budget legal path {path['id']}")
         integer(path["host_fee_bps"], f"{path['id']}.host_fee_bps", maximum=10000)
         integer(path["federal_application_fee_cents"], f"{path['id']}.federal_application_fee_cents")
         text(path["host_fee_basis"], f"{path['id']}.host_fee_basis")
@@ -262,6 +268,7 @@ def shared_inputs(shared):
     require(set(paths) == set(SHARED_PATHS), "operating-budget legal paths changed; review the plan")
     scenarios = {}
     for scenario in shared["scenarios"]:
+        require(scenario["id"] not in scenarios, f"duplicate operating-budget scenario {scenario['id']}")
         integer(scenario["workload_multiplier_bps"], f"{scenario['id']}.workload_multiplier_bps")
         require(scenario["hosting_profile"] in {"planned", "same_scope_ceiling"},
                 "unknown hosting profile in operating-budget")

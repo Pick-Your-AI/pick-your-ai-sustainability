@@ -259,13 +259,14 @@ def support(component, cost, currency, sources):
         counterfactual = number(realized["necessary_counterfactual_cash"], "necessary_counterfactual_cash")
         covered = number(realized["actual_covered_cash"], "actual_covered_cash")
         incremental = number(realized["incremental_cash"], "incremental_cash")
-        require(covered is None or all(cap is None or covered <= cap for cap in
-                                      (face, eligible_cap, expiry_cap)),
-                "actual covered cash exceeds the stated support caps")
         refs(realized["source_refs"], sources, "realization", required=True)
         text(realized["note"], "realization note")
         require(realized["currency"] is None or type(realized["currency"]) is str and
                 re.fullmatch(r"[A-Z]{3}", realized["currency"]), "realization currency")
+        # The caps are in the offer's currency, independent of the list price.
+        if covered is not None and offer["currency"] is not None and realized["currency"] == offer["currency"]:
+            require(all(cap is None or covered <= cap for cap in (face, eligible_cap, expiry_cap)),
+                    "actual covered cash exceeds the stated support caps")
         if (same_currency and realized["currency"] == currency and eligible is True and active is True
                 and completed is True and realized["evidence_kind"] in {"measured", "synthetic"}
                 and all(v is not None for v in (counterfactual, covered, incremental))):

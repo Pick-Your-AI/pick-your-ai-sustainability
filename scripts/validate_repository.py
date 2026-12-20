@@ -216,6 +216,19 @@ def validate_registers(documents):
     check_count(pipeline, "record_count", len(projections), "pipeline", errors)
     check_count(freshness, "records_count", len(records), "freshness", errors)
     check_count(freshness, "source_count", len(sources), "freshness", errors)
+    # Count distinct canonical and explicitly discovered references, not all
+    # tracked endpoints. Historical dates and successful reads are separate.
+    referenced_urls = set()
+    for record in records.values():
+        canonical = record.get("source_urls")
+        if isinstance(canonical, list):
+            referenced_urls.update(url for url in canonical if isinstance(url, str))
+        discoveries = record.get("discovery_sources", [])
+        if isinstance(discoveries, list):
+            for entry in discoveries:
+                if isinstance(entry, dict) and isinstance(entry.get("url"), str):
+                    referenced_urls.add(entry["url"])
+    check_count(freshness, "source_evidence_url_count", len(referenced_urls), "freshness", errors)
     for missing in sorted(records.keys() - projections.keys()):
         errors.append(f"pipeline: missing opportunity {missing}")
     for extra in sorted(projections.keys() - records.keys()):
@@ -239,6 +252,21 @@ def validate_registers(documents):
             errors.append(f"freshness[{url}]: duplicate opportunity membership")
         for identity in sorted(memberships[url] - records.keys()):
             errors.append(f"freshness[{url}]: unknown opportunity {identity}")
+        observations = source.get("program_scope_observations", [])
+        if not isinstance(observations, list):
+            errors.append(f"freshness[{url}]: program_scope_observations must be an array")
+        else:
+            for position, observation in enumerate(observations):
+                scoped_ids = observation.get("opportunity_ids") if isinstance(observation, dict) else None
+                if (not isinstance(scoped_ids, list) or not scoped_ids
+                        or any(not isinstance(identity, str) or not identity.strip()
+                               for identity in scoped_ids)):
+                    errors.append(f"freshness[{url}]: scoped observation {position} requires nonempty opportunity_ids strings")
+                    continue
+                if len(scoped_ids) != len(set(scoped_ids)):
+                    errors.append(f"freshness[{url}]: scoped observation {position} has duplicate opportunity IDs")
+                for identity in sorted(set(scoped_ids) - memberships[url]):
+                    errors.append(f"freshness[{url}]: scoped observation {position} opportunity {identity} is not a URL member")
     for identity, record in records.items():
         if not isinstance(record.get("source_urls"), list):
             continue  # Already reported by the schema; avoid cascading type errors.

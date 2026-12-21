@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **509 distinct source and endpoint URLs** for 65 opportunity records: 478 referenced URLs (477 canonical `source_urls` plus 1 additional discovery URLs), and 31 other endpoints. These are membership counts, not successful verifications. Receiving batches preserve dated scopes, failed-access nulls and historical acceptance separately. A newer observation for one program does not refresh another program sharing its URL. Internal dates and assignments are not inferred; earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **525 distinct source and endpoint URLs** for 65 opportunity records: 494 referenced URLs (493 canonical `source_urls` plus 1 additional discovery URL), and 31 other endpoints. These are membership counts, not successful verifications. Receiving batches preserve dated scopes, failed-access nulls and historical acceptance separately. A newer observation for one program does not refresh another program sharing its URL. Internal dates and assignments are not inferred; earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -138,3 +138,8 @@ This 2026-11-17 ET receiving preparation adds 10 exact URLs already recorded in 
 ## Source-ledger completion: Academic partnership sources and unread application endpoints
 
 This 2026-11-17 ET receiving preparation adds 12 exact URLs already recorded in the pinned standalone ledgers. Original successful/attempt dates, historical scopes and unread-endpoint nulls are retained. All 495 previous freshness observations remain raw-exact and in order. Existing opportunity identities and every non-source field are unchanged; pipeline bytes are unchanged. This fills source membership, performs no provider retrieval and supplies no new applicant or acceptance facts.
+
+
+## Source-ledger completion: Mentorship governing guidance and unread endpoints
+
+This 2026-11-17 ET receiving preparation adds 14 exact URLs already recorded in the pinned standalone ledgers plus 2 successor LFX documentation hub URLs (`https://mentorship.linuxfoundation.org/docs` and `https://app.lfx.dev/docs/mentorship`) tracked as unverified endpoints following the 2026-12-21 redirect check on the October 27, 2026 LFX docs migration stub. Original successful/attempt dates, historical scopes and unread-endpoint nulls are retained, and all 509 previous freshness observations remain in order with dated 2026-12-21 migration-redirect observations appended to the two pre-existing LFX doc rows. Existing opportunity identities remain unchanged and pipeline bytes are unchanged. This fills source membership, records the migration redirect on `LFX-MENTORSHIP-HOST`, and supplies no new applicant or acceptance facts.

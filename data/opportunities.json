@@ -10045,7 +10045,12 @@
         "https://developers.google.com/open-source/gsoc/help/student-stipends",
         "https://developers.google.com/open-source/gsoc/timeline",
         "https://developers.google.com/open-source/gsoc/help/responsibilities",
-        "https://google.github.io/gsocguides/mentor/org-application"
+        "https://google.github.io/gsocguides/mentor/org-application",
+        "https://developers.google.com/open-source/gsoc/help/org-payments",
+        "https://google.github.io/gsocguides/mentor/",
+        "https://developers.google.com/open-source/gsoc/rules",
+        "https://summerofcode.withgoogle.com/rules/",
+        "https://google.github.io/gsocguides/mentor/what-makes-a-good-mentor"
       ],
       "source_evidence": [
         "Current official workflow lets OSS projects apply as mentor organizations; accepted organizations supply mentors and select contributor proposals.",
@@ -10064,7 +10069,12 @@
         "https://developers.google.com/open-source/gsoc/help/student-stipends",
         "https://developers.google.com/open-source/gsoc/timeline",
         "https://developers.google.com/open-source/gsoc/help/responsibilities",
-        "https://google.github.io/gsocguides/mentor/org-application"
+        "https://google.github.io/gsocguides/mentor/org-application",
+        "https://developers.google.com/open-source/gsoc/help/org-payments",
+        "https://google.github.io/gsocguides/mentor/",
+        "https://developers.google.com/open-source/gsoc/rules",
+        "https://summerofcode.withgoogle.com/rules/",
+        "https://google.github.io/gsocguides/mentor/what-makes-a-good-mentor"
       ],
       "application_url": "https://summerofcode.withgoogle.com/how-it-works",
       "gate": "Closed intake and unverified mentor capacity",
@@ -13952,7 +13962,7 @@
       "owning_research_key": "E08-05",
       "category": "partnership",
       "support_type": "mentorship",
-      "official_program_url": "https://docs.linuxfoundation.org/lfx/mentorship/administrators/enroll-your-program",
+      "official_program_url": "https://mentorship.linuxfoundation.org/docs",
       "official_application_url": "https://mentorship.lfx.linuxfoundation.org/",
       "source_urls": [
         "https://docs.linuxfoundation.org/lfx/mentorship/administrators/enroll-your-program",
@@ -13960,7 +13970,18 @@
         "https://www.linuxfoundation.org/legal/platform-use-agreement/",
         "https://www.linuxfoundation.org/legal/service-terms",
         "https://www.linuxfoundation.org/legal/lfx-privacy-policy-addendum",
-        "https://mentorship.lfx.linuxfoundation.org/"
+        "https://mentorship.lfx.linuxfoundation.org/",
+        "https://lfx.linuxfoundation.org/tools/mentorship/",
+        "https://docs.linuxfoundation.org/lfx/mentorship/administrators",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentors",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentee-guide/am-i-eligible",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide/mentorship-faqs",
+        "https://docs.linuxfoundation.org/lfx/mentorship/standards-of-excellence",
+        "https://www.linuxfoundation.org/legal/terms",
+        "https://www.linuxfoundation.org/legal/privacy-policy",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentee-guide/code-of-conduct",
+        "https://mentorship.linuxfoundation.org/docs",
+        "https://app.lfx.dev/docs/mentorship"
       ],
       "source_refs": [
         "https://docs.linuxfoundation.org/lfx/mentorship/administrators/enroll-your-program",
@@ -13968,7 +13989,18 @@
         "https://www.linuxfoundation.org/legal/platform-use-agreement/",
         "https://www.linuxfoundation.org/legal/service-terms",
         "https://www.linuxfoundation.org/legal/lfx-privacy-policy-addendum",
-        "https://mentorship.lfx.linuxfoundation.org/"
+        "https://mentorship.lfx.linuxfoundation.org/",
+        "https://lfx.linuxfoundation.org/tools/mentorship/",
+        "https://docs.linuxfoundation.org/lfx/mentorship/administrators",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentors",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentee-guide/am-i-eligible",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide/mentorship-faqs",
+        "https://docs.linuxfoundation.org/lfx/mentorship/standards-of-excellence",
+        "https://www.linuxfoundation.org/legal/terms",
+        "https://www.linuxfoundation.org/legal/privacy-policy",
+        "https://docs.linuxfoundation.org/lfx/mentorship/mentee-guide/code-of-conduct",
+        "https://mentorship.linuxfoundation.org/docs",
+        "https://app.lfx.dev/docs/mentorship"
       ],
       "last_verified": "2026-10-19",
       "available_before_incorporation": "Unknown; community projects contemplated but actual authorized maintainer, eligible project, mentors and platform authority unverified.",
@@ -13977,7 +14009,7 @@
       "eligibility_status": "Unknown; actual applicant, capacity, authority and admission not established",
       "applicant_qualification_status": "Unknown",
       "application_gate": "Not authorized; research records no provider application, enrollment, agreement, transfer, participant recruitment or spending.",
-      "application_status": "Public project-enrollment/LF review process documented; portal exposed no readable program/form; selected project, term and current intake Unknown.",
+      "application_status": "Public project-enrollment/LF review process documented on 2026-10-19; portal exposed no readable program/form; selected project, term and current intake Unknown. Re-checked 2026-12-21: legacy docs.linuxfoundation.org/lfx/mentorship/* pages redirect to the Oct 27, 2026 migration stub (https://docs.linuxfoundation.org/lfx/mentorship) pointing to https://mentorship.linuxfoundation.org/docs and https://app.lfx.dev/docs/mentorship; successor content requalification pending.",
       "source_review_status": "Dated public-source findings summarized from standalone research; independent receiving acceptance pending.",
       "work_status": "In Progress",
       "opportunity_stage": "Discovered",

@@ -2,7 +2,7 @@
   "schema_version": "sustainability-freshness/v1",
   "status": "Draft source and endpoint tracking register; dates reflect actual evidence, not inferred form review",
   "prepared_on": "2026-10-19",
-  "source_count": 535,
+  "source_count": 537,
   "records_count": 65,
   "sources": [
     {
@@ -2455,10 +2455,44 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
       ],
-      "state": "Source checked; application and applicant conditions may remain Unknown",
+      "state": "Mixed dated program scopes; preserve original access limits and consult program_scope_observations. No actual applicant or complete private form verified.",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-10-19",
+          "verification_scope": "Published facts recorded for linked opportunities",
+          "opportunity_ids": [
+            "NSF-PESOSE-26-506"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Scheduled monthly program review",
+            "Before any application, agreement, activation or public qualification claim",
+            "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
+          ],
+          "state": "Source checked; application and applicant conditions may remain Unknown",
+          "source_roles": [
+            "governing_source_evidence",
+            "program_endpoint"
+          ],
+          "source_revision": "413ac0bbc68b7af5f1c571b01bbad3b24bf23cd7"
+        },
+        {
+          "opportunity_ids": [
+            "NSF-PESOSE-26-506"
+          ],
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Public current solicitation: March 2, 2027 at 17:00 submitting-organization local time; organization/PI and subaward restrictions; three tracks. No actual applicant, timezone, authenticated workspace or full award agreement was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/413ac0bbc68b7af5f1c571b01bbad3b24bf23cd7/data/opportunities.json",
+            "Existing dated receiving observation now indexed; no new provider retrieval."
+          ]
+        }
       ]
     },
     {
@@ -10218,7 +10252,9 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10284,7 +10320,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10306,7 +10343,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "application_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10457,7 +10495,9 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10501,7 +10541,9 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -12313,7 +12355,7 @@
       ],
       "state": "Historical dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "related_program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md",
@@ -12336,7 +12378,7 @@
       ],
       "state": "Historical dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "related_program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md",
@@ -13169,6 +13211,52 @@
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/bf90148aa5363648c458e166dc55f2be3be49cec/research/tooling/support-stack.md",
         "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
       ]
+    },
+    {
+      "url": "https://support.google.com/nonprofits/answer/3215869?hl=en",
+      "last_verified": "2026-11-17",
+      "last_attempted": "2026-11-17",
+      "verification_scope": "Public US eligibility and group/chapter/fiscal-sponsored distinction only. No account, form, organization, private document or product terms were verified. Other observations keep their historical dates.",
+      "opportunity_ids": [
+        "GOOGLE-NONPROFITS-US"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application or current qualification claim",
+        "Changed terms, redirects or contradictory evidence"
+      ],
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/413ac0bbc68b7af5f1c571b01bbad3b24bf23cd7/data/opportunities.json",
+        "Carried forward from the explicitly dated 2026-11-17 public_source_recheck; no new provider retrieval."
+      ]
+    },
+    {
+      "url": "https://support.google.com/nonprofits/answer/1699858?hl=en",
+      "last_verified": "2026-11-17",
+      "last_attempted": "2026-11-17",
+      "verification_scope": "Public US eligibility and group/chapter/fiscal-sponsored distinction only. No account, form, organization, private document or product terms were verified. Other observations keep their historical dates.",
+      "opportunity_ids": [
+        "GOOGLE-NONPROFITS-US"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application or current qualification claim",
+        "Changed terms, redirects or contradictory evidence"
+      ],
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/413ac0bbc68b7af5f1c571b01bbad3b24bf23cd7/data/opportunities.json",
+        "Carried forward from the explicitly dated 2026-11-17 public_source_recheck; no new provider retrieval."
+      ]
     }
   ],
   "rules": [
@@ -13177,12 +13265,13 @@
     "Current known deadlines never establish a next internal due date.",
     "Monthly review describes the operating procedure; no schedule has been installed."
   ],
-  "source_evidence_url_count": 504,
-  "additional_unverified_endpoint_count": 31,
+  "source_evidence_url_count": 506,
   "check_policy": {
     "interval_hours": 6,
     "authorized_on": "2026-10-22",
     "authorization": "Andrew: re-check every 4–6 hours and on change; six-hour automation proposed for review in this PR",
     "state_location": "GitHub Actions source-freshness artifacts; automated access/change checks only; human claim-verification fields unchanged"
-  }
+  },
+  "additional_endpoint_count": 31,
+  "additional_endpoints_without_successful_observation_count": 30
 }

@@ -2,12 +2,14 @@
 """Validate local sustainability evidence and Markdown targets without network access."""
 
 import argparse
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import errno
 import json
 import math
 import os
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -180,6 +182,16 @@ def check_count(document, key, count, location, errors):
         errors.append(f"{location}[{key}]: expected {count}, found {document.get(key)!r}")
 
 
+def is_iso_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def required_urls(record):
     urls = {url for url in record.get("source_urls", []) if isinstance(url, str)}
     for field in ("official_program_url", "official_application_url", "application_url"):
@@ -230,6 +242,9 @@ def validate_registers(documents):
     memberships = {}
     for url, source in sources.items():
         errors.extend(schema_errors(url, {"type": "string", "format": "uri"}, "freshness.url"))
+        top_last_verified = source.get("last_verified")
+        if top_last_verified is not None and not is_iso_date(top_last_verified):
+            errors.append(f"freshness[{url}]: last_verified must be null or YYYY-MM-DD")
         ids = source.get("opportunity_ids")
         if not isinstance(ids, list) or any(not isinstance(identity, str) for identity in ids):
             errors.append(f"freshness[{url}]: opportunity_ids must be an array of strings")
@@ -239,6 +254,29 @@ def validate_registers(documents):
             errors.append(f"freshness[{url}]: duplicate opportunity membership")
         for identity in sorted(memberships[url] - records.keys()):
             errors.append(f"freshness[{url}]: unknown opportunity {identity}")
+        observations = source.get("program_scope_observations", [])
+        if not isinstance(observations, list):
+            errors.append(f"freshness[{url}]: program_scope_observations must be an array")
+        else:
+            for position, observation in enumerate(observations):
+                if not isinstance(observation, dict):
+                    errors.append(f"freshness[{url}]: scoped observation {position} must be an object")
+                    continue
+                scoped_last_verified = observation.get("last_verified")
+                if scoped_last_verified is not None and not is_iso_date(scoped_last_verified):
+                    errors.append(
+                        f"freshness[{url}]: scoped observation {position} last_verified must be null or YYYY-MM-DD"
+                    )
+                scoped_ids = observation.get("opportunity_ids")
+                if (not isinstance(scoped_ids, list) or not scoped_ids
+                        or any(not isinstance(identity, str) or not identity.strip()
+                               for identity in scoped_ids)):
+                    errors.append(f"freshness[{url}]: scoped observation {position} requires nonempty opportunity_ids strings")
+                    continue
+                if len(scoped_ids) != len(set(scoped_ids)):
+                    errors.append(f"freshness[{url}]: scoped observation {position} has duplicate opportunity IDs")
+                for identity in sorted(set(scoped_ids) - memberships[url]):
+                    errors.append(f"freshness[{url}]: scoped observation {position} opportunity {identity} is not a URL member")
     for identity, record in records.items():
         if not isinstance(record.get("source_urls"), list):
             continue  # Already reported by the schema; avoid cascading type errors.

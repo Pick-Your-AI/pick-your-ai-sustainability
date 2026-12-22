@@ -2,7 +2,7 @@
 
 Date checked for all web sources: 21 December 2026. **This is general research, not legal or tax advice.**
 Status tags: VERIFIED = the primary source was read; SECONDARY = a summary, law-firm page, archive-only or
-repo restatement; UNSURE = not established. Every open point is in [the follow-up list](org-formation-follow-ups-2026-12.md) (250 items).
+repo restatement; UNSURE = not established. Every open point is in [the follow-up list](org-formation-follow-ups-2026-12.md) (247 items).
 
 ## 1. Verdict
 
@@ -46,22 +46,20 @@ The second assumption is that a host accepts us; nobody has asked one yet.
 | Path | Cost | Time | International fit | What we give up |
 |---|---|---|---|---|
 | **Tent** (stay a volunteer project) | 0 | Now | Anyone can volunteer. Can still apply to NLnet and the Catalyst Fund as an informal team (VERIFIED). | Nobody can hold pooled money or sign anything. No donor tax relief anywhere. Votes have social force only. Personal liability of an unincorporated group was not researched (UNSURE). |
-| **Rent a room** (fiscal host) | No setup fee. 5% (SPI), 7% (HCB), 8-10% (Open Source Europe), 10% (OSC, SFC) of money coming in, plus payment-processor and currency costs (VERIFIED). On a USD 50,000 grant: 2,500 / 3,500 / 5,000 / 5,000. | Open Source Europe about a week; HCB 2-5 business days; OSC days; SPI a board vote at a monthly meeting plus up to 60 days; SFC "many months" and wants about a year of history (VERIFIED from each host's pages). | Hosts take international projects. OSC and HCB document payouts to people abroad. Donor tax relief only for US donors, and only with a US charity host. Open Source Europe is in the EU; its donor relief outside US foundations is unconfirmed. | The host legally owns the money and has the final say; a community vote is a request. Exit limits: US charity hosts release money only to a US 501(c)(3) (VERIFIED). Host law and dispute terms apply (California + arbitration for OSC, New York for SFC). Hosts can close: Open Collective Foundation gave about 7 months in 2024. |
-| **Build a house** (own nonprofit; US figures) | State filing USD 50-109; IRS USD 600 (full Form 1023) or 275 (1023-EZ, only if receipts stay under USD 50,000 a year); about USD 699 in year 0 if formed and run in Ohio (VERIFIED, Ohio fee from an archived official page). Lawyer about USD 1,000-3,000 (SECONDARY). Registered agent about USD 99-199 a year if no member lives in the state (SECONDARY). | State filing: not researched in days. IRS: 80% of full applications decided within 191 days, 1023-EZ within 22 days (VERIFIED). Exemption counts back to formation if filed within 27 months. Real projects took 11-17 months to go from a host to their own foundation. | Non-US directors and members are allowed (VERIFIED absence of any bar in the IRS form and NV/DE/WY statutes). Practical friction: EIN, bank checks and IRS mail work far better with one US-resident officer. Donors outside the US get no relief. Affiliates abroad are separate entities. | Assets are locked to charitable use for good. Yearly filings (status is revoked after 3 missed years). A board with legal duties. The home country is hard to change: "moving" means a new entity plus an asset transfer. The community keeps a legal vote only if the bylaws create members. |
+| **Rent a room** (fiscal host) | No setup fee. 5% (SPI), 7% (HCB), 8-10% (Open Source Europe), 10% headline rate (OSC, SFC; OSC fee base — all deposits vs. external only — remains unresolved, see follow-up item 5) of money coming in, plus payment-processor and currency costs (VERIFIED except OSC fee base). On a USD 50,000 grant: 2,500 / 3,500 / 5,000 / 5,000. | Open Source Europe about a week; HCB 2-5 business days; OSC days; SPI a board vote at a monthly meeting plus up to 60 days; SFC "many months" and wants about a year of history (VERIFIED from each host's pages). | Hosts take international projects. OSC and HCB document payouts to people abroad. Donor tax relief only for US donors, and only with a US charity host. Open Source Europe is in the EU; its donor relief outside US foundations is unconfirmed. | The host legally owns the money and has the final say; a community vote is a request. Exit limits: US charity hosts release money only to a US 501(c)(3) (VERIFIED). Host law and dispute terms apply (California + arbitration for OSC, New York for SFC). Hosts can close: Open Collective Foundation gave about 7 months in 2024. |
+| **Build a house** (own nonprofit; US figures) | State filing USD 50-109; IRS USD 600 (full Form 1023) or 275 (1023-EZ, only if receipts stay under USD 50,000 a year); about USD 699 in year 0 if formed and run in Ohio (SECONDARY, Ohio fee from an archived official page; live page not re-read). Lawyer about USD 1,000-3,000 (SECONDARY). Registered agent about USD 99-199 a year if no member lives in the state (SECONDARY). | State filing: not researched in days. IRS: 80% of full applications decided within 191 days, 1023-EZ within 22 days (VERIFIED). Exemption counts back to formation if filed within 27 months. Real projects took 11-17 months to go from a host to their own foundation. | Non-US directors and members are allowed (VERIFIED absence of any bar in the IRS form and NV/DE/WY statutes). Practical friction: EIN, bank checks and IRS mail work far better with one US-resident officer. Donors outside the US get no relief. Affiliates abroad are separate entities. | Assets are locked to charitable use for good. Yearly filings (status is revoked after 3 missed years). A board with legal duties. The home country is hard to change: "moving" means a new entity plus an asset transfer. The community keeps a legal vote only if the bylaws create members. |
 | **Open a shop** (business) | Similar state fees; not researched in depth. | Fast. | Awkward for non-US owners (UNSURE). | No tax deduction for donors anywhere. Excluded from the Catalyst Fund ("Not LLCs, companies, or other for-profit organisations", VERIFIED). Creates owners. A for-profit cannot simply "apply" to become a 501(c)(3); and charity money can never later move into a business. |
 
 Building outside the US is covered in section 5.
 
 ## 3. Rent a room (fiscal hosts)
 
-Full detail: `reports/fiscal hosts summary.md`.
-
 ### 3.1 Who would take us as we are today
 | Host | Country / type | Fee | Takes an unincorporated international project? | Donations deductible? | Leaving |
 |---|---|---|---|---|---|
 | Open Source Europe | Belgium, nonprofit | 8% + card fees online; 10% on bank transfers and grants | "Any open source project, regardless of size or maturity"; "Most projects are live within a week" (VERIFIED) | US foundations via its equivalency certification; individuals elsewhere unconfirmed | 30 days' notice; successor must be "recognized as a non-profit organisation"; our IP "shall not be transferred" to the host (VERIFIED, terms section 6) |
 | Software in the Public Interest (SPI) | US 501(c)(3) | 5% + transaction costs | Yes if it judges the project real and substantial; needs a liaison and a board-member sponsor (VERIFIED) | US donors | "funds may only be transferred to another 501(c)3 US non-profit with a compatible purpose"; transfer "is not automatic" (VERIFIED) |
-| Open Source Collective (OSC) | US 501(c)(6) | 10% of incoming funds | Yes; open-source licence and an org-owned repo (VERIFIED) | **No** | To another nonprofit host; not to an LLC (VERIFIED) |
+| Open Source Collective (OSC) | US 501(c)(6) | 10% headline rate (fee base — all deposits vs. external only — unresolved; see follow-up item 5) | Yes; open-source licence and an org-owned repo (VERIFIED) | **No** | To another nonprofit host; not to an LLC (VERIFIED) |
 | Hack Club HCB | US 501(c)(3) | 7% | Probably; its pages disagree on whether a small adult-led group qualifies (UNSURE) | US donors | 30 days; only to a 501(c)(3) (VERIFIED) |
 | Software Freedom Conservancy | US 501(c)(3) | 10% | Not yet: projects under a year old "generally not eligible" (VERIFIED) | US donors | Only to a 501(c)(3); template puts trademark goodwill in the host's name (VERIFIED) |
 
@@ -76,7 +74,7 @@ No suitable UK, Dutch or Australian Open Collective host was found.
   and put them under a community-controlled account first.
 - Paying members abroad: OSC and HCB document it (bank, PayPal or wire; a W-8BEN form). Each member's own
   country may tax a stipend. SPI's and Open Source Europe's payout rules for non-US / non-EU people are unpublished.
-- Every host needs one named, authorised applicant. Nobody holds that authority today (transcript lines 230-234).
+- Every host needs one named, authorised applicant. Nobody holds that authority today (see working-session notes; follow-up item 171).
 - Correction for the record: the sustainability repo compared SPI, OSC and SFC but **no inquiry or application
   has been sent to any host** (repo `docs/nonprofit/fiscal-sponsorship-comparison.md:9`).
 
@@ -93,14 +91,14 @@ Nashville, a local meetup clearing house; not a fit for us (UNSURE).
    charitable grants quickly (HCB, after confirming eligibility).
 
 ### 3.5 One member as "fiduciary"
-The meeting also used "rent a room" to mean a trusted member holding the money (transcript lines 240-249).
+The meeting also used "rent a room" to mean a trusted member holding the money (raised in the 21 December working session).
 Problems: the money may be taxed as that person's income; US donors can deduct only gifts to "qualified
 organizations", not to a person (VERIFIED, irs.gov); contracts and debts are in that person's name; illness or
 a dispute stalls everything. Treat it as a tiny, documented bridge at most. A lawyer question.
 
 ## 4. Build a house in the United States
 
-Full detail: `reports/US nonprofit summary.md`. Builds on sustainability issue #185 and PR #146; their figures hold.
+Builds on sustainability issue #185 and PR #146; note pending corrections flagged in follow-up items 243-244 (SS-4 responsible-party line `7d` rather than `7b`, and Delaware minimum directors `1` natural person under 8 Del. C. §141(b) rather than `3` in `docs/nonprofit/ces-2027-jurisdiction-brief.md`).
 
 | | Nevada | Ohio | Delaware | Wyoming |
 |---|---|---|---|---|
@@ -135,14 +133,12 @@ Ohio and Delaware fees, which could not be re-read live).
 
 ## 5. Other countries where members live
 
-Full detail: `reports/countries summary.md`.
-
 | Country | Best-fit form | Formation cost | Local people needed | Donor relief there |
 |---|---|---|---|---|
 | UK | Charitable incorporated organisation (CIO) | no fee stated (UNSURE); company route GBP 100 | usually 3 trustees; **trustees may live abroad** (VERIFIED); UK address and bank account | Gift Aid, once recognised |
-| Iceland | Public-benefit association (Act 110/2021) | ISK 30,000 | 3 founders with Icelandic ID numbers; paperwork in Icelandic | only if on the tax authority's separate list; ISK 10,000-350,000 a year per person |
-| Netherlands | Stichting (foundation) | notary EUR 500-1,000 (SECONDARY) + EUR 85.15 registration (VERIFIED) | 1 director possible; address and bank checks unclear | only with ANBI status |
-| Australia (Queensland) | Incorporated association | AUD 190.20 | 7 members and a Queensland-resident secretary (SECONDARY); company route needs 2 Australian-resident directors (VERIFIED) | only with DGR status, which is hard to get |
+| Iceland | Public-benefit association (Act 110/2021) | ISK 30,000 (UNSURE which fee-table row applies; see follow-up item 45) | 3 founders with Icelandic ID numbers (UNSURE — Act 110/2021 founder/residency provisions unverified; see follow-up items 45 and 170); paperwork in Icelandic | only if on the tax authority's separate list (almannaheillaskrá eligibility for foreign-run bodies UNSURE; see follow-up item 170); ISK 10,000-350,000 a year per person |
+| Netherlands | Stichting (foundation) | notary EUR 500-1,500 (SECONDARY; KvK pages disagree between EUR 500-1,000 and EUR 500-1,500, see follow-up item 37) + EUR 85.15 registration (VERIFIED) | 1 director possible; address and bank checks unclear | only with ANBI status |
+| Australia (Queensland) | Incorporated association | AUD 190.20 (SECONDARY) | 7 members and a Queensland-resident secretary (SECONDARY); company route needs 2 Australian-resident directors (SECONDARY; live ASIC/Qld/ATO verification pending per follow-up items 38 and 43) | only with DGR status, which is hard to get (SECONDARY; see follow-up items 38 and 43) |
 | Germany | Registered association (e.V.) | EUR 75 + notary | 7 founding members (VERIFIED), German seat | only for German/EU-equivalent bodies; open source is not a listed charitable purpose (VERIFIED) |
 
 - **Donors in all five countries get no home tax relief for gifts to a US charity or US host** (UK and Germany
@@ -156,7 +152,7 @@ Full detail: `reports/countries summary.md`.
 
 ## 6. Consequences and order of operations
 
-Full detail: `reports/sequencing summary.md`. This is the "what order gives the widest coverage" question.
+This is the "what order gives the widest coverage" question.
 
 - **What locks in:** charitable money stays charitable for good; trademarks or domains handed to a host; the
   home country of our own charity. Everything else can be changed.
@@ -187,8 +183,6 @@ Full detail: `reports/sequencing summary.md`. This is the "what order gives the 
 
 ## 7. Jurisdiction, lawyer, voting
 
-Full detail: `reports/legal and governance summary.md`.
-
 **Jurisdiction (the point that incorporation, governing law and arbitration venue can differ).** Correct. They
 are three separate things: (1) board and member matters follow the place of incorporation; (2) each contract
 picks its own law and venue; (3) regulators (tax, fundraising, privacy, employment) follow where people live
@@ -200,7 +194,7 @@ informal step first, and no mandatory arbitration while we are tiny. The New Yor
 member countries, but arbitration filing fees start at USD 1,450-5,000.
 
 **Lawyer.** No free service clearly takes an unformed international open-source group. TrustLaw needs an
-incorporated body with 12 months of activity (VERIFIED, archive copy). LawWorks (UK) will not advise on choosing
+incorporated body with 12 months of activity (SECONDARY, archive copy). LawWorks (UK) will not advise on choosing
 a structure (VERIFIED). Worth asking, once authorised: Software Freedom Law Center, and Software Freedom
 Conservancy for member projects. Having a fiscal host opens more doors than anything else. Paid US formation
 runs about USD 1,000-3,000 (SECONDARY). If members share a lawyer before an entity exists, the clients are the
@@ -254,11 +248,7 @@ Primary:
 - Belenios: https://www.belenios.org/faq.html ; CIVS: https://civs1.civs.us/ ; Loomio pricing: https://www.loomio.com/pricing
 - New York Convention parties: https://www.newyorkconvention.org/countries
 
-Community sources (read-only inputs): meeting transcript of 21 December 2026; internal Discussions #136, #6, #4;
-internal issue 8; sustainability issues #185-#188 and PRs #146, #194; sustainability repo
-`docs/nonprofit/` (structure-decision-brief, fiscal-sponsorship-comparison, ces-2027-jurisdiction-brief,
-ces-2027-fiscal-host-fit, open-source-europe-fiscal-host-addendum, exemption-compliance-assessment,
-formation-governance-checklist) and `research/partnerships/pro-bono-support.md`.
-
-Area and topic reports with per-claim sources: `reports/al-*.md`, `reports/r-*.md`, `reports/v-*.md`,
-`reports/c-*-coverage.md`.
+Public repository sources (read-only inputs): 21 December 2026 working-session summary; sustainability issues #185-#188 and PRs #146, #194; sustainability repo
+`docs/nonprofit/` (`structure-decision-brief.md`, `fiscal-sponsorship-comparison.md`, `ces-2027-jurisdiction-brief.md`,
+`ces-2027-fiscal-host-fit.md`, `open-source-europe-fiscal-host-addendum.md`, `exemption-compliance-assessment.md`,
+`formation-governance-checklist.md`) and `research/partnerships/pro-bono-support.md`.

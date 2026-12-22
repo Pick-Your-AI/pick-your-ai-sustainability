@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/budget/operating-budget.json"
 SCHEMA = "pya-operating-budget/v1"
 MONTHS = 12
+EVIDENCE_CLASSES = (
+    "unmeasured", "engineering_estimate", "quote", "synthetic",
+    "published_price", "planning_assumption",
+)
 COST_MODES = {
     "hosting_extras": "planned_hosting_monthly",
     "website_domain": "monthly",
@@ -101,6 +105,14 @@ def load_budget(path):
                       parse_constant=reject_nonfinite)
 
 
+def validate_evidence(row, source_ids, label):
+    require(row["evidence_class"] in EVIDENCE_CLASSES, f"{label}: unknown evidence class")
+    refs = row["source_refs"]
+    require(isinstance(refs, list) and refs and
+            all(isinstance(ref, str) and ref.strip() and ref in source_ids for ref in refs),
+            f"{label}: missing source provenance")
+
+
 def validate(document):
     require(isinstance(document, dict) and document.get("schema_version") == SCHEMA,
             f"expected schema_version {SCHEMA}")
@@ -144,10 +156,7 @@ def validate(document):
             require(cost["need_ids"] == ["N01"], "hosting_extras: N01 scope only")
         if name == "taxes":
             require("N01" not in cost["need_ids"], "taxes: N01 belongs in hosting_extras")
-        require(cost["evidence_class"] in {"unmeasured", "engineering_estimate", "quote", "synthetic"},
-                f"{name}: input is a planning assumption, not an actual-expense claim")
-        require(isinstance(cost["source_refs"], list) and cost["source_refs"] and
-                all(ref in source_ids for ref in cost["source_refs"]), f"{name}: missing source provenance")
+        validate_evidence(cost, source_ids, name)
         if mode.endswith("one_time"):
             integer(cost["amount_cents"], f"{name}.amount_cents")
             integer(cost["month"], f"{name}.month", maximum=MONTHS)
@@ -177,10 +186,7 @@ def validate(document):
                 f"{path['id']}: host fee basis must be explicit")
     fee_input = document["host_fee_inputs"]
     series(fee_input["monthly_base_cents"], "host_fee_inputs.monthly_base_cents")
-    require(fee_input["evidence_class"] in {"unmeasured", "engineering_estimate", "quote", "synthetic"},
-            "host fee base: expected a planning evidence class")
-    require(isinstance(fee_input["source_refs"], list) and fee_input["source_refs"] and
-            all(ref in source_ids for ref in fee_input["source_refs"]), "host fee base: missing source provenance")
+    validate_evidence(fee_input, source_ids, "host fee base")
     if any(value is not None for value in fee_input["monthly_base_cents"]):
         require(fee_input["evidence_class"] != "unmeasured", "host fee base: populated values need an evidence class")
         mapping = fee_input["scope_mapping"]

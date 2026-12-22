@@ -1,5 +1,6 @@
 # Showcase content overrides (content only; colours and fonts come from the skill's brand data).
 for: Pick-Your-AI/pick-your-ai-sustainability
+icon: assets/icon.png
 chips:
   key: ["Funding research"]
-  attrs: ["Python", "Nonprofit"]
+  attrs: ["Python", "MIT"]

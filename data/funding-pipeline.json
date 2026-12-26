@@ -1054,7 +1054,7 @@
       "deadline_timezone": null,
       "priority": "P3",
       "score": null,
-      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Verify that the project is finite and outside the FAQ exclusions. Review any project agreement and milestones, plan for progress requests and check whether Government Entity duties apply. Plan for credit repayment and compliance records, and confirm AWS authorization if combining offers. Confirm the credit code application cycle before counting incurred charges as covered. Reconcile expiry and verify rights, overage and exit before any separately authorized inquiry or application."
+      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Before accepting credit, confirm authority to bind the institution, legal and ethics compliance (including applicable procurement rules), and no conflict of interest for the AWS contracting entity. Verify that the project is finite and outside the FAQ exclusions. Review any project agreement and milestones, plan for progress requests and check whether Government Entity duties apply. Plan for credit repayment and compliance records, and confirm AWS authorization if combining offers. Confirm the credit code application cycle and verify coverage for each service and fee, including Marketplace image fees billed separately from EC2 compute, before counting charges as covered. Reconcile expiry and verify rights, overage and exit before any separately authorized inquiry or application."
     },
     {
       "opportunity_id": "CATALYST-EXPLORATORY-FUND",

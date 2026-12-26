@@ -27,6 +27,7 @@ AWS_PROGRAM = (
 )
 AWS_FAQ = AWS_PROGRAM + "faqs/"
 AWS_TERMS = "https://aws.amazon.com/awscredits/"
+AWS_BILLING = "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html"
 AWS_APPLICATION = "https://pages.awscloud.com/aws-cloud-credit-for-research.html"
 RECHECK_DATE = "2026-11-18"
 CREDIT_TERMS_RECHECK_DATE = "2026-12-26"
@@ -158,9 +159,10 @@ class ReceivingRegisterChecks(unittest.TestCase):
             (item.get("last_attempted") or item["last_verified"], item["verification_scope"])
             for item in scopes if item.get("last_attempted") or item["last_verified"]
         ]
-        latest_attempt = max(day for day, _ in attempts)
+        latest_attempt = max((day for day, _ in attempts), default=None)
         self.assertEqual(row["last_attempted"], latest_attempt)
-        self.assertIn(row["verification_scope"], [scope for day, scope in attempts if day == latest_attempt])
+        if latest_attempt:
+            self.assertIn(row["verification_scope"], [scope for day, scope in attempts if day == latest_attempt])
 
     def test_gpu_program_url_summaries_match_scoped_observations(self):
         for url, record_id in ((AMD_PRODUCT, AMD), (NVIDIA_PROGRAM, NVIDIA)):
@@ -310,34 +312,31 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertEqual(row["url"], url)
         self.assertIn(record_id, row["opportunity_ids"])
         observations = row["program_scope_observations"]
-        successes = []
-        failures = []
+        applicable = []
         claim_text = claim.casefold()
-        claim_sentences = claim_text.split(". ")
         for index, item in enumerate(observations):
             if record_id not in item["opportunity_ids"]:
                 continue
-            scope = item["verification_scope"].casefold()
             status = item.get("http_status")
-            if item["last_verified"] and (status is None or 200 <= status < 300) and claim_text in scope:
-                successes.append((item["last_verified"], index))
-            affected = claim_text in scope if not verified else any(sentence in scope for sentence in claim_sentences)
-            if (not item["last_verified"] and item.get("last_attempted")
-                    and (item.get("state", "").startswith("Not Verified") or (status is not None and status >= 400))
-                    and affected):
-                failures.append((item["last_attempted"], index))
-        latest_failure = max(failures, default=("", -1))
+            if item["last_verified"] and (status is None or 200 <= status < 300):
+                if claim_text in (term.casefold() for term in item.get("superseded_claims", [])):
+                    applicable.append((item["last_verified"], index, "superseded"))
+                elif claim_text in item["verification_scope"].casefold():
+                    applicable.append((item["last_verified"], index, "confirmed"))
+            elif (not item["last_verified"] and item.get("last_attempted")
+                  and claim_text in (term.casefold() for term in item.get("unverified_claims", []))):
+                applicable.append((item["last_attempted"], index, "unverified"))
+        day, _, result = max(applicable, default=(None, -1, None))
         if verified:
-            self.assertIn(cited_on, [day for day, _ in successes],
-                          f"No supported {record_id} observation at {url} on {cited_on} for {claim}")
-            supported = max(attempt for attempt in successes if attempt[0] == cited_on)
-            self.assertLessEqual(latest_failure, supported,
-                                 f"A later access failure leaves this {record_id} claim Not Verified: {claim}")
+            self.assertNotEqual(result, "superseded",
+                                f"A later observation supersedes this {record_id} claim at {url}: {claim}")
+            self.assertNotEqual(result, "unverified",
+                                f"A later access failure leaves this {record_id} claim Not Verified: {claim}")
+            self.assertEqual((day, result), (cited_on, "confirmed"),
+                             f"No supported {record_id} observation at {url} on {cited_on} for {claim}")
         else:
-            self.assertEqual(latest_failure[0], cited_on,
+            self.assertEqual((day, result), (cited_on, "unverified"),
                              f"No scoped access failure for {record_id} at {url} on {cited_on} for {claim}")
-            if successes:
-                self.assertLess(max(successes), latest_failure)
             self.assertGreaterEqual(row["last_attempted"], cited_on)
             latest_success = max((item["last_verified"] for item in observations if item["last_verified"]),
                                  default=None)
@@ -367,6 +366,9 @@ class ReceivingRegisterChecks(unittest.TestCase):
         for field in ("eligibility_conditions", "restrictions_and_obligations"):
             for label, url in (("The AWS Promotional Credit Terms", AWS_TERMS), ("The AWS parent FAQ", AWS_FAQ)):
                 self.assert_terms_cite_scoped_observations(aws[field], AWS_RESEARCH, {label: (url,)}, sources)
+        self.assert_terms_cite_scoped_observations(
+            aws["restrictions_and_obligations"], AWS_RESEARCH, {"The AWS Billing User Guide": (AWS_BILLING,)}, sources,
+        )
         self.assert_terms_cite_scoped_observations(
             records[GOOGLE_RESEARCH]["eligibility_conditions"], GOOGLE_RESEARCH,
             {"The Google Application guidelines": (GOOGLE_GUIDELINES,)}, sources,
@@ -487,15 +489,45 @@ class ReceivingRegisterChecks(unittest.TestCase):
     def test_december_aws_terms_distinguish_transfer_from_authorized_sharing(self):
         terms = (
             "under §3", "cannot transfer credit", "authorized sharing within AWS Organizations",
+        )
+        billing = (
             "unused credit can offset eligible charges on other accounts with sharing enabled",
+            "With sharing disabled, credits apply only to the account that received them",
         )
         self.assert_december_recheck(AWS_RESEARCH, AWS_TERMS, terms)
-        if self.sources[AWS_TERMS]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
+        self.assert_december_recheck(AWS_RESEARCH, AWS_BILLING, billing)
+        terms_scope = observation(self.sources[AWS_TERMS], AWS_RESEARCH, CREDIT_TERMS_RECHECK_DATE)
+        self.assertNotIn(billing[0], terms_scope["verification_scope"])
+        evidence = self.records[AWS_RESEARCH]["source_evidence"]
+        self.assertTrue(any(entry.startswith("AWS Billing User Guide") and all(term in entry for term in billing)
+                            for entry in evidence))
+        self.assertFalse(any(entry.startswith("AWS Promotional Credit Terms") and billing[0] in entry
+                             for entry in evidence))
+        billing_row = self.sources[AWS_BILLING]
+        oss = next(item for item in billing_row["program_scope_observations"]
+                   if item["opportunity_ids"] == ["AWS-OSS-CREDITS"])
+        self.assertEqual(oss["last_verified"], "2026-10-19")
+        self.assertEqual(oss["verification_scope"], "Credit details and sharing documentation; no account or console observation")
+        self.assert_url_summary_matches_observations(billing_row)
+        self.assertIn(AWS_BILLING, self.records[AWS_RESEARCH]["source_refs"])
+        if all(self.sources[url]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE for url in (AWS_TERMS, AWS_BILLING)):
             restrictions = self.records[AWS_RESEARCH]["restrictions_and_obligations"]
-            self.assertTrue(any(all(term in entry for term in terms) for entry in restrictions))
+            for label, details in (("The AWS Promotional Credit Terms", terms), ("The AWS Billing User Guide", billing)):
+                self.assertTrue(any(entry.startswith(label) and all(term in entry for term in details)
+                                    for entry in restrictions))
             next_action = self.pipeline_rows[AWS_RESEARCH]["next_action"]
             for detail in ("organization's credit-sharing settings", "award's project scope"):
                 self.assertIn(detail, next_action)
+
+    def test_december_aws_terms_limit_each_code_to_one_redemption_on_one_account(self):
+        terms = ("under §2", "each promotional credit code can be redeemed only once and only on one AWS account")
+        self.assert_december_recheck(AWS_RESEARCH, AWS_TERMS, terms)
+        if self.sources[AWS_TERMS]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
+            record = self.records[AWS_RESEARCH]
+            self.assertTrue(any(all(term in entry for term in terms) for entry in record["restrictions_and_obligations"]))
+            next_action = self.pipeline_rows[AWS_RESEARCH]["next_action"]
+            self.assertIn("Confirm the intended AWS account before redeeming the code", next_action)
+            self.assertIn("Separately, confirm the award permits organization sharing", next_action)
 
     def test_december_aws_terms_document_publicity_and_progress_use_permissions(self):
         publicity = (
@@ -650,6 +682,16 @@ class ReceivingRegisterChecks(unittest.TestCase):
         exclusion = "upfront fees for any service, including otherwise eligible services"
         self.assert_application_recheck(AWS_RESEARCH, AWS_APPLICATION, (exclusion,), "JS form not entered")
 
+    def test_december_google_faq_reserves_revocation_after_award(self):
+        terms = ("Google reserves the right to revoke credit awards",)
+        self.assert_december_recheck(GOOGLE_RESEARCH, GOOGLE_FAQ, terms)
+        if self.sources[GOOGLE_FAQ]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
+            record = self.records[GOOGLE_RESEARCH]
+            self.assertTrue(any(entry.startswith(f"The Google program FAQ ({GOOGLE_FAQ})") and terms[0] in entry
+                                for entry in record["restrictions_and_obligations"]))
+            self.assertIn("confirm the credit is still active before relying on it for continued work",
+                          self.pipeline_rows[GOOGLE_RESEARCH]["next_action"])
+
     def assert_application_recheck(self, record_id, url, terms, november_detail):
         self.assert_december_recheck(record_id, url, terms)
         original = observation(self.sources[url], record_id, "2026-11-17")
@@ -681,15 +723,107 @@ class ReceivingRegisterChecks(unittest.TestCase):
         row = sources[url]
         self.assertEqual(row["url"], url)
         self.assertIn(record_id, row["opportunity_ids"])
-        self.assertTrue(
-            any(record_id in item["opportunity_ids"] and (item.get("last_attempted") or item["last_verified"])
-                for item in row.get("program_scope_observations", [])),
-            f"Missing scoped submission access for {record_id} at {url}",
-        )
+        observations = [item for item in row.get("program_scope_observations", [])
+                        if record_id in item["opportunity_ids"] and "submission_access" in item]
+        self.assertTrue(observations, f"Missing scoped submission access for {record_id} at {url}")
+        for item in observations:
+            access = item["submission_access"]
+            status = access["status"]
+            attempted = access["last_attempted"]
+            verified = access["last_verified"]
+            self.assertIn(status, ("public_fields_observed", "unattempted", "gated", "failed"))
+            if status == "unattempted":
+                self.assertIsNone(attempted)
+            else:
+                self.assertIsNotNone(attempted)
+                self.assertEqual(attempted, item["last_attempted"])
+            if status == "public_fields_observed":
+                self.assertEqual(verified, attempted)
+                self.assertEqual(verified, item["last_verified"])
+            else:
+                self.assertIsNone(verified)
         self.assert_url_summary_matches_observations(row)
 
     def test_current_application_terms_match_current_endpoints_and_evidence(self):
         self.assert_current_application_evidence(self.records, self.sources)
+
+    def test_later_policy_reversal_supersedes_the_prior_claim_at_the_same_url(self):
+        record = deepcopy(self.records[AWS_RESEARCH])
+        records = {**self.records, AWS_RESEARCH: record}
+        row = deepcopy(self.sources[AWS_APPLICATION])
+        sources = {**self.sources, AWS_APPLICATION: row}
+        old_claim = "promotional credits exclude upfront fees for any service, including otherwise eligible services"
+        new_claim = "promotional credits cover upfront fees for eligible services"
+        later_on = (date.fromisoformat(row["last_attempted"]) + timedelta(days=9)).isoformat()
+        latest = {
+            "opportunity_ids": [AWS_RESEARCH],
+            "last_verified": later_on,
+            "last_attempted": later_on,
+            "http_status": 200,
+            "verification_scope": "The project contact must use an institutional email.",
+        }
+        row["program_scope_observations"].append(latest)
+        row.update(last_verified=later_on, last_attempted=later_on, verification_scope=latest["verification_scope"])
+
+        # A different scoped read does not replace the upfront-fee evidence.
+        self.assert_current_application_evidence(records, sources)
+
+        # A reversal can mention the former policy while retaining the original observation.
+        latest["verification_scope"] = row["verification_scope"] = (
+            f"The terms now say {new_claim}. They previously said {old_claim}."
+        )
+        latest["superseded_claims"] = [old_claim]
+        with self.assertRaisesRegex(AssertionError, "A later observation supersedes"):
+            self.assert_current_application_evidence(records, sources)
+
+        record["restrictions_and_obligations"] = [
+            f"The public application page ({AWS_APPLICATION}), rechecked on {later_on}, says {new_claim}."
+            if old_claim in entry else entry for entry in record["restrictions_and_obligations"]
+        ]
+        self.assert_current_application_evidence(records, sources)
+
+        confirmed_on = (date.fromisoformat(later_on) + timedelta(days=1)).isoformat()
+        confirmation = {
+            "opportunity_ids": [AWS_RESEARCH],
+            "last_verified": confirmed_on,
+            "last_attempted": confirmed_on,
+            "http_status": 200,
+            "verification_scope": new_claim,
+        }
+        row["program_scope_observations"].append(confirmation)
+        row.update(last_verified=confirmed_on, last_attempted=confirmed_on, verification_scope=new_claim)
+        with self.assertRaisesRegex(AssertionError, "No supported AWS-CLOUD-CREDIT-RESEARCH observation"):
+            self.assert_current_application_evidence(records, sources)
+
+    def test_landing_page_terms_alone_do_not_establish_form_access(self):
+        replacement = "https://example.test/aws-research/apply"
+        checked = {
+            "opportunity_ids": [AWS_RESEARCH],
+            "last_verified": "2027-01-04",
+            "last_attempted": "2027-01-04",
+            "http_status": 200,
+            "verification_scope": "Public landing page terms. The form was not entered.",
+        }
+        sources = {replacement: dict(checked, url=replacement, program_scope_observations=[checked])}
+        with self.assertRaisesRegex(AssertionError, "Missing scoped submission access"):
+            self.assert_scoped_submission_access(AWS_RESEARCH, replacement, sources)
+        checked["submission_access"] = {"status": "unattempted", "last_attempted": None, "last_verified": None}
+        self.assert_scoped_submission_access(AWS_RESEARCH, replacement, sources)
+        checked["submission_access"]["last_verified"] = checked["last_verified"]
+        with self.assertRaises(AssertionError):
+            self.assert_scoped_submission_access(AWS_RESEARCH, replacement, sources)
+
+    def test_discovered_form_can_have_null_dates(self):
+        form_url = "https://example.test/aws-research/form"
+        unattempted = {
+            "opportunity_ids": [AWS_RESEARCH],
+            "last_verified": None,
+            "last_attempted": None,
+            "verification_scope": "Discovered official form.",
+            "submission_access": {"status": "unattempted", "last_attempted": None, "last_verified": None},
+        }
+        sources = {form_url: dict(unattempted, url=form_url, program_scope_observations=[unattempted])}
+        self.assert_scoped_submission_access(AWS_RESEARCH, form_url, sources)
 
     def test_current_application_terms_can_come_from_public_terms_for_a_gated_form(self):
         records = deepcopy(self.records)
@@ -704,7 +838,8 @@ class ReceivingRegisterChecks(unittest.TestCase):
         checked = dict(program, last_verified=checked_on, last_attempted=checked_on,
                        http_status=200, verification_scope=claim)
         failed = dict(program, last_verified=None, last_attempted=failed_on, http_status=403,
-                      state="Not Verified; sign-in required", verification_scope="Public submission unavailable.")
+                      state="Not Verified; sign-in required", verification_scope="Public submission unavailable.",
+                      submission_access={"status": "gated", "last_attempted": failed_on, "last_verified": None})
         sources[terms_url] = dict(checked, url=terms_url, program_scope_observations=[checked])
         sources[form_url] = dict(failed, url=form_url, program_scope_observations=[failed])
         record.update(application_url=form_url, official_application_url=form_url)
@@ -762,21 +897,27 @@ class ReceivingRegisterChecks(unittest.TestCase):
             "http_status": 403,
             "state": "Not Verified; application page access denied",
             "verification_scope": f"HTTP 403 prevented rechecking whether {claim}.",
+            "unverified_claims": [claim],
+            "submission_access": {"status": "failed", "last_attempted": failed_on, "last_verified": None},
         }
         row["program_scope_observations"].append(failed)
         row.update(last_attempted=failed_on, state=failed["state"], verification_scope=failed["verification_scope"])
         with self.assertRaisesRegex(AssertionError, "A later access failure"):
             self.assert_current_application_evidence(records, sources)
 
-        unavailable = f"{label}, attempted on {failed_on}, is Not Verified for {claim}."
+        guide = (ROOT / "docs/research-freshness-register.md").read_text(encoding="utf-8")
+        example = re.search(r"`(The public application page[^`]+is Not Verified for …)`", guide)
+        self.assertIsNotNone(example)
+        unavailable = example[1].replace("EVIDENCE_URL", GOOGLE_APPLICATION).replace("YYYY-MM-DD", failed_on)
+        unavailable = unavailable.replace("…", claim + ".")
         for field in fields:
             record[field] = [unavailable if entry == role_citation else entry for entry in record[field]]
         self.assert_current_application_evidence(records, sources)
 
-        failed["verification_scope"] = "HTTP 403 prevented rechecking the project end date."
+        failed["unverified_claims"] = ["the project end date"]
         with self.assertRaisesRegex(AssertionError, "No scoped access failure"):
             self.assert_current_application_evidence(records, sources)
-        failed["verification_scope"] = row["verification_scope"]
+        failed["unverified_claims"] = [claim]
 
         row["last_verified"] = failed_on
         with self.assertRaises(AssertionError):
@@ -797,6 +938,8 @@ class ReceivingRegisterChecks(unittest.TestCase):
             "http_status": 403,
             "state": "Not Verified; application page access denied",
             "verification_scope": f"HTTP 403 prevented checking whether {claim}.",
+            "unverified_claims": [claim],
+            "submission_access": {"status": "failed", "last_attempted": failed_on, "last_verified": None},
         }
         sources[new_url] = dict(failed, url=new_url, program_scope_observations=[failed])
         record.update(application_url=new_url, official_application_url=new_url)
@@ -903,6 +1046,9 @@ class ReceivingRegisterChecks(unittest.TestCase):
                     "last_verified": later_on,
                     "last_attempted": later_on,
                     "verification_scope": claim,
+                    "submission_access": {
+                        "status": "public_fields_observed", "last_attempted": later_on, "last_verified": later_on,
+                    },
                 }],
             }
         self.assert_current_register_consistency(records, self.pipeline_rows, sources)

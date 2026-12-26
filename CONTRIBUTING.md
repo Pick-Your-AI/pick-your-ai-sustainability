@@ -1,5 +1,7 @@
 # Contributing
 
+Every pull request into `main` needs approvals from two different reviewers other than the author.
+
 The [organization-wide contribution rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) remain canonical for access, branches, credentials, reviews and merges. This guide adds the funding research workflow.
 
 ## Repository lead maintainers

@@ -2,7 +2,7 @@
   "schema_version": "sustainability-freshness/v1",
   "status": "Draft source and endpoint tracking register; dates reflect actual evidence, not inferred form review",
   "prepared_on": "2026-10-19",
-  "source_count": 422,
+  "source_count": 423,
   "records_count": 53,
   "sources": [
     {
@@ -1849,8 +1849,8 @@
     },
     {
       "url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Published facts recorded for linked opportunities",
+      "last_verified": "2026-12-26",
+      "verification_scope": "The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -1860,7 +1860,7 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
@@ -1914,7 +1914,8 @@
             "Unauthenticated public page retrieval on 2026-12-26."
           ]
         }
-      ]
+      ],
+      "last_attempted": "2026-12-26"
     },
     {
       "url": "https://www.cloudflare.com/lp/oss-sponsorship/",
@@ -2217,8 +2218,8 @@
     },
     {
       "url": "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Published facts recorded for linked opportunities",
+      "last_verified": "2026-11-17",
+      "verification_scope": "Closed lead notice, faculty/institution/software requirements; historical controls do not reopen intake.",
       "opportunity_ids": [
         "NVIDIA-ACADEMIC"
       ],
@@ -2228,7 +2229,7 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
+      "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
@@ -2265,7 +2266,8 @@
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
         }
-      ]
+      ],
+      "last_attempted": "2026-11-17"
     },
     {
       "url": "https://www.research.gov",
@@ -3576,7 +3578,7 @@
           "last_attempted": "2026-12-26",
           "http_status": 200,
           "final_url": "https://aws.amazon.com/awscredits/",
-          "verification_scope": "The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity, including a public educational institution, the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. No account, payment authority, partner or project agreement was inspected.",
+          "verification_scope": "The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity (any entity that is part of a government at any level or is substantially owned, funded, managed or controlled by one, including public educational institutions), the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. No account, payment authority, partner or project agreement was inspected.",
           "state": "Dated scoped public-source observation; independent receiving acceptance pending",
           "source_roles": [
             "governing_source_evidence"
@@ -10265,7 +10267,7 @@
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
       "last_verified": "2026-12-26",
       "last_attempted": "2026-12-26",
-      "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected.",
+      "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding. No child FAQ, application form, applicant or account was inspected.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10327,7 +10329,7 @@
           "last_attempted": "2026-12-26",
           "http_status": 200,
           "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-          "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected.",
+          "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding. No child FAQ, application form, applicant or account was inspected.",
           "state": "Dated scoped public-source observation; independent receiving acceptance pending",
           "source_roles": [
             "governing_source_evidence"
@@ -10475,6 +10477,47 @@
       "source_roles": [
         "application_endpoint"
       ]
+    },
+    {
+      "url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public Application guidelines. The guidelines say the program allows one applicant per proposal, one ordinary award for faculty and postdoctoral researchers, and one PhD application per year, with a separate referral route for discretionary additional credits after referring two qualified applicants. No applicant, application history or referral was verified.",
+      "opportunity_ids": [
+        "GOOGLE-CLOUD-RESEARCH-CREDITS"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+          "verification_scope": "Public Application guidelines. The guidelines say the program allows one applicant per proposal, one ordinary award for faculty and postdoctoral researchers, and one PhD application per year, with a separate referral route for discretionary additional credits after referring two qualified applicants. No applicant, application history or referral was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        }
+      ]
     }
   ],
   "rules": [
@@ -10483,7 +10526,7 @@
     "Current known deadlines never establish a next internal due date.",
     "Monthly review describes the operating procedure; no schedule has been installed."
   ],
-  "source_evidence_url_count": 388,
+  "source_evidence_url_count": 389,
   "additional_unverified_endpoint_count": 34,
   "check_policy": {
     "interval_hours": 6,

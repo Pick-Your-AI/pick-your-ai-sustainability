@@ -9998,9 +9998,9 @@
     },
     {
       "url": "https://edu.google.com/programs/credits/research/",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Public institutional research-credit intake, proposal/billing fields, noncommercial/activation and redemption-based expiry terms.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public application terms. Faculty must accept and use credits on behalf of their educational institution. PhD students may use credits only in their institutional student role. Both must use credits for the project described in the application. Personal use is prohibited for both. No applicant, institution or account was verified, and no form was submitted.",
       "opportunity_ids": [
         "GOOGLE-CLOUD-RESEARCH-CREDITS"
       ],
@@ -10010,12 +10010,52 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Public institutional research-credit intake, proposal/billing fields, noncommercial/activation and redemption-based expiry terms.",
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://edu.google.com/programs/credits/research/",
+          "verification_scope": "Public application terms. Faculty must accept and use credits on behalf of their educational institution. PhD students may use credits only in their institutional student role. Both must use credits for the project described in the application. Personal use is prohibited for both. No applicant, institution or account was verified, and no form was submitted.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        }
       ]
     },
     {
@@ -10127,9 +10167,9 @@
     },
     {
       "url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Actual linked public application landing text: Free Tier exclusion, proposal/outcome plans, 30–60-day estimate and account-applied expiry; JS form not entered.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public application landing page fine print. Promotional credits exclude upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established, and the application form was not entered.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10139,12 +10179,52 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Actual linked public application landing text: Free Tier exclusion, proposal/outcome plans, 30–60-day estimate and account-applied expiry; JS form not entered.",
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "verification_scope": "Public application landing page fine print. Promotional credits exclude upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established, and the application form was not entered.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        }
       ]
     },
     {

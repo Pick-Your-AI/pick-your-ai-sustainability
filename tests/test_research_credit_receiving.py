@@ -1,8 +1,10 @@
 """Regression checks for the GPU and research-credit receiving batch."""
 import json
+import re
 import unittest
 from collections import Counter
 from copy import deepcopy
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -10,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 AMD = "AMD-DEVCLOUD"
 AMD_GENERAL = "https://www.amd.com/en/developer/resources/cloud-access.html"
 AMD_RESOURCES = "https://developer.amd.com/resources/"
+GOOGLE_RESEARCH = "GOOGLE-CLOUD-RESEARCH-CREDITS"
+GOOGLE_APPLICATION = "https://edu.google.com/programs/credits/research/"
 AWS_RESEARCH = "AWS-CLOUD-CREDIT-RESEARCH"
 AWS_PROGRAM = (
     "https://aws.amazon.com/government-education/research-and-technical-computing/"
@@ -17,8 +21,11 @@ AWS_PROGRAM = (
 )
 AWS_FAQ = AWS_PROGRAM + "faqs/"
 AWS_TERMS = "https://aws.amazon.com/awscredits/"
+AWS_APPLICATION = "https://pages.awscloud.com/aws-cloud-credit-for-research.html"
 RECHECK_DATE = "2026-11-18"
 CREDIT_TERMS_RECHECK_DATE = "2026-12-26"
+AMD_GENERAL_OFFER = ("25 hours (about US$50)", "10 days from deposit")
+AWS_RESEARCH_ROLES = ("full-time faculty or full-time research staff", "graduate, postgraduate or PhD students enrolled")
 MERGED_RECORDS = ("CATALYST-EXPLORATORY-FUND", "NLNET-RESTACK", "NLNET-CODESUPPLY")
 
 
@@ -193,12 +200,10 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertEqual(aws["public_source_recheck_2026_11_18"]["scope"], f"{faq_scope} {terms_scope}")
 
     def test_december_credit_terms_have_separate_source_observations(self):
-        amd_terms = ("10 days from deposit", "valid credit card")
-        aws_roles = ("full-time faculty or full-time research staff", "graduate, postgraduate or PhD students enrolled")
         for record_id, url, details in (
-            (AMD, AMD_GENERAL, amd_terms),
-            (AWS_RESEARCH, AWS_PROGRAM, aws_roles),
-            (AWS_RESEARCH, AWS_FAQ, (*aws_roles, "institution-issued email", "AWS account number")),
+            (AMD, AMD_GENERAL, (*AMD_GENERAL_OFFER, "valid credit card")),
+            (AWS_RESEARCH, AWS_PROGRAM, AWS_RESEARCH_ROLES),
+            (AWS_RESEARCH, AWS_FAQ, (*AWS_RESEARCH_ROLES, "institution-issued email", "AWS account number")),
         ):
             with self.subTest(url=url):
                 row = self.sources[url]
@@ -217,16 +222,72 @@ class ReceivingRegisterChecks(unittest.TestCase):
                     self.assertIn(detail, recheck["verification_scope"])
                     self.assertIn(detail, dated_read["scope"])
 
-        amd = self.records[AMD]
+        self.assertGreaterEqual(self.records[AWS_RESEARCH]["last_verified"], CREDIT_TERMS_RECHECK_DATE)
+
+    def assert_terms_cite_scoped_observations(self, summary, record_id, attributions, terms, sources):
+        citations = [(sentence, url) for sentence in summary.split(". ")
+                     for label, url in attributions if label in sentence.lower()]
+        self.assertTrue(citations, f"Missing source attribution in {record_id}: {summary}")
+        for sentence, url in citations:
+            citation = re.search(r"\b\d{4}-\d{2}-\d{2}\b", sentence)
+            self.assertIsNotNone(citation, f"Missing date for {url}: {sentence}")
+            cited_on = citation.group()
+            with self.subTest(source=url, date=cited_on):
+                row = sources[url]
+                self.assertTrue(any(record_id in item["opportunity_ids"]
+                                    and cited_on == item["last_verified"]
+                                    and all(term in item["verification_scope"] for term in terms)
+                                    for item in row["program_scope_observations"]),
+                                f"No supported {record_id} observation at {url} on {cited_on}")
+
+    def assert_current_credit_term_citations(self, records, sources):
+        amd = records[AMD]
+        amd_sources = (("general cloud page", AMD_GENERAL),)
         for field in ("benefit", "benefit_amount_or_capacity"):
-            self.assertIn(f"general cloud page, rechecked on {CREDIT_TERMS_RECHECK_DATE}", amd[field])
-        self.assertTrue(any(CREDIT_TERMS_RECHECK_DATE in text and "valid credit card" in text
-                            for text in amd["restrictions_and_obligations"]))
-        aws = self.records[AWS_RESEARCH]
-        self.assertGreaterEqual(aws["last_verified"], CREDIT_TERMS_RECHECK_DATE)
-        self.assertIn(CREDIT_TERMS_RECHECK_DATE, aws["legal_entity_requirements"])
-        self.assertTrue(any(CREDIT_TERMS_RECHECK_DATE in text and "enrolled" in text
-                            for text in aws["eligibility_conditions"]))
+            self.assert_terms_cite_scoped_observations(
+                amd[field], AMD, amd_sources, AMD_GENERAL_OFFER, sources,
+            )
+        self.assert_terms_cite_scoped_observations(
+            " ".join(amd["restrictions_and_obligations"]), AMD, amd_sources, ("valid credit card",), sources,
+        )
+        aws = records[AWS_RESEARCH]
+        aws_sources = (("program page", AWS_PROGRAM), ("parent faq", AWS_FAQ))
+        for summary in (aws["legal_entity_requirements"], " ".join(aws["eligibility_conditions"])):
+            self.assert_terms_cite_scoped_observations(
+                summary, AWS_RESEARCH, aws_sources, AWS_RESEARCH_ROLES, sources,
+            )
+
+    def test_current_credit_term_citations_match_scoped_observations(self):
+        self.assert_current_credit_term_citations(self.records, self.sources)
+
+    def test_current_credit_term_citations_accept_later_rechecks(self):
+        records = deepcopy(self.records)
+        sources = deepcopy(self.sources)
+        urls = (AMD_GENERAL, AWS_PROGRAM, AWS_FAQ)
+        later_on = (date.fromisoformat(max(sources[url]["last_attempted"] for url in urls))
+                    + timedelta(days=9)).isoformat()
+        for url, record_id in ((AMD_GENERAL, AMD), (AWS_PROGRAM, AWS_RESEARCH)):
+            row = sources[url]
+            original = observation(row, record_id, CREDIT_TERMS_RECHECK_DATE)
+            row["program_scope_observations"].append(
+                {**original, "last_verified": later_on, "last_attempted": later_on}
+            )
+            row.update(last_verified=later_on, last_attempted=later_on,
+                       verification_scope=original["verification_scope"])
+        amd = records[AMD]
+        for field in ("benefit", "benefit_amount_or_capacity"):
+            amd[field] = (
+                f"The general cloud page, rechecked on {later_on}, describes 25 hours (about US$50), "
+                "expiring 10 days from deposit."
+            )
+        aws = records[AWS_RESEARCH]
+        aws["legal_entity_requirements"] = (
+            "Applicants must be full-time faculty or full-time research staff at an accredited research "
+            "institution, or graduate, postgraduate or PhD students enrolled at an accredited research "
+            f"institution. The AWS program page confirmed the role and enrollment criteria on {later_on}."
+        )
+        aws["last_verified"] = later_on
+        self.assert_current_credit_term_citations(records, sources)
 
     def test_aws_credit_only_account_restriction_is_scoped_to_research(self):
         record = self.records[AWS_RESEARCH]
@@ -246,9 +307,53 @@ class ReceivingRegisterChecks(unittest.TestCase):
                             and item["last_verified"] == "2026-10-19"
                             for item in row["program_scope_observations"]))
 
+    def test_google_research_credits_require_institutional_use(self):
+        record = self.records[GOOGLE_RESEARCH]
+        terms = (
+            "Faculty must accept and use credits on behalf of their educational institution",
+            "PhD students may use credits only in their institutional student role",
+            "Personal use is prohibited for both",
+        )
+        for field in ("eligibility_conditions", "restrictions_and_obligations"):
+            with self.subTest(field=field):
+                for term in terms:
+                    self.assertIn(term, " ".join(record[field]))
+        self.assertIn("Actual affiliation and institutional authority remain Unknown",
+                      " ".join(record["eligibility_conditions"]))
+        self.assertEqual(record["applicant_qualification_status"], "Unknown")
+        self.assert_application_recheck(GOOGLE_RESEARCH, GOOGLE_APPLICATION, terms)
+
+    def test_aws_application_excludes_upfront_fees_even_for_eligible_services(self):
+        record = self.records[AWS_RESEARCH]
+        billing_limits = " ".join(record["restrictions_and_obligations"])
+        exclusion = "upfront fees for any service, including otherwise eligible services"
+        self.assertIn(exclusion, billing_limits)
+        self.assertIn("Actual costs and usable value remain Unknown", billing_limits)
+        self.assertIsNone(record["estimated_usable_value"])
+        self.assert_application_recheck(AWS_RESEARCH, AWS_APPLICATION, (exclusion,))
+
+    def assert_application_recheck(self, record_id, url, terms):
+        record = self.records[record_id]
+        self.assertEqual(record["application_url"], url)
+        dated_read = record["public_source_recheck_2026_12_26"]
+        self.assertIn(url, dated_read["sources"])
+        row = self.sources[url]
+        recheck = observation(row, record_id, CREDIT_TERMS_RECHECK_DATE)
+        self.assertEqual(recheck["last_verified"], CREDIT_TERMS_RECHECK_DATE)
+        self.assertEqual(recheck["final_url"], url)
+        self.assertEqual(recheck["http_status"], 200)
+        self.assertGreaterEqual(row["last_verified"], recheck["last_verified"])
+        original = observation(row, record_id, "2026-11-17")
+        self.assertEqual(original["last_verified"], "2026-11-17")
+        original_source = next(source for source in record["sources"] if source["url"] == url)
+        self.assertEqual(original_source["review_scope"], original["verification_scope"])
+        for term in terms:
+            self.assertIn(term, dated_read["scope"])
+            self.assertIn(term, recheck["verification_scope"])
+
     def test_new_cloud_credit_records_complete_the_template(self):
         template = read_json("templates/opportunity-record.json")
-        for record_id in ("GOOGLE-CLOUD-RESEARCH-CREDITS", AWS_RESEARCH):
+        for record_id in (GOOGLE_RESEARCH, AWS_RESEARCH):
             with self.subTest(record=record_id):
                 record = self.records[record_id]
                 self.assertEqual(template.keys() - {"template_only"} - record.keys(), set())

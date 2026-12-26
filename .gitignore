@@ -1,0 +1,4 @@
+# Python caches and the local environment from CONTRIBUTING.md
+__pycache__/
+*.py[cod]
+.venv/

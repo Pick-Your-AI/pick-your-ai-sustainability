@@ -1,6 +1,6 @@
 # Opportunity evidence register
 
-This register contains **52 distinct program/channel records**: fifty identities retained from accepted main and 2 subsequent receiving identities. Records distinguish historical source evidence and individually accepted findings from pending receiving work. Dated observations retain their access limits; no record is asserted to be a qualified or authorized application.
+This register contains **53 distinct program/channel records**, including the Catalyst Exploratory Fund and the Google Cloud and AWS research-credit programs. Records distinguish historical source evidence and individually accepted findings from pending receiving work. Dated observations retain their access limits. Applicant qualification and authorization require separate evidence.
 
 The canonical data is [opportunities.json](opportunities.json), with [schema](opportunities.schema.json). Stable `owning_research_key` values connect records to GitHub research work. The original 39 owning issue URLs were matched to the dated independent 72-issue snapshot, with 71 parent and 43 blocker relationships and a persisted Project audit. Later receiving additions do not extend that historical audit; their issue/Project readback remains separate. Historical verification and saved-view checks are reported in the [execution report](../docs/execution-report.md).
 
@@ -30,6 +30,7 @@ A shared owning key means one comparative research package evaluates different p
 | GoFundMe personal/business fundraiser | E04-02 | P2 conditional lead; recipient/country/authority and exact permitted-use terms remain Unknown |
 | GoFundMe certified nonprofit fundraiser | E04-02 | P2 conditional lead; recognized beneficiary/host, certification and agreement remain Unknown |
 | Kickstarter creative-project crowdfunding | E04-02 | P3 not selected for the current maintenance scope; a new admissible creative proposal would need reassessment |
+| [Catalyst Exploratory Fund](../research/funding/research-software-catalyst-fund-2026.md) | E02-05 | P2 research lead; applications open until 2026-12-31; applicant, scope and budget Unknown; no submission authorized |
 
 ## How to interpret fields
 
@@ -84,7 +85,7 @@ This composition receives signed main 6b292c6d1fc42975e639f1241d01a0cdcdafa78f a
 
 ## Accepted fiscal-host comparison
 
-The three existing `SFC-MEMBERSHIP`, `SPI-ASSOCIATED-PROJECT` and `OSC-FISCAL-HOST` records now include the independently accepted [host comparison](../docs/nonprofit/fiscal-sponsorship-comparison.md). The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. The register still contains 50 records: 32 `Discovered` and 18 `Verified`. Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
+The three existing `SFC-MEMBERSHIP`, `SPI-ASSOCIATED-PROJECT` and `OSC-FISCAL-HOST` records now include the independently accepted [host comparison](../docs/nonprofit/fiscal-sponsorship-comparison.md). The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. In that receiving snapshot, the register contained 50 records: 32 `Discovered` and 18 `Verified`. Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
 
 ## Google and NSF receiving preparation — 2026-11-17
 
@@ -92,6 +93,9 @@ The existing `GOOGLE-NONPROFITS-US` and `NSF-PESOSE-26-506` identities now refer
 
 Google fiscal sponsorship alone supplies no recognition or affiliation. Its documented group-exempt/chapter route is separately conditional; actual qualification stays Unknown. Two Google eligibility pages and the current NSF solicitation received narrowly scoped public rechecks on November 17; all other historical dates and unread-document nulls remain unchanged. Protected delivery, current receiving acceptance and any later external action remain separate.
 
+## Research Software Catalyst Fund record
+
+The `CATALYST-EXPLORATORY-FUND` record adds the program from the merged [Catalyst Fund brief](../research/funding/research-software-catalyst-fund-2026.md) ([#210](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/210)). Its owning key is E02-05, the brief's [#23](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23) lineage. The official program, apply and FAQ pages were read on 2026-12-11. The record is `Discovered` and P2. It has no independent findings acceptance. Applicant, team, scope, budget, payout, tax and usable value remain Unknown. The deadline time zone is not stated on the official pages. That addition brought the register to 51 records (33 `Discovered` and 18 `Verified`) and preserved the 50 earlier records.
 
 ## Receiving batch: gpu-route-record-reconciliation
 

@@ -3534,6 +3534,22 @@
           "provenance": [
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+            "Attributed to the 2026-11-18 standalone GPU matrix observation (W3)."
+          ]
         }
       ]
     },
@@ -10051,9 +10067,9 @@
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-      "last_verified": null,
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Earlier institutional email/account attribution not renewed; related FAQ child pages redirected to general Public Sector page. Retain named parent URL and exact bounded failure note; no invented child URLs, status codes or successful prerequisite check. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger W2; supplement and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10063,14 +10079,13 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; preserve original access limits and consult program_scope_observations. No actual applicant or complete private form verified.",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "unverified_research_endpoint",
         "governing_source_evidence"
       ],
       "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+        "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+        "Actual unauthenticated public parent FAQ retrieval on 2026-11-18; no credentialed API or provider interaction."
       ],
       "program_scope_observations": [
         {
@@ -10113,9 +10128,9 @@
     },
     {
       "url": "https://developer.amd.com/resources/",
-      "last_verified": null,
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Later read found only resources/navigation and did not sustain earlier credit-term attribution. Record rejected attribution/access scope; never count as credit eligibility verification. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger A2; lines 29-32 and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -10125,13 +10140,53 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Not Verified; successful check remains null",
+      "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "unverified_research_endpoint"
+        "governing_source_evidence"
       ],
       "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+        "Attributed to the 2026-11-18 standalone GPU matrix observation (A2)."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": null,
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Later read found only resources/navigation and did not sustain earlier credit-term attribution. Record rejected attribution/access scope; never count as credit eligibility verification. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger A2; lines 29-32 and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Not Verified; successful check remains null",
+          "source_roles": [
+            "unverified_research_endpoint"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
+            "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected.",
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+            "Attributed to the 2026-11-18 standalone GPU matrix observation (A2)."
+          ]
+        }
       ]
     },
     {

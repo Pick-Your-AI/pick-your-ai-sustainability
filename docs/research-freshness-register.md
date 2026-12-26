@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **410 distinct source and endpoint URLs** for 50 opportunity records: 377 referenced URLs (376 canonical `source_urls` plus one retained discovery redirect), and 33 other endpoints. These are membership counts, not successful verifications. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments and retains all earlier observations, including failed-access nulls. It does not refresh every source, verify an applicant or inspect authenticated forms. Next internal review dates and people assignments remain null. Earlier snapshots below keep their original counts.
+The [source register](../data/research-freshness.json) tracks **414 distinct source and endpoint URLs** for 51 opportunity records: 380 referenced URLs (379 canonical `source_urls` plus one retained discovery redirect), and 34 other endpoints. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds 4 rows: 3 official pages and 1 application form that was not opened. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments and retains all earlier observations, including failed-access nulls. It does not refresh every source, verify an applicant or inspect authenticated forms. Next internal review dates and people assignments remain null. Earlier snapshots below keep their original counts.
 
 ## Review triggers
 

@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "catalyst_and_nlnet": "b716e5ef4c66488ae19061e2df20bdc0949e68fa",
+    "amd_and_aws": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+  },
+  "verified_deadlines": {
+    "CATALYST-EXPLORATORY-FUND": "2026-12-31",
+    "NLNET-RESTACK": "2027-01-03",
+    "NLNET-CODESUPPLY": "2027-01-03"
+  },
+  "source_verification_dates": {
+    "https://researchsoftwarecatalyst.fund/": "2026-12-11",
+    "https://researchsoftwarecatalyst.fund/apply/": "2026-12-11",
+    "https://researchsoftwarecatalyst.fund/faq/": "2026-12-11",
+    "https://web.miniextensions.com/RcEBnv1WK6uoKvruuid0": null,
+    "https://nlnet.nl/restack/": "2026-12-14",
+    "https://nlnet.nl/codesupply/": "2026-12-14",
+    "https://developer.amd.com/resources/": "2026-11-18",
+    "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/": "2026-11-18",
+    "https://pages.awscloud.com/aws-cloud-credit-for-research.html": "2026-11-17"
+  },
+  "aws_record_verification_date": "2026-11-18"
+}

@@ -7392,12 +7392,13 @@
       "verified_deadline": null,
       "deadline_timezone": null,
       "deadline_source_url": null,
-      "benefit_amount_or_capacity": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page describes 25 hours/about US$50/10 days. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
+      "benefit_amount_or_capacity": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page describes 25 hours (about US$50), expiring 10 days from deposit. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
       "currency": null,
       "estimated_usable_value": null,
       "valuation_method": "Pending evidenced workload, existing costs, covered services, expiry, switching effort and maintenance cost; never equate headline value with realized support.",
       "restrictions_and_obligations": [
         "Powered-off VMs still consume credits until destroyed; data may be lost after expiry/exhaustion without payment.",
+        "The general cloud page requires a valid credit card to access its 25-hour credit offer.",
         "With payment method, exhaustion triggers charges; separate storage/backups excluded; third-party service hosting restricted."
       ],
       "program_objectives": "See official program evidence",
@@ -7422,7 +7423,7 @@
           "url": "https://www.amd.com/en/developer/resources/cloud-access.html",
           "source_kind": "official",
           "last_verified": "2026-11-17",
-          "review_scope": "Conflicting general-page 25h/about US$50/10-day offer and card terms."
+          "review_scope": "The general page describes a conflicting offer of 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours."
         },
         {
           "url": "https://developer.amd.com/resources/",
@@ -7484,10 +7485,10 @@
       ],
       "source_evidence": [
         "Historical 2026-10-19 product-page observation: initial $100 credit for qualified AMD AI Developer Program applicants, typically 30 days from deposit, discretionary and limited to MI300X use.",
-        "The 2026-11-17 public read retained the product FAQ $100/30-day offer and a conflicting general-page 25-hour/about US$50/10-day offer. No amount or expiry is established for an actual applicant; the confirmation email and applicable terms must resolve the conflict before use.",
+        "The 2026-11-17 public read retained the product FAQ $100/30-day offer and a conflicting general-page offer of 25 hours (about US$50) expiring 10 days from deposit. The general page requires a valid credit card to access the hours. No amount or expiry is established for an actual applicant. The confirmation email and applicable terms must resolve the conflict before use.",
         "Separate 2026-11-18 observation. The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected."
       ],
-      "benefit": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page describes 25 hours/about US$50/10 days. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
+      "benefit": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page describes 25 hours (about US$50), expiring 10 days from deposit. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
       "estimated_usable_value_method": "Pending evidenced workload, existing costs, covered services, expiry, switching effort and maintenance cost; never equate headline value with realized support.",
       "source_freshness": "Original product-page observation dated 2026-10-19. Later public reads are scoped to the 2026-11-17 receiving review and the 2026-11-18 resources FAQ recheck.",
       "priority_recommendation": "P2",
@@ -7542,7 +7543,7 @@
         "scope": "New unauthenticated public-source screen; historical seed observations and their original dates remain preserved. Not provider confirmation, independent acceptance, account inspection, or permission to operate.",
         "facts": [
           "Specific product FAQ offers qualified independent developers/OSS contributors an initial $100 MI300X credit, generally expiring 30 days after deposit unless the confirmation email differs; allocation discretionary.",
-          "General cloud page instead describes 25 hours/about US$50 with 10-day expiry and card enrollment. Exact applicable offer must be reconciled.",
+          "The general cloud page describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. The applicable offer remains Unknown.",
           "Product FAQ retains user content ownership and limits other content use absent written permission, subject to service provision. Third-party terms and model/data/publication rights still need review."
         ],
         "limitations": [
@@ -12871,7 +12872,7 @@
       "official_program_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
       "official_application_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
       "eligibility_jurisdiction": "AWS reported on 2026-11-18 that it could not process Greater China applications. Actual applicant location and current applicability remain Unknown.",
-      "legal_entity_requirements": "Faculty, research staff or graduate researchers at an accredited research institution, with institution-issued email and an eligible AWS account.",
+      "legal_entity_requirements": "Applicants must be full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an eligible AWS account are required.",
       "application_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
       "source_urls": [
         "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
@@ -12884,7 +12885,7 @@
           "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
           "source_kind": "official",
           "last_verified": "2026-11-17",
-          "review_scope": "Institutional researcher eligibility, rolling review, 90–120-day estimate, amounts and EC2 restrictions."
+          "review_scope": "Eligibility for full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. Also covers rolling review, the 90–120-day estimate, credit amounts and EC2 restrictions."
         },
         {
           "url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
@@ -12902,11 +12903,11 @@
           "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
           "source_kind": "official",
           "last_verified": "2026-11-18",
-          "review_scope": "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained."
+          "review_scope": "Public General Information FAQ read 2026-11-18: eligibility is limited to full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. An institution-issued email and an AWS account number are required. AWS cannot process Greater China applications and does not accept applications from non-institutional email domains. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained."
         }
       ],
       "last_verified": "2026-11-18",
-      "available_before_incorporation": "Unknown; no eligible full-time institutional faculty/research staff or graduate researcher, account or authority evidenced.",
+      "available_before_incorporation": "Unknown. There is no evidence of an applicant who meets the published institutional role or enrollment criteria, an eligible account or authority.",
       "available_through_fiscal_sponsorship": "Unknown; fiscal sponsorship does not substitute for accredited-research-institution researcher eligibility.",
       "available_after_501c3_recognition": "Unknown; nonprofit recognition alone does not establish the published institutional researcher route.",
       "eligibility_status": "Unknown",
@@ -12959,7 +12960,7 @@
       "source_evidence": [
         "Main program supports bounded tools, proofs of concept/benchmarks and research training; requires accredited-institution researcher eligibility.",
         "Public application asks for project/service/timeline and outcome-sharing plans; JS form and private account eligibility uninspected. Separate AWS-OSS-CREDITS identity preserved.",
-        "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
+        "Public General Information FAQ read 2026-11-18: eligibility is limited to full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. An institution-issued email and an AWS account number are required. AWS cannot process Greater China applications and does not accept applications from non-institutional email domains. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
         "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown."
       ],
       "current_disposition": "Defer; institutional-partner-dependent research lead",
@@ -12997,7 +12998,7 @@
         "aliases_checked": []
       },
       "eligibility_conditions": [
-        "Accredited-institution faculty, research staff or graduate/postgraduate/PhD researcher; actual qualification Unknown.",
+        "Applicants must be full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. Actual qualification remains Unknown.",
         "Official institution-issued email is required; the public FAQ read 2026-11-18 says non-institution-domain applications are not accepted.",
         "The public FAQ read 2026-11-18 says applications from Greater China cannot currently be processed; actual applicant location and current applicability Unknown.",
         "AWS account required; separately documented Free Tier exclusion and other account/credit terms remain gates. No account was inspected or created.",
@@ -13008,7 +13009,7 @@
           "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
           "https://aws.amazon.com/awscredits/"
         ],
-        "scope": "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained. The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
+        "scope": "Public General Information FAQ read 2026-11-18: eligibility is limited to full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. An institution-issued email and an AWS account number are required. AWS cannot process Greater China applications and does not accept applications from non-institutional email domains. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained. The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
         "provenance": [
           "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md"
         ]

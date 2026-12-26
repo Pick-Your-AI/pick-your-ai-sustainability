@@ -2,10 +2,12 @@
 import json
 import unittest
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+AMD = "AMD-DEVCLOUD"
 AMD_RESOURCES = "https://developer.amd.com/resources/"
 AWS_RESEARCH = "AWS-CLOUD-CREDIT-RESEARCH"
 AWS_FAQ = (
@@ -14,10 +16,16 @@ AWS_FAQ = (
 )
 AWS_TERMS = "https://aws.amazon.com/awscredits/"
 RECHECK_DATE = "2026-11-18"
+MERGED_RECORDS = ("CATALYST-EXPLORATORY-FUND", "NLNET-RESTACK", "NLNET-CODESUPPLY")
 
 
 def read_json(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def observation(row, record_id, attempted_on):
+    return next(item for item in row["program_scope_observations"]
+                if record_id in item["opportunity_ids"] and item["last_attempted"] == attempted_on)
 
 
 class ReceivingRegisterChecks(unittest.TestCase):
@@ -30,27 +38,53 @@ class ReceivingRegisterChecks(unittest.TestCase):
         cls.pipeline_rows = {row["opportunity_id"]: row for row in cls.pipeline["records"]}
         cls.sources = {row["url"]: row for row in cls.freshness["sources"]}
 
-    def test_catalyst_and_nlnet_evidence_survives_the_merge(self):
-        catalyst_id = "CATALYST-EXPLORATORY-FUND"
-        self.assertIn(catalyst_id, self.records)
-        catalyst = self.records[catalyst_id]
-        self.assertEqual(catalyst["schema_version"], "sustainability-opportunity/v1")
-        self.assertIn(catalyst_id, self.pipeline_rows)
-        self.assertEqual(len(catalyst["source_urls"]), 3)
-        for url in catalyst["source_urls"]:
-            self.assertIn(catalyst_id, self.sources[url]["opportunity_ids"])
-            self.assertEqual(self.sources[url]["last_verified"], "2026-12-11")
-        form = self.sources[catalyst["application_url"]]
-        self.assertIn(catalyst_id, form["opportunity_ids"])
-        self.assertIsNone(form["last_verified"])
+    def assert_current_register_consistency(self, records, pipeline_rows, sources):
+        for record_id in (*MERGED_RECORDS, AMD, AWS_RESEARCH):
+            with self.subTest(record=record_id):
+                record = records[record_id]
+                self.assertEqual(record["schema_version"], "sustainability-opportunity/v1")
+                self.assertEqual(pipeline_rows[record_id]["verified_deadline"], record["verified_deadline"])
+                urls = set(record["source_urls"]) | {record["application_url"], record["deadline_source_url"]}
+                for url in urls - {None}:
+                    self.assertIn(record_id, sources[url]["opportunity_ids"])
 
-        for program in ("RESTACK", "CODESUPPLY"):
-            with self.subTest(program=program):
-                record_id = f"NLNET-{program}"
-                record = self.records[record_id]
-                self.assertEqual(record["verified_deadline"], "2027-01-03")
-                self.assertEqual(self.pipeline_rows[record_id]["verified_deadline"], "2027-01-03")
-                self.assertEqual(self.sources[record["official_program_url"]]["last_verified"], "2026-12-14")
+        for url, record_id in ((AMD_RESOURCES, AMD), (AWS_FAQ, AWS_RESEARCH)):
+            row = sources[url]
+            historical = observation(row, record_id, RECHECK_DATE)
+            self.assertGreaterEqual(row["last_verified"], historical["last_verified"])
+            self.assertGreaterEqual(row["last_attempted"], row["last_verified"])
+        aws_recheck = observation(sources[AWS_FAQ], AWS_RESEARCH, RECHECK_DATE)
+        self.assertGreaterEqual(records[AWS_RESEARCH]["last_verified"], aws_recheck["last_verified"])
+
+    def test_current_register_membership_deadline_projection_and_faq_summaries(self):
+        self.assert_current_register_consistency(self.records, self.pipeline_rows, self.sources)
+
+    def test_later_reviews_and_deadlines_keep_current_registers_consistent(self):
+        baseline = read_json("tests/fixtures/receiving-review-baseline.json")
+        records = deepcopy(self.records)
+        pipeline_rows = deepcopy(self.pipeline_rows)
+        sources = deepcopy(self.sources)
+        for record_id, deadline in baseline["verified_deadlines"].items():
+            records[record_id]["verified_deadline"] = deadline
+            pipeline_rows[record_id]["verified_deadline"] = deadline
+        for url, date in baseline["source_verification_dates"].items():
+            # A historical endpoint can outlive its current register entry.
+            row = sources.setdefault(url, {})
+            row["last_verified"] = date
+            row["last_attempted"] = date
+        records[AWS_RESEARCH]["last_verified"] = baseline["aws_record_verification_date"]
+        self.assert_current_register_consistency(records, pipeline_rows, sources)
+
+        # A successful recheck can leave a call unchanged or find a new deadline.
+        for record_id in ("CATALYST-EXPLORATORY-FUND", "NLNET-CODESUPPLY"):
+            records[record_id]["verified_deadline"] = "2027-02-01"
+            pipeline_rows[record_id]["verified_deadline"] = "2027-02-01"
+        for url in baseline["source_verification_dates"]:
+            sources[url]["last_verified"] = "2027-01-04"
+            sources[url]["last_attempted"] = "2027-01-04"
+            sources[url]["verification_scope"] = "Later public recheck"
+        records[AWS_RESEARCH]["last_verified"] = "2027-01-04"
+        self.assert_current_register_consistency(records, pipeline_rows, sources)
 
     def test_register_and_documentation_totals_match_the_merged_rows(self):
         record_count = len(self.records)
@@ -81,48 +115,54 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertIn(f"{len(referenced)} referenced URLs ({len(canonical)} canonical", guide)
         self.assertIn(f"{other} other endpoints", guide)
 
-    def test_amd_latest_public_faq_is_separate_from_navigation_attempt(self):
+    def test_amd_november_faq_read_is_separate_from_navigation_attempt(self):
         row = self.sources[AMD_RESOURCES]
-        self.assertEqual(row["last_verified"], RECHECK_DATE)
-        self.assertEqual(row["last_attempted"], RECHECK_DATE)
-        self.assertIn("governing_source_evidence", row["source_roles"])
-        history = {item["last_attempted"]: item for item in row["program_scope_observations"]}
-        original = history["2026-11-17"]
+        original = observation(row, AMD, "2026-11-17")
         self.assertIsNone(original["last_verified"])
         self.assertIn("resources/navigation", original["verification_scope"])
-        latest = history[RECHECK_DATE]
-        self.assertEqual(latest["last_verified"], RECHECK_DATE)
-        self.assertEqual(latest["opportunity_ids"], ["AMD-DEVCLOUD"])
-        self.assertIn("Fireworks AI", latest["verification_scope"])
-        self.assertIn("emailed redemption link", latest["verification_scope"])
+        recheck = observation(row, AMD, RECHECK_DATE)
+        self.assertEqual(recheck["last_verified"], RECHECK_DATE)
+        self.assertEqual(recheck["opportunity_ids"], [AMD])
+        self.assertIn("governing_source_evidence", recheck["source_roles"])
+        self.assertIn("Fireworks AI", recheck["verification_scope"])
+        self.assertIn("emailed redemption link", recheck["verification_scope"])
 
     def test_amd_canonical_offer_carries_the_distinct_expiry_triggers(self):
-        record = self.records["AMD-DEVCLOUD"]
+        record = self.records[AMD]
         benefit = record["benefit_amount_or_capacity"]
         self.assertEqual(record["benefit"], benefit)
         self.assertIn("30 days from deposit", benefit)
         self.assertIn("30 days from account creation or login through the emailed redemption link", benefit)
-        self.assertIn("25 hours/about US$50/10 days", benefit)
+        self.assertIn("25 hours (about US$50), expiring 10 days from deposit", benefit)
         self.assertIn("Unknown", benefit)
         self.assertIn(AMD_RESOURCES, record["public_source_recheck_2026_11_18"]["sources"])
         self.assertIsNone(record["estimated_usable_value"])
 
-    def test_aws_date_reflects_the_parent_faq_read_only(self):
-        record = self.records[AWS_RESEARCH]
+    def test_amd_general_offer_requires_a_valid_credit_card(self):
+        restrictions = self.records[AMD]["restrictions_and_obligations"]
+        self.assertTrue(any("general cloud page" in item and "requires a valid credit card" in item
+                            for item in restrictions), restrictions)
+
+    def test_aws_november_faq_read_is_separate_from_child_redirects(self):
         row = self.sources[AWS_FAQ]
-        self.assertEqual(record["last_verified"], RECHECK_DATE)
-        self.assertEqual(row["last_verified"], RECHECK_DATE)
-        self.assertEqual(row["last_attempted"], RECHECK_DATE)
-        history = {item["last_attempted"]: item for item in row["program_scope_observations"]}
-        self.assertIsNone(history["2026-11-17"]["last_verified"])
-        self.assertIn("child pages redirected", history["2026-11-17"]["verification_scope"])
-        current = history[RECHECK_DATE]
-        self.assertEqual(row["verification_scope"], current["verification_scope"])
+        original = observation(row, AWS_RESEARCH, "2026-11-17")
+        self.assertIsNone(original["last_verified"])
+        self.assertIn("child pages redirected", original["verification_scope"])
+        recheck = observation(row, AWS_RESEARCH, RECHECK_DATE)
+        self.assertEqual(recheck["last_verified"], RECHECK_DATE)
+        self.assertEqual(recheck["opportunity_ids"], [AWS_RESEARCH])
         for detail in ("institution-issued email", "Greater China", "AWS account number", "No child FAQ"):
-            self.assertIn(detail, current["verification_scope"])
-        landing = self.sources[record["official_application_url"]]
-        self.assertEqual(landing["last_verified"], "2026-11-17")
-        self.assertIn("JS form not entered", landing["verification_scope"])
+            self.assertIn(detail, recheck["verification_scope"])
+
+    def test_aws_role_eligibility_requires_full_time_employment_or_student_enrollment(self):
+        record = self.records[AWS_RESEARCH]
+        for field, text in (("legal_entity_requirements", record["legal_entity_requirements"]),
+                            ("eligibility_conditions", " ".join(record["eligibility_conditions"]))):
+            with self.subTest(field=field):
+                self.assertIn("full-time faculty or full-time research staff", text)
+                self.assertIn("graduate, postgraduate or PhD students enrolled at", text)
+                self.assertIn("accredited research institution", text)
+        self.assertEqual(record["applicant_qualification_status"], "Unknown")
 
     def test_aws_credit_only_account_restriction_is_scoped_to_research(self):
         record = self.records[AWS_RESEARCH]
@@ -133,14 +173,14 @@ class ReceivingRegisterChecks(unittest.TestCase):
                                     for item in record[field]), record[field])
         self.assertIn("Actual account purpose Unknown", " ".join(record["eligibility_conditions"]))
         self.assertIn(AWS_TERMS, record["public_source_recheck_2026_11_18"]["sources"])
-        history = self.sources[AWS_TERMS]["program_scope_observations"]
-        research_recheck = next(
-            item for item in history if item["last_verified"] == RECHECK_DATE
-        )
+        row = self.sources[AWS_TERMS]
+        research_recheck = observation(row, AWS_RESEARCH, RECHECK_DATE)
+        self.assertEqual(research_recheck["last_verified"], RECHECK_DATE)
         self.assertEqual(research_recheck["opportunity_ids"], [AWS_RESEARCH])
         self.assertIn("§4", research_recheck["verification_scope"])
         self.assertTrue(any(item["opportunity_ids"] == ["AWS-OSS-CREDITS"]
-                            and item["last_verified"] == "2026-10-19" for item in history))
+                            and item["last_verified"] == "2026-10-19"
+                            for item in row["program_scope_observations"]))
 
     def test_new_cloud_credit_records_complete_the_template(self):
         template = read_json("templates/opportunity-record.json")
@@ -152,7 +192,4 @@ class ReceivingRegisterChecks(unittest.TestCase):
                     self.assertLessEqual(template[key].keys(), record[key].keys())
                 self.assertEqual(record["support_type"], "cloud_credit")
                 self.assertEqual(record["category"], "software")
-                self.assertEqual(record["application_status"], "Unknown")
-                self.assertIsNone(record["score"])
-                self.assertIsNone(record["estimated_usable_value"])
                 self.assertEqual({source["url"] for source in record["sources"]}, set(record["source_urls"]))

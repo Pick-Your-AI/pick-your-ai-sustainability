@@ -96,6 +96,25 @@ def verified_previous_check(record, run_id, c):
     return response.returncode == 0 and logged_review(response.stdout, marker, c.get("repository_review_focus", ""))
 
 
+def reusable_check(check, c):
+    # A cache hit needs the producing run and its registration log to be
+    # verified. If either is unavailable or malformed, this is a cache miss, so
+    # start() registers a fresh check instead of failing on the stale entry.
+    prior = producer_run(check)
+    if not prior:
+        return False
+    try:
+        previous_run = request("GET", f"actions/runs/{prior}")
+        return (previous_run["path"] == ".github/workflows/pullfrog-final.yml"
+                and previous_run["event"] == "workflow_dispatch"
+                and previous_run["head_branch"] == c["base_ref"]
+                and previous_run["head_sha"] == c["base_sha"]
+                and previous_run["conclusion"] == "success"
+                and verified_previous_check(check, prior, c))
+    except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError):
+        return False
+
+
 def start():
     from pullfrog_context import focus_digest
     c = capture_context()
@@ -109,17 +128,9 @@ def start():
                 key=lambda entry: entry["id"], default=None)
     if (existing["total_count"] == len(existing["check_runs"]) and check
             and check["external_id"] == ext and check["conclusion"] == "success"):
-        prior = producer_run(check)
-        if prior:
-            previous_run = request("GET", f"actions/runs/{prior}")
-            if (previous_run["path"] == ".github/workflows/pullfrog-final.yml"
-                    and previous_run["event"] == "workflow_dispatch"
-                    and previous_run["head_branch"] == c["base_ref"]
-                    and previous_run["head_sha"] == c["base_sha"]
-                    and previous_run["conclusion"] == "success"
-                    and verified_previous_check(check, prior, c)):
-                output("cached", "true")
-                return
+        if reusable_check(check, c):
+            output("cached", "true")
+            return
     check = request("POST", "check-runs", {"name": CHECK_NAME, "head_sha": c["head_sha"],
                     "external_id": ext, "status": "in_progress", "details_url": RUN_URL,
                     "output": {"title": "Final review in progress", "summary": "Reviewing this candidate.",

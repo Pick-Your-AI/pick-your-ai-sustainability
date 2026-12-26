@@ -1896,6 +1896,23 @@
           "provenance": [
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+          "verification_scope": "The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
         }
       ]
     },
@@ -3549,6 +3566,23 @@
           "provenance": [
             "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
             "Attributed to the 2026-11-18 standalone GPU matrix observation (W3)."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/awscredits/",
+          "verification_scope": "The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity, including a public educational institution, the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. No account, payment authority, partner or project agreement was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
           ]
         }
       ]
@@ -9937,7 +9971,7 @@
       "url": "https://www.amd.com/en/developer/resources/cloud-access.html",
       "last_verified": "2026-12-26",
       "last_attempted": "2026-12-26",
-      "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected.",
+      "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. No account, redemption or actual offer was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -9984,7 +10018,7 @@
           "last_attempted": "2026-12-26",
           "http_status": 200,
           "final_url": "https://www.amd.com/en/developer/resources/cloud-access.html",
-          "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected.",
+          "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. No account, redemption or actual offer was inspected.",
           "state": "Dated scoped public-source observation; independent receiving acceptance pending",
           "source_roles": [
             "governing_source_evidence"

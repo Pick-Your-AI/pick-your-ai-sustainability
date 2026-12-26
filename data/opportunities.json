@@ -7392,14 +7392,15 @@
       "verified_deadline": null,
       "deadline_timezone": null,
       "deadline_source_url": null,
-      "benefit_amount_or_capacity": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page, rechecked on 2026-12-26, describes 25 hours (about US$50), expiring 10 days from deposit. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
+      "benefit_amount_or_capacity": "The product FAQ, rechecked on 2026-12-26, describes $100, generally expiring 30 days from deposit. The general cloud page, rechecked on 2026-12-26, describes 25 hours (about US$50) expiring 10 days from deposit. The resources FAQ, rechecked on 2026-11-18, describes $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The confirmation email can specify different terms. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
       "currency": null,
       "estimated_usable_value": null,
       "valuation_method": "Pending evidenced workload, existing costs, covered services, expiry, switching effort and maintenance cost; never equate headline value with realized support.",
       "restrictions_and_obligations": [
-        "Powered-off VMs still consume credits until destroyed; data may be lost after expiry/exhaustion without payment.",
-        "The general cloud page, rechecked on 2026-12-26, requires a valid credit card to access its 25-hour credit offer.",
-        "With payment method, exhaustion triggers charges; separate storage/backups excluded; third-party service hosting restricted."
+        "Powered-off VMs still consume credits until destroyed. Attached volumes, object storage and backups are excluded from complimentary credit. Third-party service hosting is restricted.",
+        "The product FAQ, rechecked on 2026-12-26, says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends.",
+        "The general cloud page, rechecked on 2026-12-26, says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required.",
+        "Applicable billing and data retention remain Unknown until the terms of the actual offer are confirmed."
       ],
       "program_objectives": "See official program evidence",
       "fit_with_pick_your_ai": "Bounded AMD/ROCm interoperability experiments, with exported artifacts and no public hosting assumption.",
@@ -7487,11 +7488,12 @@
         "Historical 2026-10-19 product-page observation: initial $100 credit for qualified AMD AI Developer Program applicants, typically 30 days from deposit, discretionary and limited to MI300X use.",
         "The 2026-11-17 public read retained the product FAQ $100/30-day offer and a conflicting general-page 25-hour/about US$50/10-day offer. No amount or expiry is established for an actual applicant; the confirmation email and applicable terms must resolve the conflict before use.",
         "Separate 2026-11-18 observation. The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected.",
-        "Public general cloud page rechecked on 2026-12-26. The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected."
+        "Public general cloud page rechecked on 2026-12-26. The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. No account, redemption or actual offer was inspected.",
+        "Public product page rechecked on 2026-12-26. The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected."
       ],
-      "benefit": "The 2026-11-17 product FAQ describes $100, generally expiring 30 days from deposit. The general cloud page, rechecked on 2026-12-26, describes 25 hours (about US$50), expiring 10 days from deposit. The 2026-11-18 resources FAQ describes $100 with a default expiry of 30 days from account creation or login through the emailed redemption link, unless the credit-confirmation email specifies otherwise. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
+      "benefit": "The product FAQ, rechecked on 2026-12-26, describes $100, generally expiring 30 days from deposit. The general cloud page, rechecked on 2026-12-26, describes 25 hours (about US$50) expiring 10 days from deposit. The resources FAQ, rechecked on 2026-11-18, describes $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The confirmation email can specify different terms. Actual amount, expiry trigger, duration and usable capacity remain Unknown pending the applicable offer confirmation.",
       "estimated_usable_value_method": "Pending evidenced workload, existing costs, covered services, expiry, switching effort and maintenance cost; never equate headline value with realized support.",
-      "source_freshness": "Original product-page observation dated 2026-10-19. Later public reads are scoped to the 2026-11-17 receiving review, the 2026-11-18 resources FAQ recheck and the 2026-12-26 general cloud page recheck.",
+      "source_freshness": "Original product-page observation dated 2026-10-19. Later public reads are scoped to the 2026-11-17 receiving review, the 2026-11-18 resources FAQ recheck and the 2026-12-26 product and general Cloud Access FAQ rechecks.",
       "priority_recommendation": "P2",
       "score": null,
       "scoring_justification": "Qualitative research priority under supplied rubric; eligibility hard gate and unknown usable value prevent a final opportunity score.",
@@ -7572,9 +7574,10 @@
       },
       "public_source_recheck_2026_12_26": {
         "sources": [
+          "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
           "https://www.amd.com/en/developer/resources/cloud-access.html"
         ],
-        "scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected.",
+        "scope": "The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected. The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. No account, redemption or actual offer was inspected.",
         "provenance": [
           "Unauthenticated public page retrieval on 2026-12-26."
         ]
@@ -12894,7 +12897,7 @@
       "official_program_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
       "official_application_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
       "eligibility_jurisdiction": "AWS reported on 2026-11-18 that it could not process Greater China applications. Actual applicant location and current applicability remain Unknown.",
-      "legal_entity_requirements": "Applicants must be full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. Both the AWS program page and the parent FAQ confirmed these role and enrollment criteria on 2026-12-26. An institution-issued email and an eligible AWS account are required.",
+      "legal_entity_requirements": "The AWS program page and parent FAQ, rechecked on 2026-12-26, require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an eligible AWS account are required.",
       "application_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
       "source_urls": [
         "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
@@ -12966,6 +12969,7 @@
         "EC2 credit use limited to on-demand and Spot. Research credits cannot fund internal administration; no cash value/transfer. Excess eligible use, excluded services and taxes can create charges. The public application landing page says promotional credits exclude upfront fees for any service, including otherwise eligible services. Actual costs and usable value remain Unknown.",
         "Governing terms §10(b): expiry one year from earlier receipt of code or deposit into AWS account; §9 also requires timely redemption. Application page instead describes one year from credit being applied to the account: preserve discrepancy and confirm actual notice.",
         "Terms §8 requires prior written consent for public credit disclosures and forbids unsupported sponsorship/endorsement claims; §10(b) permits AWS recipient/customer identification using name and likeness.",
+        "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity, including a public educational institution, the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. Actual partner and applicability remain Unknown.",
         "Terms §11 requires strict confidentiality for service information discovered/derived/developed/learned through use. Obtain required consent and review publication rights before publishing AWS benchmark results.",
         "Application page says Free Tier accounts ineligible for promotional credits effective 2026-02-16. Main page review estimate is 90–120 days; application page says 30–60. Rolling review is not a guaranteed decision date.",
         "Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit."
@@ -12977,7 +12981,7 @@
       ],
       "required_contacts_or_decisions": [
         "Qualifying investigator and authorized institutional AWS account holder.",
-        "Account purpose, publication permissions, billing controls and applicable award terms."
+        "Account purpose, payment authority, publication permissions, billing controls and applicable award terms, including any public-entity project duties."
       ],
       "source_evidence": [
         "Main program supports bounded tools, proofs of concept/benchmarks and research training; requires accredited-institution researcher eligibility.",
@@ -12985,7 +12989,8 @@
         "The 2026-12-26 public application landing page recheck confirms that promotional credits exclude upfront fees for any service, including otherwise eligible services.",
         "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
         "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
-        "AWS public program Eligibility section and parent General Information FAQ rechecked on 2026-12-26. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected."
+        "AWS public program Eligibility section and parent General Information FAQ rechecked on 2026-12-26. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
+        "AWS Promotional Credit Terms rechecked on 2026-12-26. The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity, including a public educational institution, the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. No account, payment authority, partner or project agreement was inspected."
       ],
       "current_disposition": "Defer; institutional-partner-dependent research lead",
       "recommended_disposition": "Defer; institutional-partner-dependent research lead",
@@ -12995,7 +13000,7 @@
       "assigned_owner": null,
       "native_dependency_issue_urls": [],
       "independent_reviewer": null,
-      "next_action": "Confirm real institutional applicant, eligible account and account purpose, reconcile conflicting timing, and qualify rights/overage/exit before any separately authorized inquiry or application.",
+      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Check whether public-entity project duties apply, reconcile timing and verify rights, overage and exit before any separately authorized inquiry or application.",
       "next_action_date": null,
       "next_verification_date": null,
       "next_verification_trigger": "Check monthly and before an application decision or if public intake or terms change.",
@@ -13022,10 +13027,11 @@
         "aliases_checked": []
       },
       "eligibility_conditions": [
-        "Applicants must be full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. Both the AWS program page and the parent FAQ confirmed these role and enrollment criteria on 2026-12-26. Actual qualification remains Unknown.",
+        "The AWS program page and parent FAQ, rechecked on 2026-12-26, require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. Actual qualification remains Unknown.",
         "Official institution-issued email is required; the public FAQ read 2026-11-18 says non-institution-domain applications are not accepted.",
         "The public FAQ read 2026-11-18 says applications from Greater China cannot currently be processed; actual applicant location and current applicability Unknown.",
         "AWS account required; separately documented Free Tier exclusion and other account/credit terms remain gates. No account was inspected or created.",
+        "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say a valid credit card is required to activate an AWS account and redeem a promotional credit code. Actual account and payment authority remain Unknown.",
         "Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown."
       ],
       "public_source_recheck_2026_11_18": {
@@ -13042,9 +13048,10 @@
         "sources": [
           "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
           "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-          "https://pages.awscloud.com/aws-cloud-credit-for-research.html"
+          "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "https://aws.amazon.com/awscredits/"
         ],
-        "scope": "Public program Eligibility section and parent General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. The FAQ requires an institution-issued email and an AWS account number. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected. The public application landing page separately excludes upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established.",
+        "scope": "Public program Eligibility section and parent General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. The FAQ requires an institution-issued email and an AWS account number. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected. The public application landing page separately excludes upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established. The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity, including a public educational institution, the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. No account, payment authority, partner or project agreement was inspected.",
         "provenance": [
           "Unauthenticated public page retrieval on 2026-12-26."
         ]

@@ -32,7 +32,9 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_catalyst_and_nlnet_evidence_survives_the_merge(self):
         catalyst_id = "CATALYST-EXPLORATORY-FUND"
+        self.assertIn(catalyst_id, self.records)
         catalyst = self.records[catalyst_id]
+        self.assertEqual(catalyst["schema_version"], "sustainability-opportunity/v1")
         self.assertIn(catalyst_id, self.pipeline_rows)
         self.assertEqual(len(catalyst["source_urls"]), 3)
         for url in catalyst["source_urls"]:

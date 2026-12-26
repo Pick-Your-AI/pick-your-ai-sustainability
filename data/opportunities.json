@@ -13021,6 +13021,7 @@
       ]
     },
     {
+      "schema_version": "sustainability-opportunity/v1",
       "opportunity_id": "CATALYST-EXPLORATORY-FUND",
       "provider": "Research Software Catalyst Fund",
       "program_name": "Catalyst Exploratory Fund (Track 01)",

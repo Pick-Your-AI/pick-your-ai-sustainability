@@ -17,6 +17,7 @@ NVIDIA = "NVIDIA-ACADEMIC"
 NVIDIA_PROGRAM = "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/"
 GOOGLE_RESEARCH = "GOOGLE-CLOUD-RESEARCH-CREDITS"
 GOOGLE_APPLICATION = "https://edu.google.com/programs/credits/research/"
+GOOGLE_ELIGIBILITY = "https://support.google.com/google-cloud-higher-ed/answer/10324705?hl=en"
 GOOGLE_GUIDELINES = "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en"
 AWS_RESEARCH = "AWS-CLOUD-CREDIT-RESEARCH"
 AWS_PROGRAM = (
@@ -57,7 +58,10 @@ class ReceivingRegisterChecks(unittest.TestCase):
             with self.subTest(record=record_id):
                 record = records[record_id]
                 self.assertEqual(record["schema_version"], "sustainability-opportunity/v1")
-                self.assertEqual(pipeline_rows[record_id]["verified_deadline"], record["verified_deadline"])
+                pipeline = pipeline_rows[record_id]
+                self.assertEqual(pipeline["verified_deadline"], record["verified_deadline"])
+                self.assertEqual(pipeline["eligibility"], record["eligibility_status"])
+                self.assertEqual(pipeline["next_action"], record["next_action"])
                 urls = set(record["source_urls"]) | {
                     record["official_application_url"], record["application_url"], record["deadline_source_url"],
                 }
@@ -72,7 +76,7 @@ class ReceivingRegisterChecks(unittest.TestCase):
         aws_recheck = observation(sources[AWS_FAQ], AWS_RESEARCH, RECHECK_DATE)
         self.assertGreaterEqual(records[AWS_RESEARCH]["last_verified"], aws_recheck["last_verified"])
 
-    def test_current_register_membership_deadline_projection_and_faq_summaries(self):
+    def test_current_register_membership_pipeline_projection_and_faq_summaries(self):
         self.assert_current_register_consistency(self.records, self.pipeline_rows, self.sources)
 
     def test_later_reviews_and_deadlines_keep_current_registers_consistent(self):
@@ -165,14 +169,11 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertIn("30 days from account creation or login through the emailed redemption link",
                       resources["verification_scope"])
         self.assertEqual(record["benefit"], record["benefit_amount_or_capacity"])
-        self.assertIn("Unknown", record["benefit"])
         self.assertIn(AMD_RESOURCES, record["public_source_recheck_2026_11_18"]["sources"])
-        self.assertIsNone(record["estimated_usable_value"])
 
     def test_amd_exhaustion_terms_distinguish_the_two_faqs(self):
         record = self.records[AMD]
         restrictions = " ".join(record["restrictions_and_obligations"])
-        self.assertIn("Applicable billing and data retention remain Unknown", restrictions)
         for url, label, terms in (
             (AMD_PRODUCT, "The product FAQ", ("automatically charges the payment method on file",
                                                "expires without an active payment method")),
@@ -182,6 +183,15 @@ class ReceivingRegisterChecks(unittest.TestCase):
             with self.subTest(url=url):
                 self.assert_terms_cite_scoped_observations(restrictions, AMD, {label: (url,)}, self.sources)
                 self.assert_december_recheck(AMD, url, terms)
+
+    def test_amd_cloud_access_card_failure_can_cut_off_unused_hours(self):
+        record = self.records[AMD]
+        claim = "an expired or otherwise invalid credit card ends access to the GPU and its data even if credit hours remain"
+        restriction = f"The general cloud page, rechecked on {CREDIT_TERMS_RECHECK_DATE}, says {claim}."
+        self.assertIn(restriction, record["restrictions_and_obligations"])
+        self.assert_december_recheck(AMD, AMD_GENERAL, (claim,))
+        self.assertNotIn(claim, observation(self.sources[AMD_PRODUCT], AMD,
+                                            CREDIT_TERMS_RECHECK_DATE)["verification_scope"])
 
     def test_aws_november_faq_read_is_separate_from_child_redirects(self):
         row = self.sources[AWS_FAQ]
@@ -299,7 +309,6 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_current_credit_term_citations_match_scoped_observations(self):
         self.assert_current_credit_term_citations(self.records, self.sources)
-        self.assertEqual(self.records[AWS_RESEARCH]["applicant_qualification_status"], "Unknown")
 
     def test_current_credit_term_citations_accept_later_rechecks(self):
         records = deepcopy(self.records)
@@ -341,7 +350,6 @@ class ReceivingRegisterChecks(unittest.TestCase):
     def test_aws_credit_redemption_requires_a_valid_payment_card(self):
         record = self.records[AWS_RESEARCH]
         eligibility = " ".join(record["eligibility_conditions"])
-        self.assertIn("Actual account and payment authority remain Unknown", eligibility)
         terms = ("valid credit card", "activate an AWS account", "redeem a promotional credit code")
         self.assert_december_recheck(AWS_RESEARCH, AWS_TERMS, terms)
         self.assert_terms_cite_scoped_observations(
@@ -350,7 +358,6 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_aws_government_project_terms_require_disclosure_and_full_discount(self):
         restrictions = " ".join(self.records[AWS_RESEARCH]["restrictions_and_obligations"])
-        self.assertIn("Actual partner and applicability remain Unknown", restrictions)
         terms = ("§10(d)(1)", "project agreed with AWS", "directly benefits or is directed by a government entity",
                  "part of a government", "substantially owned, funded, managed or controlled by one",
                  "government at any level",
@@ -363,14 +370,12 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_aws_credit_only_account_restriction_is_scoped_to_research(self):
         record = self.records[AWS_RESEARCH]
-        self.assertEqual(record["eligibility_status"], "Unknown")
         terms_source = {"The AWS Promotional Credit Terms (§4)": (AWS_TERMS,)}
         for field in ("eligibility_conditions", "restrictions_and_obligations"):
             with self.subTest(field=field):
                 self.assert_terms_cite_scoped_observations(
                     " ".join(record[field]), AWS_RESEARCH, terms_source, self.sources,
                 )
-        self.assertIn("Actual account purpose Unknown", " ".join(record["eligibility_conditions"]))
         self.assertIn(AWS_TERMS, record["public_source_recheck_2026_11_18"]["sources"])
         row = self.sources[AWS_TERMS]
         research_recheck = observation(row, AWS_RESEARCH, RECHECK_DATE)
@@ -383,38 +388,79 @@ class ReceivingRegisterChecks(unittest.TestCase):
                             and item["last_verified"] == "2026-10-19"
                             for item in row["program_scope_observations"]))
 
-    def test_google_guidelines_limit_proposal_applicants_and_repeat_awards(self):
+    def test_aws_promotional_credit_terms_cover_repayment_records_and_offer_combinations(self):
+        record = self.records[AWS_RESEARCH]
+        for section, terms in (
+            ("§4", ("reimburse AWS for credits used in violation", "keep accurate and complete compliance records",
+                    "promptly provide reasonable documentary evidence")),
+            ("§6", ("AWS authorization before combining credits", "promotional or incentive offer from AWS or its affiliates")),
+        ):
+            with self.subTest(section=section):
+                self.assertTrue(any(item.startswith("The AWS Promotional Credit Terms,")
+                                    and all(term in item for term in (section, *terms))
+                                    for item in record["restrictions_and_obligations"]),
+                                f"Missing {section} controls from the AWS research-credit restrictions")
+                self.assert_december_recheck(AWS_RESEARCH, AWS_TERMS, (section, *terms))
+
+    def test_aws_shared_terms_summary_uses_latest_successful_scope(self):
+        row = self.sources[AWS_TERMS]
+        scopes = row["program_scope_observations"]
+        oss = next(item for item in scopes if item["opportunity_ids"] == ["AWS-OSS-CREDITS"]
+                   and item["last_verified"] == "2026-10-19")
+        self.assertIn("not an actual OSS award", oss["verification_scope"])
+        latest = max(item["last_verified"] for item in scopes if item["last_verified"])
+        self.assertEqual(row["last_verified"], latest)
+        self.assertGreaterEqual(row["last_attempted"], latest)
+        if row["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
+            research = observation(row, AWS_RESEARCH, CREDIT_TERMS_RECHECK_DATE)
+            self.assertIn("Research-credit scope", research["verification_scope"])
+            self.assertEqual(row["verification_scope"], research["verification_scope"])
+
+    def test_google_eligibility_records_institutional_gates_and_country_source(self):
         record = self.records[GOOGLE_RESEARCH]
-        terms = ("one applicant per proposal", "one ordinary award for faculty and postdoctoral researchers",
-                 "one PhD application per year", "separate referral route", "two qualified applicants")
+        gates = ("regionally accredited academic institution", "excludes for-profit institutions",
+                 "advances academic research and open scientific knowledge for the public benefit")
+        canonical = record["legal_entity_requirements"]
+        conditions = " ".join(record["eligibility_conditions"])
+        for term in gates:
+            self.assertIn(term, canonical)
+            self.assertIn(term, conditions)
+        self.assertIn(GOOGLE_ELIGIBILITY, record["eligibility_jurisdiction"])
+        self.assertIn(GOOGLE_ELIGIBILITY, record["source_urls"])
+        self.assertIn(GOOGLE_ELIGIBILITY, record["source_refs"])
+        self.assertIn(GOOGLE_RESEARCH, self.sources[GOOGLE_ELIGIBILITY]["opportunity_ids"])
+        self.assert_december_recheck(GOOGLE_RESEARCH, GOOGLE_ELIGIBILITY, (*gates, "approved-country list"))
+
+    def test_google_guidelines_separate_application_award_and_referral_rules(self):
+        record = self.records[GOOGLE_RESEARCH]
+        terms = ("one applicant per proposal", "faculty and postdoctoral researchers may apply only once",
+                 "separately limits them to one ordinary award", "one PhD application per year",
+                 "two qualified faculty researchers", "confirm both have applied with their university email addresses",
+                 "then share those matching addresses with Google", "Google decides whether to award additional credits")
         self.assert_december_recheck(GOOGLE_RESEARCH, GOOGLE_GUIDELINES, terms)
         self.assertIn(GOOGLE_GUIDELINES, record["source_urls"])
+        eligibility = " ".join(record["eligibility_conditions"])
+        for term in terms:
+            self.assertIn(term, eligibility)
         self.assert_terms_cite_scoped_observations(
-            " ".join(record["eligibility_conditions"]), GOOGLE_RESEARCH,
+            eligibility, GOOGLE_RESEARCH,
             {"The Google Application guidelines": (GOOGLE_GUIDELINES,)}, self.sources,
         )
-        for check in ("applicant count", "prior awards", "annual application history", "referral route"):
+        for check in ("applicant count", "prior faculty and postdoc applications", "prior awards",
+                      "annual application history", "referral route"):
             self.assertIn(check, record["next_action"])
         self.assertEqual(record["next_action"], self.pipeline_rows[GOOGLE_RESEARCH]["next_action"])
 
     def test_december_google_application_documented_institutional_use(self):
-        record = self.records[GOOGLE_RESEARCH]
         terms = (
             "Faculty must accept and use credits on behalf of their educational institution",
             "PhD students may use credits only in their institutional student role",
             "Personal use is prohibited for both",
         )
-        self.assertIn("Actual affiliation and institutional authority remain Unknown",
-                      " ".join(record["eligibility_conditions"]))
-        self.assertEqual(record["applicant_qualification_status"], "Unknown")
         self.assert_application_recheck(GOOGLE_RESEARCH, GOOGLE_APPLICATION, terms, "proposal/billing fields")
 
     def test_december_aws_application_excluded_upfront_fees_even_for_eligible_services(self):
-        record = self.records[AWS_RESEARCH]
-        billing_limits = " ".join(record["restrictions_and_obligations"])
         exclusion = "upfront fees for any service, including otherwise eligible services"
-        self.assertIn("Actual costs and usable value remain Unknown", billing_limits)
-        self.assertIsNone(record["estimated_usable_value"])
         self.assert_application_recheck(AWS_RESEARCH, AWS_APPLICATION, (exclusion,), "JS form not entered")
 
     def assert_application_recheck(self, record_id, url, terms, november_detail):
@@ -442,6 +488,42 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_current_application_terms_match_current_endpoints_and_evidence(self):
         self.assert_current_application_evidence(self.records, self.sources)
+
+    def test_receiving_snapshot_left_applicant_qualification_and_value_unestablished(self):
+        facts = read_json("tests/fixtures/receiving-review-baseline.json")["receiving_applicant_facts"]
+        for record_id in (GOOGLE_RESEARCH, AWS_RESEARCH):
+            self.assertEqual(facts[record_id]["eligibility_status"], "Unknown")
+            self.assertEqual(facts[record_id]["applicant_qualification_status"], "Unknown")
+        for record_id in (AMD, GOOGLE_RESEARCH, AWS_RESEARCH):
+            self.assertIsNone(facts[record_id]["estimated_usable_value"])
+
+    def test_later_applicant_evidence_can_update_qualification_and_value(self):
+        records = deepcopy(self.records)
+        pipeline_rows = deepcopy(self.pipeline_rows)
+        for record_id, qualification, value, method in (
+            (GOOGLE_RESEARCH, "Institutional review confirmed the faculty applicant's affiliation, authority and proposal.",
+             250, "US$250 of covered research use supported by the project estimate and award terms."),
+            (AWS_RESEARCH, "Institutional review confirmed the investigator, finite project and eligible AWS account.",
+             150, "US$200 of covered research use less US$50 in uncovered costs."),
+        ):
+            record = records[record_id]
+            record.update(eligibility_status="Eligible", applicant_qualification_status="Eligible",
+                          estimated_usable_value=value, estimated_usable_value_method=method, valuation_method=method)
+            record["eligibility_conditions"] = [
+                item.removesuffix(" Actual affiliation and institutional authority remain Unknown.")
+                .removesuffix(" Actual qualification remains Unknown.")
+                for item in record["eligibility_conditions"]
+            ]
+            record["restrictions_and_obligations"] = [
+                item.removesuffix(" Actual costs and usable value remain Unknown.")
+                for item in record["restrictions_and_obligations"]
+            ]
+            record["source_evidence"].append(qualification)
+            pipeline_rows[record_id]["eligibility"] = record["eligibility_status"]
+
+        self.assert_current_register_consistency(records, pipeline_rows, self.sources)
+        self.assert_current_credit_term_citations(records, self.sources)
+        self.assert_current_application_evidence(records, self.sources)
 
     def test_current_application_evidence_accepts_replacement_urls_and_terms(self):
         records = deepcopy(self.records)

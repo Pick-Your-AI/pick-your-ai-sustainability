@@ -1,7 +1,23 @@
 {
   "provenance": {
     "catalyst_and_nlnet": "b716e5ef4c66488ae19061e2df20bdc0949e68fa",
-    "amd_and_aws": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+    "amd_and_aws": "db906aa74d0d0dde2aebf598cf4984fa9e82020a",
+    "applicant_facts": "3d8b0cd20262e619dfc1ff863696e0897b854fa4"
+  },
+  "receiving_applicant_facts": {
+    "AMD-DEVCLOUD": {
+      "estimated_usable_value": null
+    },
+    "GOOGLE-CLOUD-RESEARCH-CREDITS": {
+      "eligibility_status": "Unknown",
+      "applicant_qualification_status": "Unknown",
+      "estimated_usable_value": null
+    },
+    "AWS-CLOUD-CREDIT-RESEARCH": {
+      "eligibility_status": "Unknown",
+      "applicant_qualification_status": "Unknown",
+      "estimated_usable_value": null
+    }
   },
   "verified_deadlines": {
     "CATALYST-EXPLORATORY-FUND": "2026-12-31",

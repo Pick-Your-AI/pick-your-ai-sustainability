@@ -19,5 +19,14 @@
     "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/": "2026-11-18",
     "https://pages.awscloud.com/aws-cloud-credit-for-research.html": "2026-11-17"
   },
-  "aws_record_verification_date": "2026-11-18"
+  "aws_record_verification_date": "2026-11-18",
+  "november_credit_observations": {
+    "source_scopes": {
+      "https://www.amd.com/en/developer/resources/cloud-access.html": "Conflicting general-page 25h/about US$50/10-day offer and card terms.",
+      "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/": "Institutional researcher eligibility, rolling review, 90–120-day estimate, amounts and EC2 restrictions.",
+      "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/": "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained."
+    },
+    "amd_general_page_fact": "General cloud page instead describes 25 hours/about US$50 with 10-day expiry and card enrollment. Exact applicable offer must be reconciled.",
+    "amd_source_evidence": "The 2026-11-17 public read retained the product FAQ $100/30-day offer and a conflicting general-page 25-hour/about US$50/10-day offer. No amount or expiry is established for an actual applicant; the confirmation email and applicable terms must resolve the conflict before use."
+  }
 }

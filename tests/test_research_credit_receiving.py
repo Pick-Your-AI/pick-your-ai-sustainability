@@ -8,14 +8,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AMD = "AMD-DEVCLOUD"
+AMD_GENERAL = "https://www.amd.com/en/developer/resources/cloud-access.html"
 AMD_RESOURCES = "https://developer.amd.com/resources/"
 AWS_RESEARCH = "AWS-CLOUD-CREDIT-RESEARCH"
-AWS_FAQ = (
+AWS_PROGRAM = (
     "https://aws.amazon.com/government-education/research-and-technical-computing/"
-    "cloud-credit-for-research/faqs/"
+    "cloud-credit-for-research/"
 )
+AWS_FAQ = AWS_PROGRAM + "faqs/"
 AWS_TERMS = "https://aws.amazon.com/awscredits/"
 RECHECK_DATE = "2026-11-18"
+CREDIT_TERMS_RECHECK_DATE = "2026-12-26"
 MERGED_RECORDS = ("CATALYST-EXPLORATORY-FUND", "NLNET-RESTACK", "NLNET-CODESUPPLY")
 
 
@@ -163,6 +166,67 @@ class ReceivingRegisterChecks(unittest.TestCase):
                 self.assertIn("graduate, postgraduate or PhD students enrolled at", text)
                 self.assertIn("accredited research institution", text)
         self.assertEqual(record["applicant_qualification_status"], "Unknown")
+
+    def test_november_credit_observations_preserve_original_wording(self):
+        baseline = read_json("tests/fixtures/receiving-review-baseline.json")["november_credit_observations"]
+        for record_id, url, observed_on in (
+            (AMD, AMD_GENERAL, "2026-11-17"),
+            (AWS_RESEARCH, AWS_PROGRAM, "2026-11-17"),
+            (AWS_RESEARCH, AWS_FAQ, RECHECK_DATE),
+        ):
+            with self.subTest(url=url):
+                scope = baseline["source_scopes"][url]
+                record = self.records[record_id]
+                self.assertTrue(any(source["url"] == url and source["last_verified"] == observed_on
+                                    and source["review_scope"] == scope for source in record["sources"]))
+                original = observation(self.sources[url], record_id, observed_on)
+                self.assertEqual(original["last_verified"], observed_on)
+                self.assertEqual(original["verification_scope"], scope)
+
+        amd = self.records[AMD]
+        self.assertIn(baseline["amd_source_evidence"], amd["source_evidence"])
+        self.assertIn(baseline["amd_general_page_fact"], amd["receiving_public_source_review"]["facts"])
+        aws = self.records[AWS_RESEARCH]
+        faq_scope = baseline["source_scopes"][AWS_FAQ]
+        self.assertIn(faq_scope, aws["source_evidence"])
+        terms_scope = next(source["review_scope"] for source in aws["sources"] if source["url"] == AWS_TERMS)
+        self.assertEqual(aws["public_source_recheck_2026_11_18"]["scope"], f"{faq_scope} {terms_scope}")
+
+    def test_december_credit_terms_have_separate_source_observations(self):
+        amd_terms = ("10 days from deposit", "valid credit card")
+        aws_roles = ("full-time faculty or full-time research staff", "graduate, postgraduate or PhD students enrolled")
+        for record_id, url, details in (
+            (AMD, AMD_GENERAL, amd_terms),
+            (AWS_RESEARCH, AWS_PROGRAM, aws_roles),
+            (AWS_RESEARCH, AWS_FAQ, (*aws_roles, "institution-issued email", "AWS account number")),
+        ):
+            with self.subTest(url=url):
+                row = self.sources[url]
+                recheck = observation(row, record_id, CREDIT_TERMS_RECHECK_DATE)
+                self.assertEqual(recheck["last_verified"], CREDIT_TERMS_RECHECK_DATE)
+                self.assertEqual(recheck["opportunity_ids"], [record_id])
+                self.assertEqual(recheck["final_url"], url)
+                self.assertEqual(recheck["http_status"], 200)
+                self.assertGreaterEqual(row["last_attempted"], row["last_verified"])
+                self.assertGreaterEqual(row["last_verified"], recheck["last_verified"])
+                if row["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
+                    self.assertEqual(row["verification_scope"], recheck["verification_scope"])
+                dated_read = self.records[record_id]["public_source_recheck_2026_12_26"]
+                self.assertIn(url, dated_read["sources"])
+                for detail in details:
+                    self.assertIn(detail, recheck["verification_scope"])
+                    self.assertIn(detail, dated_read["scope"])
+
+        amd = self.records[AMD]
+        for field in ("benefit", "benefit_amount_or_capacity"):
+            self.assertIn(f"general cloud page, rechecked on {CREDIT_TERMS_RECHECK_DATE}", amd[field])
+        self.assertTrue(any(CREDIT_TERMS_RECHECK_DATE in text and "valid credit card" in text
+                            for text in amd["restrictions_and_obligations"]))
+        aws = self.records[AWS_RESEARCH]
+        self.assertGreaterEqual(aws["last_verified"], CREDIT_TERMS_RECHECK_DATE)
+        self.assertIn(CREDIT_TERMS_RECHECK_DATE, aws["legal_entity_requirements"])
+        self.assertTrue(any(CREDIT_TERMS_RECHECK_DATE in text and "enrolled" in text
+                            for text in aws["eligibility_conditions"]))
 
     def test_aws_credit_only_account_restriction_is_scoped_to_research(self):
         record = self.records[AWS_RESEARCH]

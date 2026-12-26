@@ -9935,9 +9935,9 @@
     },
     {
       "url": "https://www.amd.com/en/developer/resources/cloud-access.html",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "The general page describes a conflicting offer of 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -9947,12 +9947,53 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Conflicting general-page 25h/about US$50/10-day offer and card terms.",
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://www.amd.com/en/developer/resources/cloud-access.html",
+          "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. No account, redemption or actual offer was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        }
       ]
     },
     {
@@ -10023,9 +10064,9 @@
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Eligibility for full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. Also covers rolling review, the 90–120-day estimate, credit amounts and EC2 restrictions.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public program Eligibility section. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10035,12 +10076,53 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Institutional researcher eligibility, rolling review, 90–120-day estimate, amounts and EC2 restrictions.",
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+          "verification_scope": "Public program Eligibility section. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        }
       ]
     },
     {
@@ -10067,9 +10149,9 @@
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-      "last_verified": "2026-11-18",
-      "last_attempted": "2026-11-18",
-      "verification_scope": "Public General Information FAQ read 2026-11-18: eligibility is limited to full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. An institution-issued email and an AWS account number are required. AWS cannot process Greater China applications and does not accept applications from non-institutional email domains. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10084,8 +10166,7 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-        "Actual unauthenticated public parent FAQ retrieval on 2026-11-18; no credentialed API or provider interaction."
+        "Unauthenticated public page retrieval on 2026-12-26."
       ],
       "program_scope_observations": [
         {
@@ -10117,12 +10198,30 @@
           ],
           "last_verified": "2026-11-18",
           "last_attempted": "2026-11-18",
-          "verification_scope": "Public General Information FAQ read 2026-11-18: eligibility is limited to full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at one. An institution-issued email and an AWS account number are required. AWS cannot process Greater China applications and does not accept applications from non-institutional email domains. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
+          "verification_scope": "Public General Information FAQ read 2026-11-18: accredited-institution faculty/staff/graduate researchers; institution-issued email required and non-institution-domain applications not accepted; Greater China applications cannot currently be processed; AWS account number required. No child FAQ, authenticated form, actual applicant, account or award verified. Earlier 2026-11-17 child-page redirect and unrenewed-attribution history retained.",
           "state": "Dated scoped public-source observation; independent receiving acceptance pending",
           "provenance": [
             "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
             "Actual unauthenticated public parent FAQ retrieval on 2026-11-18; no credentialed API or provider interaction."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+          "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. No child FAQ, application form, applicant or account was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
         }
       ]
     },

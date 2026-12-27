@@ -57,3 +57,28 @@ class AcademicReceivingTests(unittest.TestCase):
                             self.assertEqual(row["last_verified"], "2026-10-19")
                         if key == "C4":
                             self.assertIn("first page", row["verification_scope"])
+
+    def test_related_uw_sources_keep_their_limited_observations(self):
+        sources = {row['url']: row for row in load('research-freshness.json')['sources']}
+        expected = {
+            'https://ischool.uw.edu/capstone/students/informatics': 'related_program_endpoint',
+            'https://ischool.uw.edu/capstone/students/mlis': 'related_program_endpoint',
+            'https://www.washington.edu/online/privacy/': 'related_policy_endpoint',
+        }
+        records = {r['opportunity_id']: r for r in load('opportunities.json')['records']}
+        for url, role in expected.items():
+            with self.subTest(url=url):
+                row = sources[url]
+                self.assertEqual(row['source_roles'], [role])
+                self.assertIn('UW-ISCHOOL-MSIM-CAPSTONE', row['opportunity_ids'])
+                self.assertIn(url, records['UW-ISCHOOL-MSIM-CAPSTONE']['source_urls'])
+                self.assertIn(url, records['UW-ISCHOOL-MSIM-CAPSTONE']['source_refs'])
+                self.assertEqual(row['last_verified'], '2026-10-19')
+                self.assertEqual(row['last_attempted'], '2026-10-19')
+        self.assertIn('website', sources['https://www.washington.edu/online/privacy/']['verification_scope'].lower())
+
+    def test_academic_batch_documents_receiving_snapshot(self):
+        guide = (ROOT / 'docs/research-freshness-register.md').read_text(encoding='utf-8')
+        section = guide.split('## Source-ledger completion: Academic partnership sources and unread application endpoints', 1)[1]
+        self.assertIn('all 505 freshness observations from `d7e351a`', section)
+        self.assertIn('adds 12 URLs', section)

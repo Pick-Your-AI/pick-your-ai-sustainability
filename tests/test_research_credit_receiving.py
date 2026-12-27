@@ -124,7 +124,10 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertLessEqual(referenced, self.sources.keys())
         other = len(self.sources) - len(referenced)
         self.assertEqual(self.freshness["source_evidence_url_count"], len(referenced))
-        self.assertEqual(self.freshness["additional_unverified_endpoint_count"], other)
+        self.assertEqual(self.freshness["additional_endpoint_count"], other)
+        self.assertEqual(self.freshness["additional_endpoint_unverified_count"],
+                         sum(row["last_verified"] is None for url, row in self.sources.items()
+                             if url not in referenced))
 
         readme = (ROOT / "data/README.md").read_text(encoding="utf-8")
         self.assertIn(f"**{record_count} distinct program/channel records**", readme)

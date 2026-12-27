@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **505 distinct source and endpoint URLs** for 66 opportunity records. It includes 471 referenced URLs (470 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **517 distinct source and endpoint URLs** for 66 opportunity records. It includes 483 referenced URLs (482 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints, of which 33 have no successful verification. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -139,3 +139,7 @@ The 2026-12-15 receiving snapshot (`3d2695b`) preserved all 464 previous freshne
 ## Source-ledger completion: Nonprofit accelerator and fellowship governing sources
 
 The receiving snapshot `943e47b` preserved all 487 previous freshness observations from `3d2695b` byte for byte and in order, then added 10 URLs from the pinned standalone ledgers. The batch retained the original access dates, scopes and null verification dates. Only source membership changed in the opportunity records, and the pipeline stayed unchanged. No provider was contacted and no applicant or acceptance status changed.
+
+## Source-ledger completion: Academic partnership sources and unread application endpoints
+
+The receiving merge preserves all 505 freshness observations from `d7e351a` in order and adds 12 URLs from the pinned academic ledgers. Original successful and attempted dates, historical scopes and unread-endpoint nulls are retained. Only source membership changes in the academic opportunity records; the pipeline is unchanged by this batch. This fills source membership without a new provider retrieval or new applicant or acceptance facts.

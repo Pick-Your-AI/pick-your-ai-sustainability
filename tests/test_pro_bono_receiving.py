@@ -72,4 +72,4 @@ class ProBonoReceivingTests(unittest.TestCase):
         self.assertEqual(len(self.sources), self.freshness["source_count"])
         self.assertEqual(len(cited), self.freshness["source_evidence_url_count"])
         self.assertEqual(len(self.sources.keys() - cited),
-                         self.freshness["additional_unverified_endpoint_count"])
+                         self.freshness["additional_endpoint_count"])

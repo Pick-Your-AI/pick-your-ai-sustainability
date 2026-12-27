@@ -94,3 +94,14 @@ class InstitutionalReceivingTests(unittest.TestCase):
         self.assertIn("464 previous freshness observations", section)
         self.assertIn(f"{len(additions)} URLs", section)
         self.assertIn(f"{464 + len(additions)} observations", section)
+
+    def test_accelerator_snapshot_counts(self):
+        doc = (ROOT / "docs/research-freshness-register.md").read_text(encoding="utf-8")
+        section = doc.split("## Source-ledger completion: Nonprofit accelerator and fellowship governing sources", 1)[1]
+        section = section.split("\n## ", 1)[0]
+        self.assertIn("snapshot `943e47b`", section)
+        self.assertIn("487 previous freshness observations from `3d2695b`", section)
+        additions = {self.urls[f"F{i}"] for i in range(5, 7)}
+        additions.update(self.urls[f"G{i}"] for i in range(3, 11))
+        self.assertEqual(len(additions), 10)
+        self.assertIn(f"added {len(additions)} URLs", section)

@@ -135,3 +135,7 @@ The 2026-11-17 ET preparation for [#30](https://github.com/Pick-Your-AI/pick-you
 ## Source-ledger completion: Institutional home governing policies
 
 The 2026-12-15 receiving snapshot (`3d2695b`) preserved all 464 previous freshness observations from `9689e64` byte for byte and in order. It added 23 URLs from the [institutional comparison](../research/partnerships/institutional-homes.md) (Eclipse E3–E9 and ASF A4–A19), bringing that snapshot to 487 observations. The batch retained the original access dates, scopes and null verification dates. Only source membership changed in the opportunity records, and the pipeline stayed unchanged. No provider was contacted and no applicant or acceptance status changed.
+
+## Source-ledger completion: Nonprofit accelerator and fellowship governing sources
+
+The receiving snapshot `943e47b` preserved all 487 previous freshness observations from `3d2695b` byte for byte and in order, then added 10 URLs from the pinned standalone ledgers. The batch retained the original access dates, scopes and null verification dates. Only source membership changed in the opportunity records, and the pipeline stayed unchanged. No provider was contacted and no applicant or acceptance status changed.

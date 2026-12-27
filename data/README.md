@@ -1,6 +1,6 @@
 # Opportunity evidence register
 
-This register contains **62 distinct program/channel records**, including the Catalyst Exploratory Fund and the Google Cloud and AWS research-credit programs. Records distinguish historical source evidence and individually accepted findings from pending receiving work. Dated observations retain their access limits. Applicant qualification and authorization require separate evidence.
+This register contains **63 distinct program/channel records**, including the Catalyst Exploratory Fund and the Google Cloud and AWS research-credit programs. Records distinguish historical source evidence and individually accepted findings from pending receiving work. Dated observations retain their access limits. Applicant qualification and authorization require separate evidence.
 
 The canonical data is [opportunities.json](opportunities.json), with [schema](opportunities.schema.json). Stable `owning_research_key` values connect records to GitHub research work. The original 39 owning issue URLs were matched to the dated independent 72-issue snapshot, with 71 parent and 43 blocker relationships and a persisted Project audit. Later receiving additions do not extend that historical audit; their issue/Project readback remains separate. Historical verification and saved-view checks are reported in the [execution report](../docs/execution-report.md).
 
@@ -113,3 +113,7 @@ The 2026-11-17 preparation for [#62](https://github.com/Pick-Your-AI/pick-your-a
 ## Receiving batch: Academic capstone collaboration alternatives
 
 The 2026-11-17 preparation for [#63](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/63) adds `GATECH-CS-JUNIOR-DESIGN`, `UW-ISCHOOL-MSIM-CAPSTONE` and `CMU-MSE-SS-PRACTICUM`. The [academic comparison](../research/partnerships/academic-partners.md) documents the 2026-10-19 observations. The 11 indexed URLs include three inaccessible endpoints with no verification date. Only the first page of the CMU form was checked. All three records remain In Progress / Discovered with null scores and usable values. Independent acceptance, applicant qualification and authority to act remain unresolved.
+
+## Receiving batch: Pro bono professional-capacity routes
+
+The 2026-11-17 [pro bono assessment](../research/partnerships/pro-bono-support.md) for [#65](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/65) updates `TAPROOT-PROBONO` and `SFLC-LEGAL` and adds `CATCHAFIRE-NONPROFIT-ACCESS`. This batch covers the initial public observations (T1–T4, S1 and C1). The November 18 Catchafire supplements remain separate. All three records remain In Progress / Discovered with no score or usable value. Independent acceptance, applicant eligibility and permission to act remain unresolved.

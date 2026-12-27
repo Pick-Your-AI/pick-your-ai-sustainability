@@ -267,6 +267,12 @@ def validate_registers(documents):
                     errors.append(
                         f"freshness[{url}]: scoped observation {position} last_verified must be null or YYYY-MM-DD"
                     )
+                if scoped_last_verified is not None:
+                    scope = observation.get("verification_scope")
+                    if not isinstance(scope, str) or not scope.strip():
+                        errors.append(
+                            f"freshness[{url}]: scoped observation {position} requires nonempty verification_scope"
+                        )
                 scoped_ids = observation.get("opportunity_ids")
                 if (not isinstance(scoped_ids, list) or not scoped_ids
                         or any(not isinstance(identity, str) or not identity.strip()

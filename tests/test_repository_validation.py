@@ -122,6 +122,33 @@ class RegisterChecks(unittest.TestCase):
         row["opportunity_ids"] = [{}]
         self.assertError("must be an array of strings")
 
+    def test_dated_read_requires_claim_scope(self):
+        source = self.freshness["sources"][0]
+        observation = {"opportunity_ids": source["opportunity_ids"], "last_verified": "2026-11-18"}
+        source["program_scope_observations"] = [observation]
+        for fields in ({}, {"verification_scope": None}, {"verification_scope": "  "},
+                       {"verification_scope": ["claim"]}):
+            with self.subTest(fields=fields):
+                observation.update(fields)
+                self.assertError("verification_scope")
+        del observation["verification_scope"]
+        observation["last_verified"] = None
+        self.assertEqual(self.errors(), [])
+
+    def test_current_deliverables_keep_dated_provenance_separate(self):
+        records = {row["opportunity_id"]: row for row in self.register["records"]}
+        for identity, path in (
+            ("GOOGLE-NONPROFITS-US", "docs/research/charitable-grant-prospect-matrix.md"),
+            ("NSF-PESOSE-26-506", "data/opportunities/nsf-pesose.json"),
+        ):
+            with self.subTest(identity=identity):
+                record = records[identity]
+                self.assertEqual(record["research_deliverable"], path)
+                self.assertTrue((ROOT / path).is_file())
+                receipt = record["research_receiving_2026_11_17"]
+                self.assertTrue(receipt["source_document_url"].endswith(
+                    f"/blob/{receipt['source_revision']}/{path}"))
+
     def test_scoped_read_must_be_a_nonempty_unique_subset_of_url_membership(self):
         source = next(row for row in self.freshness["sources"] if row.get("program_scope_observations"))
         foreign = next(row["opportunity_id"] for row in self.register["records"]

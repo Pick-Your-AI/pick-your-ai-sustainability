@@ -194,6 +194,26 @@ class DashboardBoundaryTests(unittest.TestCase):
         self.assertEqual(self.inputs, original)
         self.assertIsNone(source["last_verified"])
 
+    def test_dated_read_requires_claim_scope(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        observation = {"opportunity_ids": ["EXAMPLE-A"], "last_verified": "2026-11-18"}
+        source["program_scope_observations"] = [observation]
+        for fields in ({}, {"verification_scope": None}, {"verification_scope": "  "},
+                       {"verification_scope": ["claim"]}):
+            with self.subTest(fields=fields), self.assertRaisesRegex(DASHBOARD.DashboardError, "verification_scope"):
+                observation.update(fields)
+                self.report()
+
+    def test_url_membership_cannot_authorize_retired_program(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        source["opportunity_ids"].append("RETIRED")
+        source["program_scope_observations"] = [{
+            "opportunity_ids": ["EXAMPLE-A", "RETIRED"], "last_verified": "2026-11-18",
+            "verification_scope": "Shared page",
+        }]
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "outside canonical register"):
+            self.report()
+
     def test_scoped_observation_cannot_publish_under_unrelated_existing_program(self):
         source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
         source["program_scope_observations"] = [{

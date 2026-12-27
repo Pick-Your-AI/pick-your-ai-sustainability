@@ -267,6 +267,9 @@ def source_check_metrics(sources: dict[str, dict]) -> dict:
             scoped_date = observation.get("last_verified")
             if scoped_date is not None:
                 require(is_iso_date(scoped_date), f"Invalid scoped last_verified date: {url} index {position}")
+                scope = observation.get("verification_scope")
+                require(isinstance(scope, str) and scope.strip(),
+                        f"Missing or invalid verification_scope: {url} index {position}")
                 dates.add(scoped_date)
         scoped_dates.update(dates)
         scoped_observations.extend({"url": url, "observation": observation}
@@ -365,6 +368,10 @@ def calculate(audit: dict, inputs: dict) -> dict:
             require(
                 scoped_set.issubset(membership_set),
                 f"Scoped observation outside URL membership: {url} index {position}",
+            )
+            require(
+                scoped_set.issubset(indexed),
+                f"Scoped observation outside canonical register: {url} index {position}",
             )
     without_review = [row["opportunity_id"] for row in rows if not complete_review_pointer(row)]
     stages = counts(rows, "opportunity_stage")

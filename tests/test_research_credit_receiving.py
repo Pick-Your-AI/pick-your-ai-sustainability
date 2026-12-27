@@ -281,6 +281,12 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
         self.assertGreaterEqual(self.records[AWS_RESEARCH]["last_verified"], CREDIT_TERMS_RECHECK_DATE)
 
+    def test_december_aws_parent_faq_confirmed_email_and_regional_restrictions(self):
+        self.assert_december_recheck(AWS_RESEARCH, AWS_FAQ, (
+            "institution-issued email", "cannot process Greater China applications",
+            "or accept non-institutional email domains",
+        ))
+
     def test_december_aws_parent_faq_limited_credit_to_finite_research_projects(self):
         self.assert_december_recheck(AWS_RESEARCH, AWS_FAQ, (
             "finite projects", "administrative workloads", "operations",
@@ -377,6 +383,19 @@ class ReceivingRegisterChecks(unittest.TestCase):
 
     def test_current_credit_term_citations_match_scoped_observations(self):
         self.assert_current_credit_term_citations(self.records, self.sources)
+
+    def test_aws_email_and_regional_citations_match_the_latest_applicable_faq_read(self):
+        aws = self.records[AWS_RESEARCH]
+        faq = {"The AWS parent FAQ": (AWS_FAQ,)}
+        # A citation for project exclusions cannot stand in for either applicant restriction.
+        for entry in aws["eligibility_conditions"]:
+            if "email" in entry.casefold() or "greater china" in entry.casefold():
+                with self.subTest(condition=entry):
+                    self.assert_terms_cite_scoped_observations([entry], AWS_RESEARCH, faq, self.sources)
+        with self.subTest(field="eligibility_jurisdiction"):
+            self.assert_terms_cite_scoped_observations(
+                aws["eligibility_jurisdiction"].split(". "), AWS_RESEARCH, faq, self.sources,
+            )
 
     def test_current_credit_term_citations_accept_later_rechecks(self):
         records = deepcopy(self.records)

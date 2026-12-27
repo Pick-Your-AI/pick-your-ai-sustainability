@@ -83,3 +83,14 @@ class InstitutionalReceivingTests(unittest.TestCase):
                         "reviewed_revision": None,
                         "review_url": None,
                     })
+
+    def test_governing_policy_snapshot_date_and_counts(self):
+        doc = (ROOT / "docs/research-freshness-register.md").read_text(encoding="utf-8")
+        section = doc.split("## Source-ledger completion: Institutional home governing policies", 1)[1]
+        section = section.split("\n## ", 1)[0]
+        self.assertIn("2026-12-15 receiving snapshot (`3d2695b`)", section)
+        additions = {self.urls[f"E{i}"] for i in range(3, 10)}
+        additions.update(self.urls[f"A{i}"] for i in range(4, 20))
+        self.assertIn("464 previous freshness observations", section)
+        self.assertIn(f"{len(additions)} URLs", section)
+        self.assertIn(f"{464 + len(additions)} observations", section)

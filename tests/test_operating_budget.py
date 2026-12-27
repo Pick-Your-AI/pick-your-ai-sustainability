@@ -259,6 +259,55 @@ class OperatingBudgetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             BUDGET.calculate(self.document)
 
+    def test_planning_classes_need_resolved_nonblank_sources(self):
+        cost = self.cost("website_domain")
+        fee = self.document["host_fee_inputs"]
+        cost["monthly_cents"][0] = 100
+        fee.update(monthly_base_cents=[0] * 12, scope_mapping="Test host receipts")
+        for kind in ("published_price", "planning_assumption"):
+            cost["evidence_class"] = fee["evidence_class"] = kind
+            BUDGET.validate(self.document)
+            for label, row in (("cost", cost), ("host", fee)):
+                original = row["source_refs"]
+                for refs in ([], ["missing-id"], [*original, "  "]):
+                    with self.subTest(kind=kind, field=label, refs=refs):
+                        row["source_refs"] = refs
+                        with self.assertRaisesRegex(ValueError, "source provenance"):
+                            BUDGET.validate(self.document)
+                row["source_refs"] = original
+
+    def test_blank_source_id_cannot_supply_provenance(self):
+        self.document["sources"].append({"id": "  "})
+        self.cost("website_domain").update(evidence_class="published_price",
+                                            monthly_cents=[100] * 12, source_refs=["  "])
+        with self.assertRaisesRegex(ValueError, "source provenance"):
+            BUDGET.validate(self.document)
+
+    def test_unknown_evidence_class_is_rejected_for_cost_and_host(self):
+        for row in (self.cost("website_domain"), self.document["host_fee_inputs"]):
+            original = row["evidence_class"]
+            for bad in ("unsupported", ["quote"], None):
+                with self.subTest(evidence_class=bad):
+                    row["evidence_class"] = bad
+                    with self.assertRaisesRegex(ValueError, "unknown evidence class"):
+                        BUDGET.validate(self.document)
+            row["evidence_class"] = original
+
+    def test_non_string_source_ref_is_rejected(self):
+        for row in (self.cost("website_domain"), self.document["host_fee_inputs"]):
+            original = row["source_refs"]
+            row["source_refs"] = [5]
+            with self.assertRaisesRegex(ValueError, "source provenance"):
+                BUDGET.validate(self.document)
+            row["source_refs"] = original
+
+    def test_planning_classes_do_not_bypass_compute_revision(self):
+        for kind in ("published_price", "planning_assumption"):
+            with self.subTest(kind=kind):
+                self.cost("research_compute").update(evidence_class=kind, monthly_cents=[0] * 12)
+                with self.assertRaisesRegex(ValueError, "exact #21 source revision"):
+                    BUDGET.validate(self.document)
+
     def test_unmeasured_values_cannot_be_silently_populated(self):
         self.cost("website_domain")["monthly_cents"][0] = 0
         with self.assertRaisesRegex(ValueError, "evidence class"):

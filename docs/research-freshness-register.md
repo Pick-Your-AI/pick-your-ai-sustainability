@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **491 distinct source and endpoint URLs** for 63 opportunity records. It includes 459 referenced URLs (458 canonical `source_urls` plus one retained discovery redirect) and 32 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **502 distinct source and endpoint URLs** for 64 opportunity records. It includes 468 referenced URLs (467 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -122,3 +122,7 @@ The 2026-11-17 preparation for [#63](https://github.com/Pick-Your-AI/pick-your-a
 ## Receiving batch: Pro bono professional-capacity routes
 
 The 2026-11-17 [pro bono assessment](../research/partnerships/pro-bono-support.md) for [#65](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/65) updates `TAPROOT-PROBONO` and `SFLC-LEGAL` and adds `CATCHAFIRE-NONPROFIT-ACCESS`. This batch covers the initial public observations (T1–T4, S1 and C1). The November 18 Catchafire supplements remain separate. All three records remain In Progress / Discovered with no score or usable value. Independent acceptance, applicant eligibility and permission to act remain unresolved.
+
+## Receiving batch: Mentorship project readiness
+
+The [mentorship ledger](../research/partnerships/mentorship-volunteers.md) records the GSoC rules request and redirect target (S8) and the LFX portal (S9) as unreadable on 2026-10-19. All three remain in the plan with null successful verification dates. The receiving update uses the dated memo without a new provider check.

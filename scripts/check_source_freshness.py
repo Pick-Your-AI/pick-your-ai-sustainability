@@ -23,6 +23,49 @@ USER_AGENT = 'Pick-Your-AI-Freshness/1.0 (+https://github.com/Pick-Your-AI/pick-
 MAX_BYTES = 2_000_000
 REDIRECTS = {301, 302, 303, 307, 308}
 
+# Explicit deny ranges. ipaddress.is_global alone returns True in Python 3.12+
+# for NAT64 (64:ff9b::/96), deprecated IPv4-compatible (::/96), IPv4-translated
+# (::ffff:0:0:0/96), deprecated site-local (fec0::/10), and 6to4 relay anycast
+# (192.88.99.0/24).
+_NON_PUBLIC_IPV4_NETWORKS = tuple(ipaddress.IPv4Network(net) for net in (
+    '0.0.0.0/8',
+    '10.0.0.0/8',
+    '100.64.0.0/10',
+    '127.0.0.0/8',
+    '169.254.0.0/16',
+    '172.16.0.0/12',
+    '192.0.0.0/24',
+    '192.0.2.0/24',
+    '192.88.99.0/24',
+    '192.168.0.0/16',
+    '198.18.0.0/15',
+    '198.51.100.0/24',
+    '203.0.113.0/24',
+    '224.0.0.0/4',
+    '240.0.0.0/4',
+))
+
+_IPV6_GLOBAL_UNICAST = ipaddress.IPv6Network('2000::/3')
+
+_NON_PUBLIC_IPV6_NETWORKS = tuple(ipaddress.IPv6Network(net) for net in (
+    '::/128',
+    '::1/128',
+    '::/96',
+    '::ffff:0:0/96',
+    '::ffff:0:0:0/96',
+    '64:ff9b::/96',
+    '64:ff9b:1::/48',
+    '100::/64',
+    '2001::/23',
+    '2001:db8::/32',
+    '2002::/16',
+    '3fff::/20',
+    'fc00::/7',
+    'fe80::/10',
+    'fec0::/10',
+    'ff00::/8',
+))
+
 
 def stamp(value):
     return value.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
@@ -52,18 +95,55 @@ def https_parts(url):
     if not isinstance(url, str) or any(ord(c) <= 32 or ord(c) == 127 for c in url):
         raise ValueError('URL contains whitespace or controls')
     parts = urlsplit(url)
-    if (parts.scheme != 'https' or not parts.hostname or parts.username is not None
-            or parts.password is not None or parts.port not in (None, 443)):
+    if (parts.scheme != 'https' or not parts.hostname or '%' in parts.hostname
+            or parts.username is not None or parts.password is not None
+            or parts.port not in (None, 443)):
         raise ValueError('Only public HTTPS URLs without credentials on port 443 are permitted')
     return parts
+
+
+def _is_public_ip(address):
+    if isinstance(address, (ipaddress.IPv4Address, ipaddress.IPv6Address)):
+        ip = address
+    elif isinstance(address, str):
+        if '%' in address:
+            return False
+        try:
+            ip = ipaddress.ip_address(address)
+        except ValueError:
+            return False
+    else:
+        return False
+    if getattr(ip, 'scope_id', None) is not None:
+        return False
+    if (not ip.is_global or ip.is_private or ip.is_loopback or ip.is_link_local
+            or ip.is_multicast or ip.is_reserved or ip.is_unspecified):
+        return False
+    if isinstance(ip, ipaddress.IPv4Address):
+        return not any(ip in network for network in _NON_PUBLIC_IPV4_NETWORKS)
+    if (ip.is_site_local or ip.ipv4_mapped is not None
+            or ip.sixtofour is not None or ip.teredo is not None):
+        return False
+    if ip not in _IPV6_GLOBAL_UNICAST:
+        return False
+    return not any(ip in network for network in _NON_PUBLIC_IPV6_NETWORKS)
 
 
 def public_destination(url):
     parts = https_parts(url)
     addresses = socket.getaddrinfo(parts.hostname, 443, type=socket.SOCK_STREAM)
-    if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global or ipaddress.ip_address(a[4][0]).is_multicast for a in addresses):
+    if not addresses:
         raise ValueError('Destination resolves to a non-public address')
-    return parts, addresses[0][4][0]
+    resolved = []
+    for entry in addresses:
+        sockaddr = entry[4]
+        if len(sockaddr) >= 4 and sockaddr[3] != 0:
+            raise ValueError('Destination resolves to a non-public address')
+        address = sockaddr[0]
+        if not _is_public_ip(address):
+            raise ValueError('Destination resolves to a non-public address')
+        resolved.append(str(ipaddress.ip_address(address)))
+    return parts, resolved[0]
 
 
 class PublicConnection(http.client.HTTPSConnection):

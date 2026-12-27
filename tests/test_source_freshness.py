@@ -1,11 +1,13 @@
 """Offline checks for the bounded public-source monitor."""
 import copy
 import importlib.util
+import ipaddress
 import json
 from pathlib import Path
+import socket
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +81,150 @@ class SourceFreshnessChecks(unittest.TestCase):
         with patch('socket.getaddrinfo', return_value=[(2, 1, 6, '', ('10.0.0.1', 443))]):
             with self.assertRaises(ValueError):
                 self.checker.public_destination('https://example.org/')
+
+    def test_special_use_and_translation_addresses_are_rejected(self):
+        non_public = (
+            # IPv4 non-public, CGNAT, documentation, benchmarking, 6to4 relay, reserved
+            '0.0.0.0', '10.0.0.1', '100.64.0.1', '127.0.0.1', '169.254.169.254',
+            '172.16.0.1', '192.0.0.9', '192.0.2.1', '192.88.99.1', '192.168.1.1',
+            '198.18.0.1', '198.51.100.1', '203.0.113.1', '224.0.0.1', '240.0.0.1',
+            '255.255.255.255',
+            # NAT64 well-known and local-use prefixes (including embedded loopback/IMDS)
+            '64:ff9b::169.254.169.254', '64:ff9b::127.0.0.1', '64:ff9b::10.0.0.1',
+            '64:ff9b::8.8.8.8', '64:ff9b:1::127.0.0.1', '64:ff9b:1::169.254.169.254',
+            # Deprecated IPv4-compatible, IPv4-mapped, and IPv4-translated IPv6
+            '::127.0.0.1', '::169.254.169.254', '::10.0.0.1',
+            '::ffff:127.0.0.1', '::ffff:169.254.169.254', '::ffff:8.8.8.8',
+            '::ffff:0:127.0.0.1', '::ffff:0:169.254.169.254',
+            # 6to4, Teredo, IETF protocol assignments, documentation, and non-global IPv6
+            '2002:7f00:0001::', '2002:a9fe:a9fe::', '2002:0808:0808::',
+            '2001:0000:4136:e378:8000:63bf:3fff:fdd2', '2001::1', '2001:20::1',
+            '2001:db8::1', '3fff::1', '::', '::1', '100::1', '4000::1',
+            'fc00::1', 'fe80::1', 'fec0::1', 'ff02::1',
+            # Scoped IPv6 addresses
+            '2606:4700:4700::1111%en0', 'fe80::1%lo0',
+        )
+        for address in non_public:
+            family = socket.AF_INET6 if ':' in address else socket.AF_INET
+            sockaddr = (address, 443, 0, 0) if family == socket.AF_INET6 else (address, 443)
+            with self.subTest(resolved=address):
+                with patch('socket.getaddrinfo', return_value=[(family, socket.SOCK_STREAM, 6, '', sockaddr)]):
+                    with self.assertRaises(ValueError):
+                        self.checker.public_destination('https://example.org/')
+
+        for url in (
+            'https://[64:ff9b::169.254.169.254]/',
+            'https://[64:ff9b::127.0.0.1]/',
+            'https://[::127.0.0.1]/',
+            'https://[::169.254.169.254]/',
+            'https://[::ffff:127.0.0.1]/',
+            'https://[::ffff:8.8.8.8]/',
+            'https://[::ffff:0:127.0.0.1]/',
+            'https://[2002:7f00:0001::]/',
+            'https://[2001::1]/',
+            'https://[fec0::1]/',
+            'https://192.88.99.1/',
+            'https://100.64.0.1/',
+            'https://[2606:4700:4700::1111%25lo0]/',
+            'https://[2606:4700:4700::1111%lo0]/',
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                self.checker.public_destination(url)
+
+        # Non-zero IPv6 scope_id returned in sockaddr tuple must also be rejected.
+        scoped = [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('2606:4700:4700::1111', 443, 0, 1))]
+        with patch('socket.getaddrinfo', return_value=scoped):
+            with self.assertRaises(ValueError):
+                self.checker.public_destination('https://example.org/')
+
+    def test_mixed_dns_answer_with_non_public_address_is_rejected(self):
+        cases = (
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443)),
+             (socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b::169.254.169.254', 443, 0, 0))],
+            [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('2606:4700:4700::1111', 443, 0, 0)),
+             (socket.AF_INET, socket.SOCK_STREAM, 6, '', ('192.88.99.1', 443))],
+            [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('8.8.8.8', 443)),
+             (socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('::127.0.0.1', 443, 0, 0))],
+        )
+        for answers in cases:
+            with self.subTest(answers=answers):
+                with patch('socket.getaddrinfo', return_value=answers):
+                    with self.assertRaises(ValueError):
+                        self.checker.public_destination('https://example.org/')
+
+    def test_redirect_to_nat64_destination_is_blocked_before_connection(self):
+        client = self.checker.SourceClient()
+        connected_hosts = []
+
+        def fake_getaddrinfo(host, port, type=0):
+            if host == 'provider.example':
+                return [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.216.34', 443))]
+            if host == 'metadata-proxy.example':
+                return [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b::169.254.169.254', 443, 0, 0))]
+            raise AssertionError(f'Unexpected host lookup: {host}')
+
+        def fake_connection(host, address):
+            connected_hosts.append((host, address))
+            connection = MagicMock()
+            response = connection.getresponse.return_value.__enter__.return_value
+            if host == 'provider.example' and len(connected_hosts) == 1:
+                response.status = 404
+                response.getheaders.return_value = []
+                response.read.return_value = b''
+            else:
+                response.status = 302
+                response.getheaders.return_value = [('Location', 'https://metadata-proxy.example/latest/meta-data/')]
+                response.read.return_value = b''
+            return connection
+
+        with patch('socket.getaddrinfo', side_effect=fake_getaddrinfo), \
+                patch.object(self.checker, 'PublicConnection', side_effect=fake_connection), \
+                patch('time.sleep'):
+            result = client.check('https://provider.example/program', {})
+
+        self.assertEqual(result['outcome'], 'access-error')
+        self.assertIsNone(result['final_url'])
+        self.assertEqual(result['reason'], 'Destination resolves to a non-public address')
+        self.assertEqual(connected_hosts, [('provider.example', '93.184.216.34'), ('provider.example', '93.184.216.34')])
+
+    def test_first_destination_is_blocked_before_connection_when_not_public(self):
+        answer = [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b::169.254.169.254', 443, 0, 0))]
+        with patch('socket.getaddrinfo', return_value=answer), \
+                patch.object(self.checker, 'PublicConnection') as connection, \
+                patch('time.sleep'):
+            result = self.checker.SourceClient().check('https://provider.example/program', {})
+
+        connection.assert_not_called()
+        self.assertEqual(result['outcome'], 'access-error')
+        self.assertEqual(result['reason'], 'Destination resolves to a non-public address')
+
+    def test_public_ipv4_and_ipv6_destinations_are_accepted(self):
+        public_addresses = (
+            '1.1.1.1',
+            '8.8.8.8',
+            '93.184.216.34',
+            '140.82.121.4',
+            '192.88.100.1',
+            '2001:200::1',
+            '2001:4860:4860::8888',
+            '2606:2800:220:1:248:1893:25c8:1946',
+            '2606:4700:4700::1111',
+            '2a00:1450:4001:800::200e',
+        )
+        for address in public_addresses:
+            family = socket.AF_INET6 if ':' in address else socket.AF_INET
+            sockaddr = (address, 443, 0, 0) if family == socket.AF_INET6 else (address, 443)
+            with self.subTest(address=address):
+                self.assertTrue(self.checker._is_public_ip(address))
+                self.assertTrue(self.checker._is_public_ip(ipaddress.ip_address(address)))
+                with patch('socket.getaddrinfo', return_value=[(family, socket.SOCK_STREAM, 6, '', sockaddr)]):
+                    parts, resolved = self.checker.public_destination('https://example.org/program')
+                self.assertEqual(parts.hostname, 'example.org')
+                self.assertEqual(resolved, address)
+
+        self.assertFalse(self.checker._is_public_ip(ipaddress.IPv6Address('2606:4700:4700::1111%en0')))
+        self.assertFalse(self.checker._is_public_ip('not-an-ip'))
+        self.assertFalse(self.checker._is_public_ip(None))
 
     def client(self, responses):
         calls = []

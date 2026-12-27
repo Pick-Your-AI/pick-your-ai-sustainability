@@ -41,8 +41,12 @@ class InstitutionalReceivingTests(unittest.TestCase):
                 for url in urls:
                     self.assertIn(program, self.planned[url])
                 for kind in ("program", "application"):
-                    source = self.sources[record[f"official_{kind}_url"]]
-                    self.assertIn(f"{kind}_endpoint", source["source_roles"])
+                    endpoints = {
+                        url for url, source in self.sources.items()
+                        if program in source["opportunity_ids"]
+                        and f"{kind}_endpoint" in source["source_roles"]
+                    }
+                    self.assertEqual(endpoints, {record[f"official_{kind}_url"]})
 
     def test_original_access_scopes(self):
         for key, url in self.urls.items():

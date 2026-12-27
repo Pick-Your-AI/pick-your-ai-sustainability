@@ -2,7 +2,7 @@
   "schema_version": "sustainability-pipeline/v1",
   "status": "Draft evidence snapshot; no application or award claim",
   "prepared_on": "2026-10-19",
-  "record_count": 65,
+  "record_count": 66,
   "known_execution_activity": {
     "applications_submitted": 0,
     "provider_accounts_activated": 0,
@@ -19,7 +19,7 @@
     {
       "opportunity_id": "NLNET-RESTACK",
       "program_name": "Restack",
-      "source_review_status": "Independent findings accepted; applicant qualification remains separate",
+      "source_review_status": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
       "research_status": "Done",
       "opportunity_stage": "Discovered",
@@ -30,7 +30,7 @@
       "award_status": "Unknown; no award evidence established",
       "activation_status": "No activation in this execution; prior account state Unknown",
       "reporting_status": "No binding schedule established. The canonical assessment separates illustrative MoU clauses from an actual accepted agreement.",
-      "verified_deadline": "2026-11-03",
+      "verified_deadline": "2027-01-03",
       "deadline_timezone": "CET (UTC+01:00)",
       "priority": "P3",
       "score": null,
@@ -39,7 +39,7 @@
     {
       "opportunity_id": "NLNET-CODESUPPLY",
       "program_name": "CodeSupply",
-      "source_review_status": "Independent findings accepted; applicant qualification remains separate",
+      "source_review_status": "First-call research independently accepted in October. The second-call deadline was checked on December 14. Applicant qualification remains separate.",
       "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
       "research_status": "Done",
       "opportunity_stage": "Verified",
@@ -50,7 +50,7 @@
       "award_status": "Unknown; no award evidence established",
       "activation_status": "No activation in this execution; prior account state Unknown",
       "reporting_status": "No binding schedule established. The canonical assessment separates illustrative MoU clauses from an actual accepted agreement.",
-      "verified_deadline": "2026-11-03",
+      "verified_deadline": "2027-01-03",
       "deadline_timezone": "CET (UTC+01:00)",
       "priority": "P2",
       "score": null,
@@ -781,10 +781,10 @@
       "program_name": "Summer of Code mentoring organization",
       "source_review_status": "Oct 19 public-source mentorship findings summarized; current receiving acceptance and future-cycle terms pending.",
       "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/66",
-      "research_status": "In Progress",
+      "research_status": "Blocked",
       "opportunity_stage": "Discovered",
       "disposition": "P2 prepare mentoring capability; defer application and participant recruitment. Oct 19 closed-intake observation is not a new-cycle decision.",
-      "eligibility": "Unknown; closed intake",
+      "eligibility": "Unknown eligibility and current intake",
       "application_gate": "Not authorized; source review does not establish applicant eligibility, capacity or permission to apply.",
       "application_outcome": "No submission in this execution; historical state Unknown",
       "award_status": "Unknown; no award evidence established",
@@ -1034,7 +1034,7 @@
       "deadline_timezone": null,
       "priority": "P3",
       "score": null,
-      "next_action": "Verify an actual qualifying researcher/institution, country, proposal, billing authority, award-specific expiry and publication acknowledgment; no account or application action."
+      "next_action": "Verify the researcher, institutional eligibility, approved country and proposal. Check the proposal applicant count, prior faculty and postdoc applications, prior awards, annual application history for PhD students and whether the separate referral route applies. Confirm billing authority, award-specific expiry and publication acknowledgment before any separately authorized action. For any authorized workload, confirm the released balance in the credited billing account before starting the workload and confirm the credit is still active before relying on it for continued work. Before any separately authorized submission, confirm with the institution that the applicant can accept the credit, the credit complies with applicable law and ethics rules, and receipt will not impair Google's current or future ability to do business with the institution."
     },
     {
       "opportunity_id": "AWS-CLOUD-CREDIT-RESEARCH",
@@ -1054,7 +1054,27 @@
       "deadline_timezone": null,
       "priority": "P3",
       "score": null,
-      "next_action": "Confirm real institutional applicant and eligible account, reconcile conflicting timing, and qualify rights/overage/exit before any separately authorized inquiry or application."
+      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Before accepting credit, confirm authority to bind the institution, legal and ethics compliance (including applicable procurement rules), and no conflict of interest for the AWS contracting entity. Verify that the project is finite and outside the FAQ exclusions. Review any project agreement and milestones, plan for progress requests and check whether Government Entity duties apply. Review with the institution before acceptance how AWS may use the recipient's name and likeness for customer identification and the research-credit program, and how AWS and its affiliates may use requested progress details to administer project support. Plan for credit repayment and compliance records, and confirm AWS authorization if combining offers. Confirm the intended AWS account before redeeming the code. Confirm the credit code application cycle, expiry billing cycle and actual credit status. Separately, confirm the award permits organization sharing. Verify the credit owner's organization join date and first eligible sharing month. Check the organization's credit-sharing settings at month-end against the award's project scope. Verify coverage for each service and fee, including Marketplace image fees billed separately from EC2 compute, before counting charges as covered. Verify rights, overage and exit before any separately authorized inquiry or application."
+    },
+    {
+      "opportunity_id": "CATALYST-EXPLORATORY-FUND",
+      "program_name": "Catalyst Exploratory Fund (Track 01)",
+      "source_review_status": "Source facts checked",
+      "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/23",
+      "research_status": "Done",
+      "opportunity_stage": "Discovered",
+      "disposition": null,
+      "eligibility": "Unknown",
+      "application_gate": "Not authorized; source review does not establish applicant eligibility, capacity or permission to apply.",
+      "application_outcome": "No submission in this execution; historical state Unknown",
+      "award_status": "Unknown; no award evidence established",
+      "activation_status": "No activation in this execution; prior account state Unknown",
+      "reporting_status": "Not yet established; review the actual award paperwork before acceptance because obligations may precede activation.",
+      "verified_deadline": "2026-12-31",
+      "deadline_timezone": "Not stated on the official pages; exact time and zone Unknown",
+      "priority": "P2",
+      "score": null,
+      "next_action": "Resolve the five team questions in the merged brief (applicant and team, one scope, proposal writers, budget, payout and tax) before any decision to apply; no submission is authorized."
     },
     {
       "opportunity_id": "SENTRY-OSS-SPONSORSHIP",
@@ -1261,7 +1281,7 @@
       "program_name": "LFX Mentorship project enrollment",
       "source_review_status": "Dated public-source findings summarized from standalone research; independent receiving acceptance pending.",
       "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/66",
-      "research_status": "In Progress",
+      "research_status": "Blocked",
       "opportunity_stage": "Discovered",
       "disposition": "P2 defer enrollment; complete program/rights and actual capacity gates.",
       "eligibility": "Unknown; actual applicant, capacity, authority and admission not established",
@@ -1279,7 +1299,7 @@
     {
       "opportunity_id": "KNOWBILITY-AIR",
       "program_name": "Accessibility Internet Rally (AIR)",
-      "source_review_status": "Pinned standalone public-documentation findings dated 2026-11-17; independent receiving findings acceptance pending.",
+      "source_review_status": "Public program and participation findings dated 2026-11-17 with a separate 2026-11-18 UTC Rally Rules site and handoff review. Independent receiving acceptance pending.",
       "owning_research_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/59",
       "research_status": "In Progress",
       "opportunity_stage": "Discovered",

@@ -2,8 +2,8 @@
   "schema_version": "sustainability-freshness/v1",
   "status": "Draft source and endpoint tracking register; dates reflect actual evidence, not inferred form review",
   "prepared_on": "2026-10-19",
-  "source_count": 497,
-  "records_count": 65,
+  "source_count": 505,
+  "records_count": 66,
   "sources": [
     {
       "url": "https://academicgrants.nvidia.com",
@@ -1191,8 +1191,8 @@
     },
     {
       "url": "https://nlnet.nl/codesupply/",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Relevant actual official text checked for canonical NLnet assessment. Public form read without entering or submitting data; applicant and actual agreement facts remain unqualified.",
+      "last_verified": "2026-12-14",
+      "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
       "opportunity_ids": [
         "NLNET-CODESUPPLY"
       ],
@@ -1202,12 +1202,12 @@
         "Before qualification, application, agreement, activation or public eligibility reliance",
         "Upon changed call, deadline, policy, source access or applicant facts"
       ],
-      "state": "Source checked; canonical NLnet research independently accepted",
+      "state": "Second-call deadline checked. October acceptance covers the first-call research.",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
       ],
-      "last_attempted": "2026-10-19"
+      "last_attempted": "2026-12-14"
     },
     {
       "url": "https://nlnet.nl/commonsfund/",
@@ -1272,8 +1272,8 @@
     },
     {
       "url": "https://nlnet.nl/restack/",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Relevant actual official text checked for canonical NLnet assessment. Public form read without entering or submitting data; applicant and actual agreement facts remain unqualified.",
+      "last_verified": "2026-12-14",
+      "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
       "opportunity_ids": [
         "NLNET-RESTACK"
       ],
@@ -1283,12 +1283,12 @@
         "Before qualification, application, agreement, activation or public eligibility reliance",
         "Upon changed call, deadline, policy, source access or applicant facts"
       ],
-      "state": "Source checked; canonical NLnet research independently accepted",
+      "state": "Second-call deadline checked. October acceptance covers the first-call research.",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
       ],
-      "last_attempted": "2026-10-19"
+      "last_attempted": "2026-12-14"
     },
     {
       "url": "https://openai.com/form/codex-for-oss/",
@@ -1306,7 +1306,8 @@
       ],
       "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
       "source_roles": [
-        "application_endpoint"
+        "application_endpoint",
+        "governing_source_evidence"
       ],
       "freshness_review_observations": [
         {
@@ -1797,7 +1798,8 @@
       ],
       "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
       "source_roles": [
-        "application_endpoint"
+        "application_endpoint",
+        "governing_source_evidence"
       ],
       "freshness_review_observations": [
         {
@@ -1877,7 +1879,7 @@
               "next_action": "Review applicable public content or obtain separately authorized account review before relying on the affected claim; no selected internal date or accepted owner."
             }
           ],
-          "source_revision": "deb8e72d23df3d818f811289b38c8b87eab4bbfa"
+          "source_revision": "07d7f4eb38dedf0be5f891ebe5ef36ff96fea3aa"
         },
         {
           "opportunity_ids": [
@@ -1930,7 +1932,7 @@
             "governing_source_evidence",
             "program_endpoint"
           ],
-          "source_revision": "deb8e72d23df3d818f811289b38c8b87eab4bbfa"
+          "source_revision": "07d7f4eb38dedf0be5f891ebe5ef36ff96fea3aa"
         },
         {
           "opportunity_ids": [
@@ -2106,14 +2108,13 @@
       "state": "Source checked; application and applicant conditions may remain Unknown",
       "source_roles": [
         "application_endpoint",
-        "governing_source_evidence",
-        "program_endpoint"
+        "governing_source_evidence"
       ]
     },
     {
       "url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Published facts recorded for linked opportunities",
+      "last_verified": "2026-12-26",
+      "verification_scope": "The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -2123,7 +2124,7 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
@@ -2159,8 +2160,26 @@
           "provenance": [
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html",
+          "verification_scope": "The public AMD Developer Cloud product FAQ describes $100, generally expiring 30 days from deposit. It says AMD automatically charges the payment method on file at credit exhaustion and warns that exhaustion can end GPU and data access. If credit expires without an active payment method, the GPU VM is destroyed and access to its data ends. No account, payment method or data retention was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
         }
-      ]
+      ],
+      "last_attempted": "2026-12-26"
     },
     {
       "url": "https://www.cloudflare.com/lp/oss-sponsorship/",
@@ -2463,8 +2482,8 @@
     },
     {
       "url": "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Published facts recorded for linked opportunities",
+      "last_verified": "2026-11-17",
+      "verification_scope": "Closed lead notice, faculty/institution/software requirements; historical controls do not reopen intake.",
       "opportunity_ids": [
         "NVIDIA-ACADEMIC"
       ],
@@ -2474,7 +2493,7 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon provider redirect, changed eligibility/benefit/price, closure/reopening or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; prior acceptance does not accept the new receiving scope. See program_scope_observations.",
+      "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
@@ -2511,7 +2530,8 @@
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
         }
-      ]
+      ],
+      "last_attempted": "2026-11-17"
     },
     {
       "url": "https://www.research.gov",
@@ -3751,8 +3771,9 @@
     },
     {
       "url": "https://aws.amazon.com/awscredits/",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Promotional Credit Terms dated 2026-09-24; current general credit conditions, not an actual OSS award",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Research-credit scope. The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity (any entity that is part of a government at any level or is substantially owned, funded, managed or controlled by one, including public educational institutions), the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. The terms also say under §4, recipients must reimburse AWS for credits used in violation of the terms, keep accurate and complete compliance records, and promptly provide reasonable documentary evidence to AWS. They say under §6, recipients need AWS authorization before combining credits with any other promotional or incentive offer from AWS or its affiliates. The terms say under §1, credit offsets designated eligible fees and charges only in the billing cycle in which the code is applied or later. Charges from earlier billing cycles are outside the credit window. The terms also say under §1, unless AWS authorizes coverage, credit excludes charges for Amazon Mechanical Turk, AWS Managed Services, AWS Marketplace, AWS Professional Services, AWS Training, AWS Certification, Amazon Route 53 domain name registration or transfer, cryptocurrency mining services, and other services designated by the AWS contracting entity. The same exception applies to excluded AWS Support plans (AWS Enterprise Support, AWS Unified Operations, AWS Enterprise On-Ramp, AWS Resold Support versions of those three plans, and AWS Partner-Led Support) and upfront fees for any service, including Savings Plans and Reserved Instances. The terms say under §5, all recipients warrant on acceptance that they have authority to bind the entity they represent, that receipt and use of credit comply with applicable laws, rules, regulations and binding orders (including ethics and procurement rules), and that receipt and use create no conflict of interest for the AWS contracting entity. They also say under §10(d), recipients of credit for a scope or purpose agreed with AWS must use credit only for that project. Any estimates or work scope provided to AWS must be accurate to the best of the recipient's knowledge. Credit depends on completing any agreed milestones as confirmed by AWS unless AWS agrees otherwise. Recipients must provide progress details on reasonable AWS request to the extent permitted by law. Recipients consent to AWS and its affiliates using those details to administer AWS support for that project. The terms say under §2, each promotional credit code can be redeemed only once and only on one AWS account. The terms say under §3, recipients cannot transfer credit, and credit ordinarily applies only to their own AWS account. The restriction allows authorized sharing within AWS Organizations. The terms say under §9, recipients forfeit credit if they miss the redemption deadline. Redeemed credit offsets eligible charges throughout the billing cycle in which it expires. AWS may cancel credit at any time and gives no refunds for expired or canceled credit. The terms say under §10(b), the AWS contracting entity may use the recipient's name and likeness to further the research-credit program and identify the recipient as a credit recipient and AWS customer. Actual credit status and organization sharing settings remain Unknown. No account, payment or institutional acceptance authority, partner, project agreement, charge eligibility or offer-combination authorization was verified.",
       "opportunity_ids": [
         "AWS-OSS-CREDITS",
         "AWS-CLOUD-CREDIT-RESEARCH"
@@ -3797,6 +3818,39 @@
           "provenance": [
             "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+            "Attributed to the 2026-11-18 standalone GPU matrix observation (W3)."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/awscredits/",
+          "verification_scope": "Research-credit scope. The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity (any entity that is part of a government at any level or is substantially owned, funded, managed or controlled by one, including public educational institutions), the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. The terms also say under §4, recipients must reimburse AWS for credits used in violation of the terms, keep accurate and complete compliance records, and promptly provide reasonable documentary evidence to AWS. They say under §6, recipients need AWS authorization before combining credits with any other promotional or incentive offer from AWS or its affiliates. The terms say under §1, credit offsets designated eligible fees and charges only in the billing cycle in which the code is applied or later. Charges from earlier billing cycles are outside the credit window. The terms also say under §1, unless AWS authorizes coverage, credit excludes charges for Amazon Mechanical Turk, AWS Managed Services, AWS Marketplace, AWS Professional Services, AWS Training, AWS Certification, Amazon Route 53 domain name registration or transfer, cryptocurrency mining services, and other services designated by the AWS contracting entity. The same exception applies to excluded AWS Support plans (AWS Enterprise Support, AWS Unified Operations, AWS Enterprise On-Ramp, AWS Resold Support versions of those three plans, and AWS Partner-Led Support) and upfront fees for any service, including Savings Plans and Reserved Instances. The terms say under §5, all recipients warrant on acceptance that they have authority to bind the entity they represent, that receipt and use of credit comply with applicable laws, rules, regulations and binding orders (including ethics and procurement rules), and that receipt and use create no conflict of interest for the AWS contracting entity. They also say under §10(d), recipients of credit for a scope or purpose agreed with AWS must use credit only for that project. Any estimates or work scope provided to AWS must be accurate to the best of the recipient's knowledge. Credit depends on completing any agreed milestones as confirmed by AWS unless AWS agrees otherwise. Recipients must provide progress details on reasonable AWS request to the extent permitted by law. Recipients consent to AWS and its affiliates using those details to administer AWS support for that project. The terms say under §2, each promotional credit code can be redeemed only once and only on one AWS account. The terms say under §3, recipients cannot transfer credit, and credit ordinarily applies only to their own AWS account. The restriction allows authorized sharing within AWS Organizations. The terms say under §9, recipients forfeit credit if they miss the redemption deadline. Redeemed credit offsets eligible charges throughout the billing cycle in which it expires. AWS may cancel credit at any time and gives no refunds for expired or canceled credit. The terms say under §10(b), the AWS contracting entity may use the recipient's name and likeness to further the research-credit program and identify the recipient as a credit recipient and AWS customer. Actual credit status and organization sharing settings remain Unknown. No account, payment or institutional acceptance authority, partner, project agreement, charge eligibility or offer-combination authorization was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
         }
       ]
     },
@@ -3838,10 +3892,11 @@
     },
     {
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
-      "last_verified": "2026-10-19",
-      "verification_scope": "Credit details and sharing documentation; no account or console observation",
+      "last_verified": "2026-12-27",
+      "verification_scope": "AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified.",
       "opportunity_ids": [
-        "AWS-OSS-CREDITS"
+        "AWS-OSS-CREDITS",
+        "AWS-CLOUD-CREDIT-RESEARCH"
       ],
       "next_verification_date": null,
       "triggers": [
@@ -3849,9 +3904,67 @@
         "Before application, agreement, activation or public qualification claim",
         "Upon changed terms, source conflict or applicant/workload change"
       ],
-      "state": "Source checked at stated scope; applicant and application acceptance remain separate",
+      "state": "Dated scoped public-source observation for research credits. Independent receiving acceptance pending.",
       "source_roles": [
         "governing_source_evidence"
+      ],
+      "last_attempted": "2026-12-27",
+      "program_scope_observations": [
+        {
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
+          "last_verified": "2026-10-19",
+          "verification_scope": "Credit details and sharing documentation; no account or console observation",
+          "opportunity_ids": [
+            "AWS-OSS-CREDITS"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly program review",
+            "Before application, agreement, activation or public qualification claim",
+            "Upon changed terms, source conflict or applicant/workload change"
+          ],
+          "state": "Source checked at stated scope; applicant and application acceptance remain separate",
+          "source_roles": [
+            "governing_source_evidence"
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
+          "verification_scope": "AWS Billing User Guide. With authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them. No account, sharing preferences or award was inspected.",
+          "state": "Dated scoped public-source observation for research credits. Independent receiving acceptance pending.",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
+          "verification_scope": "AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified.",
+          "state": "Dated scoped public-source observation for research credits. Independent receiving acceptance pending.",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
+        }
+      ],
+      "provenance": [
+        "Unauthenticated public page retrieval on 2026-12-27."
       ]
     },
     {
@@ -10182,9 +10295,9 @@
     },
     {
       "url": "https://www.amd.com/en/developer/resources/cloud-access.html",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Conflicting general-page 25h/about US$50/10-day offer and card terms.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. It also says an expired or otherwise invalid credit card ends access to the GPU and its data even if credit hours remain. No account, redemption or actual offer was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -10194,19 +10307,60 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Conflicting general-page 25h/about US$50/10-day offer and card terms.",
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://www.amd.com/en/developer/resources/cloud-access.html",
+          "verification_scope": "The public Cloud Access FAQ describes 25 hours (about US$50) expiring 10 days from deposit and requires a valid credit card to access the hours. It says access to the GPU, its data and AMD Developer Cloud ends at credit exhaustion even though a valid credit card is required. It also says an expired or otherwise invalid credit card ends access to the GPU and its data even if credit hours remain. No account, redemption or actual offer was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        }
       ]
     },
     {
       "url": "https://edu.google.com/programs/credits/research/",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Public institutional research-credit intake, proposal/billing fields, noncommercial/activation and redemption-based expiry terms.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public application terms. Faculty must accept and use credits on behalf of their educational institution. PhD students may use credits only in their institutional student role. Both must use credits for the project described in the application. Personal use is prohibited for both. The form says submitting represents that the applicant has authority to accept the credit, the credit complies with applicable laws and regulations, including relevant ethics rules, and providing the credit will not harm Google's current or future ability to do business with the educational entity. Credit expires 365 days from coupon redemption or when the credit is fully used, whichever comes first. Google may issue credit in increments as it is used during the validity period. No applicant, institution or account was verified, and no form was submitted.",
       "opportunity_ids": [
         "GOOGLE-CLOUD-RESEARCH-CREDITS"
       ],
@@ -10216,19 +10370,64 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Public institutional research-credit intake, proposal/billing fields, noncommercial/activation and redemption-based expiry terms.",
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://edu.google.com/programs/credits/research/",
+          "verification_scope": "Public application terms. Faculty must accept and use credits on behalf of their educational institution. PhD students may use credits only in their institutional student role. Both must use credits for the project described in the application. Personal use is prohibited for both. The form says submitting represents that the applicant has authority to accept the credit, the credit complies with applicable laws and regulations, including relevant ethics rules, and providing the credit will not harm Google's current or future ability to do business with the educational entity. Credit expires 365 days from coupon redemption or when the credit is fully used, whichever comes first. Google may issue credit in increments as it is used during the validity period. No applicant, institution or account was verified, and no form was submitted.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "submission_access": {
+            "status": "public_fields_observed",
+            "last_attempted": "2026-12-26",
+            "last_verified": "2026-12-26"
+          }
+        }
       ]
     },
     {
       "url": "https://support.google.com/google-cloud-higher-ed/answer/10723679?hl=en",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Public program FAQ, award maxima, acknowledgment, issuance-based expiry and service exclusions. Base URL initially inaccessible; explicit hl=en succeeded.",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public program FAQ. Credit expires 365 days from issuance or when the credit is fully used, whichever comes first. Google reserves the right to revoke credit awards. No actual award or credited balance was verified.",
       "opportunity_ids": [
         "GOOGLE-CLOUD-RESEARCH-CREDITS"
       ],
@@ -10238,12 +10437,53 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "url": "https://support.google.com/google-cloud-higher-ed/answer/10723679?hl=en",
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Public program FAQ, award maxima, acknowledgment, issuance-based expiry and service exclusions. Base URL initially inaccessible; explicit hl=en succeeded.",
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10723679?hl=en",
+          "verification_scope": "Public program FAQ. Credit expires 365 days from issuance or when the credit is fully used, whichever comes first. Google reserves the right to revoke credit awards. No actual award or credited balance was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        }
       ]
     },
     {
@@ -10270,9 +10510,9 @@
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Institutional researcher eligibility, rolling review, 90–120-day estimate, amounts and EC2 restrictions.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10282,19 +10522,77 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-27."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Institutional researcher eligibility, rolling review, 90–120-day estimate, amounts and EC2 restrictions.",
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+          "verification_scope": "Public program Eligibility section. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+          "verification_scope": "AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
+        }
       ]
     },
     {
       "url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Actual linked public application landing text: Free Tier exclusion, proposal/outcome plans, 30–60-day estimate and account-applied expiry; JS form not entered.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10304,19 +10602,86 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
-        "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+        "Unauthenticated public page retrieval on 2026-12-27."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Actual linked public application landing text: Free Tier exclusion, proposal/outcome plans, 30–60-day estimate and account-applied expiry; JS form not entered.",
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "verification_scope": "Public application landing page fine print. Promotional credits exclude upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established, and the application form was not entered.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "submission_access": {
+            "status": "unattempted",
+            "last_attempted": null,
+            "last_verified": null
+          }
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "verification_scope": "AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ],
+          "submission_access": {
+            "status": "unattempted",
+            "last_attempted": null,
+            "last_verified": null
+          }
+        }
       ]
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-      "last_verified": null,
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Earlier institutional email/account attribution not renewed; related FAQ child pages redirected to general Public Sector page. Retain named parent URL and exact bounded failure note; no invented child URLs, status codes or successful prerequisite check. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger W2; supplement and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10326,14 +10691,12 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Mixed dated program scopes; preserve original access limits and consult program_scope_observations. No actual applicant or complete private form verified.",
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "unverified_research_endpoint",
         "governing_source_evidence"
       ],
       "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+        "Unauthenticated public page retrieval on 2026-12-27."
       ],
       "program_scope_observations": [
         {
@@ -10371,14 +10734,49 @@
             "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
             "Actual unauthenticated public parent FAQ retrieval on 2026-11-18; no credentialed API or provider interaction."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+          "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding. No child FAQ, application form, applicant or account was inspected.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ],
+          "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+          "verification_scope": "AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
         }
       ]
     },
     {
       "url": "https://developer.amd.com/resources/",
-      "last_verified": null,
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Later read found only resources/navigation and did not sustain earlier credit-term attribution. Record rejected attribution/access scope; never count as credit eligibility verification. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger A2; lines 29-32 and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected.",
       "opportunity_ids": [
         "AMD-DEVCLOUD"
       ],
@@ -10388,13 +10786,226 @@
         "Before any application, agreement, activation or current qualification claim",
         "Changed terms, intake, redirects or contradictory evidence"
       ],
-      "state": "Not Verified; successful check remains null",
+      "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "unverified_research_endpoint"
+        "governing_source_evidence"
       ],
       "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+        "Attributed to the 2026-11-18 standalone GPU matrix observation (A2)."
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": null,
+          "last_attempted": "2026-11-17",
+          "verification_scope": "Later read found only resources/navigation and did not sustain earlier credit-term attribution. Record rejected attribution/access scope; never count as credit eligibility verification. Observed navigation or access history does not verify the governing program claim at this URL. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md ledger A2; lines 29-32 and evidence ledger. Original dated standalone scope retained; no new provider retrieval.",
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Monthly research review",
+            "Before any application, agreement, activation or current qualification claim",
+            "Changed terms, intake, redirects or contradictory evidence"
+          ],
+          "state": "Not Verified; successful check remains null",
+          "source_roles": [
+            "unverified_research_endpoint"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/365e84670ca1e63842ea4af9bf3405f039358601/research/compute/gpu-access-matrix.md",
+            "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "AMD-DEVCLOUD"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "The public AMD resources FAQ offered a choice of AMD Developer Cloud or Fireworks AI and described sending a redemption link or promo code by email after verification. For AMD Developer Cloud, it described $100 in credit with a default expiry of 30 days from account creation or login through the emailed redemption link. The credit-confirmation email may specify different terms. No member form, email, account or redemption was inspected.",
+          "state": "Dated public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
+            "Attributed to the 2026-11-18 standalone GPU matrix observation (A2)."
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://researchsoftwarecatalyst.fund/",
+      "last_verified": "2026-12-11",
+      "verification_scope": "Published facts recorded for linked opportunities",
+      "opportunity_ids": [
+        "CATALYST-EXPLORATORY-FUND"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Before any application decision, submission, agreement or public qualification claim",
+        "Upon changed eligibility, amount, deadline, closure or the Track 02 opening",
+        "Upon redirect, access error or contradictory evidence"
+      ],
+      "state": "Source checked; application and applicant conditions remain Unknown",
+      "source_roles": [
+        "governing_source_evidence",
+        "program_endpoint"
+      ]
+    },
+    {
+      "url": "https://researchsoftwarecatalyst.fund/apply/",
+      "last_verified": "2026-12-11",
+      "verification_scope": "Published facts recorded for linked opportunities",
+      "opportunity_ids": [
+        "CATALYST-EXPLORATORY-FUND"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Before any application decision, submission, agreement or public qualification claim",
+        "Upon changed eligibility, amount, deadline, closure or the Track 02 opening",
+        "Upon redirect, access error or contradictory evidence"
+      ],
+      "state": "Source checked; application and applicant conditions remain Unknown",
+      "source_roles": [
+        "governing_source_evidence"
+      ]
+    },
+    {
+      "url": "https://researchsoftwarecatalyst.fund/faq/",
+      "last_verified": "2026-12-11",
+      "verification_scope": "Published facts recorded for linked opportunities",
+      "opportunity_ids": [
+        "CATALYST-EXPLORATORY-FUND"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Before any application decision, submission, agreement or public qualification claim",
+        "Upon changed eligibility, amount, deadline, closure or the Track 02 opening",
+        "Upon redirect, access error or contradictory evidence"
+      ],
+      "state": "Source checked; application and applicant conditions remain Unknown",
+      "source_roles": [
+        "governing_source_evidence"
+      ]
+    },
+    {
+      "url": "https://web.miniextensions.com/RcEBnv1WK6uoKvruuid0",
+      "last_verified": null,
+      "last_attempted": null,
+      "verification_scope": "Application form linked from the official pages; current form contents not opened or verified",
+      "opportunity_ids": [
+        "CATALYST-EXPLORATORY-FUND"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Before any application decision, submission, agreement or public qualification claim",
+        "Upon changed eligibility, amount, deadline, closure or the Track 02 opening",
+        "Upon redirect, access error or contradictory evidence"
+      ],
+      "state": "Not Verified — endpoint review required",
+      "source_roles": [
+        "application_endpoint"
+      ]
+    },
+    {
+      "url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified.",
+      "opportunity_ids": [
+        "GOOGLE-CLOUD-RESEARCH-CREDITS"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "Unauthenticated public page retrieval on 2026-12-27."
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+          "verification_scope": "Public Application guidelines. The guidelines say the program allows one applicant per proposal. The answer about resubmitting for the same project says faculty and postdoctoral researchers may apply only once. Google separately limits them to one ordinary award and permits one PhD application per year. The separate referral route requires two qualified faculty researchers. The referrer must confirm both have applied with their university email addresses and then share those matching addresses with Google. Google decides whether to award additional credits. No applicant, application history or referral was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+          "verification_scope": "Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://support.google.com/google-cloud-higher-ed/answer/10324705?hl=en",
+      "last_verified": "2026-12-26",
+      "last_attempted": "2026-12-26",
+      "verification_scope": "Public Eligibility page. Google requires applicants to be faculty, PhD students or postdoctoral researchers at a regionally accredited academic institution or a nonprofit research institution whose mission advances academic research and open scientific knowledge for the public benefit. Google excludes for-profit institutions. The page publishes the approved-country list. No applicant, institution or country of application was verified.",
+      "opportunity_ids": [
+        "GOOGLE-CLOUD-RESEARCH-CREDITS"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "Unauthenticated public page retrieval on 2026-12-26."
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-26",
+          "last_attempted": "2026-12-26",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10324705?hl=en",
+          "verification_scope": "Public Eligibility page. Google requires applicants to be faculty, PhD students or postdoctoral researchers at a regionally accredited academic institution or a nonprofit research institution whose mission advances academic research and open scientific knowledge for the public benefit. Google excludes for-profit institutions. The page publishes the approved-country list. No applicant, institution or country of application was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        }
       ]
     },
     {
@@ -10457,7 +11068,9 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "application_endpoint",
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10501,7 +11114,9 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "application_endpoint",
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "Public-source research performed for this receiving batch on 2026-11-17; no authenticated access or service use."
@@ -10545,7 +11160,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10556,6 +11172,160 @@
       "last_verified": "2026-10-19",
       "last_attempted": "2026-10-19",
       "verification_scope": "Scoped handbook governance/resources, contributor ownership, branding and termination findings.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/projects/dev_process/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E3 Development Process. Current principles, roles, project resources/plans, lifecycle/reviews/releases and change history; July 1, 2026 changes. No project-specific charter reviewed.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/org/documents/eclipse-ip-policy.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E4 IP Policy. Complete 12-page v8.0.1, effective March 18, 2026; earlier submission and defined content/specification scopes retained.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/legal/eca/eca.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E5 Contributor Agreement. Complete public 53-line v3.2.0, March 3, 2026; account acceptance form uninspected.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/membership/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E6 Membership. Current public classification, fee and enrollment description; no signed membership or chosen class.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/legal/logo-guidelines/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E7 Trademark Usage Policy. Complete current v1.1.1, March 18, 2026; actual branding permission unestablished.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://eclipse.org/legal/Trademark_Transfer_Agreement.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E8 Trademark/domain assignment. All seven pages, v2.7; blank transaction date and Exhibit A; no execution.",
+      "opportunity_ids": [
+        "ECLIPSE-PROJECT-HOSTING"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.eclipse.org/legal/privacy/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "E9 Website privacy. Complete policy, last updated February 15, 2024; implementation/private agreements unaudited.",
       "opportunity_ids": [
         "ECLIPSE-PROJECT-HOSTING"
       ],
@@ -10589,7 +11359,8 @@
       ],
       "state": "Not Verified; successful check remains null",
       "source_roles": [
-        "unverified_research_endpoint"
+        "unverified_research_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10611,7 +11382,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10655,6 +11427,359 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
+        "governing_source_evidence",
+        "application_endpoint"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/foundation/how-it-works/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A4 How ASF works. Complete current governance/membership overview; legacy URL redirected.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/licenses/contributor-agreements.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A5 Contributor agreements. Complete current process; signed forms uninspected.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://apache.org/licenses/icla.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A6 ICLA. Both pages, V2.2 blank form; no actual identity, signoff or employer authority.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/licenses/cla-corporate.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A7 Corporate agreement. Three pages, identifier `v r190612`; not assigned an inferred calendar date.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/licenses/software-grant-template.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A8 Software grant. Both pages of blank undated template; no donated-software schedule.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A9 Apache License 2.0. Entire license and appendix; January 2004; no actual relicensing performed.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/legal/resolved",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A10 Third-party license policy. Complete current policy; no full Pick Your AI dependency/material audit.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/legal/generative-tooling.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A11 Generative-tooling guidance. Complete guidance, self-described August 2026 position; legal discussion attributed to ASF.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/foundation/marks/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A12 Trademark policy. Complete v1.2, March 2021; actual mark/title/permission Unknown.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://infra.apache.org/infra-incubator.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A13 Infra and Incubator. Complete operational guide; no project allocation or SLA.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/legal/release-policy.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A14 Release policy. Complete current policy; release-artifact requirements distinguished from CI quotas.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/security/committers.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A15 Project security. Complete current guidance; no private portal or actual incident examined.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/foundation/sponsorship.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A16 Foundation sponsorship. Complete donor/recognition page; no admission or hosting price inferred.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.apache.org/foundation/individual-supporters",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A17 Individual Supporters. Complete current page; undated budget/average figures excluded from value estimates.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://attic.apache.org/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A18 Attic. Complete retirement overview; no continuing fix or trademark-return promise.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://incubator.apache.org/guides/retirement.html",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "A19 Podling retirement. Complete guide; operational references retained as published, no retirement performed.",
+      "opportunity_ids": [
+        "ASF-INCUBATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
         "governing_source_evidence"
       ],
       "provenance": [
@@ -10677,7 +11802,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10688,28 +11814,6 @@
       "last_verified": "2026-10-19",
       "last_attempted": "2026-10-19",
       "verification_scope": "Applicant forms, leader/attendance/geography wording and recurring capacity expectations.",
-      "opportunity_ids": [
-        "FFWD-NONPROFIT-ACCELERATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
-      ]
-    },
-    {
-      "url": "https://www.ffwd.org/terms-of-service",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "General terms effective Feb 1 2021; not cohort grant terms.",
       "opportunity_ids": [
         "FFWD-NONPROFIT-ACCELERATOR"
       ],
@@ -10743,7 +11847,74 @@
       ],
       "state": "Not Verified; successful check remains null",
       "source_roles": [
-        "unverified_research_endpoint"
+        "unverified_research_endpoint",
+        "application_endpoint"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.ffwd.org/terms-of-service",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "General terms effective Feb 1 2021; not cohort grant terms.",
+      "opportunity_ids": [
+        "FFWD-NONPROFIT-ACCELERATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.ffwd.org/privacy-policy",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "F5 Privacy. Complete February 1, 2021 policy; no actual processing/confidentiality audit.",
+      "opportunity_ids": [
+        "FFWD-NONPROFIT-ACCELERATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://www.ffwd.org/events-conduct-policy",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "F6 Event conduct. Complete linked policy; event duties distinct from grant conditions.",
+      "opportunity_ids": [
+        "FFWD-NONPROFIT-ACCELERATOR"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10765,7 +11936,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
@@ -10776,6 +11948,183 @@
       "last_verified": "2026-10-19",
       "last_attempted": "2026-10-19",
       "verification_scope": "2026 closed intake and founder/authority/40-hour/payment-entity conditions; no future cycle inferred.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence",
+        "application_endpoint"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/wp-content/uploads/2025/09/FY26-Echoing-Green-Recoverable-Grants-FAQ.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G3 FY26 recoverable-grant FAQ. All three PDF pages; no complete individual grant agreement.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/wp-content/uploads/2025/07/Echoing-Green-Offline-Fellowship-Worksheet-2026.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G4 2026 offline worksheet. All four PDF pages; incomplete outline of live form, not authored application answers.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/policies/privacy-policy/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G5 Privacy. Complete policy, updated August 5, 2025; includes application processing.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/policies/terms-of-use/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G6 Website terms. Complete public terms; public-comments license is not private-application IP terms.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/policies/content-rights-and-license/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G7 Content rights. Complete policy for provider content reuse; not a license imposed on this project.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/policies/code-of-conduct/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G8 Code of conduct. Complete participation policy; no fee or grant-repayment inference.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/follow-on-funding-2/",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G9 Follow-on funding. Complete current Fellow-only page; displayed window has no explicit year, separate amount currency unresolved.",
+      "opportunity_ids": [
+        "ECHOING-GREEN-FELLOWSHIP"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md"
+      ]
+    },
+    {
+      "url": "https://echoinggreen.org/wp-content/uploads/2026/01/FY25-Audited-Financial-Statements.pdf",
+      "last_verified": "2026-10-19",
+      "last_attempted": "2026-10-19",
+      "verification_scope": "G10 FY25 audited statements. Only Notes 10 and 14, including page 22 fiscal sponsorship; year ended June 30, 2025, audit dated December 11, 2025. No full audit review.",
       "opportunity_ids": [
         "ECHOING-GREEN-FELLOWSHIP"
       ],
@@ -10809,7 +12158,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -10853,7 +12203,8 @@
       ],
       "state": "Not Verified; successful check remains null",
       "source_roles": [
-        "unverified_research_endpoint"
+        "unverified_research_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -10875,7 +12226,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -10941,7 +12293,8 @@
       ],
       "state": "Not Verified; successful check remains null",
       "source_roles": [
-        "unverified_research_endpoint"
+        "unverified_research_endpoint",
+        "application_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -10963,7 +12316,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -11029,7 +12383,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "application_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/178c8ef16bd3e0c619762813e2fc7d8a255e8bde/research/partnerships/academic-partners.md"
@@ -11051,7 +12406,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/09fa80e154a4d0dc7795fc33559913fc36572ca4/research/partnerships/pro-bono-support.md",
@@ -11143,7 +12499,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/09fa80e154a4d0dc7795fc33559913fc36572ca4/research/partnerships/pro-bono-support.md"
@@ -11234,6 +12591,7 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
+        "program_endpoint",
         "governing_source_evidence"
       ],
       "provenance": [
@@ -11344,6 +12702,51 @@
       ],
       "state": "Not Verified; successful check remains null",
       "source_roles": [
+        "application_endpoint",
+        "unverified_research_endpoint"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/mentorship-volunteers.md"
+      ]
+    },
+    {
+      "url": "https://developers.google.com/open-source/gsoc/rules",
+      "last_verified": null,
+      "last_attempted": "2026-10-19",
+      "verification_scope": "S8 on 2026-10-19 recorded a redirect from https://developers.google.com/open-source/gsoc/rules to https://summerofcode.withgoogle.com/rules/ with zero readable lines. Round rules remain unverified. No new provider read.",
+      "opportunity_ids": [
+        "GSOC-MENTOR-ORG"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Not Verified; successful check remains null",
+      "source_roles": [
+        "unverified_research_endpoint"
+      ],
+      "provenance": [
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/mentorship-volunteers.md"
+      ]
+    },
+    {
+      "url": "https://summerofcode.withgoogle.com/rules/",
+      "last_verified": null,
+      "last_attempted": "2026-10-19",
+      "verification_scope": "S8 on 2026-10-19 recorded a redirect from https://developers.google.com/open-source/gsoc/rules to https://summerofcode.withgoogle.com/rules/ with zero readable lines. Round rules remain unverified. No new provider read.",
+      "opportunity_ids": [
+        "GSOC-MENTOR-ORG"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before any application, agreement, activation or current qualification claim",
+        "Changed terms, intake, redirects or contradictory evidence"
+      ],
+      "state": "Not Verified; successful check remains null",
+      "source_roles": [
         "unverified_research_endpoint"
       ],
       "provenance": [
@@ -11366,7 +12769,8 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/3c90787ea815de32debd7bfd2069f7308e0de9b5/research/security/external-review-support.md"
@@ -11374,9 +12778,9 @@
     },
     {
       "url": "https://knowbility.org/programs/air/rally-rules",
-      "last_verified": "2026-11-17",
-      "last_attempted": "2026-11-17",
-      "verification_scope": "Inherited PR160 pinned public read: participant commitments (including linked #participant-commitments), orientation prerequisite to matching, matched-client domain/hosting/content and representative meetings at least every other week; section 3.8 mandatory Knowbility logo linked to AIR landing page on every submitted website. Displayed update 2026-10-27 is a source version. Actual authority, rights and acceptance Unknown; no new provider read.",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "S8 supplemental public read on 2026-11-18 UTC only. The platform must be maintainable by the client (§3.3). Teams are expected to complete at least six pages (§3.7). The site requires home navigation with search, a contact page with a web form and the Knowbility logo linked to the AIR landing page (§3.8). Include a migration plan where applicable (§3.9) and client handoff and training. No project acceptance or authority established.",
       "opportunity_ids": [
         "KNOWBILITY-AIR"
       ],
@@ -11391,7 +12795,16 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/3c90787ea815de32debd7bfd2069f7308e0de9b5/research/security/external-review-support.md"
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/3c90787ea815de32debd7bfd2069f7308e0de9b5/research/security/external-review-support.md",
+        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/21764438247149391afa2e213f3e3afbf3b75af9/research/security/external-review-support.md#L116"
+      ],
+      "observation_history": [
+        {
+          "scope": "Inherited PR160 pinned public read: participant commitments (including linked #participant-commitments), orientation prerequisite to matching, matched-client domain/hosting/content and representative meetings at least every other week; section 3.8 mandatory Knowbility logo linked to AIR landing page on every submitted website. Displayed update 2026-10-27 is a source version. Actual authority, rights and acceptance Unknown; no new provider read.",
+          "last_verified": "2026-11-17",
+          "last_attempted": "2026-11-17",
+          "provenance": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/3c90787ea815de32debd7bfd2069f7308e0de9b5/research/security/external-review-support.md"
+        }
       ]
     },
     {
@@ -11410,769 +12823,11 @@
       ],
       "state": "Dated public-source observation; independent receiving acceptance pending",
       "source_roles": [
-        "governing_source_evidence"
+        "governing_source_evidence",
+        "program_endpoint"
       ],
       "provenance": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/09fa80e154a4d0dc7795fc33559913fc36572ca4/research/partnerships/pro-bono-support.md"
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/projects/dev_process/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Current principles, roles, project resources/plans, lifecycle/reviews/releases and change history; July 1, 2026 changes. No project-specific charter reviewed. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E3. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/org/documents/eclipse-ip-policy.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete 12-page v8.0.1, effective March 18, 2026; earlier submission and defined content/specification scopes retained. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E4. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/legal/eca/eca.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete public 53-line v3.2.0, March 3, 2026; account acceptance form uninspected. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E5. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/membership/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Current public classification, fee and enrollment description; no signed membership or chosen class. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E6. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/legal/logo-guidelines/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current v1.1.1, March 18, 2026; actual branding permission unestablished. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E7. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://eclipse.org/legal/Trademark_Transfer_Agreement.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "All seven pages, v2.7; blank transaction date and Exhibit A; no execution. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E8. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.eclipse.org/legal/privacy/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete policy, last updated February 15, 2024; implementation/private agreements unaudited. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger E9. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECLIPSE-PROJECT-HOSTING"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/foundation/how-it-works/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current governance/membership overview; legacy URL redirected. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A4. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/licenses/contributor-agreements.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current process; signed forms uninspected. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A5. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://apache.org/licenses/icla.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Both pages, V2.2 blank form; no actual identity, signoff or employer authority. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A6. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/licenses/cla-corporate.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Three pages, identifier `v r190612`; not assigned an inferred calendar date. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A7. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/licenses/software-grant-template.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Both pages of blank undated template; no donated-software schedule. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A8. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/licenses/LICENSE-2.0",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Entire license and appendix; January 2004; no actual relicensing performed. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A9. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/legal/resolved",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current policy; no full Pick Your AI dependency/material audit. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A10. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/legal/generative-tooling.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete guidance, self-described August 2026 position; legal discussion attributed to ASF. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A11. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/foundation/marks/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete v1.2, March 2021; actual mark/title/permission Unknown. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A12. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://infra.apache.org/infra-incubator.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete operational guide; no project allocation or SLA. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A13. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/legal/release-policy.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current policy; release-artifact requirements distinguished from CI quotas. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A14. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/security/committers.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current guidance; no private portal or actual incident examined. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A15. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/foundation/sponsorship.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete donor/recognition page; no admission or hosting price inferred. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A16. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.apache.org/foundation/individual-supporters",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current page; undated budget/average figures excluded from value estimates. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A17. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://attic.apache.org/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete retirement overview; no continuing fix or trademark-return promise. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A18. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://incubator.apache.org/guides/retirement.html",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete guide; operational references retained as published, no retirement performed. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger A19. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ASF-INCUBATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.ffwd.org/privacy-policy",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete February 1, 2021 policy; no actual processing/confidentiality audit. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger F5. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "FFWD-NONPROFIT-ACCELERATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://www.ffwd.org/events-conduct-policy",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete linked policy; event duties distinct from grant conditions. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger F6. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "FFWD-NONPROFIT-ACCELERATOR"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/wp-content/uploads/2025/09/FY26-Echoing-Green-Recoverable-Grants-FAQ.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "All three PDF pages; no complete individual grant agreement. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G3. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/wp-content/uploads/2025/07/Echoing-Green-Offline-Fellowship-Worksheet-2026.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "All four PDF pages; incomplete outline of live form, not authored application answers. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G4. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/policies/privacy-policy/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete policy, updated August 5, 2025; includes application processing. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G5. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/policies/terms-of-use/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete public terms; public-comments license is not private-application IP terms. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G6. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/policies/content-rights-and-license/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete policy for provider content reuse; not a license imposed on this project. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G7. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/policies/code-of-conduct/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete participation policy; no fee or grant-repayment inference. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G8. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/follow-on-funding-2/",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Complete current Fellow-only page; displayed window has no explicit year, separate amount currency unresolved. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G9. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
-      ]
-    },
-    {
-      "url": "https://echoinggreen.org/wp-content/uploads/2026/01/FY25-Audited-Financial-Statements.pdf",
-      "last_verified": "2026-10-19",
-      "last_attempted": "2026-10-19",
-      "verification_scope": "Only Notes 10 and 14, including page 22 fiscal sponsorship; year ended June 30, 2025, audit dated December 11, 2025. No full audit review. Evidence: https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md ledger G10. Dated standalone observation only; no new provider retrieval.",
-      "opportunity_ids": [
-        "ECHOING-GREEN-FELLOWSHIP"
-      ],
-      "next_verification_date": null,
-      "triggers": [
-        "Monthly research review",
-        "Before any application, agreement, activation or current qualification claim",
-        "Changed terms, intake, redirects or contradictory evidence"
-      ],
-      "state": "Historical dated public-source observation; independent receiving acceptance pending",
-      "source_roles": [
-        "governing_source_evidence"
-      ],
-      "provenance": [
-        "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/1d90126f8e9b87b0e8de0889a5abf5d81326a0ed/research/partnerships/institutional-homes.md",
-        "Attributed dated standalone observation; no new provider read by this receiving reconciliation."
       ]
     }
   ],
@@ -12182,8 +12837,8 @@
     "Current known deadlines never establish a next internal due date.",
     "Monthly review describes the operating procedure; no schedule has been installed."
   ],
-  "source_evidence_url_count": 466,
-  "additional_unverified_endpoint_count": 31,
+  "source_evidence_url_count": 471,
+  "additional_unverified_endpoint_count": 34,
   "check_policy": {
     "interval_hours": 6,
     "authorized_on": "2026-10-22",

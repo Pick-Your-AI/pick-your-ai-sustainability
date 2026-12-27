@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **502 distinct source and endpoint URLs** for 64 opportunity records. It includes 468 referenced URLs (467 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **505 distinct source and endpoint URLs** for 66 opportunity records. It includes 471 referenced URLs (470 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -126,3 +126,8 @@ The 2026-11-17 [pro bono assessment](../research/partnerships/pro-bono-support.m
 ## Receiving batch: Mentorship project readiness
 
 The [mentorship ledger](../research/partnerships/mentorship-volunteers.md) records the GSoC rules request and redirect target (S8) and the LFX portal (S9) as unreadable on 2026-10-19. All three remain in the plan with null successful verification dates. The receiving update uses the dated memo without a new provider check.
+
+
+## Receiving batch: Complete investigated program coverage and funding dispositions
+
+The 2026-11-17 ET preparation for [#30](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/30), [#31](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/31), [#59](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/59), [#65](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/65) reconciles `GOOGLE-NONPROFITS-US`, `NSF-PESOSE-26-506`, `KNOWBILITY-AIR`, `LAWYERS-ALLIANCE-NYC`. It preserves all unrelated records, original source dates and existing mechanism/review history. Affected records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.

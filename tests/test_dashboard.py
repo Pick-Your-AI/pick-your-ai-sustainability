@@ -194,6 +194,26 @@ class DashboardBoundaryTests(unittest.TestCase):
         self.assertEqual(self.inputs, original)
         self.assertIsNone(source["last_verified"])
 
+    def test_dated_read_requires_claim_scope(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        observation = {"opportunity_ids": ["EXAMPLE-A"], "last_verified": "2026-11-18"}
+        source["program_scope_observations"] = [observation]
+        for fields in ({}, {"verification_scope": None}, {"verification_scope": "  "},
+                       {"verification_scope": ["claim"]}):
+            with self.subTest(fields=fields), self.assertRaisesRegex(DASHBOARD.DashboardError, "verification_scope"):
+                observation.update(fields)
+                self.report()
+
+    def test_url_membership_cannot_authorize_retired_program(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        source["opportunity_ids"].append("RETIRED")
+        source["program_scope_observations"] = [{
+            "opportunity_ids": ["EXAMPLE-A", "RETIRED"], "last_verified": "2026-11-18",
+            "verification_scope": "Shared page",
+        }]
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "outside canonical register"):
+            self.report()
+
     def test_scoped_observation_cannot_publish_under_unrelated_existing_program(self):
         source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
         source["program_scope_observations"] = [{
@@ -203,11 +223,51 @@ class DashboardBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(DASHBOARD.DashboardError, "outside URL membership"):
             self.report()
         source["program_scope_observations"][0]["opportunity_ids"] = []
-        with self.assertRaisesRegex(DASHBOARD.DashboardError, "requires|Invalid scoped observation"):
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "Invalid scoped observation"):
             self.report()
         source["program_scope_observations"][0]["opportunity_ids"] = ["EXAMPLE-A", "EXAMPLE-A"]
-        with self.assertRaisesRegex(DASHBOARD.DashboardError, "outside URL membership"):
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "Duplicate scoped observation"):
             self.report()
+
+    def test_duplicate_source_membership_is_reported_before_scoped_checks(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        source["opportunity_ids"] = ["EXAMPLE-A", "EXAMPLE-A"]
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "Duplicate source opportunity membership"):
+            self.report()
+
+    def test_malformed_source_membership_scoped_shape_and_dates_raise_dashboard_error(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        original = copy.deepcopy(source)
+        for bad_ids in (None, 17, "EXAMPLE-A", [{}], [""]):
+            with self.subTest(bad_ids=bad_ids):
+                source.clear()
+                source.update(copy.deepcopy(original))
+                source["opportunity_ids"] = bad_ids
+                with self.assertRaisesRegex(DASHBOARD.DashboardError, "Invalid source opportunity membership"):
+                    self.report()
+        for bad_obs in ("not-a-list", ["not-a-dict"], [{"opportunity_ids": None}]):
+            with self.subTest(bad_obs=bad_obs):
+                source.clear()
+                source.update(copy.deepcopy(original))
+                source["program_scope_observations"] = bad_obs
+                with self.assertRaisesRegex(DASHBOARD.DashboardError, "Invalid scoped observation"):
+                    self.report()
+        for bad_date in ("2026-02-30", "2026/11/18", "2026-11-18T00:00:00Z", 20261118):
+            with self.subTest(top_level_date=bad_date):
+                source.clear()
+                source.update(copy.deepcopy(original))
+                source["last_verified"] = bad_date
+                with self.assertRaisesRegex(DASHBOARD.DashboardError, "Invalid top-level last_verified date"):
+                    self.report()
+            with self.subTest(scoped_date=bad_date):
+                source.clear()
+                source.update(copy.deepcopy(original))
+                source["program_scope_observations"] = [{
+                    "opportunity_ids": ["EXAMPLE-A"], "last_verified": bad_date,
+                    "verification_scope": "Synthetic bad date",
+                }]
+                with self.assertRaisesRegex(DASHBOARD.DashboardError, "Invalid scoped last_verified date"):
+                    self.report()
 
     def test_shared_url_keeps_program_scopes_and_history_without_global_maximum(self):
         source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]

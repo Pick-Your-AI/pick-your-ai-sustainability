@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime
 import hashlib
 import json
 import math
@@ -232,6 +232,16 @@ def github_metrics(observation: dict, discrepancies: list[dict]) -> dict:
     }
 
 
+def is_iso_date(value: Any) -> bool:
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def source_check_metrics(sources: dict[str, dict]) -> dict:
     """Count recorded URL/date coverage without extending a program/claim scope.
 
@@ -247,10 +257,20 @@ def source_check_metrics(sources: dict[str, dict]) -> dict:
     for url, source in sorted(sources.items()):
         top_level_date = source.get("last_verified")
         if top_level_date is not None:
+            require(is_iso_date(top_level_date), f"Invalid top-level last_verified date: {url}")
             top_level_dates[top_level_date] += 1
         observations = source.get("program_scope_observations", [])
-        dates = {observation["last_verified"] for observation in observations
-                 if observation.get("last_verified") is not None}
+        require(isinstance(observations, list), f"Invalid scoped observation list: {url}")
+        dates = set()
+        for position, observation in enumerate(observations):
+            require(isinstance(observation, dict), f"Invalid scoped observation: {url} index {position}")
+            scoped_date = observation.get("last_verified")
+            if scoped_date is not None:
+                require(is_iso_date(scoped_date), f"Invalid scoped last_verified date: {url} index {position}")
+                scope = observation.get("verification_scope")
+                require(isinstance(scope, str) and scope.strip(),
+                        f"Missing or invalid verification_scope: {url} index {position}")
+                dates.add(scoped_date)
         scoped_dates.update(dates)
         scoped_observations.extend({"url": url, "observation": observation}
                                    for observation in observations)
@@ -318,23 +338,41 @@ def calculate(audit: dict, inputs: dict) -> dict:
     for url in sorted(referenced - sources.keys()):
         discrepancies.append({"kind": "untracked_reference", "url": url})
     for url, source in sources.items():
-        for identity in source.get("opportunity_ids", []):
+        memberships = source.get("opportunity_ids", [])
+        require(
+            isinstance(memberships, list)
+            and all(isinstance(identity, str) and identity.strip() for identity in memberships),
+            "Invalid source opportunity membership: " + url,
+        )
+        membership_set = set(memberships)
+        require(len(memberships) == len(membership_set), "Duplicate source opportunity membership: " + url)
+        for identity in memberships:
             if identity not in indexed:
                 discrepancies.append({"kind": "unknown_source_membership", "url": url, "opportunity_id": identity})
-        memberships = source.get("opportunity_ids", [])
-        require(isinstance(memberships, list) and all(isinstance(identity, str) and identity.strip()
-                for identity in memberships), "Invalid source opportunity membership: " + url)
-        require(len(memberships) == len(set(memberships)), "Duplicate source opportunity membership: " + url)
         observations = source.get("program_scope_observations", [])
         require(isinstance(observations, list), "Invalid scoped observation list: " + url)
         for position, observation in enumerate(observations):
-            scoped_ids = observation.get("opportunity_ids") if isinstance(observation, dict) else None
-            require(isinstance(scoped_ids, list) and bool(scoped_ids)
-                    and all(isinstance(identity, str) and identity.strip() for identity in scoped_ids),
-                    f"Invalid scoped observation opportunity IDs: {url} index {position}")
-            require(len(scoped_ids) == len(set(scoped_ids))
-                    and set(scoped_ids).issubset(set(memberships)),
-                    f"Scoped observation outside URL membership: {url} index {position}")
+            require(isinstance(observation, dict), f"Invalid scoped observation: {url} index {position}")
+            scoped_ids = observation.get("opportunity_ids")
+            require(
+                isinstance(scoped_ids, list)
+                and bool(scoped_ids)
+                and all(isinstance(identity, str) and identity.strip() for identity in scoped_ids),
+                f"Invalid scoped observation opportunity IDs: {url} index {position}",
+            )
+            scoped_set = set(scoped_ids)
+            require(
+                len(scoped_ids) == len(scoped_set),
+                f"Duplicate scoped observation opportunity IDs: {url} index {position}",
+            )
+            require(
+                scoped_set.issubset(membership_set),
+                f"Scoped observation outside URL membership: {url} index {position}",
+            )
+            require(
+                scoped_set.issubset(indexed),
+                f"Scoped observation outside canonical register: {url} index {position}",
+            )
     without_review = [row["opportunity_id"] for row in rows if not complete_review_pointer(row)]
     stages = counts(rows, "opportunity_stage")
     for stage in STAGES:

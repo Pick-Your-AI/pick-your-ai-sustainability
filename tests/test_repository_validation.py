@@ -122,6 +122,33 @@ class RegisterChecks(unittest.TestCase):
         row["opportunity_ids"] = [{}]
         self.assertError("must be an array of strings")
 
+    def test_dated_read_requires_claim_scope(self):
+        source = self.freshness["sources"][0]
+        observation = {"opportunity_ids": source["opportunity_ids"], "last_verified": "2026-11-18"}
+        source["program_scope_observations"] = [observation]
+        for fields in ({}, {"verification_scope": None}, {"verification_scope": "  "},
+                       {"verification_scope": ["claim"]}):
+            with self.subTest(fields=fields):
+                observation.update(fields)
+                self.assertError("verification_scope")
+        del observation["verification_scope"]
+        observation["last_verified"] = None
+        self.assertEqual(self.errors(), [])
+
+    def test_current_deliverables_keep_dated_provenance_separate(self):
+        records = {row["opportunity_id"]: row for row in self.register["records"]}
+        for identity, path in (
+            ("GOOGLE-NONPROFITS-US", "docs/research/charitable-grant-prospect-matrix.md"),
+            ("NSF-PESOSE-26-506", "data/opportunities/nsf-pesose.json"),
+        ):
+            with self.subTest(identity=identity):
+                record = records[identity]
+                self.assertEqual(record["research_deliverable"], path)
+                self.assertTrue((ROOT / path).is_file())
+                receipt = record["research_receiving_2026_11_17"]
+                self.assertTrue(receipt["source_document_url"].endswith(
+                    f"/blob/{receipt['source_revision']}/{path}"))
+
     def test_scoped_read_must_be_a_nonempty_unique_subset_of_url_membership(self):
         source = next(row for row in self.freshness["sources"] if row.get("program_scope_observations"))
         foreign = next(row["opportunity_id"] for row in self.register["records"]
@@ -136,7 +163,29 @@ class RegisterChecks(unittest.TestCase):
         self.assertError("requires nonempty opportunity_ids strings")
         source["program_scope_observations"][0]["opportunity_ids"] = [source["opportunity_ids"][0]] * 2
         self.assertError("has duplicate opportunity IDs")
+        source["program_scope_observations"] = "not-a-list"
+        self.assertError("program_scope_observations must be an array")
+        source["program_scope_observations"] = ["not-a-dict"]
+        self.assertError("scoped observation 0 must be an object")
         source["program_scope_observations"] = original
+        self.assertEqual(self.errors(), [])
+
+    def test_freshness_last_verified_must_be_null_or_canonical_iso_date(self):
+        source = next(row for row in self.freshness["sources"] if row.get("program_scope_observations"))
+        original_top = source.get("last_verified")
+        original_obs = copy.deepcopy(source["program_scope_observations"])
+        for bad_date in ("2026-02-30", "2026/11/18", "2026-11-18T00:00:00Z", 20261118):
+            with self.subTest(bad_date=bad_date):
+                source["last_verified"] = bad_date
+                self.assertError("last_verified must be null or YYYY-MM-DD")
+                source["last_verified"] = original_top
+                source["program_scope_observations"] = [{
+                    "opportunity_ids": [source["opportunity_ids"][0]],
+                    "last_verified": bad_date,
+                    "verification_scope": "Synthetic bad date",
+                }]
+                self.assertError("scoped observation 0 last_verified must be null or YYYY-MM-DD")
+                source["program_scope_observations"] = copy.deepcopy(original_obs)
         self.assertEqual(self.errors(), [])
 
     def test_source_reference_count_detects_stale_metadata(self):

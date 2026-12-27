@@ -3,7 +3,7 @@
   "research_key": "E03-01",
   "owning_issue": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/25",
   "prepared_on": "2026-10-19",
-  "status": "Prior 2026-10-19 first-call findings independently accepted; 2026-11-18 second-call and policy refresh proposed, pending independent review.",
+  "status": "Independent acceptance covers the 2026-10-19 first-call intake research. The 2026-11-18 indexed reads covered the second-call deadline and v2.0 policy. The 2026-12-14 program pages confirmed the opening, deadline and scope. Independent review of v2.0 and full second-call intake review remain pending. Applicant qualification remains separate.",
   "authorship": "Prepared with ChatGPT GPT-6 Astra Pro in session c3fa0109d6ff. This is AI-assisted program research, not a human-authored grant application or a claim for payable grant work.",
   "decision": {
     "recommendation": "Restack and NGI Zero Commons Fund remain Not Pursuing for the documented exclusion/closure. CodeSupply remains P2 research-only and cannot be pursued without genuinely eligible human-written proposal and funded artifact work under GenAI v2.0, plus applicant, country/allocation, rights, costs and authority evidence.",
@@ -21,10 +21,15 @@
         "N01",
         "N07",
         "N08",
-        "N09"
+        "N09",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19"
       ],
       "round": "Second call opened 2026-11-03",
-      "intake": "Second call advertised open through 2027-01-03 12:00 CET; exact application form fields and full governing terms not newly inspected",
+      "intake": "Open as observed 2026-12-14. Second-call form fields and full terms unverified.",
       "deadline_id": "D01",
       "benefit_type": "Prospective cash grant",
       "currency": "EUR",
@@ -50,7 +55,7 @@
         "deadline": "2026-11-03",
         "status": "Historical first call; passed, not current intake"
       },
-      "policy_for_second_call": "GenAI policy v2.0 effective 2026-10-20; no GenAI in proposal or funded artifacts except stated accessibility exception, and read-only use only with disclosure.",
+      "policy_for_second_call": "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible.",
       "application_readiness": "Unqualified; all three applicant routes retain existing unknown/conditional/ineligible findings, and actual funding authority remains absent."
     },
     {
@@ -60,10 +65,15 @@
         "N02",
         "N10",
         "N11",
-        "N12"
+        "N12",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N20"
       ],
       "round": "Second call opened 2026-11-03",
-      "intake": "Second call advertised open through 2027-01-03 12:00 CET; exact application form fields and full governing terms not newly inspected",
+      "intake": "Open as observed 2026-12-14. Second-call form fields and full terms unverified.",
       "deadline_id": "D01",
       "benefit_type": "Prospective cash grant",
       "currency": "EUR",
@@ -71,7 +81,7 @@
         "minimum": 5000,
         "maximum": 50000
       },
-      "later_funding_limits": "The guide caps proposals and cumulative funding at EUR 60,000 per person or entity. The initial call's EUR 50,000 maximum remains the current first-proposal limit.",
+      "later_funding_limits": "The guide caps proposals and cumulative funding at EUR 60,000 per person or entity. The initial call's EUR 50,000 maximum was observed in October and requires rechecking.",
       "scope": "Auxiliary FOSS work must advance software-package metadata, including origin, licensing, security and quality, or its interoperable infrastructure. General AI-product development is not thereby qualified.",
       "pya_assessment": "The existing license/provenance need provides a concrete investigation lead in use_case C01. No accepted CodeSupply integration, upstream demand, technical specification, delivery team or applicant qualification has been established.",
       "eligibility_routes": {
@@ -89,7 +99,7 @@
         "deadline": "2026-11-03",
         "status": "Historical first call; passed, not current intake"
       },
-      "policy_for_second_call": "GenAI policy v2.0 effective 2026-10-20; no GenAI in proposal or funded artifacts except stated accessibility exception, and read-only use only with disclosure.",
+      "policy_for_second_call": "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible.",
       "application_readiness": "Unqualified; all three applicant routes retain existing unknown/conditional/ineligible findings, and actual funding authority remains absent."
     },
     {
@@ -117,9 +127,9 @@
   ],
   "current_intake": {
     "source_ids": [
-      "N01",
-      "N02",
-      "N04"
+      "N15",
+      "N19",
+      "N20"
     ],
     "deadline": {
       "id": "D01",
@@ -135,7 +145,7 @@
       "readiness": "2026-11-03 second call open, 2027-01-03 noon CET external cutoff. Neither applicant/delivery eligibility nor application authority established."
     },
     "application_url": "https://nlnet.nl/propose/",
-    "observed_process": "The actual public English proposal form was read without entering or submitting applicant data. Select the specific fund; provide applicant/contact/country details, project description, relevant experience, repository links, budget and task breakdown, comparison, challenges, ecosystem and other funding.",
+    "observed_process": "During the first-call assessment on 2026-10-19, the actual public English proposal form was read without entering or submitting applicant data. Select the specific fund; provide applicant/contact/country details, project description, relevant experience, repository links, budget and task breakdown, comparison, challenges, ecosystem and other funding.",
     "observed_limits": {
       "project_summary_characters": 1000,
       "relevant_experience_characters": 2000,
@@ -148,11 +158,18 @@
       "ai_interaction_log_characters": 8000,
       "optional_attachment_megabytes": 50
     },
-    "application_evidence_status": "Visible fields and guidance checked. Validation, submission delivery, a receipt, applicant account history and private fund-specific follow-up were not exercised.",
+    "application_evidence_status": "First call (N04, 2026-10-19) only. Visible fields and guidance checked. Validation, submission delivery, a receipt, applicant account history and private fund-specific follow-up were not exercised.",
     "application_draft": "Not prepared: the proposed deliverable and actual applicant are not qualified. No outreach is needed to establish the published defer/exclusion findings.",
     "current_round": "Second Restack and CodeSupply calls opened 2026-11-03, deadline 2027-01-03 at 12:00 CET (11:00 UTC); official announcement checked 2026-11-18.",
     "second_round_form_status": "Not Verified: no current authenticated form was completed, and first-round observed field limits must not be automatically treated as unchanged for the second call.",
-    "first_round_field_observation": "The existing observed_limits and observed_process reflect 2026-10-19 first-call public form; they are not reverified in this 2026-11-18 check."
+    "first_round_field_observation": "The existing observed_limits and observed_process reflect 2026-10-19 first-call public form; they are not reverified in this 2026-11-18 check.",
+    "previous_deadline": {
+      "round": "First call",
+      "local_date": "2026-11-03",
+      "local_time": "12:00",
+      "timezone": "CET (UTC+01:00)",
+      "utc": "2026-11-03T11:00:00Z"
+    }
   },
   "shared_conditions": {
     "european_dimension": {
@@ -185,11 +202,6 @@
     },
     "generative_ai": {
       "source_ids": [
-        "N04",
-        "N06",
-        "N09",
-        "N12",
-        "N15",
         "N16",
         "N17",
         "N18"
@@ -239,7 +251,7 @@
       ],
       "observed": "The form permits an initial pseudonym and requests contact/applicant information; proposal material is confidential within the stated evaluation process and limited partner sharing. The privacy page also describes committee/partner/Commission use for named NGI programmes.",
       "uncertainties": "The privacy page's programme labels predate the current Open Internet Stack calls; exact current recipients, proposal retention, deletion exceptions and any host/controller roles need the actual process and agreement. The two-week web-server-log period is not a proposal-retention guarantee.",
-      "conflict": "The privacy page describes PGP protection, but the current form explicitly cautions that not every outgoing email can be encrypted. Do not promise end-to-end encrypted correspondence.",
+      "conflict": "The privacy page describes PGP protection, but the October first-call form explicitly cautions that not every outgoing email can be encrypted. Do not promise end-to-end encrypted correspondence.",
       "control": "Keep personal identity, bank data, contributor location evidence and confidential prompt/application material out of public repositories. This research submitted none."
     },
     "portability_renewal_overage_and_independence": {
@@ -379,7 +391,7 @@
     {
       "id": "N01",
       "url": "https://nlnet.nl/restack/",
-      "kind": "official current call",
+      "kind": "official first call",
       "checked_on": "2026-10-19",
       "access": "Read",
       "scope": "First call, deadline, initial benefit and AI/stack scope gate"
@@ -387,7 +399,7 @@
     {
       "id": "N02",
       "url": "https://nlnet.nl/codesupply/",
-      "kind": "official current call",
+      "kind": "official first call",
       "checked_on": "2026-10-19",
       "access": "Read",
       "scope": "First call, metadata objectives, initial benefit and deadline"
@@ -492,43 +504,65 @@
       "id": "N15",
       "url": "https://nlnet.nl/news/2026/20261103-call.html",
       "publisher": "NLnet Foundation",
-      "access_date": "2026-11-18",
-      "access_status": "Public source indexed 2026-11-18; direct-open may be cached/failed",
-      "scope": "NLnet 2026-11-03 announcement states a 2027-01-03 noon CET deadline for second Restack and CodeSupply calls."
+      "scope": "NLnet 2026-11-03 announcement states a 2027-01-03 noon CET deadline for second Restack and CodeSupply calls.",
+      "kind": "official call announcement",
+      "checked_on": "2026-11-18",
+      "access": "Official indexed text read. Direct opens sometimes failed."
     },
     {
       "id": "N16",
       "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
       "publisher": "NLnet Foundation",
-      "access_date": "2026-11-18",
-      "access_status": "Public source indexed 2026-11-18; direct-open may be cached/failed",
-      "scope": "NLnet GenAI policy v2.0, effective 2026-10-20: no GenAI proposals or funded artifact generation; disclosed read-only review and specific exceptions."
+      "scope": "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible.",
+      "kind": "official GenAI policy",
+      "checked_on": "2026-11-18",
+      "access": "Official indexed text read. Direct opens sometimes failed."
     },
     {
       "id": "N17",
       "url": "https://nlnet.nl/news/2026/20261020-AI-policy.html",
       "publisher": "NLnet Foundation",
-      "access_date": "2026-11-18",
-      "access_status": "Public source indexed 2026-11-18; direct-open may be cached/failed",
-      "scope": "NLnet 2026-10-20 policy change notice states v2.0 applies to open and subsequent Restack and CodeSupply calls."
+      "scope": "NLnet 2026-10-20 policy change notice states v2.0 applies to open and subsequent Restack and CodeSupply calls.",
+      "kind": "official policy change notice",
+      "checked_on": "2026-11-18",
+      "access": "Official indexed text read."
     },
     {
       "id": "N18",
       "url": "https://nlnet.nl/foundation/policies/generativeAI/faq/",
       "publisher": "NLnet Foundation",
-      "access_date": "2026-11-18",
-      "access_status": "Public source indexed 2026-11-18; direct-open may be cached/failed",
-      "scope": "NLnet policy FAQ clarifies continuing AI coding partnership is incompatible; accessibility and older NGI Zero exceptions are limited."
+      "scope": "NLnet policy FAQ clarifies continuing AI coding partnership is incompatible; accessibility and older NGI Zero exceptions are limited.",
+      "kind": "official policy FAQ",
+      "checked_on": "2026-11-18",
+      "access": "Official indexed text read."
+    },
+    {
+      "id": "N19",
+      "url": "https://nlnet.nl/restack/",
+      "kind": "official second call",
+      "checked_on": "2026-12-14",
+      "access": "Read",
+      "scope": "Second-call opening, deadline and AI/stack scope"
+    },
+    {
+      "id": "N20",
+      "url": "https://nlnet.nl/codesupply/",
+      "kind": "official second call",
+      "checked_on": "2026-12-14",
+      "access": "Read",
+      "scope": "Second-call opening, deadline and packaging-metadata scope"
     }
   ],
   "freshness": {
-    "access_failures": [],
-    "limitations": "All fourteen listed official URLs yielded the relevant inspected text. No application submission or private agreement was verified. A source check date is not a guarantee of continued intake or applicant eligibility.",
+    "access_failures": [
+      "2026-11-18 direct opens of the announcement (N15) and policy (N16) sometimes failed. Direct program page opens returned cached first-call content. Indexed text supported the limited checks."
+    ],
+    "limitations": "N01–N14 cover fourteen official first-call reads on 2026-10-19. N15–N18 add four indexed reads on 2026-11-18. Direct opens of N15 and N16 sometimes failed and program pages returned stale copies. N19 and N20 revisit the two program pages on 2026-12-14 for opening, deadline and scope only. The second-call form, submission and private agreements remain unverified.",
     "conflicts_reconciled": [
       "Closed Commons banner versus historical page body",
       "Short FAQ/form AI wording versus conditional detailed policy",
       "Broad eligible-person wording versus guide conflict exclusions",
-      "Privacy-page PGP wording versus the current form caveat",
+      "Privacy-page PGP wording versus the October first-call form caveat",
       "Older privacy programme labels versus current calls"
     ],
     "next_verification_date": null,
@@ -557,7 +591,7 @@
     },
     {
       "criterion": 5,
-      "evidence": "Fourteen primary sources, checked dates, historical/access/conflict qualifications"
+      "evidence": "N01–N14 cover fourteen official first-call reads on 2026-10-19. N15–N18 add four indexed reads on 2026-11-18. Direct opens of N15 and N16 sometimes failed and program pages returned stale copies. N19 and N20 revisit the two program pages on 2026-12-14 for opening, deadline and scope only."
     },
     {
       "criterion": 6,
@@ -581,14 +615,14 @@
     },
     {
       "criterion": 11,
-      "evidence": "Accepted substantive findings at 4a24cae8e1a405330c4419bfa8db5208147d653f by independent review https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/98#pullrequestreview-5571894816; receiving checks and ordinary delivery remain separate."
+      "evidence": "First call only. Accepted substantive findings at 4a24cae8e1a405330c4419bfa8db5208147d653f by independent review https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/98#pullrequestreview-5571894816; receiving checks and ordinary delivery remain separate."
     }
   ],
   "independent_review": {
     "reviewer": "Apple engineering review lane, session c3fa0109d6ff",
     "reviewed_revision": "4a24cae8e1a405330c4419bfa8db5208147d653f",
     "review_url": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/98#pullrequestreview-5571894816",
-    "decision": "Accepted substantive findings for all eleven research criteria; applicant qualification and execution remain separate",
+    "decision": "First call only. Accepted substantive findings for all eleven research criteria; applicant qualification and execution remain separate",
     "scope": "All eleven issue criteria, primary-source interpretation, actual project evidence and preservation of unrelated records",
     "reviewed_on": "2026-10-19"
   },
@@ -619,7 +653,7 @@
     "source_access_method": "Official primary-source indexed text, including dated provider announcements. Some direct web opens returned older cache or access errors; no current authenticated form inspected.",
     "verified_findings": [
       "Restack and CodeSupply second calls opened 2026-11-03; deadline 2027-01-03 noon CET (11:00 UTC)",
-      "NLnet GenAI policy v2.0 effective 2026-10-20 applies to Restack/CodeSupply; prohibition on AI-generated applications and funded artifacts; narrow exception and disclosed read-only review"
+      "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible."
     ],
     "unchanged": [
       "All three applicant route assessments remain unresolved/excluded as previously stated",

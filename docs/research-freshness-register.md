@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **531 distinct source and endpoint URLs** for 66 opportunity records. It includes 499 referenced URLs (498 canonical `source_urls` plus one retained discovery redirect) and 32 other endpoints, of which 31 have no successful verification. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **541 distinct source and endpoint URLs** for 66 opportunity records. It includes 509 referenced URLs (508 canonical `source_urls` plus one retained discovery redirect) and 32 other endpoints, of which 31 have no successful verification. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -149,3 +149,7 @@ The receiving merge preserves all 505 freshness observations from `d7e351a` in o
 The mentorship update links 14 URLs from the pinned ledger and two successor LFX documentation hubs. The 517 rows in `c7aac3b` already included the requested GSoC rules URL and its redirect target. Both remain unverified. The other 14 URLs bring the register to 531 rows.
 
 On 2026-12-21, requests to eight legacy LFX guides redirected to the migration notice. Each guide retains its 2026-10-19 attempt and successful content check in its history. The redirect updates only the latest attempt date. The [program documentation](https://mentorship.linuxfoundation.org/docs) and [platform documentation](https://app.lfx.dev/docs/mentorship) were reachable, but their content still needs review. Both mentorship records remain Blocked and the pipeline is unchanged by this update.
+
+## Source-ledger completion: Security, support-stack and compute source-scope completion
+
+The 2026-11-17 receiving preparation adds ten URLs from the pinned standalone ledgers. The AMD developer resources page and AWS research-credit FAQ were already tracked. The entries retain their dated scopes and null successful-check dates where applicable; membership does not establish provider availability or applicant acceptance. Subsequent main-branch observations remain in place.

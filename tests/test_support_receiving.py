@@ -49,3 +49,18 @@ class SupportReceivingTests(unittest.TestCase):
                     self.assertIn(f"{kind}_endpoint", source["source_roles"])
                     if url in record["source_urls"]:
                         self.assertIn("governing_source_evidence", source["source_roles"])
+
+    def test_merge_preserves_support_sources_and_later_main_evidence(self):
+        sentry = self.sources["https://sentry.io/pricing/"]
+        self.assertEqual(sentry["last_verified"], "2026-10-19")
+        self.assertIn("related_product_endpoint", sentry["source_roles"])
+        claude = self.sources["https://claude.com/open-source-max"]
+        self.assertIsNone(claude["last_verified"])
+        self.assertIn(claude["url"], self.claude["source_refs"])
+        aws = self.records["AWS-CLOUD-CREDIT-RESEARCH"]
+        billing = "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html"
+        self.assertIn(billing, aws["source_urls"])
+        self.assertEqual(aws["source_refs"], aws["source_urls"])
+        self.assertEqual(self.sources[billing]["last_verified"], "2026-12-27")
+        self.assertIn("2026-12-27", aws["public_source_recheck_2026_12_27"]["provenance"][0])
+        self.assertIn("CATALYST-EXPLORATORY-FUND", self.records)

@@ -187,6 +187,17 @@ class SourceFreshnessChecks(unittest.TestCase):
         self.assertEqual(result['reason'], 'Destination resolves to a non-public address')
         self.assertEqual(connected_hosts, [('provider.example', '93.184.216.34'), ('provider.example', '93.184.216.34')])
 
+    def test_first_destination_is_blocked_before_connection_when_not_public(self):
+        answer = [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b::169.254.169.254', 443, 0, 0))]
+        with patch('socket.getaddrinfo', return_value=answer), \
+                patch.object(self.checker, 'PublicConnection') as connection, \
+                patch('time.sleep'):
+            result = self.checker.SourceClient().check('https://provider.example/program', {})
+
+        connection.assert_not_called()
+        self.assertEqual(result['outcome'], 'access-error')
+        self.assertEqual(result['reason'], 'Destination resolves to a non-public address')
+
     def test_public_ipv4_and_ipv6_destinations_are_accepted(self):
         public_addresses = (
             '1.1.1.1',

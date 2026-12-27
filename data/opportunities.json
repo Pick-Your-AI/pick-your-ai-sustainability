@@ -12790,7 +12790,7 @@
           "review_scope": "Public Eligibility page. Google requires applicants to be faculty, PhD students or postdoctoral researchers at a regionally accredited academic institution or a nonprofit research institution whose mission advances academic research and open scientific knowledge for the public benefit. Google excludes for-profit institutions. The page publishes the approved-country list. No applicant, institution or country of application was verified."
         }
       ],
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "available_before_incorporation": "Unknown; no qualifying institutional faculty, PhD student, postdoctoral researcher or eligible nonprofit-research applicant evidenced.",
       "available_through_fiscal_sponsorship": "Unknown; fiscal sponsorship alone does not satisfy institutional researcher and approved-country requirements.",
       "available_after_501c3_recognition": "Unknown; eligible nonprofit research institutions are mentioned, but ordinary 501(c)(3) recognition is insufficient.",
@@ -12804,7 +12804,7 @@
       ],
       "applicant_qualification_status": "Unknown",
       "application_gate": "Not authorized; actual applicant, authority, account, rights, workload, costs and separate approval remain unverified. No inquiry or application sent.",
-      "application_status": "Unknown",
+      "application_status": "The Google Application guidelines, rechecked on 2026-12-27, say Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks.",
       "source_review_status": "Public source facts checked; receiving findings acceptance pending",
       "confidence": "Dated public intake, FAQ and billing facts checked. Actual applicant, award terms and usable value remain Unknown.",
       "scoring": {
@@ -12858,7 +12858,8 @@
         "This academic cloud-credit scheme differs from the existing GOOGLE-GEMINI-ACADEMIC model-credit program.",
         "The Google Application guidelines, rechecked on 2026-12-26, say the program allows one applicant per proposal. The answer about resubmitting for the same project says faculty and postdoctoral researchers may apply only once. Google separately limits them to one ordinary award and permits one PhD application per year. The separate referral route requires two qualified faculty researchers. The referrer must confirm both have applied with their university email addresses and then share those matching addresses with Google. Google decides whether to award additional credits.",
         "Public Eligibility page. Google requires applicants to be faculty, PhD students or postdoctoral researchers at a regionally accredited academic institution or a nonprofit research institution whose mission advances academic research and open scientific knowledge for the public benefit. Google excludes for-profit institutions. The page publishes the approved-country list. No applicant, institution or country of application was verified.",
-        "The 2026-12-26 public program FAQ recheck records Google's right to revoke credit awards."
+        "The 2026-12-26 public program FAQ recheck records Google's right to revoke credit awards.",
+        "2026-12-27 — Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified."
       ],
       "current_disposition": "Defer; institutional-partner-dependent research lead",
       "recommended_disposition": "Defer; institutional-partner-dependent research lead",
@@ -12912,7 +12913,16 @@
         "https://support.google.com/google-cloud-higher-ed/answer/10724373",
         "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
         "https://support.google.com/google-cloud-higher-ed/answer/10324705?hl=en"
-      ]
+      ],
+      "public_source_recheck_2026_12_27": {
+        "sources": [
+          "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en"
+        ],
+        "scope": "Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified.",
+        "provenance": [
+          "Unauthenticated public page retrieval on 2026-12-27."
+        ]
+      }
     },
     {
       "schema_version": "sustainability-opportunity/v1",
@@ -12968,14 +12978,14 @@
           "review_scope": "AWS Billing User Guide. With authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them. No account, sharing preferences or award was inspected."
         }
       ],
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "available_before_incorporation": "Unknown. There is no evidence of an applicant who meets the published institutional role or enrollment criteria, an eligible account or authority.",
       "available_through_fiscal_sponsorship": "Unknown; fiscal sponsorship does not substitute for accredited-research-institution researcher eligibility.",
       "available_after_501c3_recognition": "Unknown; nonprofit recognition alone does not establish the published institutional researcher route.",
       "eligibility_status": "Unknown",
       "applicant_qualification_status": "Unknown",
       "application_gate": "Not authorized; actual applicant, authority, account, rights, workload, costs and separate approval remain unverified. No inquiry or application sent.",
-      "application_status": "Unknown",
+      "application_status": "2026-12-27 — AWS evaluates applications on a rolling basis throughout the year. The program page estimates 90–120 days and rules out expedited review. The application landing page estimates 30–60 days. Neither estimate guarantees a decision date. The JavaScript form was not opened.",
       "source_review_status": "Public source facts checked; receiving findings acceptance pending",
       "confidence": "Dated public program, landing-page, FAQ and terms facts checked. Complete intake, applicant, account and award remain Unknown.",
       "scoring": {
@@ -12999,9 +13009,9 @@
       "estimated_usable_value": null,
       "estimated_usable_value_method": "Not scored: actual applicant qualification, bounded demand, useful utilization, costs and maintainer effort are Unknown. Advertised credit or list price is not realized value.",
       "valuation_method": "Not scored: actual applicant qualification, bounded demand, useful utilization, costs and maintainer effort are Unknown. Advertised credit or list price is not realized value.",
-      "benefit": "Discretionary AWS promotional credit for bounded research; student maximum US$5,000, faculty/staff uncapped advertised maximum; actual award and GPU quota Unknown.",
-      "benefit_amount_or_capacity": "Discretionary AWS promotional credit for bounded research; student maximum US$5,000, faculty/staff uncapped advertised maximum; actual award and GPU quota Unknown.",
-      "currency": "USD",
+      "benefit": "AWS advertises discretionary promotional credit for finite research projects with a student maximum of $5,000 (currency unspecified) and no faculty or staff cap. The award may be less than requested. Actual award and GPU quota remain Unknown.",
+      "benefit_amount_or_capacity": "AWS advertises discretionary promotional credit for finite research projects with a student maximum of $5,000 (currency unspecified) and no faculty or staff cap. The award may be less than requested. Actual award and GPU quota remain Unknown.",
+      "currency": null,
       "restrictions_and_obligations": [
         "EC2 credit use limited to on-demand and Spot. Credits have no cash value. Excess eligible use, excluded services and taxes can create charges. Actual costs and usable value remain Unknown.",
         "The AWS parent FAQ, rechecked on 2026-12-26, says AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding.",
@@ -13013,7 +13023,7 @@
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §9, recipients forfeit credit if they miss the redemption deadline. Redeemed credit offsets eligible charges throughout the billing cycle in which it expires. AWS may cancel credit at any time and gives no refunds for expired or canceled credit.",
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §2, each promotional credit code can be redeemed only once and only on one AWS account.",
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §3, recipients cannot transfer credit, and credit ordinarily applies only to their own AWS account. The restriction allows authorized sharing within AWS Organizations.",
-        "The AWS Billing User Guide, rechecked on 2026-12-26, says with authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them.",
+        "The AWS Billing User Guide, rechecked on 2026-12-27, says only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month.",
         "Terms §8 requires prior written consent for public credit disclosures and forbids unsupported sponsorship/endorsement claims.",
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §10(b), the AWS contracting entity may use the recipient's name and likeness to further the research-credit program and identify the recipient as a credit recipient and AWS customer.",
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §10(d), recipients of credit for a scope or purpose agreed with AWS must use credit only for that project. Any estimates or work scope provided to AWS must be accurate to the best of the recipient's knowledge. Credit depends on completing any agreed milestones as confirmed by AWS unless AWS agrees otherwise. Recipients must provide progress details on reasonable AWS request to the extent permitted by law. Recipients consent to AWS and its affiliates using those details to administer AWS support for that project.",
@@ -13024,7 +13034,7 @@
         "The AWS Promotional Credit Terms, rechecked on 2026-12-26, say under §6, recipients need AWS authorization before combining credits with any other promotional or incentive offer from AWS or its affiliates.",
         "Actual authorization to combine offers remains Unknown.",
         "Terms §11 requires strict confidentiality for service information discovered/derived/developed/learned through use. Obtain required consent and review publication rights before publishing AWS benchmark results.",
-        "Application page says Free Tier accounts ineligible for promotional credits effective 2026-02-16. Main page review estimate is 90–120 days; application page says 30–60. Rolling review is not a guaranteed decision date.",
+        "Application page says Free Tier accounts ineligible for promotional credits effective 2026-02-16.",
         "The AWS Promotional Credit Terms, rechecked on 2026-11-18, say under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit."
       ],
       "program_objectives": "Cloud credits for bounded research tools, proofs of concept, benchmarks and research training.",
@@ -13034,7 +13044,8 @@
       ],
       "required_contacts_or_decisions": [
         "Qualifying investigator and authorized institutional AWS account holder.",
-        "Account purpose, payment authority, authority to bind the institution, legal and ethics compliance, conflict-of-interest review, publication permissions, billing controls, intended redemption account, charge-by-charge credit coverage, the credit code application and expiry billing cycles, actual credit status, organization credit-sharing settings, and review of the publicity and progress-use permissions and applicable award terms, including any agreed milestones and public-entity project duties and any AWS authorization to combine offers."
+        "Account purpose, payment authority, authority to bind the institution, legal and ethics compliance, conflict-of-interest review, publication permissions, billing controls, intended redemption account, charge-by-charge credit coverage, the credit code application and expiry billing cycles, actual credit status, organization credit-sharing settings, and review of the publicity and progress-use permissions and applicable award terms, including any agreed milestones and public-entity project duties and any AWS authorization to combine offers.",
+        "Confirm the credit owner's organization join date and first eligible sharing month with the payer account holder."
       ],
       "source_evidence": [
         "Main program supports bounded tools, proofs of concept/benchmarks and research training; requires accredited-institution researcher eligibility.",
@@ -13045,7 +13056,11 @@
         "AWS public program Eligibility section and parent General Information FAQ rechecked on 2026-12-26. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
         "AWS Promotional Credit Terms rechecked on 2026-12-26. The introductory note says a valid credit card is required to activate an AWS account and redeem a promotional credit code. The terms say that under §10(d)(1), if a project agreed with AWS directly benefits or is directed by a government entity (any entity that is part of a government at any level or is substantially owned, funded, managed or controlled by one, including public educational institutions), the recipient must disclose AWS support and the credit amount in writing to that entity, pass through the full credit value as a discount on the work, and check that credit use is lawful, complies with ethics and procurement rules, avoids conflicts of interest and preserves objectivity. In those circumstances the recipient cannot retain any of the credit for its own benefit, and accepting credit lets AWS disclose its support to the government entity. The terms also say under §4, recipients must reimburse AWS for credits used in violation of the terms, keep accurate and complete compliance records, and promptly provide reasonable documentary evidence to AWS. They say under §6, recipients need AWS authorization before combining credits with any other promotional or incentive offer from AWS or its affiliates. The terms say under §1, credit offsets designated eligible fees and charges only in the billing cycle in which the code is applied or later. Charges from earlier billing cycles are outside the credit window. The terms also say under §1, unless AWS authorizes coverage, credit excludes charges for Amazon Mechanical Turk, AWS Managed Services, AWS Marketplace, AWS Professional Services, AWS Training, AWS Certification, Amazon Route 53 domain name registration or transfer, cryptocurrency mining services, and other services designated by the AWS contracting entity. The same exception applies to excluded AWS Support plans (AWS Enterprise Support, AWS Unified Operations, AWS Enterprise On-Ramp, AWS Resold Support versions of those three plans, and AWS Partner-Led Support) and upfront fees for any service, including Savings Plans and Reserved Instances. The terms say under §5, all recipients warrant on acceptance that they have authority to bind the entity they represent, that receipt and use of credit comply with applicable laws, rules, regulations and binding orders (including ethics and procurement rules), and that receipt and use create no conflict of interest for the AWS contracting entity. They also say under §10(d), recipients of credit for a scope or purpose agreed with AWS must use credit only for that project. Any estimates or work scope provided to AWS must be accurate to the best of the recipient's knowledge. Credit depends on completing any agreed milestones as confirmed by AWS unless AWS agrees otherwise. Recipients must provide progress details on reasonable AWS request to the extent permitted by law. Recipients consent to AWS and its affiliates using those details to administer AWS support for that project. The terms say under §2, each promotional credit code can be redeemed only once and only on one AWS account. The terms say under §3, recipients cannot transfer credit, and credit ordinarily applies only to their own AWS account. The restriction allows authorized sharing within AWS Organizations. The terms say under §9, recipients forfeit credit if they miss the redemption deadline. Redeemed credit offsets eligible charges throughout the billing cycle in which it expires. AWS may cancel credit at any time and gives no refunds for expired or canceled credit. The terms say under §10(b), the AWS contracting entity may use the recipient's name and likeness to further the research-credit program and identify the recipient as a credit recipient and AWS customer. Actual credit status and organization sharing settings remain Unknown. No account, payment or institutional acceptance authority, partner, project agreement, charge eligibility or offer-combination authorization was verified.",
         "The AWS parent FAQ, rechecked on 2026-12-26, says AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding.",
-        "AWS Billing User Guide rechecked on 2026-12-26. AWS Billing User Guide. With authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them. No account, sharing preferences or award was inspected."
+        "AWS Billing User Guide rechecked on 2026-12-26. AWS Billing User Guide. With authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them. No account, sharing preferences or award was inspected.",
+        "2026-12-27 — AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff.",
+        "2026-12-27 — AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened.",
+        "2026-12-27 — AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap.",
+        "2026-12-27 — AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified."
       ],
       "current_disposition": "Defer; institutional-partner-dependent research lead",
       "recommended_disposition": "Defer; institutional-partner-dependent research lead",
@@ -13055,7 +13070,7 @@
       "assigned_owner": null,
       "native_dependency_issue_urls": [],
       "independent_reviewer": null,
-      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Before accepting credit, confirm authority to bind the institution, legal and ethics compliance (including applicable procurement rules), and no conflict of interest for the AWS contracting entity. Verify that the project is finite and outside the FAQ exclusions. Review any project agreement and milestones, plan for progress requests and check whether Government Entity duties apply. Review with the institution before acceptance how AWS may use the recipient's name and likeness for customer identification and the research-credit program, and how AWS and its affiliates may use requested progress details to administer project support. Plan for credit repayment and compliance records, and confirm AWS authorization if combining offers. Confirm the intended AWS account before redeeming the code. Confirm the credit code application cycle, expiry billing cycle and actual credit status. Separately, confirm the award permits organization sharing. Check the organization's credit-sharing settings against the award's project scope and verify coverage for each service and fee, including Marketplace image fees billed separately from EC2 compute, before counting charges as covered. Verify rights, overage and exit before any separately authorized inquiry or application.",
+      "next_action": "Confirm the institutional applicant, eligible account, account purpose and payment authority. Before accepting credit, confirm authority to bind the institution, legal and ethics compliance (including applicable procurement rules), and no conflict of interest for the AWS contracting entity. Verify that the project is finite and outside the FAQ exclusions. Review any project agreement and milestones, plan for progress requests and check whether Government Entity duties apply. Review with the institution before acceptance how AWS may use the recipient's name and likeness for customer identification and the research-credit program, and how AWS and its affiliates may use requested progress details to administer project support. Plan for credit repayment and compliance records, and confirm AWS authorization if combining offers. Confirm the intended AWS account before redeeming the code. Confirm the credit code application cycle, expiry billing cycle and actual credit status. Separately, confirm the award permits organization sharing. Verify the credit owner's organization join date and first eligible sharing month. Check the organization's credit-sharing settings at month-end against the award's project scope. Verify coverage for each service and fee, including Marketplace image fees billed separately from EC2 compute, before counting charges as covered. Verify rights, overage and exit before any separately authorized inquiry or application.",
       "next_action_date": null,
       "next_verification_date": null,
       "next_verification_trigger": "Check monthly and before an application decision or if public intake or terms change.",
@@ -13124,7 +13139,19 @@
         "https://aws.amazon.com/awscredits/",
         "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
         "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html"
-      ]
+      ],
+      "public_source_recheck_2026_12_27": {
+        "sources": [
+          "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+          "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+          "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html"
+        ],
+        "scope": "AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened. AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap. AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified.",
+        "provenance": [
+          "Unauthenticated public page retrieval on 2026-12-27."
+        ]
+      }
     },
     {
       "schema_version": "sustainability-opportunity/v1",

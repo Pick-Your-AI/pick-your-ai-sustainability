@@ -31,6 +31,7 @@ AWS_BILLING = "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/usec
 AWS_APPLICATION = "https://pages.awscloud.com/aws-cloud-credit-for-research.html"
 RECHECK_DATE = "2026-11-18"
 CREDIT_TERMS_RECHECK_DATE = "2026-12-26"
+INTAKE_RECHECK_DATE = "2026-12-27"
 AMD_GENERAL_OFFER = ("25 hours (about US$50)", "10 days from deposit")
 AWS_RESEARCH_ROLES = ("full-time faculty or full-time research staff", "graduate, postgraduate or PhD students enrolled")
 MERGED_RECORDS = ("CATALYST-EXPLORATORY-FUND", "NLNET-RESTACK", "NLNET-CODESUPPLY")
@@ -510,7 +511,8 @@ class ReceivingRegisterChecks(unittest.TestCase):
         self.assertEqual(oss["verification_scope"], "Credit details and sharing documentation; no account or console observation")
         self.assert_url_summary_matches_observations(billing_row)
         self.assertIn(AWS_BILLING, self.records[AWS_RESEARCH]["source_refs"])
-        if all(self.sources[url]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE for url in (AWS_TERMS, AWS_BILLING)):
+        if (self.sources[AWS_TERMS]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE
+                and billing_row["last_attempted"] == INTAKE_RECHECK_DATE):
             restrictions = self.records[AWS_RESEARCH]["restrictions_and_obligations"]
             for label, details in (("The AWS Promotional Credit Terms", terms), ("The AWS Billing User Guide", billing)):
                 self.assertTrue(any(entry.startswith(label) and all(term in entry for term in details)
@@ -518,6 +520,65 @@ class ReceivingRegisterChecks(unittest.TestCase):
             next_action = self.pipeline_rows[AWS_RESEARCH]["next_action"]
             for detail in ("organization's credit-sharing settings", "award's project scope"):
                 self.assertIn(detail, next_action)
+
+    def test_aws_shared_pool_requires_membership_from_the_first_day(self):
+        terms = ("accounts that have belonged to the organization since the first day of the month",
+                 "contribute credits to that month's shared pool", "mid-month", "following month",
+                 "last day of the month")
+        self.assert_intake_recheck(AWS_RESEARCH, AWS_BILLING, terms)
+        record = self.records[AWS_RESEARCH]
+        if self.sources[AWS_BILLING]["last_attempted"] == INTAKE_RECHECK_DATE:
+            self.assertTrue(any(entry.startswith("The AWS Billing User Guide") and
+                                all(term in entry for term in terms) for entry in record["restrictions_and_obligations"]))
+            for check in ("organization join date", "first eligible sharing month"):
+                self.assertIn(check, " ".join(record["required_contacts_or_decisions"]))
+                self.assertIn(check, self.pipeline_rows[AWS_RESEARCH]["next_action"])
+
+    def test_aws_student_cap_does_not_infer_currency_from_the_dollar_sign(self):
+        for url in (AWS_PROGRAM, AWS_FAQ, AWS_APPLICATION):
+            self.assert_intake_recheck(AWS_RESEARCH, url, ("$5,000.00", "without naming a currency"))
+        record = self.records[AWS_RESEARCH]
+        if record["last_verified"] == INTAKE_RECHECK_DATE:
+            self.assertIsNone(record["currency"])
+            for field in ("benefit", "benefit_amount_or_capacity"):
+                self.assertIn("student maximum of $5,000", record[field])
+                self.assertNotRegex(record[field], r"US\$|USD")
+
+    def test_google_ongoing_intake_and_typical_decision_time(self):
+        terms = ("accepts applications on an ongoing basis", "generally makes decisions within 6–8 weeks")
+        self.assert_intake_recheck(GOOGLE_RESEARCH, GOOGLE_GUIDELINES, terms)
+        record = self.records[GOOGLE_RESEARCH]
+        if record["last_verified"] == INTAKE_RECHECK_DATE:
+            for detail in (INTAKE_RECHECK_DATE, *terms):
+                self.assertIn(detail, record["application_status"])
+
+    def test_aws_rolling_intake_preserves_both_estimates_and_unopened_form(self):
+        for url, estimate in ((AWS_PROGRAM, "90–120 days"), (AWS_APPLICATION, "30–60 days")):
+            self.assert_intake_recheck(AWS_RESEARCH, url, ("rolling basis throughout the year", estimate))
+        access = observation(self.sources[AWS_APPLICATION], AWS_RESEARCH, INTAKE_RECHECK_DATE)["submission_access"]
+        self.assertEqual(access, {"status": "unattempted", "last_attempted": None, "last_verified": None})
+        record = self.records[AWS_RESEARCH]
+        if record["last_verified"] == INTAKE_RECHECK_DATE:
+            for detail in (INTAKE_RECHECK_DATE, "rolling basis throughout the year", "90–120 days",
+                           "30–60 days", "JavaScript form was not opened"):
+                self.assertIn(detail, record["application_status"])
+
+    def assert_intake_recheck(self, record_id, url, terms):
+        record = self.records[record_id]
+        self.assertGreaterEqual(record["last_verified"], INTAKE_RECHECK_DATE)
+        review = record["public_source_recheck_2026_12_27"]
+        self.assertIn(url, review["sources"])
+        row = self.sources[url]
+        item = observation(row, record_id, INTAKE_RECHECK_DATE)
+        self.assertEqual(item["last_verified"], INTAKE_RECHECK_DATE)
+        self.assertEqual(item["opportunity_ids"], [record_id])
+        self.assertEqual(item["http_status"], 200)
+        self.assertEqual(item["final_url"], url)
+        self.assertIn(item["verification_scope"], review["scope"])
+        self.assertTrue(any(item["verification_scope"] in entry for entry in record["source_evidence"]))
+        self.assert_url_summary_matches_observations(row)
+        for term in terms:
+            self.assertIn(term, item["verification_scope"])
 
     def test_december_aws_terms_limit_each_code_to_one_redemption_on_one_account(self):
         terms = ("under §2", "each promotional credit code can be redeemed only once and only on one AWS account")
@@ -671,8 +732,9 @@ class ReceivingRegisterChecks(unittest.TestCase):
         original = observation(self.sources[GOOGLE_FAQ], GOOGLE_RESEARCH, "2026-11-17")
         self.assertIn("issuance-based expiry", original["verification_scope"])
         record = self.records[GOOGLE_RESEARCH]
-        if all(self.sources[url]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE
-               for url in (GOOGLE_APPLICATION, GOOGLE_FAQ)):
+        if (any(f"({GOOGLE_APPLICATION})" in entry for entry in record["restrictions_and_obligations"])
+                and all(self.sources[url]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE
+                        for url in (GOOGLE_APPLICATION, GOOGLE_FAQ))):
             for terms in (application_terms, faq_terms):
                 self.assertTrue(any(all(term in entry for term in terms) for entry in record["restrictions_and_obligations"]))
             next_action = self.pipeline_rows[GOOGLE_RESEARCH]["next_action"]
@@ -685,8 +747,9 @@ class ReceivingRegisterChecks(unittest.TestCase):
     def test_december_google_faq_reserves_revocation_after_award(self):
         terms = ("Google reserves the right to revoke credit awards",)
         self.assert_december_recheck(GOOGLE_RESEARCH, GOOGLE_FAQ, terms)
-        if self.sources[GOOGLE_FAQ]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE:
-            record = self.records[GOOGLE_RESEARCH]
+        record = self.records[GOOGLE_RESEARCH]
+        if (GOOGLE_FAQ in record["source_urls"]
+                and self.sources[GOOGLE_FAQ]["last_attempted"] == CREDIT_TERMS_RECHECK_DATE):
             self.assertTrue(any(entry.startswith(f"The Google program FAQ ({GOOGLE_FAQ})") and terms[0] in entry
                                 for entry in record["restrictions_and_obligations"]))
             self.assertIn("confirm the credit is still active before relying on it for continued work",
@@ -747,12 +810,28 @@ class ReceivingRegisterChecks(unittest.TestCase):
     def test_current_application_terms_match_current_endpoints_and_evidence(self):
         self.assert_current_application_evidence(self.records, self.sources)
 
+    def december_application_case(self, records, sources, record_id, url, claim):
+        # Reconstruct just the dated citation and its evidence, even if the live form has moved.
+        original = observation(sources[url], record_id, CREDIT_TERMS_RECHECK_DATE)
+        row = dict(original, url=url, program_scope_observations=[original])
+        citation = f"The public application page ({url}), rechecked on {original['last_verified']}, says {claim}."
+        record = {
+            "application_url": url,
+            "source_urls": [url],
+            "eligibility_conditions": [],
+            "restrictions_and_obligations": [citation],
+        }
+        return {**records, record_id: record}, {**sources, url: row}
+
     def test_later_policy_reversal_supersedes_the_prior_claim_at_the_same_url(self):
-        record = deepcopy(self.records[AWS_RESEARCH])
-        records = {**self.records, AWS_RESEARCH: record}
-        row = deepcopy(self.sources[AWS_APPLICATION])
-        sources = {**self.sources, AWS_APPLICATION: row}
+        self.assert_aws_policy_reversal(self.records, self.sources)
+
+    def assert_aws_policy_reversal(self, current_records, current_sources):
         old_claim = "promotional credits exclude upfront fees for any service, including otherwise eligible services"
+        records, sources = self.december_application_case(
+            current_records, current_sources, AWS_RESEARCH, AWS_APPLICATION, old_claim,
+        )
+        row = sources[AWS_APPLICATION]
         new_claim = "promotional credits cover upfront fees for eligible services"
         later_on = (date.fromisoformat(row["last_attempted"]) + timedelta(days=9)).isoformat()
         latest = {
@@ -776,9 +855,8 @@ class ReceivingRegisterChecks(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "A later observation supersedes"):
             self.assert_current_application_evidence(records, sources)
 
-        record["restrictions_and_obligations"] = [
+        records[AWS_RESEARCH]["restrictions_and_obligations"] = [
             f"The public application page ({AWS_APPLICATION}), rechecked on {later_on}, says {new_claim}."
-            if old_claim in entry else entry for entry in record["restrictions_and_obligations"]
         ]
         self.assert_current_application_evidence(records, sources)
 
@@ -794,6 +872,7 @@ class ReceivingRegisterChecks(unittest.TestCase):
         row.update(last_verified=confirmed_on, last_attempted=confirmed_on, verification_scope=new_claim)
         with self.assertRaisesRegex(AssertionError, "No supported AWS-CLOUD-CREDIT-RESEARCH observation"):
             self.assert_current_application_evidence(records, sources)
+        return sources
 
     def test_landing_page_terms_alone_do_not_establish_form_access(self):
         replacement = "https://example.test/aws-research/apply"
@@ -869,25 +948,19 @@ class ReceivingRegisterChecks(unittest.TestCase):
             self.assert_current_application_evidence(records, sources)
 
     def test_current_application_claim_can_be_unverified_after_failed_access(self):
-        records = deepcopy(self.records)
-        sources = deepcopy(self.sources)
-        record = records[GOOGLE_RESEARCH]
-        record["application_url"] = GOOGLE_APPLICATION
-        row = sources[GOOGLE_APPLICATION]
-        historical = observation(row, GOOGLE_RESEARCH, CREDIT_TERMS_RECHECK_DATE)
-        row["program_scope_observations"] = [historical]
-        row.update(last_verified=historical["last_verified"], last_attempted=historical["last_attempted"])
-        failed_on = (date.fromisoformat(historical["last_attempted"]) + timedelta(days=9)).isoformat()
-        fields = ("eligibility_conditions", "restrictions_and_obligations")
         claim = "faculty must accept and use credits on behalf of their educational institution"
-        label = f"The public application page ({GOOGLE_APPLICATION})"
-        prefix = f"{label}, rechecked on {historical['last_verified']}, says "
-        role_citation = prefix + claim + "."
-        for field in fields:
-            record[field] = [item for item in record[field] if not item.startswith(label)]
-            record[field].append(role_citation)
+        records, sources = self.december_application_case(
+            self.records, self.sources, GOOGLE_RESEARCH, GOOGLE_APPLICATION, claim,
+        )
+        record = records[GOOGLE_RESEARCH]
+        row = sources[GOOGLE_APPLICATION]
+        failed_on = (date.fromisoformat(row["last_attempted"]) + timedelta(days=9)).isoformat()
+        fields = ("eligibility_conditions", "restrictions_and_obligations")
+        role_citation = record["restrictions_and_obligations"][0]
+        record["eligibility_conditions"].append(role_citation)
         record["restrictions_and_obligations"].append(
-            prefix + "submitting represents that the applicant has authority to accept the credit."
+            f"The public application page ({GOOGLE_APPLICATION}), rechecked on {row['last_verified']}, "
+            "says submitting represents that the applicant has authority to accept the credit."
         )
         failed = {
             "opportunity_ids": [GOOGLE_RESEARCH],
@@ -928,8 +1001,8 @@ class ReceivingRegisterChecks(unittest.TestCase):
         sources = deepcopy(self.sources)
         record = records[GOOGLE_RESEARCH]
         new_url = "https://example.test/google-research/apply"
-        failed_on = (date.fromisoformat(sources[GOOGLE_APPLICATION]["last_attempted"])
-                     + timedelta(days=9)).isoformat()
+        checked_on = CREDIT_TERMS_RECHECK_DATE
+        failed_on = (date.fromisoformat(checked_on) + timedelta(days=9)).isoformat()
         claim = "faculty must accept and use credits on behalf of their educational institution"
         failed = {
             "opportunity_ids": [GOOGLE_RESEARCH],
@@ -947,14 +1020,11 @@ class ReceivingRegisterChecks(unittest.TestCase):
         for field in ("eligibility_conditions", "restrictions_and_obligations"):
             record[field] = [
                 f"The public application page ({new_url}), attempted on {failed_on}, is Not Verified for {claim}."
-                if entry.startswith(f"The public application page ({GOOGLE_APPLICATION})") else entry
-                for entry in record[field]
             ]
         self.assert_current_register_consistency(records, self.pipeline_rows, sources)
         self.assert_current_application_evidence(records, sources)
 
         # The URL may have a prior success for a different claim.
-        checked_on = sources[GOOGLE_APPLICATION]["last_verified"]
         row = sources[new_url]
         row["program_scope_observations"].insert(0, {
             "opportunity_ids": [GOOGLE_RESEARCH],
@@ -1032,8 +1102,6 @@ class ReceivingRegisterChecks(unittest.TestCase):
             for field in fields:
                 record[field] = [
                     f"The public application page ({new_url}), rechecked on {later_on}, says {claim}"
-                    if item.startswith(f"The public application page ({old_url})") else item
-                    for item in record[field]
                 ]
             sources[new_url] = {
                 "url": new_url,
@@ -1053,6 +1121,10 @@ class ReceivingRegisterChecks(unittest.TestCase):
             }
         self.assert_current_register_consistency(records, self.pipeline_rows, sources)
         self.assert_current_application_evidence(records, sources)
+
+        # Superseding the old claim at the old URL leaves the replacement citation valid.
+        after_reversal = self.assert_aws_policy_reversal(records, sources)
+        self.assert_current_application_evidence(records, after_reversal)
 
         new_url = records[AWS_RESEARCH]["application_url"]
         replacement = sources[new_url]["program_scope_observations"][0]

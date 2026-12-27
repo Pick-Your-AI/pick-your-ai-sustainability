@@ -3628,8 +3628,8 @@
     },
     {
       "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
-      "last_verified": "2026-12-26",
-      "verification_scope": "AWS Billing User Guide. With authorized organization sharing turned on, AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. With sharing disabled, credits apply only to the account that received them. No account, sharing preferences or award was inspected.",
+      "last_verified": "2026-12-27",
+      "verification_scope": "AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified.",
       "opportunity_ids": [
         "AWS-OSS-CREDITS",
         "AWS-CLOUD-CREDIT-RESEARCH"
@@ -3644,7 +3644,7 @@
       "source_roles": [
         "governing_source_evidence"
       ],
-      "last_attempted": "2026-12-26",
+      "last_attempted": "2026-12-27",
       "program_scope_observations": [
         {
           "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
@@ -3680,7 +3680,27 @@
           "provenance": [
             "Unauthenticated public page retrieval on 2026-12-26."
           ]
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-credits.html",
+          "verification_scope": "AWS Billing User Guide. Only accounts that have belonged to the organization since the first day of the month can contribute credits to that month's shared pool. An account joining mid-month cannot share its credits until the following month at the earliest. AWS applies credit to eligible charges on the owning account first. Any unused credit can offset eligible charges on other accounts with sharing enabled, subject to group and credit-level sharing preferences. Both accounts must enable sharing. With sharing disabled, credits apply only to the account that received them. AWS bills using the sharing preference in effect on the last day of the month. No account, join date, sharing settings or award was verified.",
+          "state": "Dated scoped public-source observation for research credits. Independent receiving acceptance pending.",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
         }
+      ],
+      "provenance": [
+        "Unauthenticated public page retrieval on 2026-12-27."
       ]
     },
     {
@@ -10226,9 +10246,9 @@
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
-      "last_verified": "2026-12-26",
-      "last_attempted": "2026-12-26",
-      "verification_scope": "Public program Eligibility section. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. No applicant or account was inspected.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10243,7 +10263,7 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "Unauthenticated public page retrieval on 2026-12-26."
+        "Unauthenticated public page retrieval on 2026-12-27."
       ],
       "program_scope_observations": [
         {
@@ -10284,14 +10304,31 @@
             "Unauthenticated public page retrieval on 2026-12-26."
           ],
           "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
+          "verification_scope": "AWS program page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 90–120 days. AWS cannot expedite reviews. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
         }
       ]
     },
     {
       "url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
-      "last_verified": "2026-12-26",
-      "last_attempted": "2026-12-26",
-      "verification_scope": "Public application landing page fine print. Promotional credits exclude upfront fees for any service, including otherwise eligible services. No actual costs or usable value were established, and the application form was not entered.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10306,7 +10343,7 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "Unauthenticated public page retrieval on 2026-12-26."
+        "Unauthenticated public page retrieval on 2026-12-27."
       ],
       "program_scope_observations": [
         {
@@ -10351,14 +10388,36 @@
             "last_attempted": null,
             "last_verified": null
           }
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://pages.awscloud.com/aws-cloud-credit-for-research.html",
+          "verification_scope": "AWS application landing page. AWS evaluates applications on a rolling basis throughout the year. Typical reviews take 30–60 days. AWS lists a student maximum of $5,000.00 without naming a currency and sets no cap for faculty or staff. The award may be less than requested. The JavaScript form was not opened.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ],
+          "submission_access": {
+            "status": "unattempted",
+            "last_attempted": null,
+            "last_verified": null
+          }
         }
       ]
     },
     {
       "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
-      "last_verified": "2026-12-26",
-      "last_attempted": "2026-12-26",
-      "verification_scope": "Public General Information FAQ. The published criteria require full-time faculty or full-time research staff at an accredited research institution, or graduate, postgraduate or PhD students enrolled at an accredited research institution. An institution-issued email and an AWS account number are required. AWS says it cannot process Greater China applications or accept non-institutional email domains. AWS research credit supports finite projects and excludes administrative workloads, operations, ongoing or established research, general lab projects and general lab funding. No child FAQ, application form, applicant or account was inspected.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap.",
       "opportunity_ids": [
         "AWS-CLOUD-CREDIT-RESEARCH"
       ],
@@ -10373,7 +10432,7 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "Unauthenticated public page retrieval on 2026-12-26."
+        "Unauthenticated public page retrieval on 2026-12-27."
       ],
       "program_scope_observations": [
         {
@@ -10429,6 +10488,23 @@
             "Unauthenticated public page retrieval on 2026-12-26."
           ],
           "prior_revision": "db906aa74d0d0dde2aebf598cf4984fa9e82020a"
+        },
+        {
+          "opportunity_ids": [
+            "AWS-CLOUD-CREDIT-RESEARCH"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/",
+          "verification_scope": "AWS General Information FAQ. Students may request up to $5,000.00 in promotional credit. The FAQ gives this limit without naming a currency and lists no faculty or staff cap.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
+          ]
         }
       ]
     },
@@ -10571,9 +10647,9 @@
     },
     {
       "url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
-      "last_verified": "2026-12-26",
-      "last_attempted": "2026-12-26",
-      "verification_scope": "Public Application guidelines. The guidelines say the program allows one applicant per proposal. The answer about resubmitting for the same project says faculty and postdoctoral researchers may apply only once. Google separately limits them to one ordinary award and permits one PhD application per year. The separate referral route requires two qualified faculty researchers. The referrer must confirm both have applied with their university email addresses and then share those matching addresses with Google. Google decides whether to award additional credits. No applicant, application history or referral was verified.",
+      "last_verified": "2026-12-27",
+      "last_attempted": "2026-12-27",
+      "verification_scope": "Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified.",
       "opportunity_ids": [
         "GOOGLE-CLOUD-RESEARCH-CREDITS"
       ],
@@ -10588,7 +10664,7 @@
         "governing_source_evidence"
       ],
       "provenance": [
-        "Unauthenticated public page retrieval on 2026-12-26."
+        "Unauthenticated public page retrieval on 2026-12-27."
       ],
       "program_scope_observations": [
         {
@@ -10606,6 +10682,23 @@
           ],
           "provenance": [
             "Unauthenticated public page retrieval on 2026-12-26."
+          ]
+        },
+        {
+          "opportunity_ids": [
+            "GOOGLE-CLOUD-RESEARCH-CREDITS"
+          ],
+          "last_verified": "2026-12-27",
+          "last_attempted": "2026-12-27",
+          "http_status": 200,
+          "final_url": "https://support.google.com/google-cloud-higher-ed/answer/10724468?hl=en",
+          "verification_scope": "Google Application guidelines. Google accepts applications on an ongoing basis and generally makes decisions within 6–8 weeks. Applicants can flag urgent timelines in their proposal. No applicant or decision was verified.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "provenance": [
+            "Unauthenticated public page retrieval on 2026-12-27."
           ]
         }
       ]

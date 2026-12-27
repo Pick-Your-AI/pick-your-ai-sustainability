@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **543 distinct source and endpoint URLs** for 66 opportunity records. It includes 511 referenced URLs (510 canonical `source_urls` plus one retained discovery redirect) and 32 other endpoints, of which 31 have no recorded top-level or scoped success. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. The November 18 correction indexes two more Google eligibility URLs. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **549 distinct source and endpoint URLs** for 66 opportunity records. It includes 517 referenced URLs (516 canonical `source_urls` plus one retained discovery redirect) and 32 other endpoints, of which 31 have no recorded top-level or scoped success. These are membership counts, not successful verifications. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. The November 18 correction indexes two more Google eligibility URLs. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -153,3 +153,11 @@ On 2026-12-21, requests to eight legacy LFX guides redirected to the migration n
 ## Source-ledger completion: Security, support-stack and compute source-scope completion
 
 The 2026-11-17 receiving preparation adds ten URLs from the pinned standalone ledgers. The AMD developer resources page and AWS research-credit FAQ were already tracked. The entries retain their dated scopes and null successful-check dates where applicable; membership does not establish provider availability or applicant acceptance. Subsequent main-branch observations remain in place.
+
+## Catchafire and AIR source reconciliation, 2026-11-18 UTC
+
+The two newly read Catchafire governing URLs now belong to the existing Catchafire program. AIR's existing rules URL has a new bounded site-fit observation without changing its November 17 history. The earlier 535-source snapshot remains historical; the resulting 537-source snapshot includes these two added URLs. Counts track evidence membership, not applicant qualification or blanket current verification. Independent receiving acceptance and protected delivery remain pending.
+
+## November 18 deadline, policy and expiry checks
+
+Four NLnet sources cover the second-call announcement and v2.0 policy, bringing the November snapshot to 541 URLs. The Restack and CodeSupply pages and the OpenAI Researcher FAQ retain their October 19 observations. Separate program observations record the November 18 indexed reads and the December 14 NLnet program checks. These checks did not verify a complete second-call form.

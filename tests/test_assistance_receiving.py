@@ -53,10 +53,20 @@ class AssistanceReceivingTests(unittest.TestCase):
             for term in ("2026-11-18 UTC", "maintainable", "six pages", "search",
                          "web form", "logo", "migration", "handoff", "training"):
                 self.assertIn(term, row[field])
+        scoped = self.sources[RULES]["program_scope_observations"]
+        rules_read = next(row for row in scoped if AIR in row["opportunity_ids"]
+                          and row["last_verified"] == "2026-11-18")
+        self.assertIn("fee approval", rules_read["verification_scope"])
         note = air["evidence_provenance"]["rules_supplement"]
         self.assertIn("21764438247149391afa2e213f3e3afbf3b75af9", note)
         self.assertIn(note, self.sources[RULES]["provenance"])
         self.assertIn("2026-11-18 UTC", self.pipeline[AIR]["source_review_status"])
+
+    def test_air_supplement_cites_dated_s8_revision(self):
+        air = self.records[AIR]
+        note = air["public_source_supplement_2026_11_18"]["standalone_note"]
+        self.assertIn("/21764438247149391afa2e213f3e3afbf3b75af9/", note)
+        self.assertEqual(note, air["evidence_provenance"]["rules_supplement"])
 
     def test_endpoint_roles_and_dispositions(self):
         for key in (AIR, LAWYERS):

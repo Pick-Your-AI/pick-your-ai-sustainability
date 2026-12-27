@@ -229,10 +229,16 @@ class DashboardBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(DASHBOARD.DashboardError, "Duplicate scoped observation"):
             self.report()
 
+    def test_duplicate_source_membership_is_reported_before_scoped_checks(self):
+        source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
+        source["opportunity_ids"] = ["EXAMPLE-A", "EXAMPLE-A"]
+        with self.assertRaisesRegex(DASHBOARD.DashboardError, "Duplicate source opportunity membership"):
+            self.report()
+
     def test_malformed_source_membership_scoped_shape_and_dates_raise_dashboard_error(self):
         source = self.inputs[DASHBOARD.DATA_PATHS[2]]["sources"][0]
         original = copy.deepcopy(source)
-        for bad_ids in (None, "EXAMPLE-A", [{}], [""]):
+        for bad_ids in (None, 17, "EXAMPLE-A", [{}], [""]):
             with self.subTest(bad_ids=bad_ids):
                 source.clear()
                 source.update(copy.deepcopy(original))

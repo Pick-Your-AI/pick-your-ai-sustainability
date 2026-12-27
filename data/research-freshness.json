@@ -2,7 +2,7 @@
   "schema_version": "sustainability-freshness/v1",
   "status": "Draft source and endpoint tracking register; dates reflect actual evidence, not inferred form review",
   "prepared_on": "2026-10-19",
-  "source_count": 543,
+  "source_count": 549,
   "records_count": 66,
   "sources": [
     {
@@ -1191,8 +1191,8 @@
     },
     {
       "url": "https://nlnet.nl/codesupply/",
-      "last_verified": "2026-12-14",
-      "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
+      "last_verified": "2026-10-19",
+      "verification_scope": "Relevant actual official text checked for canonical NLnet assessment. Public form read without entering or submitting data; applicant and actual agreement facts remain unqualified.",
       "opportunity_ids": [
         "NLNET-CODESUPPLY"
       ],
@@ -1202,12 +1202,43 @@
         "Before qualification, application, agreement, activation or public eligibility reliance",
         "Upon changed call, deadline, policy, source access or applicant facts"
       ],
-      "state": "Second-call deadline checked. October acceptance covers the first-call research.",
+      "state": "October evidence only. Later checks have separate scopes and review status.",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
       ],
-      "last_attempted": "2026-12-14"
+      "last_attempted": "2026-10-19",
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/codesupply/",
+          "claim_scope": "Second call opened 2026-11-03, deadline 2027-01-03 12:00 CET",
+          "previous_successful_date": "2026-10-19",
+          "outcome": "Current official indexed page checked; direct-open cached older version; independent reviewer pending",
+          "independently_reviewed": false
+        }
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "NLNET-CODESUPPLY"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "Second call opened 2026-11-03, deadline 2027-01-03 12:00 CET. Current official indexed page checked; direct-open cached older version; independent reviewer pending. No full intake review.",
+          "state": "Independent review pending"
+        },
+        {
+          "last_verified": "2026-12-14",
+          "last_attempted": "2026-12-14",
+          "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
+          "opportunity_ids": [
+            "NLNET-CODESUPPLY"
+          ],
+          "state": "Second-call deadline checked. October acceptance covers the first-call research."
+        }
+      ]
     },
     {
       "url": "https://nlnet.nl/commonsfund/",
@@ -1272,8 +1303,8 @@
     },
     {
       "url": "https://nlnet.nl/restack/",
-      "last_verified": "2026-12-14",
-      "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
+      "last_verified": "2026-10-19",
+      "verification_scope": "Relevant actual official text checked for canonical NLnet assessment. Public form read without entering or submitting data; applicant and actual agreement facts remain unqualified.",
       "opportunity_ids": [
         "NLNET-RESTACK"
       ],
@@ -1283,12 +1314,43 @@
         "Before qualification, application, agreement, activation or public eligibility reliance",
         "Upon changed call, deadline, policy, source access or applicant facts"
       ],
-      "state": "Second-call deadline checked. October acceptance covers the first-call research.",
+      "state": "October evidence only. Later checks have separate scopes and review status.",
       "source_roles": [
         "governing_source_evidence",
         "program_endpoint"
       ],
-      "last_attempted": "2026-12-14"
+      "last_attempted": "2026-10-19",
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/restack/",
+          "claim_scope": "Second call opened 2026-11-03, deadline 2027-01-03 12:00 CET",
+          "previous_successful_date": "2026-10-19",
+          "outcome": "Current official indexed page checked; direct-open cached older version; independent reviewer pending",
+          "independently_reviewed": false
+        }
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "NLNET-RESTACK"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "Second call opened 2026-11-03, deadline 2027-01-03 12:00 CET. Current official indexed page checked; direct-open cached older version; independent reviewer pending. No full intake review.",
+          "state": "Independent review pending"
+        },
+        {
+          "last_verified": "2026-12-14",
+          "last_attempted": "2026-12-14",
+          "verification_scope": "Second-call opening, deadline and program scope on the public program page.",
+          "opportunity_ids": [
+            "NLNET-RESTACK"
+          ],
+          "state": "Second-call deadline checked. October acceptance covers the first-call research."
+        }
+      ]
     },
     {
       "url": "https://openai.com/form/codex-for-oss/",
@@ -2975,9 +3037,32 @@
         "Before reliance, application, agreement, activation or public qualification claim",
         "Upon changed program, redirect, policy, model, affiliation, jurisdiction or conflicting evidence"
       ],
-      "state": "Source checked; applicant, actual offer and account qualification remain Unknown",
+      "state": "October evidence only. Later checks have separate scopes and review status.",
       "source_roles": [
         "governing_source_evidence"
+      ],
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://help.openai.com/en/articles/10139500-researcher-access-program-faq",
+          "claim_scope": "Japan 180-day expiry for grants after 2026-11-13; general 12-month rule; affiliation/research only",
+          "previous_successful_date": "2026-10-19",
+          "outcome": "Official FAQ indexed current Nov 2026 text; direct-open cache returned old no-Japan variant",
+          "independently_reviewed": false,
+          "limitations": "No applicant country or actual award established; other program/contract terms not refreshed"
+        }
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "OPENAI-RESEARCHER"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "Japan 180-day expiry for grants after 2026-11-13; general 12-month rule; affiliation/research only. Official FAQ indexed current Nov 2026 text; direct-open cache returned old no-Japan variant. No full intake review.",
+          "state": "Independent review pending"
+        }
       ]
     },
     {
@@ -3859,14 +3944,16 @@
           ],
           "last_verified": "2026-11-18",
           "last_attempted": "2026-11-18",
-          "verification_scope": "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown.",
+          "verification_scope": "The 2026-11-18 public recheck of AWS Promotional Credit Terms confirms the credit-only account restriction. Under §4, AWS voids applied promotional credit if it determines the account was created solely to obtain promotional credit. Actual account purpose Unknown. Section 2 and the introductory notice also confirm billing for excess eligible usage and ineligible services. No account access or renewed OSS review.",
           "state": "Dated public-source observation; independent receiving acceptance pending",
           "source_roles": [
             "governing_source_evidence"
           ],
           "provenance": [
             "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/6005c35f225b15ac25c50dcaffd2969d59c15640/research/compute/gpu-access-matrix.md",
-            "Attributed to the 2026-11-18 standalone GPU matrix observation (W3)."
+            "Attributed to the 2026-11-18 standalone GPU matrix observation (W3).",
+            "https://aws.amazon.com/awscredits/",
+            "Actual unauthenticated primary-page read on 2026-11-18; no account or provider operation. Earlier accepted scopes remain separately preserved."
           ]
         },
         {
@@ -6671,9 +6758,42 @@
         "Before any application, agreement, activation or public qualification claim",
         "Upon changed program, terms, account/plan, quota or contradictory evidence"
       ],
-      "state": "Source checked; complete qualification and applicant conditions remain pending",
+      "state": "Mixed dated program scopes; preserve historical access and acceptance, and consult program_scope_observations. No current applicant, account or complete private form verified.",
       "source_roles": [
         "governing_source_evidence"
+      ],
+      "program_scope_observations": [
+        {
+          "last_verified": "2026-10-19",
+          "verification_scope": "Current ordinary compute-Space paid-plan creation requirement and explicit free-personal ZeroGPU exception; public visibility.",
+          "opportunity_ids": [
+            "HF-COMMUNITY-GPU"
+          ],
+          "next_verification_date": null,
+          "triggers": [
+            "Scheduled monthly program review",
+            "Before any application, agreement, activation or public qualification claim",
+            "Upon changed program, terms, account/plan, quota or contradictory evidence"
+          ],
+          "state": "Source checked; complete qualification and applicant conditions remain pending",
+          "source_roles": [
+            "governing_source_evidence"
+          ],
+          "source_revision": "3ada31f5e442509831bcddf85fe16a9e3eac255a"
+        },
+        {
+          "opportunity_ids": [
+            "HF-COMMUNITY-GPU"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "Public creation rules read 2026-11-18: new Gradio/Docker Spaces require personal PRO or organization Team/Enterprise; free personal accounts in good standing may host up to two Gradio ZeroGPU Spaces. Grant-specific waiver and actual account unknown. No Space creation, grant request, subscription or execution.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "provenance": [
+            "https://huggingface.co/docs/hub/en/spaces-overview",
+            "Actual unauthenticated primary-page read on 2026-11-18; no account or provider operation. Earlier accepted scopes remain separately preserved."
+          ]
+        }
       ]
     },
     {
@@ -12888,6 +13008,21 @@
           "last_attempted": "2026-11-17",
           "provenance": "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/3c90787ea815de32debd7bfd2069f7308e0de9b5/research/security/external-review-support.md"
         }
+      ],
+      "program_scope_observations": [
+        {
+          "opportunity_ids": [
+            "KNOWBILITY-AIR"
+          ],
+          "last_verified": "2026-11-18",
+          "last_attempted": "2026-11-18",
+          "verification_scope": "Public Rally Rules read 2026-11-18 UTC: expects at least six pages; requires home search, contact form and linked Knowbility logo, a client-maintainable platform and handoff training/documentation. Actual site, participation, fee approval, rights and authority remain Unknown; no registration or deployment.",
+          "state": "Dated scoped public-source observation; independent receiving acceptance pending",
+          "provenance": [
+            "https://knowbility.org/programs/air/rally-rules",
+            "Actual unauthenticated public-page read 2026-11-18 UTC; previous observation scopes remain unchanged."
+          ]
+        }
       ]
     },
     {
@@ -13919,6 +14054,182 @@
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/413ac0bbc68b7af5f1c571b01bbad3b24bf23cd7/data/opportunities.json",
         "Carried forward from the explicitly dated 2026-11-17 public_source_recheck; no new provider retrieval."
       ]
+    },
+    {
+      "url": "https://help.catchafire.org/en/articles/1971552-for-organizations-a-guide-to-posting-projects",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "Public guide read 2026-11-18 UTC: project/call posting needs current sponsored membership; a profile alone is insufficient. Projects must fit the existing catalog. Grant-template help does not establish a full grant-writing service. Actual access and match Unknown; no account or request.",
+      "opportunity_ids": [
+        "CATCHAFIRE-NONPROFIT-ACCESS"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Changed access or terms",
+        "Before any separately authorized reliance or external action"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://help.catchafire.org/en/articles/1971552-for-organizations-a-guide-to-posting-projects",
+        "Actual unauthenticated public-page read 2026-11-18 UTC; no account, form, call or provider operation."
+      ]
+    },
+    {
+      "url": "https://www.catchafire.org/support/terms-and-conditions",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "Public terms sections 2-3 and audio notice read 2026-11-18 UTC: posted content receives a continuing broad sublicensable licence and is nonconfidential. Optional disclosed transcription can involve AI processing. Actual authority, content rights, consent and retention require separate acceptance; no posting or call.",
+      "opportunity_ids": [
+        "CATCHAFIRE-NONPROFIT-ACCESS"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Changed access or terms",
+        "Before any separately authorized reliance or external action"
+      ],
+      "state": "Dated public-source observation; independent receiving acceptance pending",
+      "source_roles": [
+        "governing_source_evidence"
+      ],
+      "provenance": [
+        "https://www.catchafire.org/support/terms-and-conditions",
+        "Actual unauthenticated public-page read 2026-11-18 UTC; no account, form, call or provider operation."
+      ]
+    },
+    {
+      "url": "https://nlnet.nl/news/2026/20261103-call.html",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "NLnet 2026-11-03 announcement states a 2027-01-03 noon CET deadline for second Restack and CodeSupply calls.",
+      "opportunity_ids": [
+        "NLNET-RESTACK",
+        "NLNET-CODESUPPLY"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before relying on applicant, intake, award, contract or activation terms",
+        "On provider change, redirect or source conflict"
+      ],
+      "state": "2026-11-18 scoped official-source check; independent research review pending; no form/account checked",
+      "source_roles": [
+        "news_or_policy",
+        "governing_source_evidence"
+      ],
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/news/2026/20261103-call.html",
+          "outcome": "Current official indexed content read; direct-open cache on some pages stale or unavailable",
+          "scope": "NLnet 2026-11-03 announcement states a 2027-01-03 noon CET deadline for second Restack and CodeSupply calls.",
+          "claim_verified_by_researcher": true,
+          "independently_reviewed": false,
+          "scope_limits": "Only published source claims; no applicant, private terms or award verified"
+        }
+      ]
+    },
+    {
+      "url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible.",
+      "opportunity_ids": [
+        "NLNET-RESTACK",
+        "NLNET-CODESUPPLY"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before relying on applicant, intake, award, contract or activation terms",
+        "On provider change, redirect or source conflict"
+      ],
+      "state": "2026-11-18 scoped official-source check; independent research review pending; no form/account checked",
+      "source_roles": [
+        "news_or_policy",
+        "governing_source_evidence"
+      ],
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/foundation/policies/generativeAI/2.0/",
+          "outcome": "Current official indexed content read; direct-open cache on some pages stale or unavailable",
+          "scope": "NLnet GenAI policy v2.0 took effect on 2026-10-20. Applications and interactive evaluation answers must exclude GenAI except for necessary accessibility assistance disclosed in the application. Funded artifacts must be human-authored. Disclosed read-only GenAI review is allowed only for funded work. AI usage costs are ineligible.",
+          "claim_verified_by_researcher": true,
+          "independently_reviewed": false,
+          "scope_limits": "Only published source claims; no applicant, private terms or award verified"
+        }
+      ]
+    },
+    {
+      "url": "https://nlnet.nl/news/2026/20261020-AI-policy.html",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "NLnet 2026-10-20 policy change notice states v2.0 applies to open and subsequent Restack and CodeSupply calls.",
+      "opportunity_ids": [
+        "NLNET-RESTACK",
+        "NLNET-CODESUPPLY"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before relying on applicant, intake, award, contract or activation terms",
+        "On provider change, redirect or source conflict"
+      ],
+      "state": "2026-11-18 scoped official-source check; independent research review pending; no form/account checked",
+      "source_roles": [
+        "news_or_policy",
+        "governing_source_evidence"
+      ],
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/news/2026/20261020-AI-policy.html",
+          "outcome": "Current official indexed content read; direct-open cache on some pages stale or unavailable",
+          "scope": "NLnet 2026-10-20 policy change notice states v2.0 applies to open and subsequent Restack and CodeSupply calls.",
+          "claim_verified_by_researcher": true,
+          "independently_reviewed": false,
+          "scope_limits": "Only published source claims; no applicant, private terms or award verified"
+        }
+      ]
+    },
+    {
+      "url": "https://nlnet.nl/foundation/policies/generativeAI/faq/",
+      "last_verified": "2026-11-18",
+      "last_attempted": "2026-11-18",
+      "verification_scope": "NLnet policy FAQ clarifies continuing AI coding partnership is incompatible; accessibility and older NGI Zero exceptions are limited.",
+      "opportunity_ids": [
+        "NLNET-RESTACK",
+        "NLNET-CODESUPPLY"
+      ],
+      "next_verification_date": null,
+      "triggers": [
+        "Monthly research review",
+        "Before relying on applicant, intake, award, contract or activation terms",
+        "On provider change, redirect or source conflict"
+      ],
+      "state": "2026-11-18 scoped official-source check; independent research review pending; no form/account checked",
+      "source_roles": [
+        "news_or_policy",
+        "governing_source_evidence"
+      ],
+      "freshness_review_observations": [
+        {
+          "observed_at": "2026-11-18",
+          "access_date": "2026-11-18",
+          "source_url": "https://nlnet.nl/foundation/policies/generativeAI/faq/",
+          "outcome": "Current official indexed content read; direct-open cache on some pages stale or unavailable",
+          "scope": "NLnet policy FAQ clarifies continuing AI coding partnership is incompatible; accessibility and older NGI Zero exceptions are limited.",
+          "claim_verified_by_researcher": true,
+          "independently_reviewed": false,
+          "scope_limits": "Only published source claims; no applicant, private terms or award verified"
+        }
+      ]
     }
   ],
   "rules": [
@@ -13927,7 +14238,7 @@
     "Current known deadlines never establish a next internal due date.",
     "Monthly review describes the operating procedure; no schedule has been installed."
   ],
-  "source_evidence_url_count": 511,
+  "source_evidence_url_count": 517,
   "additional_endpoint_count": 32,
   "additional_endpoint_unverified_count": 31,
   "additional_endpoints_without_successful_observation_count": 31,

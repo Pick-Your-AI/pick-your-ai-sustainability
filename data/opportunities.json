@@ -3467,7 +3467,7 @@
         "Verified future open round and actual institutional submission authority"
       ],
       "application_gate": "Not authorized. Closed intake; no actual investigator, administering agreement, study approval, budget or application decision established.",
-      "application_status": "Closed; no verified reopening or next deadline",
+      "application_status": "Closed; no new competitions January–June 2027; revised schedules expected June 2027; no reopening or deadline verified",
       "opportunity_stage": "Discovered",
       "work_status": "Done",
       "verified_deadline": null,
@@ -3567,7 +3567,7 @@
       "priority": "P3",
       "assigned_owner": null,
       "independent_reviewer": "In-session Android specialist, recorded through the shared CompleteDotTech GitHub account",
-      "next_action": "Keep closed/P3 watch. Reconsider only on a verified reopening and actual investigator/admin/research evidence; no application is authorized.",
+      "next_action": "Keep closed/P3 watch; no new competitions January–June 2027. Recheck the provider's announced revised guidance when published (expected June 2027), and reconsider only on verified reopening and actual investigator/admin/research evidence; no application is authorized.",
       "next_action_date": null,
       "last_verified": "2026-10-19",
       "next_verification_date": null,
@@ -3614,7 +3614,8 @@
       ],
       "application_url": "https://spencer.smartsimple.us/",
       "source_evidence": [
-        "Source-specific findings and read limits are in canonical sections 2, 5 and 7. Closed status and actual unknowns are preserved."
+        "Source-specific findings and read limits are in canonical sections 2, 5 and 7. Closed status and actual unknowns are preserved.",
+        "2026-12-18 scoped public program-page recheck: Spencer announces no new competitions January–June 2027, with revised approach and future application schedules expected in June 2027. This is not a reopened round or deadline. See docs/reviews/2026-12-18-primary-source-refresh.md; independent review of this new observation pending."
       ],
       "benefit": "Published base maximum USD 50,000 over one to five years; separate conditional course-release supplement up to USD 10,000. No current availability or actual amount established.",
       "required_application_evidence_status": "Public overview and policies read; authenticated form access failed. Complete future-round and agreement requirements remain unverified.",
@@ -3632,7 +3633,7 @@
       "priority_recommendation": "P3",
       "score": null,
       "scoring_justification": "Closed intake and substantive institutional/research gates; wider education-funder research may remain P2.",
-      "source_freshness": "Dated scoped reads on 2026-10-19; SmartSimple failed access retains null successful form verification. No automatic reopening.",
+      "source_freshness": "Dated scoped reads on 2026-10-19; SmartSimple failed access retains null successful form verification. No automatic reopening. 2026-12-18 scoped public program-page recheck: Spencer announces no new competitions January–June 2027, with revised approach and future application schedules expected in June 2027. This is not a reopened round or deadline. See docs/reviews/2026-12-18-primary-source-refresh.md; independent review of this new observation pending.",
       "next_verification_rule": "Monthly program review and before an application, agreement or activation; dates only from verified terms",
       "independent_source_review": {
         "reviewed_on": "2026-10-19",
@@ -3640,7 +3641,7 @@
       },
       "current_disposition": "Watch for verified reopening; do not apply or treat ordinary software construction as research",
       "related_research_keys": [],
-      "source_review_status": "Independent bounded findings accepted at 9dcd1d1e80a2037c0f5db7ab9d861132a4ac1ea2; closed intake and actual applicant/private-form/award Unknowns remain explicit.",
+      "source_review_status": "Independent bounded findings accepted at 9dcd1d1e80a2037c0f5db7ab9d861132a4ac1ea2; closed intake and actual applicant/private-form/award Unknowns remain explicit. December 18 intake-pause observation awaits independent review.",
       "applicant_qualification_status": "Unknown actual applicant; closed intake and institutional/research gates unresolved",
       "estimated_usable_value_method": "Section 6 of the canonical screen: actual scope × evidenced cost, permitted indirect costs and uncovered obligations; all actual study cost/value inputs Unknown.",
       "score_reason": "Closed intake and substantive institutional/research gates; wider education-funder research may remain P2.",
@@ -3881,14 +3882,14 @@
           "source_review_status": "Current public findings inspected; independent findings acceptance pending",
           "next_action": "Keep closed/P3 watch. Independently review this screen; reconsider only on verified reopening and actual investigator/admin/research evidence.",
           "review": {
-        "reviewer": null,
-        "reviewed_revision": null,
-        "review_url": null,
-        "decision": "Actual findings acceptance pending",
-        "limitations": [
-          "This screen is not Spencer grant-proposal review, applicant qualification or operational authorization."
-        ]
-      }
+            "reviewer": null,
+            "reviewed_revision": null,
+            "review_url": null,
+            "decision": "Actual findings acceptance pending",
+            "limitations": [
+              "This screen is not Spencer grant-proposal review, applicant qualification or operational authorization."
+            ]
+          }
         }
       }
     },

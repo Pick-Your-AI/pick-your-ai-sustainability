@@ -42,6 +42,11 @@ class MentorshipReceivingTests(unittest.TestCase):
         for status in (record["eligibility_status"], record["applicant_qualification_status"],
                        self.pipeline[GSOC]["eligibility"]):
             self.assertIn("Unknown eligibility and current intake", status)
+        self.assertIn("Unknown", record["gate"])
+        self.assertIn("current intake", record["gate"])
+        self.assertNotIn("closed", record["gate"])
+        self.assertIn("2026-10-19", record["current_disposition"])
+        self.assertIn("2026-10-19", self.pipeline[GSOC]["eligibility"])
         for evidence in (record["application_status"], *record["eligibility_conditions"],
                          *record["published_qualification_requirements"], *record["source_evidence"]):
             if "closed" in evidence:

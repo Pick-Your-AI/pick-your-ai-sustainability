@@ -24,6 +24,15 @@ class SourceFreshnessChecks(unittest.TestCase):
                                       'opportunity_ids': ['EXAMPLE'], 'last_verified': None,
                                       'next_verification_date': None}]}
 
+    def test_november_correction_source_counts(self):
+        # 413ac0b to 3ada31f added only the two Google eligibility URLs.
+        readme = (ROOT / "data/README.md").read_text(encoding="utf-8")
+        section = readme.split("## Review corrections, 2026-11-18", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("533 from the stacked base plus the two language-qualified Google eligibility URLs", section)
+        self.assertIn("535 exact URLs", section)
+        method = (ROOT / "docs/research-freshness.md").read_text(encoding="utf-8")
+        self.assertIn("535 exact URLs at the initial 2026-11-18 correction snapshot", method)
+
     def test_first_check_is_due_now_without_inventing_source_access(self):
         report = self.checker.build_report(self.register, {}, self.now, None)
         row = report['sources'][0]

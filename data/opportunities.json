@@ -2478,7 +2478,9 @@
         "https://policies.google.com/privacy",
         "https://support.google.com/nonprofits/answer/10162421?hl=en&ref_topic=9334112",
         "https://support.google.com/nonprofits/answer/9016350?hl=en&ref_topic=9334112",
-        "https://www.google.com/nonprofits/find-solutions/ad-grants/"
+        "https://www.google.com/nonprofits/find-solutions/ad-grants/",
+        "https://support.google.com/nonprofits/answer/3215869?hl=en",
+        "https://support.google.com/nonprofits/answer/1699858?hl=en"
       ],
       "application_url": "https://support.google.com/nonprofits/answer/3215869",
       "source_evidence": [
@@ -2535,7 +2537,9 @@
         "https://policies.google.com/privacy",
         "https://support.google.com/nonprofits/answer/10162421?hl=en&ref_topic=9334112",
         "https://support.google.com/nonprofits/answer/9016350?hl=en&ref_topic=9334112",
-        "https://www.google.com/nonprofits/find-solutions/ad-grants/"
+        "https://www.google.com/nonprofits/find-solutions/ad-grants/",
+        "https://support.google.com/nonprofits/answer/3215869?hl=en",
+        "https://support.google.com/nonprofits/answer/1699858?hl=en"
       ],
       "related_research_issue_urls": [
         "https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/13",
@@ -9960,7 +9964,7 @@
       "available_before_incorporation": "Unknown; actual selected OSI-licensed released project, active community, mentors and capacity unverified.",
       "available_through_fiscal_sponsorship": "Unknown; an actual host might administer receipts, but program recognition, host authority and mentor/participant requirements remain separate.",
       "available_after_501c3_recognition": "Unknown; recognition does not establish project maturity, active community, mentor coverage, intake or acceptance.",
-      "eligibility_status": "Unknown eligibility and current intake",
+      "eligibility_status": "Unknown eligibility and current intake. Organization registration was observed closed on 2026-10-19.",
       "eligibility_conditions": [
         "An open-source project seeking mentoring-organization acceptance",
         "Project ideas, available mentors and evaluation capacity. Organization registration was closed on 2026-10-19. Current intake remains Unknown."
@@ -10096,8 +10100,8 @@
         "https://google.github.io/gsocguides/mentor/what-makes-a-good-mentor"
       ],
       "source_evidence": [
-        "Current official workflow lets OSS projects apply as mentor organizations; accepted organizations supply mentors and select contributor proposals.",
-        "The page showed organization registration as closed on 2026-10-19."
+        "Historical 2026-10-19 official workflow: OSS projects apply as mentor organizations; accepted organizations supply mentors and select contributor proposals.",
+        "The official page was observed to state organization registration closed on 2026-10-19. This is not a verified current-cycle closure or reopening."
       ],
       "benefit": "Supported contributor projects; not a guarantee of free labor or unrestricted funding",
       "estimated_usable_value_method": "Pending evidenced workload, existing costs, covered services, expiry, switching effort and maintenance cost; never equate headline value with realized support.",
@@ -10120,7 +10124,7 @@
         "https://google.github.io/gsocguides/mentor/what-makes-a-good-mentor"
       ],
       "application_url": "https://summerofcode.withgoogle.com/how-it-works",
-      "gate": "Current intake and mentor capacity unverified",
+      "gate": "Unknown current intake, applicant qualification and mentor capacity",
       "internal_application_review_controls": [
         "Applicant eligibility and authority",
         "Concrete workload or scoped support need",
@@ -10140,11 +10144,11 @@
       },
       "related_research_keys": [],
       "source_review_status": "Oct 19 public-source mentorship findings summarized; current receiving acceptance and future-cycle terms pending.",
-      "applicant_qualification_status": "Unknown eligibility and current intake",
+      "applicant_qualification_status": "Unknown eligibility and current intake. Organization registration was observed closed on 2026-10-19.",
       "score_reason": "Qualitative research priority under supplied rubric; eligibility hard gate and unknown usable value prevent a final opportunity score.",
       "award_status": "Unknown; no award evidence established",
       "application_route_description": null,
-      "current_disposition": "P2 prepare mentoring capability; defer application and participant recruitment. Oct 19 closed-intake observation is not a new-cycle decision.",
+      "current_disposition": "P2 prepare mentoring capability; defer application and participant recruitment. The 2026-10-19 closed-intake observation is not a new-cycle decision.",
       "deadline_local_time": null,
       "deadline_utc": null,
       "jurisdiction": null,

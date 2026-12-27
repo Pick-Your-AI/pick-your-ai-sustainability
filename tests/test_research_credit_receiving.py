@@ -129,6 +129,14 @@ class ReceivingRegisterChecks(unittest.TestCase):
                          sum(row["last_verified"] is None for url, row in self.sources.items()
                              if url not in referenced))
 
+        without_success = sum(
+            row["last_verified"] is None
+            and not any(obs.get("last_verified") for obs in row.get("program_scope_observations", []))
+            for url, row in self.sources.items() if url not in referenced
+        )
+        self.assertEqual(self.freshness["additional_endpoints_without_successful_observation_count"],
+                         without_success)
+
         readme = (ROOT / "data/README.md").read_text(encoding="utf-8")
         self.assertIn(f"**{record_count} distinct program/channel records**", readme)
         manual = (ROOT / "docs/funding-pipeline.md").read_text(encoding="utf-8")

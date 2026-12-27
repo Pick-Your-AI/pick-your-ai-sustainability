@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **424 distinct source and endpoint URLs** for 53 opportunity records. It includes 390 referenced URLs (389 canonical `source_urls` plus one retained discovery redirect) and 34 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **430 distinct source and endpoint URLs** for 55 opportunity records. It includes 397 referenced URLs (396 canonical `source_urls` plus one retained discovery redirect) and 33 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -103,3 +103,7 @@ Current research-credit claims cite the latest dated observation that addresses 
 In the affected current field, use `The public application page (EVIDENCE_URL), attempted on YYYY-MM-DD, is Not Verified for …` with the affected claim. The parenthesized URL identifies the evidence for the claim and can differ from the submission endpoint.
 
 Record form access in `submission_access` on a program-scoped observation at the submission URL. Use `public_fields_observed` if public form fields were inspected and set both form dates to the inspection date. Use `gated` or `failed` with an attempt date and a null successful date. Use `unattempted` with both form dates null for a discovered or unopened form. The outer dates can still document a successful read of the public landing page or credit terms.
+
+## Receiving batch: security-and-minimal-support-record-reconciliation
+
+The 2026-11-17 preparation for [#59](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/59), [#61](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/61) reconciles `OSTIF-SECURITY`, `OPENAI-CODEX-OSS`, `ANTHROPIC-CLAUDE-OSS`, `SENTRY-OSS-SPONSORSHIP`, `CROWDIN-OSS`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.

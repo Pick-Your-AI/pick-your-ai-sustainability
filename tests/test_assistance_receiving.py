@@ -53,6 +53,10 @@ class AssistanceReceivingTests(unittest.TestCase):
             for term in ("2026-11-18 UTC", "maintainable", "six pages", "search",
                          "web form", "logo", "migration", "handoff", "training"):
                 self.assertIn(term, row[field])
+        scoped = self.sources[RULES]["program_scope_observations"]
+        rules_read = next(row for row in scoped if AIR in row["opportunity_ids"]
+                          and row["last_verified"] == "2026-11-18")
+        self.assertIn("fee approval", rules_read["verification_scope"])
         note = air["evidence_provenance"]["rules_supplement"]
         self.assertIn("21764438247149391afa2e213f3e3afbf3b75af9", note)
         self.assertIn(note, self.sources[RULES]["provenance"])

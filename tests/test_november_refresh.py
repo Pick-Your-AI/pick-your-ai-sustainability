@@ -31,6 +31,9 @@ class NovemberRefreshTests(unittest.TestCase):
             self.assertIn(self.pipeline[key]["verified_deadline"], line)
         self.assertIn("2026-12-21, date only", rows[0])
         self.assertIn("timezone Unknown", rows[0])
+        fee = self.records["KNOWBILITY-AIR"]["published_fees"][0]
+        self.assertIn(fee["source_display"], rows[0])
+        self.assertIn("Payment approval, applicant authority and participation remain unknown", rows[0])
         for line in rows[1:]:
             self.assertIn("2027-01-03 at 12:00 CET (11:00 UTC)", line)
 

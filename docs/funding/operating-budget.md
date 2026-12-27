@@ -12,6 +12,10 @@ and exact preservation boundaries. Normal source delivery remains separate;
 this acceptance does not adopt a budget or establish actual eligibility,
 accounts, commitments, received support or spending authority.
 
+**2026-12-15:** The budget-input evidence classes `published_price` and
+`planning_assumption` ([#193](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/193))
+were added after this acceptance and are pending independent review.
+
 The [canonical budget](../../data/budget/operating-budget.json) is a populated,
 recalculable planning model for all six repositories. It consumes the accepted
 [#19 needs baseline](needs-assessment.md), delivered at
@@ -68,6 +72,31 @@ serves, an evidence class and source references. The calculator requires all
 thirteen cost scopes exactly once and refuses duplicate IDs/scopes or a second
 N01 hosting envelope. A reviewer must still detect semantic overlap in a quote;
 a program cannot prove that two differently described services are distinct.
+
+Cost inputs and the host fee base use the same evidence classes. Each source
+reference must be nonblank and match a source ID. Reviewers check the source
+and its applicability before accepting any value.
+
+| Class | Basis |
+| --- | --- |
+| `published_price` | Public list price. Record the link and date checked. A list price does not establish an offer to this project. |
+| `quote` | A supplier's price for a specified scope and terms. |
+| `planning_assumption` | A quantity or rate chosen for planning. Document why it was chosen. |
+| `engineering_estimate` | An estimate derived from a technical workload and documented method. |
+| `unmeasured` | The value is unknown. Leave it null, including when zero seems likely. |
+| `synthetic` | A test value used to exercise the calculation. |
+
+These classes describe planning inputs. None establishes an actual expense.
+The method change requires independent review before using either
+`published_price` or `planning_assumption` in the accepted budget. That review,
+the link and date checked, and applicability are reviewer checks; the
+calculator only checks that the class is known and each source reference
+resolves.
+
+The table below still applies to every class. A `published_price` or
+`planning_assumption` value meets a row only when that row's own evidence is
+present; neither stands in for an invoice, quote or actual need that a row
+asks for.
 
 | Cost input | Accepted need | Required evidence before a non-synthetic value |
 | --- | --- | --- |

@@ -74,3 +74,42 @@ class MentorshipReceivingTests(unittest.TestCase):
             for kind in ("program", "application"):
                 self.assertEqual(f"{kind}_endpoint" in self.sources[url]["source_roles"],
                                  url == record[f"official_{kind}_url"])
+
+    def test_rules_and_successor_hubs_have_one_row_each(self):
+        urls = [row["url"] for row in self.freshness["sources"]]
+        for key, url in (
+            (GSOC, "https://developers.google.com/open-source/gsoc/rules"),
+            (GSOC, "https://summerofcode.withgoogle.com/rules/"),
+            (LFX, "https://mentorship.linuxfoundation.org/docs"),
+            (LFX, "https://app.lfx.dev/docs/mentorship"),
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(urls.count(url), 1)
+                self.assertIn(url, self.records[key]["source_urls"])
+                self.assertIn(url, self.records[key]["source_refs"])
+                self.assertIsNone(self.sources[url]["last_verified"])
+
+    def test_lfx_redirects_update_attempts_without_verifying_content(self):
+        stub = "https://docs.linuxfoundation.org/lfx/mentorship"
+        for path in (
+            "administrators/enroll-your-program",
+            "administrators/open-close-mentorship-applications",
+            "administrators",
+            "mentors",
+            "mentee-guide/am-i-eligible",
+            "mentor-guide/mentorship-faqs",
+            "standards-of-excellence",
+            "mentee-guide/code-of-conduct",
+        ):
+            with self.subTest(path=path):
+                url = f"{stub}/{path}"
+                row = self.sources[url]
+                redirect = next(obs for obs in row["freshness_review_observations"]
+                                if obs["access_date"] == "2026-12-21")
+                self.assertEqual(redirect["url"], url)
+                self.assertEqual(redirect["final_url"], stub)
+                self.assertIsNone(redirect["successful_check_date"])
+                self.assertFalse(redirect["claim_verified"])
+                self.assertEqual(row["last_attempted"], redirect["access_date"])
+                self.assertEqual(row["last_verified"], "2026-10-19")
+                self.assertIn("2026-10-19", [obs["last_attempted"] for obs in row["history"]])

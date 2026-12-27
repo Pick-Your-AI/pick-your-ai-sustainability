@@ -252,12 +252,31 @@ class ComputeDemandTests(unittest.TestCase):
         api["realization"]["completed"] = None
         self.assertIsNone(self.row()["support"]["gross_avoided_cash"])
 
+    def test_covered_cash_needs_a_known_common_currency_to_compare_with_caps(self):
+        api = self.component()
+        api["support"]["activated"] = True
+        for offer, actual in (("USD", "JPY"), ("USD", None), (None, "USD"), (None, None)):
+            with self.subTest(offer=offer, actual=actual):
+                api["support"]["currency"] = offer
+                api["realization"] = None
+                expected = self.row()["support"]
+                api["realization"] = {
+                    "currency": actual, "completed": True, "evidence_kind": "synthetic",
+                    "necessary_counterfactual_cash": "100", "actual_covered_cash": "99",
+                    "incremental_cash": "0", "source_refs": ["SYN"],
+                    "note": "Synthetic amounts without a shared currency.",
+                }
+                self.assertEqual(self.row()["support"], expected)
+
     def test_actual_covered_value_cannot_exceed_retained_support_caps(self):
         self.component()["realization"] = {"currency":"USD", "completed":True, "evidence_kind":"synthetic",
             "necessary_counterfactual_cash":"100", "actual_covered_cash":"99", "incremental_cash":"0",
             "source_refs":["SYN"], "note":"Contradictory control must fail."}
-        with self.assertRaisesRegex(ValueError, "support caps"):
-            self.result()
+        for list_currency in ("USD", "EUR", None):
+            with self.subTest(list_currency=list_currency):
+                self.component()["pricing"]["currency"] = list_currency
+                with self.assertRaisesRegex(ValueError, "support caps"):
+                    self.result()
 
     def test_duplicate_ids_and_shared_scope_aliases_cannot_double_count(self):
         extra = copy.deepcopy(self.component())

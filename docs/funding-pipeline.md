@@ -2,7 +2,7 @@
 
 **Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/funding-and-sponsorship/funding-pipeline)
 
-**Receiving evidence snapshot, 2026-11-17.** 61 program/channel records retain their actual dated source observations and explicit access/qualification limits. Qualification, application, award, activation and reporting remain separate evidence states. This execution submitted no provider applications, sent no outreach and activated no provider accounts. Historical account, award and submission facts are Unknown.
+The pipeline tracks 62 program/channel records with dated source observations and explicit access and qualification limits. Qualification, application, award, activation and reporting remain separate evidence states. This execution submitted no provider applications, sent no outreach and activated no provider accounts. Historical account, award and submission facts are Unknown.
 
 The canonical [opportunity register](../data/opportunities.json) contains program facts and three eligibility phases. The [pipeline data](../data/funding-pipeline.json) exposes research status alongside application and benefit states. Research completed or source facts checked never means funding acquired.
 
@@ -12,7 +12,7 @@ The [Groq assessment](../research/compute/groq-support.md) proposes a conditiona
 
 | Stage | Required evidence | Current evidence |
 |---|---|---|
-| Discovered | Distinct program and source; source facts can be checked while complete assessment remains unaccepted | 43 records, including the completed Together and Cerebras Not Pursuing assessments retained at their historical stage |
+| Discovered | Distinct program and source; source facts can be checked while complete assessment remains unaccepted | 44 records, including the completed Together and Cerebras Not Pursuing assessments retained at their historical stage |
 | Verified | Independently accepted canonical program/intake assessment under the transition procedure | 18: [Apple fee-waiver decision](../research/tooling/apple-fee-waiver.md), [OpenAI Researcher Access assessment](../research/compute/openai-researcher-access.md), [Anthropic researcher access](../research/compute/anthropic-researcher-access.md), [Gemini academic support](../research/compute/google-gemini-research.md), [Azure nonprofit AI coverage](../research/compute/azure-nonprofit-ai.md), [AWS open-source credits](../research/infrastructure/aws-open-source-credits.md) and [Groq assessment](../research/compute/groq-support.md), each with independent findings acceptance; [CodeSupply assessment](../data/opportunities/nlnet-programs.json) with the linked independent NLnet findings review; the [two hardware routes](../research/hardware/partner-shortlist.md) with [full findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/108#pullrequestreview-5573387399); [CodeRabbit investigation](../research/tooling/coderabbit-oss.md); [Secure Open Source Fund assessment](../data/opportunities/github-secure-open-source-fund.json) with its linked independent findings review; [GitHub Sponsors readiness assessment](../data/opportunities/github-sponsors.json); [Hugging Face Community GPU](../research/compute/hugging-face-community-gpu.md) with [actual findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/88#pullrequestreview-5571037132); [Fastly, Netlify and Buildkite](../research/infrastructure/additional-programs.md) with [full comparative findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/105#pullrequestreview-5573556595); [Sloan New Media](research/education-accessibility-funding-screen.md) with [actual #29 findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/29#issuecomment-6275510717) |
 | Qualified | Actual eligibility, mission fit, value and capacity accepted | No accepted qualification decision recorded |
 | Preparing | Authorized preparation; Approved to apply is a separate scope-bound action gate, not a lifecycle value | None in this execution |
@@ -49,10 +49,12 @@ The [donation-channel comparison](funding/donation-channel-comparison.md) adds t
 
 ## Known calendar facts
 
+NLnet opened its second Restack and CodeSupply calls on November 3, 2026, when the first calls closed. The second-call deadlines below were verified December 14 against the program pages and [NLnet’s dated announcement](https://nlnet.nl/news/2026/20261103-call.html).
+
 | Record | Published external date | Qualification consequence |
 |---|---|---|
-| [NLnet Restack](https://nlnet.nl/restack/) | 2026-11-03 at 12:00 CET (11:00 UTC) | Ordinary AI-builder scope excluded; date does not create immediate action |
-| [NLnet CodeSupply](https://nlnet.nl/codesupply/) | 2026-11-03 at 12:00 CET (11:00 UTC) | Scope, contributor and application gates unresolved |
+| [NLnet Restack](https://nlnet.nl/restack/) | 2027-01-03 at 12:00 CET (11:00 UTC) | Ordinary AI-builder scope excluded; date does not create immediate action |
+| [NLnet CodeSupply](https://nlnet.nl/codesupply/) | 2027-01-03 at 12:00 CET (11:00 UTC) | Scope, contributor and application gates unresolved |
 | [NSF PESOSE](https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems/nsf26-506/solicitation) | 2027-03-02 at 17:00 submitting organization local time | Eligible organization/PI path unverified |
 
 Closed programs, invitations and recognition-only routes remain visible in the register. No P0 is inferred from a deadline without eligible scope and feasible capacity. Internal action dates and people assignments remain null.
@@ -91,7 +93,7 @@ On signed main 6b292c6d1fc42975e639f1241d01a0cdcdafa78f, the selected projection
 
 ## Fiscal-host research acceptance
 
-The existing SFC, SPI and OSC [comparison](nonprofit/fiscal-sponsorship-comparison.md) has completed its research review. The three pipeline rows are `Done` for research and remain `Discovered` for opportunity stage. The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. The register still contains 50 records: 32 `Discovered` and 18 `Verified`. Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
+The existing SFC, SPI and OSC [comparison](nonprofit/fiscal-sponsorship-comparison.md) has completed its research review. The three pipeline rows are `Done` for research and remain `Discovered` for opportunity stage. The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. That receiving snapshot contained 50 records (32 `Discovered` and 18 `Verified`). Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
 
 ## Google and NSF receiving preparation — 2026-11-17
 
@@ -100,8 +102,7 @@ The Google and NSF rows now match the proposed canonical receiving records, with
 
 ## Receiving batch: gpu-route-record-reconciliation
 
-The 2026-11-17 preparation for [#48](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/48) reconciles `AMD-DEVCLOUD`, `NVIDIA-ACADEMIC`, `GOOGLE-CLOUD-RESEARCH-CREDITS`, `AWS-CLOUD-CREDIT-RESEARCH`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.
-
+The 2026-11-17 preparation for [#48](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/48) reconciles `AMD-DEVCLOUD`, `NVIDIA-ACADEMIC`, `GOOGLE-CLOUD-RESEARCH-CREDITS`, `AWS-CLOUD-CREDIT-RESEARCH`. It preserves all unrelated records, original source dates and existing mechanism/review history. At receipt, both new records were In Progress / Discovered with null scores and values. Applicant qualification, awards and action authority were unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.
 
 ## Receiving batch: security-and-minimal-support-record-reconciliation
 
@@ -110,9 +111,8 @@ The 2026-11-17 preparation for [#59](https://github.com/Pick-Your-AI/pick-your-a
 
 ## Receiving batch: Institutional homes and nonprofit capacity routes
 
-The 2026-11-17 preparation for [#62](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/62) reconciles `ECLIPSE-PROJECT-HOSTING`, `ASF-INCUBATOR`, `FFWD-NONPROFIT-ACCELERATOR`, `ECHOING-GREEN-FELLOWSHIP`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.
-
+The 2026-11-17 preparation for [#62](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/62) reconciles `ECLIPSE-PROJECT-HOSTING`, `ASF-INCUBATOR`, `FFWD-NONPROFIT-ACCELERATOR`, `ECHOING-GREEN-FELLOWSHIP`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The [institutional comparison](../research/partnerships/institutional-homes.md) documents the original duplicate search and the 2026-10-19 observations. No new provider checks were performed.
 
 ## Receiving batch: Academic capstone collaboration alternatives
 
-The 2026-11-17 preparation for [#63](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/63) reconciles `GATECH-CS-JUNIOR-DESIGN`, `UW-ISCHOOL-MSIM-CAPSTONE`, `CMU-MSE-SS-PRACTICUM`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The dated source scopes in the JSON identify historical standalone observations and current public reads separately. No historical aggregate register was imported.
+The 2026-11-17 preparation for [#63](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/63) adds `GATECH-CS-JUNIOR-DESIGN`, `UW-ISCHOOL-MSIM-CAPSTONE` and `CMU-MSE-SS-PRACTICUM`. The [academic comparison](../research/partnerships/academic-partners.md) documents the 2026-10-19 observations. The 11 indexed URLs include three inaccessible endpoints with no verification date. Only the first page of the CMU form was checked. All three records remain In Progress / Discovered with null scores and usable values. Independent acceptance, applicant qualification and authority to act remain unresolved.

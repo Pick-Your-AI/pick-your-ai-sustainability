@@ -2,7 +2,7 @@
 
 **Draft — source check dates are evidence, not a standing eligibility guarantee.** Prepared 2026-10-19. Owning work: [E09-04 #70](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/70).
 
-The [source register](../data/research-freshness.json) tracks **475 distinct source and endpoint URLs** for 59 opportunity records. It includes 442 referenced URLs (441 canonical `source_urls` plus one retained discovery redirect) and 33 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
+The [source register](../data/research-freshness.json) tracks **486 distinct source and endpoint URLs** for 62 opportunity records. It includes 453 referenced URLs (452 canonical `source_urls` plus one retained discovery redirect) and 33 other endpoints. The 2026-12-11 Catalyst update adds three official pages and one unopened application form. The 2026-11-17 Google/NSF receiving update adds 24 URL rows from dated public assessments. Each observation applies to its documented program and access scope. Earlier snapshots below retain their original counts.
 
 ## Review triggers
 
@@ -114,3 +114,7 @@ The 2026-11-17 preparation for [#59](https://github.com/Pick-Your-AI/pick-your-a
 The 2026-11-17 preparation for [#62](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/62) reconciles `ECLIPSE-PROJECT-HOSTING`, `ASF-INCUBATOR`, `FFWD-NONPROFIT-ACCELERATOR`, `ECHOING-GREEN-FELLOWSHIP`. It preserves all unrelated records, original source dates and existing mechanism/review history. New records remain In Progress / Discovered with null scores and values; actual applicant, award and action authority remain unestablished. Independent receiving acceptance, protected delivery and issue/Project reconciliation remain pending. The [institutional comparison](../research/partnerships/institutional-homes.md) documents the original duplicate search and the 2026-10-19 observations. No new provider checks were performed.
 
 The plan covers all 45 URLs from that comparison, including 10 for Eclipse, 19 for ASF, 6 for Fast Forward and 10 for Echoing Green. The Eclipse sign-in redirect and Fast Forward password page retain null verification dates. The ASF proposal guide was readable, but its linked template was inaccessible.
+
+## Receiving batch: Academic capstone collaboration alternatives
+
+The 2026-11-17 preparation for [#63](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/63) adds `GATECH-CS-JUNIOR-DESIGN`, `UW-ISCHOOL-MSIM-CAPSTONE` and `CMU-MSE-SS-PRACTICUM`. The [academic comparison](../research/partnerships/academic-partners.md) documents the 2026-10-19 observations. The 11 indexed URLs include three inaccessible endpoints with no verification date. Only the first page of the CMU form was checked. All three records remain In Progress / Discovered with null scores and usable values. Independent acceptance, applicant qualification and authority to act remain unresolved.
